@@ -347,7 +347,7 @@
     var cards = [];
     if (d && d.points && d.points.length) {
       d.points.slice(0, 3).forEach(function (pt, i) {
-        cards.push({ title: pt, khulasa: (d.card_khulasa || [])[i] || '', dalala: (d.card_dalala || [])[i] || '', day: 'النهاردة', num: i + 1 });
+        cards.push({ title: pt, khulasa: (d.card_khulasa || [])[i] || '', dalala: (d.card_dalala || [])[i] || '', day: 'النهاردة', num: i + 1, source: 'نبض', published: data.generated_at });
       });
     }
     var hs = (highlights && highlights.items) || [];
