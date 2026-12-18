@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v432">
+<meta name="site-version" content="v433">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -53,10 +53,11 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.f083a76a.css">
+<link rel="stylesheet" href="styles.407fdc98.css">
 </head>
 <body>
 <div class="app">
+  <div class="topwrap">
   <header class="topbar">
     <div class="brand">
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -66,6 +67,7 @@ OneSignalDeferred.push(function (OneSignal) {
       </div>
     </div>
     <div class="actions">
+      <button id="btn-digest" class="digest-btn" type="button" aria-label="ملخص أمس">ملخص أمس</button>
       <button id="btn-search" class="icon-btn" type="button" aria-label="بحث">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       </button>
@@ -75,14 +77,14 @@ OneSignalDeferred.push(function (OneSignal) {
       <button id="btn-settings" class="icon-btn" type="button" aria-label="الإعدادات">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
       </button>
-      <button id="refresh" class="icon-btn" type="button" aria-label="تحديث الأخبار">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.6M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
     </div>
   </header>
-
-  <div class="quickrow">
-    <button id="btn-digest" class="digest-btn" type="button" aria-label="ملخص أمس">ملخص أمس</button>
+  <nav class="tabs" aria-label="الأقسام">
+    <button class="tab is-active" data-tab="egypt" type="button">مصر</button>
+    <button class="tab" data-tab="world" type="button">عالم</button>
+    <button class="tab" data-tab="markets" type="button">أسواق وذهب</button>
+    <button class="tab" data-tab="stocks" type="button">البورصة</button>
+  </nav>
   </div>
 
   <div id="pull" class="pull" hidden><span class="pull-spin"></span><span class="pull-txt">اسحب للتحديث</span></div>
@@ -93,7 +95,7 @@ OneSignalDeferred.push(function (OneSignal) {
   </div>
 
   <main id="main">
-    <section id="daily" class="daily" hidden aria-label="ملخص اليوم"></section>
+    <section id="top3" class="top3" hidden aria-label="أهم 3 في القسم"></section>
     <section id="breaking" class="breaking" hidden aria-label="عاجل"></section>
     <section id="markets" class="markets" hidden></section>
     <div id="updated" class="updated" hidden></div>
@@ -102,24 +104,7 @@ OneSignalDeferred.push(function (OneSignal) {
     <div id="state" class="state" hidden></div>
   </main>
 
-  <nav class="tabbar" aria-label="الأقسام">
-    <button class="tab is-active" data-tab="egypt" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>مصر</span><i class="badge" hidden></i>
-    </button>
-    <button class="tab" data-tab="world" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 12h16.4M12 3.8c2.4 2.4 3.6 5.3 3.6 8.2s-1.2 5.8-3.6 8.2c-2.4-2.4-3.6-5.3-3.6-8.2S9.6 6.2 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-      <span>عالم</span><i class="badge" hidden></i>
-    </button>
-    <button class="tab" data-tab="markets" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l4.5-5 3.5 3 6.5-7.5M20 7h-4.2M20 7v4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>أسواق وذهب</span><i class="badge" hidden></i>
-    </button>
-    <button class="tab" data-tab="stocks" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 8.5l4-3 3.5 2.5L19 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>البورصة</span><i class="badge" hidden></i>
-    </button>
-  </nav>
+
 </div>
 
 <div id="sheet" class="sheet" hidden>
@@ -193,6 +178,6 @@ OneSignalDeferred.push(function (OneSignal) {
   </div>
 </div>
 
-<script src="app.8459d810.js"></script>
+<script src="app.343d91f5.js"></script>
 </body>
 </html>
