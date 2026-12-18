@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يبني news.json من مصادر عربية مباشرة + جوجل نيوز. Stdlib فقط — يشتغل على GitHub Actions."""
+import json, urllib.request, urllib.parse, re, html, email.utils, datetime, os, sys
+
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
+CAIRO = datetime.timezone(datetime.timedelta(hours=2))
+NOW = datetime.datetime.now(CAIRO)
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+QUERIES = [
+    ("مصر", "egypt"), ("اقتصاد مصر", "markets"), ("الذهب", "markets"), ("سعر الدولار", "markets"),
+    ("البورصة المصرية", "markets"), ("النفط", "markets"), ("الشرق الأوسط", "world"), ("عالم", "world"),
+    ("غزة", "world"), ("أوكرانيا", "world"),
+]
+DIRECT = [
+    ("https://www.alborsaanews.com/feed", "جريدة البورصة", "markets", 0),
+    ("https://www.almalnews.com/rss.aspx", "جريدة المال", "markets", 0),
+    ("https://www.amwalalghad.com/feed/", "أموال الغد", "markets", 0),
+    ("https://www.enterprise.press/feed/", "إنتربرايز", "markets", 0),
+    ("https://www.skynewsarabia.com/rss", "سكاي نيوز عربية", "world", 0),
+    ("https://feeds.bbci.co.uk/arabic/rss.xml", "BBC عربي", "world", 0),
+    ("https://www.aljazeera.net/rss", "الجزيرة نت", "world", 0),
+    ("https://www.france24.com/ar/rss", "فرانس 24", "world", 0),
+    ("https://www.alarabiya.net/.rss/default.aspx", "العربية", "world", 0),
+    ("https://arabic.cnn.com/api/v1/rss/rss.xml", "CNN عربية", "world", 0),
+    ("https://rss.dw.com/rdf/rss-ar-all", "DW عربية", "world", 0),
+    ("https://www.alaraby.co.uk/rss", "العربي الجديد", "world", 0),
+    ("https://aawsat.com/feed", "الشرق الأوسط", "world", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=0", "اليوم السابع", "egypt", 0),
+    ("https://www.shorouknews.com/upload/rss/", "الشروق", "egypt", 0),
+    ("https://www.almasryalyoum.com/rss/", "المصري اليوم", "egypt", 0),
+    ("https://www.elbalad.news/rss.aspx", "صدى البلد", "egypt", 0),
+    ("https://www.masrawy.com/rss", "مصراوي", "egypt", 0),
+    ("https://www.vetogate.com/rss", "فيتو", "egypt", -2),
+    ("https://madamasr.com/ar/feed/", "مدى مصر", "egypt", 0),
+]
+SKIP = re.compile(r"رياضة|الأهلي|الزمالك|مباراة|الدوري|لاعب|مصارعة|فيلم|مسلسل|مهرجان|مطرب|أغنية|تلاوة|مشاهير|خطوبة|أولمبية|منتخب|كأس|بيراميدز|الأبطال|الهلال السوداني")
+
+MAX_PER_SOURCE = 3          # أقصى عدد أخبار من نفس المصدر في التاب الواحد
+MAJOR = {"اليوم السابع": 3, "الشروق": 3, "الأهرام": 3, "المصري اليوم": 3, "سكاي نيوز عربية": 3,
+         "BBC عربي": 3, "الجزيرة نت": 3, "فرانس 24": 3, "جريدة البورصة": 3, "جريدة المال": 3,
+         "العربية": 2, "الشرق الأوسط": 2, "الوطن": 2, "مدى مصر": 2}
+IMPORTANT = ("حكومة", "رئيس", "قرار", "البنك المركزي", "الدولار", "الذهب", "البورصة", "اتفاق",
+             "وقف إطلاق النار", "غزة", "أسعار", "تعويم", "الموازنة", "ضريبة", "جمارك", "النفط",
+             "أوبك", "ترامب", "الصين", "حرب", "إيران", "السودان", "الطقس", "زلزال", "إضراب")
+BREAK_WORDS = ("عاجل", "انفجار", "وفاة", "استقالة", "حريق", "زلزال", "فيضان", "إطلاق نار",
+               "وقف إطلاق النار", "انقلاب", "قرار جمهوري", "تعويم", "رفع الفائدة", "إفلاس", "انهيار")
+SRC_MAP = [("اليوم السابع", "اليوم السابع"), ("youm7", "اليوم السابع"), ("الشروق", "الشروق"),
+           ("shorouk", "الشروق"), ("الأهرام", "الأهرام"), ("ahram", "الأهرام"),
+           ("المصري اليوم", "المصري اليوم"), ("almasryalyoum", "المصري اليوم"),
+           ("سكاي", "سكاي نيوز عربية"), ("skynews", "سكاي نيوز عربية"), ("BBC", "BBC عربي"),
+           ("بي بي سي", "BBC عربي"), ("الجزيرة", "الجزيرة نت"), ("aljazeera", "الجزيرة نت"),
+           ("فرانس", "فرانس 24"), ("france24", "فرانس 24"), ("البورصة", "جريدة البورصة"),
+           ("alborsa", "جريدة البورصة"), ("المال", "جريدة المال"), ("almal", "جريدة المال"),
+           ("فيتو", "فيتو"), ("vetogate", "فيتو"), ("صدى البلد", "صدى البلد"), ("elbalad", "صدى البلد"),
+           ("مدى مصر", "مدى مصر"), ("madamasr", "مدى مصر"), ("مصراوي", "مصراوي"), ("masrawy", "مصراوي"),
+           ("العربية", "العربية"), ("alarabiya", "العربية"), ("DW", "DW عربية"), ("CNN", "CNN عربية"),
+           ("العربي الجديد", "العربي الجديد"), ("alaraby", "العربي الجديد"), ("الشرق الأوسط", "الشرق الأوسط"),
+           ("aawsat", "الشرق الأوسط"), ("أموال الغد", "أموال الغد"), ("enterprise", "إنتربرايز")]
+
+
+def get(u, data=None, hdrs=None):
+    h = dict(UA); h.update(hdrs or {})
+    return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h), timeout=25).read().decode("utf-8", "ignore")
+
+
+def clean(s):
+    s = re.sub(r"<[^>]+>", " ", s or ""); s = html.unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def parse_rss(b):
+    out = []
+    for m in re.finditer(r"<item\b(.*?)</item>", b, re.S | re.I):
+        blk = m.group(1)
+        def g(tag):
+            mm = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), blk, re.S | re.I)
+            if not mm: return ""
+            v = mm.group(1); c = re.search(r"<!\[CDATA\[(.*?)\]\]>", v, re.S)
+            return clean(c.group(1) if c else v)
+        try: dt = email.utils.parsedate_to_datetime(g("pubDate"))
+        except Exception: dt = None
+        sm = re.search(r"<source[^>]*>(.*?)</source>", blk, re.S)
+        if g("link"):
+            out.append({"title": g("title"), "url": g("link"), "desc": g("description")[:400],
+                        "pub": dt, "src": clean(sm.group(1)) if sm else ""})
+    return out
+
+
+def decode(u):
+    try:
+        b = get(u)
+        sg = re.search(r'data-n-a-sg="([^"]+)"', b); ts = re.search(r'data-n-a-ts="([^"]+)"', b)
+        if not (sg and ts): return None
+        art = u.split("/articles/")[1].split("?")[0]
+        inner = '["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]' % (art, ts.group(1), sg.group(1))
+        payload = "f.req=" + urllib.parse.quote(json.dumps([[["Fbv4je", inner]]]))
+        r = get("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=payload.encode(),
+                hdrs={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        m = re.search(r'(https?://(?!news\.google)[^\\"]+)', r)
+        return m.group(1) if m else None
+    except Exception:
+        return None
+
+
+def article_text(u):
+    """نص الخبر الحقيقي من صفحة المصدر (أول فقرات)."""
+    try:
+        b = get(u)
+        b = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", b)
+        m = (re.search(r"(?is)<article[^>]*>(.*?)</article>", b)
+             or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', b))
+        blk = m.group(1) if m else b
+        ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
+        txt = " ".join(clean(p) for p in ps if len(clean(p)) > 40)
+        return txt
+    except Exception:
+        return ""
+
+
+def summary_of(desc, title):
+    d = desc or ""
+    d = re.sub(r"^(قال|أكد|أعلن|أوضح)\s", r"\1 ", d)
+    d = re.sub(r"\s*(المقال|The post).*$", "", d).strip()
+    if len(d) < 30: d = title
+    parts = re.split(r"(?<=[.!؟])\s+", d)
+    s = " ".join(parts[:2])
+    if len(s) > 230:
+        s = s[:230]; s = s[:s.rfind(" ")] + "…"
+    return s
+
+
+def from_article(txt, title):
+    """ملخص من نص الخبر نفسه، من غير تأليف."""
+    if not txt or len(txt) < 80:
+        return None
+    parts = re.split(r"(?<=[.!؟])\s+", txt)
+    s = ""
+    for p in parts:
+        if len(s) > 150:
+            break
+        if len(p) < 25:
+            continue
+        s = (s + " " + p).strip()
+    if len(s) < 60:
+        return None
+    if len(s) > 240:
+        s = s[:240]; s = s[:s.rfind(" ")] + "…"
+    return s
+
+
+def norm_src(s):
+    s = (s or "").strip()
+    s = s.replace("©", " ")
+    s = re.sub(r"/\s*أرشيف.*$", "", s)
+    s = re.sub(r"\s+", " ", s).strip(" /-–")
+    low = s.lower()
+    for k, v in SRC_MAP:
+        if k.lower() in low:
+            return v
+    return s
+
+
+def score_of(c):
+    src = norm_src(c.get("src"))
+    s = MAJOR.get(src, 1) * 3.0
+    pub = c.get("pub")
+    if pub:
+        if pub.tzinfo is None:
+            pub = pub.replace(tzinfo=datetime.timezone.utc)
+        age = (NOW - pub.astimezone(CAIRO)).total_seconds() / 3600.0
+        s += max(0.0, 16.0 - age) / 2.0
+    if any(k in c.get("title", "") for k in IMPORTANT):
+        s += 4.0
+    s += c.get("off", 0)
+    return s
+
+
+def build_item(c, curated):
+    url = c["url"]
+    if c.get("google"):
+        d = decode(url)
+        if not d:
+            return None
+        url = d
+    title = c["title"].split(" - ")[0].strip()
+    if len(title) > 135:
+        title = title[:135]
+        title = title[:title.rfind(" ")] + "…"
+    dt = c["pub"]
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    dt = dt + datetime.timedelta(hours=c.get("off", 0))
+    dt = dt.astimezone(CAIRO)
+    if dt > NOW + datetime.timedelta(minutes=5):
+        dt = NOW - datetime.timedelta(minutes=5)
+    cur = curated.get(url, {})
+    summ = cur.get("summary")
+    if not summ:
+        summ = from_article(article_text(url), title) or summary_of(c["desc"], title)
+    fresh_hours = (NOW - dt).total_seconds() / 3600.0
+    breaking = any(w in c["title"] for w in BREAK_WORDS) and fresh_hours < 4
+    kh = cur.get("khulasa") or ""
+    dl = cur.get("dalala") or ""
+    return {"tab": c["tab"], "title": title,
+            "summary": summ,
+            "khulasa": kh,
+            "dalala": dl,
+            "pending_explain": (not (kh and dl)),
+            "source": norm_src(c["src"]) or "مصادر أخرى",
+            "url": url, "published": dt.isoformat(), "breaking": breaking}
+
+
+def main():
+    curated = {}
+    cp = os.path.join(HERE, "curated.json")
+    if os.path.exists(cp):
+        curated = json.load(open(cp, encoding="utf-8"))
+
+    cands = []
+    for q, tab in QUERIES:
+        u = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote(q)
+        try:
+            for it in parse_rss(get(u))[:10]:
+                it["tab"] = tab; it["google"] = True; cands.append(it)
+        except Exception as e:
+            print("q fail", q, e, file=sys.stderr)
+
+    for u, src, tab, off in DIRECT:
+        try:
+            for it in parse_rss(get(u)):
+                it["tab"] = tab; it["google"] = False; it["src"] = src; it["off"] = off
+                cands.append(it)
+        except Exception as e:
+            print("feed fail", src, e, file=sys.stderr)
+
+    # فلترة وتوحيد العناوين
+    seen = set(); pool = []
+    cands.sort(key=lambda x: x["pub"].timestamp() if x["pub"] else 0, reverse=True)
+    for c in cands:
+        if not c["pub"]: continue
+        if SKIP.search(c["title"]): continue
+        key = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", c["title"])[:45]
+        if key in seen: continue
+        seen.add(key)
+        pool.append(c)
+
+    # اختيار متوازن: دورة بين المصادر، الأهم أولًا، وبحد أقصى لكل مصدر
+    items = []
+    for tab, quota in (("egypt", 14), ("world", 14), ("markets", 14)):
+        by_src = {}
+        for c in pool:
+            if c["tab"] != tab: continue
+            by_src.setdefault(norm_src(c["src"]) or "مصادر أخرى", []).append(c)
+        for k in by_src:
+            by_src[k].sort(key=score_of, reverse=True)
+        order = sorted(by_src, key=lambda k: score_of(by_src[k][0]), reverse=True)
+        taken = {k: 0 for k in order}
+        got = 0
+        while got < quota:
+            progressed = False
+            for k in order:
+                if got >= quota: break
+                if taken[k] >= MAX_PER_SOURCE or not by_src[k]: continue
+                item = build_item(by_src[k].pop(0), curated)
+                if not item: continue
+                items.append(item); taken[k] += 1; got += 1; progressed = True
+            if not progressed: break
+
+    items.sort(key=lambda i: i["published"], reverse=True)
+    breaking = [i for i in items if i.get("breaking")][:5]
+
+    markets = []
+    try:
+        g = json.loads(get("https://api.gold-api.com/price/XAU"))
+        gp = float(g["price"])
+        markets.append({"label": "الذهب عالميًا", "value": "$%s" % format(round(gp, 2), ",.2f"),
+                        "sub": "الأونصة • %s" % NOW.strftime("%H:%M"), "wide": True})
+        try:
+            fx = json.loads(get("https://open.er-api.com/v6/latest/USD"))
+            egp = float(fx["rates"]["EGP"])
+            markets.append({"label": "الدولار (سعر مرجعي)", "value": "%s ج" % format(round(egp, 2), ",.2f"),
+                            "sub": "USD/EGP • سعر مرجعي يومي"})
+            markets.append({"label": "الذهب عيار 21 (تقريبي)",
+                            "value": "≈ %s ج" % format(round((gp / 31.1034768 * 0.875 * egp) / 5) * 5, ",.0f"),
+                            "sub": "الجرام • محسوب من الأونصة والدولار"})
+        except Exception as e:
+            print("fx fail", e, file=sys.stderr)
+    except Exception as e:
+        print("gold fail", e, file=sys.stderr)
+
+    payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking,
+               "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
+               "items": items}
+    json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets")},
+          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking))
+
+
+if __name__ == "__main__":
+    main()
