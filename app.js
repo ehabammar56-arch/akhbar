@@ -586,7 +586,7 @@
     st.appendChild(t);
     numTitle = t;
     numPhase = 'title';
-    numHold = performance.now() + 2600;
+    numHold = performance.now() + 1900;
   }
 
   function numNextGroup() {
@@ -603,7 +603,7 @@
       if (numPhase === 'items' && numRow) {
         numX += numSpeed * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
-        if (numX >= numViewW()) { numPhase = 'gap'; numHold = now + 420; }
+        if (numX >= numViewW()) { numStartTitle(); }
       } else if (numPhase === 'gap') {
         if (now >= numHold) numStartTitle();
       } else if (numPhase === 'title') {
