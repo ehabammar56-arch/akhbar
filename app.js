@@ -481,6 +481,7 @@
     var h = el('div', 'top3-h');
     h.appendChild(el('span', 'dot'));
     h.appendChild(el('strong', null, 'أهم أخبار في ' + (TAB_NAME[activeTab] || '')));
+    top3El.appendChild(h);
     var rail = el('div', 'top3-rail');
     items.forEach(function (it, i) {
       var c = el('article', 't3card');
@@ -496,7 +497,6 @@
       rail.appendChild(c);
     });
     top3El.appendChild(rail);
-    top3El.appendChild(h);
     top3El.hidden = false;
   }
 
@@ -1072,9 +1072,10 @@
   }
 
     var box = el('section', 'stocks-panel');
-    var head = el('div', 'sp-head sp-head-bottom');
+    var head = el('div', 'sp-head');
     head.appendChild(el('span', 'daily-dot'));
     head.appendChild(el('span', null, 'الأسهم'));
+    box.appendChild(head);
 
     if (!stocksList) {
       box.appendChild(el('p', 'sp-hint', 'بنجيب قايمة الأسهم…'));
@@ -1169,7 +1170,6 @@
       clr.addEventListener('click', function () { followFilter = null; render(); });
       box.appendChild(clr);
     }
-    box.appendChild(head);
     feedEl.appendChild(box);
   }
 
