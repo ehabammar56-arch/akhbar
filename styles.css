@@ -218,6 +218,7 @@ body {
 .num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; direction: rtl; }
 .num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
 .num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.num-src { color: var(--muted); font-size: .6rem; font-weight: 600; opacity: .8; }
 .num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .num-dot, .nums-title { animation: none !important; } }
 
