@@ -73,6 +73,18 @@
     var h = d.getHours(), m = d.getMinutes();
     return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
   }
+  function srcTime(source, iso) {
+    var t = clock(iso);
+    return (source || '') + (t ? ' · ' + t : '');
+  }
+  function srcTimeRel(source, iso) {
+    var t = clock(iso), r = relTime(iso);
+    var out = (source || '');
+    if (t) out += ' · ' + t;
+    if (r) out += ' · ' + r;
+    return out;
+  }
+
   function setToday() {
     var d = new Date();
     todayEl.textContent = 'أخبار مصر والعالم';
@@ -341,7 +353,7 @@
     var hs = (highlights && highlights.items) || [];
     hs.forEach(function (h) {
       if (cards.length >= RAIL_MAX || !h.title) return;
-      cards.push({ title: h.title, khulasa: h.khulasa, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source });
+      cards.push({ title: h.title, khulasa: h.khulasa, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source, published: h.published });
     });
     if (!cards.length) { box.hidden = true; return; }
 
@@ -361,7 +373,7 @@
       var chip = el('span', 'dchip' + (c.day === 'النهاردة' ? '' : ' old'), c.day || '');
       top.appendChild(chip);
       if (c.num) top.appendChild(el('span', 'dnum', String(c.num)));
-      if (c.source) top.appendChild(el('span', 'dsrc', c.source));
+      if (c.source) top.appendChild(el('span', 'dsrc', srcTime(c.source, c.published)));
       art.appendChild(top);
       var t = el('h3', 'dtitle');
       if (c.url) {
@@ -441,7 +453,7 @@
       var a = el('a', 'breaking-item');
       a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.appendChild(el('span', null, b.title));
-      a.appendChild(el('small', null, b.source + ' • ' + relTime(b.published)));
+      a.appendChild(el('small', null, srcTimeRel(b.source, b.published)));
       row.appendChild(a);
     });
     breakingEl.appendChild(row);
@@ -551,7 +563,7 @@
       a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       li.appendChild(a);
       if (it.dalala) li.appendChild(el('p', 'dg-d', shortLine(it.dalala, 110)));
-      li.appendChild(el('span', 'dg-s', it.source || ''));
+      li.appendChild(el('span', 'dg-s', srcTime(it.source, it.published)));
       return li;
     }
     var top = digest.items.slice(0, 5);
