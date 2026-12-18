@@ -381,6 +381,11 @@
         t.appendChild(a);
       } else { t.textContent = c.title; }
       art.appendChild(t);
+      var dInfo = el('button', 'dg-info dcard-info', 'ℹ');
+      dInfo.type = 'button';
+      dInfo.setAttribute('aria-label', 'تفاصيل الخبر');
+      dInfo.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(c); });
+      art.appendChild(dInfo);
       var blocks = [];
       if (c.khulasa) blocks.push({ lbl: 'نفهم إيه', txt: c.khulasa });
       if (c.dalala) blocks.push({ lbl: 'الدلالة', txt: c.dalala });
@@ -547,6 +552,67 @@
     return AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()];
   }
 
+
+  /* ===== bottom sheet لأي خبر ===== */
+  function openStorySheet(it) {
+    var old = document.getElementById('storysheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'storysheet';
+    var card = el('div', 'ss-card');
+    var grab = el('div', 'ss-grab');
+    card.appendChild(grab);
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    var h = el('h3', 'ss-title', it.title);
+    card.appendChild(h);
+    var meta = el('div', 'ss-meta', srcTimeRel(it.source, it.published));
+    card.appendChild(meta);
+    if (it.khulasa) {
+      var b1 = el('div', 'block explain');
+      b1.appendChild(el('span', 'lbl', 'نفهم إيه'));
+      b1.appendChild(el('p', null, it.khulasa));
+      card.appendChild(b1);
+    }
+    if (it.dalala) {
+      var b2 = el('div', 'block meaning');
+      b2.appendChild(el('span', 'lbl', 'الدلالة ليك'));
+      b2.appendChild(el('p', null, it.dalala));
+      card.appendChild(b2);
+    }
+    if (it.url) {
+      var open = el('a', 'ss-open', 'اقرأ من المصدر');
+      open.href = it.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
+      card.appendChild(open);
+    }
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+
+    function close() {
+      wrap.classList.remove('in');
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220);
+    }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+
+    var startY = null;
+    card.addEventListener('touchstart', function (ev) { startY = ev.touches[0].clientY; }, { passive: true });
+    card.addEventListener('touchmove', function (ev) {
+      if (startY == null) return;
+      var dy = ev.touches[0].clientY - startY;
+      if (dy > 0) card.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: true });
+    card.addEventListener('touchend', function () {
+      var m = /translateY\(([0-9.]+)px\)/.exec(card.style.transform || '');
+      var dy = m ? parseFloat(m[1]) : 0;
+      card.style.transform = '';
+      if (dy > 90) close();
+      startY = null;
+    });
+  }
+
   /* ===== ملخص الصبح ===== */
   function renderDigest() {
     if (!digest || !digest.items || !digest.items.length) return;
@@ -557,12 +623,21 @@
     sm.appendChild(t);
     sm.appendChild(el('span', 'dg-date', arDate(digest.date + 'T12:00:00')));
     det.appendChild(sm);
+    var idx = 0;
     function mkItem(it) {
+      idx++;
       var li = document.createElement('li');
+      li.appendChild(el('span', 'dg-n', String(idx) + '.'));
+      var head = el('div', 'dg-line');
       var a = el('a', 'dg-h', it.title);
       a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      li.appendChild(a);
-      if (it.dalala) li.appendChild(el('p', 'dg-d', shortLine(it.dalala, 110)));
+      head.appendChild(a);
+      var info = el('button', 'dg-info', 'ℹ');
+      info.type = 'button';
+      info.setAttribute('aria-label', 'تفاصيل الخبر');
+      info.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
+      head.appendChild(info);
+      li.appendChild(head);
       li.appendChild(el('span', 'dg-s', srcTime(it.source, it.published)));
       return li;
     }
@@ -624,10 +699,10 @@
       box.appendChild(el('p', 'sp-sub', 'متابعتي (' + follow.length + ')'));
       var chips = el('div', 'sp-chips');
       follow.forEach(function (sym) {
-        var st = stockBySym(sym) || { name_ar: sym, sym: sym };
+        var st = stockBySym(sym) || { name_ar: sym, sym: sym, name_en: '' };
         var ch = el('button', 'sp-chip' + (followFilter === sym ? ' on' : ''));
         ch.type = 'button';
-        ch.appendChild(el('span', null, st.name_ar));
+        ch.appendChild(el('span', null, st.name_ar || st.name_en || sym));
         var x = el('span', 'sp-x', '×');
         ch.appendChild(x);
         ch.addEventListener('click', function (ev) {
