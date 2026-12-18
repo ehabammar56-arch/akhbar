@@ -565,7 +565,8 @@
     var dt = Math.min(0.1, (now - numLoop.last) / 1000);
     numLoop.last = now;
     if (!numDragging) { numPos += numSpeed * dt; numWrap(); numApply(); }
-    if (++numLoop.frames % 8 === 0) numFlashCheck();
+    numLoop.frames = (numLoop.frames || 0) + 1;
+    if (numLoop.frames % 8 === 0) numFlashCheck();
     numRAF = requestAnimationFrame(numLoop);
   }
 
