@@ -448,14 +448,28 @@
     var byUrl = {};
     data.items.forEach(function (i) { byUrl[i.url] = i; });
     var urls = (data.top3 && data.top3[activeTab]) || [];
-    var out = [], have = {};
-    urls.forEach(function (u) { var it = byUrl[u]; if (it && !have[it.url]) { out.push(it); have[it.url] = 1; } });
-    if (out.length < 3) {
+    var out = [], have = {}, usedTopic = {};
+    function topicKey(it) {
+      var t = (typeof topicsFor === 'function') ? topicsFor(it) : null;
+      if (t && t.length) return t[0];
+      return (it.tab || '') + ':' + (it.source || '');
+    }
+    urls.forEach(function (u) {
+      var it = byUrl[u];
+      if (!it || have[it.url]) return;
+      var k = topicKey(it);
+      if (usedTopic[k]) return;
+      out.push(it); have[it.url] = 1; usedTopic[k] = 1;
+    });
+    if (out.length < 5) {
       data.items.filter(function (i) { return i.tab === activeTab; }).forEach(function (i) {
-        if (out.length < 3 && !have[i.url]) { out.push(i); have[i.url] = 1; }
+        if (out.length >= 5 || have[i.url]) return;
+        var k = topicKey(i);
+        if (usedTopic[k]) return;
+        out.push(i); have[i.url] = 1; usedTopic[k] = 1;
       });
     }
-    return out.slice(0, 3);
+    return out.slice(0, 5);
   }
 
   function renderTop3() {
@@ -466,7 +480,7 @@
     top3El.innerHTML = '';
     var h = el('div', 'top3-h');
     h.appendChild(el('span', 'dot'));
-    h.appendChild(el('strong', null, 'أهم 3 في ' + (TAB_NAME[activeTab] || '')));
+    h.appendChild(el('strong', null, 'أهم أخبار في ' + (TAB_NAME[activeTab] || '')));
     top3El.appendChild(h);
     var rail = el('div', 'top3-rail');
     items.forEach(function (it, i) {
@@ -930,8 +944,7 @@
     return fetch(STOCKS_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        var arr = (d && d.items) || [];
-        stocksList = arr.filter(function (x) { return x && x.sym && /[\u0600-\u06FF]/.test(x.name_ar || ''); });
+        stocksList = ((d && d.items) || []).filter(function (x) { return x && x.sym; });
         return stocksList;
       })
       .catch(function () { return []; });
@@ -1122,13 +1135,13 @@
         var row = el('div', 'sp-row');
         row.appendChild(el('span', 'sp-sym', s.sym));
         var hasAr = /[\u0600-\u06FF]/.test(s.name_ar || '');
+        var nm = el('div', 'sp-name');
         if (hasAr) {
-          var nm = el('div', 'sp-name');
           nm.appendChild(el('strong', null, s.name_ar));
-          row.appendChild(nm);
         } else if (s.name_en) {
-          row.title = s.name_en;   // الاسم الإنجليزي في تلميح بس
+          nm.appendChild(el('strong', 'sp-name-en', s.name_en));
         }
+        row.appendChild(nm);
         row.addEventListener('click', function (ev) { if (ev.target.closest('.sp-follow')) return; openStockSheet(s.sym); });
         var on = follow.indexOf(s.sym) !== -1;
         var b = el('button', 'sp-follow' + (on ? ' on' : ''), on ? 'متابع' : 'تابع');
