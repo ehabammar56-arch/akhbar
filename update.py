@@ -264,17 +264,31 @@ def is_junk_summary(summ, title):
 AR_STOP = set("""في من على عن إلى الى مع هذا هذه ذلك التي الذي اللي بعد قبل بين كل بعض غير حيث كما لكن أو ثم قد كان كانت يكون هناك وهو وهي ما لا أن إن هو هي هم اللي ده دي""".split())
 
 
+def _norm(w):
+    w = w.strip("ـ")
+    if w.startswith("ال") and len(w) > 4:
+        w = w[2:]
+    if w.endswith("ات") and len(w) > 5:
+        w = w[:-2]
+    if w.endswith("ة") and len(w) > 3:
+        w = w[:-1]
+    return w
+
+
 def _words(t):
-    return set(w for w in re.findall(r"[\u0600-\u06FF]{3,}", t or "") if w not in AR_STOP)
+    return set(_norm(w) for w in re.findall(r"[\u0600-\u06FF]{3,}", t or "") if w not in AR_STOP)
 
 
-def explain_matches(title, khulasa, dalala):
-    """بيرفض الشرح لو مفيش أي تقاطع مع العنوان (حماية من ربط شرح بخبر تاني)."""
+def explain_matches(title, khulasa, dalala, summary=""):
+    """بيرفض الشرح لو مفيش أي صلة بالعنوان ولا بالملخص (حماية من ربط شرح بخبر تاني)."""
     tw = _words(title)
+    sw = _words(summary)
     ew = _words((khulasa or "") + " " + (dalala or ""))
-    if not tw or not ew:
+    if not ew:
         return True
-    return len(tw & ew) >= 1
+    if tw & ew:
+        return True
+    return len(sw & ew) >= 2
 
 
 def build_item(c, curated):
@@ -317,7 +331,7 @@ def build_item(c, curated):
         return None          # نص مكسور ما ينشرش
     kh = clean(cur.get("khulasa") or "")
     dl = clean(cur.get("dalala") or "")
-    if (kh or dl) and not explain_matches(title, kh, dl):
+    if (kh or dl) and not explain_matches(title, kh, dl, summ):
         print("explain mismatch dropped:", title[:50], file=sys.stderr)
         kh = ""
         dl = ""
