@@ -263,6 +263,7 @@
       bStory.addEventListener('click', function () { openStory(tps[0].id); });
     }
     tools.appendChild(bSave); tools.appendChild(bListen); tools.appendChild(bShare);
+    if (item.khulasa || item.dalala) tools.appendChild(explainPill(item));
     if (bStory) tools.appendChild(bStory);
     c.appendChild(tools);
     return c;
@@ -792,9 +793,10 @@
 
   /* ===== bottom sheet لأي خبر ===== */
   function explainPill(it) {
-    var b = el('button', 'dg-info', 'الشرح');
+    var b = el('button', 'tool book-tool', '');
     b.type = 'button';
     b.setAttribute('aria-label', 'نفهم إيه — الشرح');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
     b.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
     return b;
   }
