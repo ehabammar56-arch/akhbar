@@ -525,58 +525,78 @@
     breakingEl.hidden = false;
   }
 
-  /* ===== numbers ticker (bottom, verified numbers only, draggable) ===== */
-  var numPos = 0, numRunW = 1, numDragging = false, numRAF = 0, numSpeed = 20;
+  /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
+  var numGroups = [], numGi = 0, numPhase = 'items', numX = 0, numRowW = 0,
+      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 20;
 
-  function numWrap() {
-    if (!numRunW) return;
-    while (numPos >= 0) numPos -= numRunW;
-    while (numPos < -numRunW) numPos += numRunW;
+  function numStage() { return document.getElementById('nums-track'); }
+  function numViewW() {
+    var v = document.querySelector('.nums-view');
+    return (v && v.clientWidth) || window.innerWidth || 360;
   }
 
-  function numApply() {
-    var track = document.getElementById('nums-track');
-    if (track) track.style.transform = 'translateX(' + numPos + 'px)';
+  function numClear() {
+    var st = numStage();
+    if (st) st.innerHTML = '';
+    numRow = null; numTitle = null;
   }
 
-  function numFlashCheck() {
-    var view = document.querySelector('.nums-view');
-    if (!view) return;
-    var vr = view.getBoundingClientRect();
-    var heads = document.querySelectorAll('.num-head');
-    for (var i = 0; i < heads.length; i++) {
-      var h = heads[i], r = h.getBoundingClientRect();
-      var inside = r.right > vr.left && r.left < vr.right;
-      if (inside && !h._in) {
-        h._in = true;
-        h.classList.remove('flash');
-        void h.offsetWidth;
-        h.classList.add('flash');
-      } else if (!inside && h._in) {
-        h._in = false;
-        h.classList.remove('flash');
+  function numStartItems() {
+    var st = numStage();
+    if (!st || !numGroups.length) return;
+    numClear();
+    var g = numGroups[numGi];
+    var row = el('div', 'nums-run');
+    row.setAttribute('data-group', g.title);
+    g.items.forEach(function (it) {
+      var w = el('span', 'num-item');
+      w.appendChild(el('span', 'num-label', it.label));
+      w.appendChild(el('span', 'num-val', it.value));
+      w.appendChild(el('span', 'num-dot'));
+      row.appendChild(w);
+    });
+    st.appendChild(row);
+    numRow = row;
+    numRowW = row.getBoundingClientRect().width || 1;
+    numX = -numRowW;
+    row.style.transform = 'translateX(' + numX + 'px)';
+    numPhase = 'items';
+  }
+
+  function numStartTitle() {
+    var st = numStage();
+    if (!st) return;
+    numClear();
+    var g = numGroups[numGi];
+    var t = el('div', 'nums-title', g.title);
+    st.appendChild(t);
+    numTitle = t;
+    numPhase = 'title';
+    numHold = performance.now() + 2600;
+  }
+
+  function numNextGroup() {
+    numGi = (numGi + 1) % Math.max(1, numGroups.length);
+    numStartItems();
+  }
+
+  function numTick(t) {
+    var now = t || performance.now();
+    if (!numTick.last) numTick.last = now;
+    var dt = Math.min(0.1, (now - numTick.last) / 1000);
+    numTick.last = now;
+    if (!numDragging) {
+      if (numPhase === 'items' && numRow) {
+        numX += numSpeed * dt;
+        numRow.style.transform = 'translateX(' + numX + 'px)';
+        if (numX >= numViewW()) { numPhase = 'gap'; numHold = now + 420; }
+      } else if (numPhase === 'gap') {
+        if (now >= numHold) numStartTitle();
+      } else if (numPhase === 'title') {
+        if (now >= numHold) numNextGroup();
       }
     }
-  }
-
-  function numLoop(t) {
-    var now = t || performance.now();
-    if (!numLoop.last) numLoop.last = now;
-    var dt = Math.min(0.1, (now - numLoop.last) / 1000);
-    numLoop.last = now;
-    if (!numDragging) { numPos += numSpeed * dt; numWrap(); numApply(); }
-    numLoop.frames = (numLoop.frames || 0) + 1;
-    if (numLoop.frames % 8 === 0) numFlashCheck();
-    numRAF = requestAnimationFrame(numLoop);
-  }
-
-  function numTap(ev) {
-    var el0 = document.elementFromPoint(ev.clientX, ev.clientY);
-    var item = el0 && el0.closest ? el0.closest('.num-item') : null;
-    if (!item) return;
-    var g = item.getAttribute('data-group');
-    if (g === 'بورصة ونفط') setTab('stocks');
-    else if (g === 'عملات' || g === 'ذهب وفضة') setTab('markets');
+    numRAF = requestAnimationFrame(numTick);
   }
 
   function numBind() {
@@ -585,62 +605,38 @@
     view._bound = true;
     var startX = 0, startPos = 0, moved = 0;
     view.addEventListener('pointerdown', function (e) {
-      numDragging = true; startX = e.clientX; startPos = numPos; moved = 0;
+      numDragging = true; startX = e.clientX; startPos = numX; moved = 0;
       if (view.setPointerCapture) { try { view.setPointerCapture(e.pointerId); } catch (err) {} }
     });
     view.addEventListener('pointermove', function (e) {
-      if (!numDragging) return;
+      if (!numDragging || numPhase !== 'items' || !numRow) return;
       var dx = e.clientX - startX;
       if (Math.abs(dx) > moved) moved = Math.abs(dx);
-      numPos = startPos + dx;
-      numWrap(); numApply();
+      numX = startPos + dx;
+      numRow.style.transform = 'translateX(' + numX + 'px)';
     });
-    var endDrag = function (e) {
-      if (!numDragging) return;
-      numDragging = false;
-      numLoop.last = 0;
-      if (moved < 8) numTap(e);
-    };
-    view.addEventListener('pointerup', endDrag);
-    view.addEventListener('pointercancel', function () { numDragging = false; numLoop.last = 0; });
-    view.addEventListener('pointerleave', function () { if (numDragging) { numDragging = false; numLoop.last = 0; } });
+    view.addEventListener('pointerup', function () { numDragging = false; numTick.last = 0; });
+    view.addEventListener('pointercancel', function () { numDragging = false; numTick.last = 0; });
+    view.addEventListener('pointerleave', function () { numDragging = false; numTick.last = 0; });
   }
 
   function renderNumbers(n) {
-    var box = document.getElementById('nums'), track = document.getElementById('nums-track');
-    if (!box || !track) return;
+    var box = document.getElementById('nums');
+    if (!box) return;
     var items = (n && n.items) || [];
     if (!items.length) { box.hidden = true; return; }
-    track.style.transform = 'translateX(0px)';
-    track.innerHTML = '';
-    var run = el('div', 'nums-run');
-    var titles = { 'عملات': 'أسعار العملات', 'ذهب وفضة': 'ذهب وفضة',
-                   'بورصة ونفط': 'بورصة ونفط', 'طقس': 'حالة الطقس' };
-    var lastGroup = null;
-    items.forEach(function (it, i) {
-      if (i) run.appendChild(el('span', 'num-dot'));
-      if (it.group && it.group !== lastGroup) {
-        lastGroup = it.group;
-        run.appendChild(el('span', 'num-head', titles[it.group] || it.group));
-        run.appendChild(el('span', 'num-dot'));
-      }
-      var w = el('span', 'num-item');
-      w.setAttribute('data-group', it.group || '');
-      w.appendChild(el('span', 'num-label', it.label));
-      w.appendChild(el('span', 'num-val', it.value));
-      run.appendChild(w);
+    var order = [], byTitle = {};
+    items.forEach(function (it) {
+      var t = it.group || '';
+      if (!byTitle[t]) { byTitle[t] = { title: t, items: [] }; order.push(byTitle[t]); }
+      byTitle[t].items.push(it);
     });
-    track.appendChild(run);
+    numGroups = order;
+    numGi = 0;
     box.hidden = false;
-    var viewEl = box.querySelector('.nums-view');
-    var viewW = (viewEl && viewEl.clientWidth) || window.innerWidth || 360;
-    numRunW = run.getBoundingClientRect().width || 1;
-    var copies = Math.max(2, Math.ceil((viewW + numRunW) / numRunW) + 1);
-    for (var i = 1; i < copies; i++) track.appendChild(run.cloneNode(true));
-    numPos = -numRunW;
-    numApply();
+    numStartItems();
     numBind();
-    if (!numRAF) { numLoop.last = 0; numRAF = requestAnimationFrame(numLoop); }
+    if (!numRAF) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); }
   }
 
   function loadNumbers() {
