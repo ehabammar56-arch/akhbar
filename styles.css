@@ -8,6 +8,7 @@
   --accent-ink: #0b5d57;
   --accent-soft: #e2f1ee;
   --warn: #b3261e;
+  --rule: #d4d4d4;
   --shadow: 0 1px 2px rgba(20, 33, 42, .05), 0 8px 24px rgba(20, 33, 42, .05);
   --fs: 16px;
   --radius: 16px;
@@ -24,6 +25,7 @@ html[data-theme="dark"] {
   --accent-ink: #7ee0d6;
   --accent-soft: #123037;
   --warn: #ff8a80;
+  --rule: #3a3a3a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
   color-scheme: dark;
 }
@@ -181,7 +183,7 @@ body {
   display: grid; place-items: center;
   border: 0; background: transparent; color: var(--accent);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
-  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-inline-start: 1px solid var(--rule, #d4d4d4);
 }
 .bi-btn svg { width: 18px; height: 18px; }
 .bi-btn:active { background: var(--accent-soft); color: var(--accent-ink); }
@@ -763,7 +765,7 @@ html[data-theme="dark"] .t3card { box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
   flex: 0 0 auto; width: 44px; height: auto; align-self: stretch;
   display: grid; place-items: center;
   border: 0; border-radius: 0;
-  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-inline-start: 1px solid var(--rule, #d4d4d4);
   background: transparent; color: var(--accent);
 }
 .card > .book-tool::after, .dcard > .book-tool::after { display: none; }
