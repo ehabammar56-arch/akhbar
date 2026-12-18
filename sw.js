@@ -1,5 +1,5 @@
-var SHELL = 'nabd-shell-v4';
-var DATA = 'nabd-data-v4';
+var SHELL = 'nabd-shell-v5';
+var DATA = 'nabd-data-v5';
 var ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
@@ -24,6 +24,21 @@ self.addEventListener('fetch', function (e) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (r) { return r || caches.match('./news.json'); });
+      })
+    );
+    return;
+  }
+  var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
+  if (isDoc) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(SHELL).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (r) { return r || caches.match('./index.html'); });
       })
     );
     return;
