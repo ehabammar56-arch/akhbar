@@ -156,19 +156,23 @@
 
     var head = el('div', 'card-head');
     var thumb = el('div', 'thumb');
-    var initial = (item.source || 'ن').trim().charAt(0);
+    var srcIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v14H6a2 2 0 0 1-2-2V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8h4v9a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8h6M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
     if (item.image) {
       var im = el('img');
       im.src = item.image; im.alt = ''; im.loading = 'lazy'; im.setAttribute('referrerpolicy', 'no-referrer');
       im.onerror = function () {
         thumb.innerHTML = '';
         thumb.classList.add('is-fallback');
-        thumb.appendChild(el('span', 'thumb-fallback', initial));
+        var fb = el('span', 'thumb-fallback');
+        fb.innerHTML = srcIcon;
+        thumb.appendChild(fb);
       };
       thumb.appendChild(im);
     } else {
       thumb.classList.add('is-fallback');
-      thumb.appendChild(el('span', 'thumb-fallback', initial));
+      var fb2 = el('span', 'thumb-fallback');
+      fb2.innerHTML = srcIcon;
+      thumb.appendChild(fb2);
     }
     head.appendChild(thumb);
     var h = el('h2', 'title');
@@ -472,8 +476,8 @@
       var a = el('a', null, it.title);
       a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       t.appendChild(a); body.appendChild(t);
-      body.appendChild(explainPill(it));
       c.appendChild(body);
+      c.appendChild(explainPill(it));
       rail.appendChild(c);
     });
     top3El.appendChild(rail);
