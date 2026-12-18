@@ -267,6 +267,34 @@ body {
 
 .pending-note { margin: -2px 0 8px; font-size: .76rem; color: var(--muted); font-style: italic; }
 
+/* ===== daily summary ===== */
+.daily {
+  margin: 10px 14px 0;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.daily-h { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .88rem; color: var(--accent-ink); margin-bottom: 6px; }
+.daily-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.daily-list { margin: 0; padding-inline-start: 18px; display: grid; gap: 5px; }
+.daily-list li { font-size: .9rem; line-height: 1.55; }
+.daily-dalala { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.daily-dalala .lbl { font-size: .7rem; font-weight: 800; color: var(--muted); }
+.daily-dalala p { margin: 2px 0 0; font-size: .88rem; }
+
+/* ===== card head + thumbnail ===== */
+.card-head { display: flex; gap: 10px; align-items: flex-start; }
+.thumb {
+  flex: 0 0 58px; width: 58px; height: 58px; border-radius: 12px;
+  overflow: hidden; background: var(--accent-soft);
+  display: grid; place-items: center;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-fallback { font-size: 1.25rem; font-weight: 800; color: var(--accent-ink); }
+.card-head .title { margin: 0; flex: 1; min-width: 0; }
+
 /* ===== states ===== */
 .state { padding: 40px 24px; text-align: center; color: var(--muted); }
 .state strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 6px; }
