@@ -1,6 +1,6 @@
-var SHELL = 'nabd-shell-011a9641';
-var DATA = 'nabd-data-011a9641';
-var ASSETS = ['./', './index.html', './styles.0b4fcd36.css', './app.011a9641.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-19fbace6';
+var DATA = 'nabd-data-19fbace6';
+var ASSETS = ['./', './index.html', './styles.4e18db35.css', './app.19fbace6.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
