@@ -10,7 +10,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 QUERIES = [
     ("مصر", "egypt"), ("اقتصاد مصر", "markets"), ("الذهب", "markets"), ("سعر الدولار", "markets"),
-    ("البورصة المصرية", "markets"), ("النفط", "markets"), ("الشرق الأوسط", "world"), ("عالم", "world"),
+    ("البورصة المصرية", "stocks"), ("EGX30", "stocks"), ("نتائج أعمال الشركات المقيدة", "stocks"),
+    ("توزيعات الأرباح الشركات المصرية", "stocks"), ("البورصة المصرية اليوم", "stocks"),
+    ("النفط", "markets"), ("الشرق الأوسط", "world"), ("عالم", "world"),
     ("غزة", "world"), ("أوكرانيا", "world"),
 ]
 DIRECT = [
@@ -428,7 +430,7 @@ def main():
 
     # اختيار متوازن: دورة بين المصادر، الأهم أولًا، وبحد أقصى لكل مصدر
     items = []
-    for tab, quota in (("egypt", 14), ("world", 14), ("markets", 14)):
+    for tab, quota in (("egypt", 14), ("world", 14), ("markets", 14), ("stocks", 12)):
         by_src = {}
         for c in pool:
             if c["tab"] != tab: continue
@@ -482,7 +484,7 @@ def main():
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     arch_n = update_archive(items)
     hl_n = update_highlights()
-    print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets")},
+    print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets", "stocks")},
           "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n)
 
 
