@@ -7,8 +7,8 @@
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
-  var ALL_TABS = ['egypt', 'world', 'markets'];
-  var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب' };
+  var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
+  var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
 
   var feedEl = document.getElementById('feed'), marketsEl = document.getElementById('markets'),
       stateEl = document.getElementById('state'), todayEl = document.getElementById('today'),
