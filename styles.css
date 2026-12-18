@@ -183,7 +183,6 @@ body {
   display: grid; place-items: center;
   border: 0; background: transparent; color: var(--accent);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
-  border-inline-start: 1px solid var(--rule, #d4d4d4);
 }
 .bi-btn svg { width: 18px; height: 18px; }
 .bi-btn:active { background: var(--accent-soft); color: var(--accent-ink); }
@@ -765,7 +764,6 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
   flex: 0 0 auto; width: 44px; height: auto; align-self: stretch;
   display: grid; place-items: center;
   border: 0; border-radius: 0;
-  border-inline-start: 1px solid var(--rule, #d4d4d4);
   background: transparent; color: var(--accent);
 }
 .card > .book-tool::after, .dcard > .book-tool::after { display: none; }
@@ -779,9 +777,15 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
   flex: 0 0 auto; width: 40px; height: auto; align-self: stretch;
   display: grid; place-items: center;
   border: 0; border-radius: 0;
-  border-inline-start: 1px solid var(--rule, #d4d4d4);
   background: transparent; color: var(--accent);
 }
 .t3card > .book-tool::after { display: none; }
 .t3card > .book-tool svg { width: 17px; height: 17px; }
 .thumb-fallback svg { width: 22px; height: 22px; color: var(--muted); opacity: .7; }
+
+/* short centred divider next to the book icon (all cards) */
+.bi-btn, .card > .book-tool, .dcard > .book-tool, .t3card > .book-tool { position: relative; border-inline-start: 0 !important; }
+.bi-btn::before, .card > .book-tool::before, .dcard > .book-tool::before, .t3card > .book-tool::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 22%; bottom: 22%; width: 1px;
+  background: var(--rule, #d4d4d4);
+}
