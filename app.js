@@ -146,12 +146,13 @@
   function card(item, opts) {
     opts = opts || {};
     var c = el('article', 'card');
+    var cbody = el('div', 'card-body');
     var meta = el('div', 'meta');
     if (item.breaking) meta.appendChild(el('span', 'flag', 'عاجل'));
     meta.appendChild(el('span', 'src', item.source));
     meta.appendChild(el('span', 'time', relTime(item.published)));
     if (opts.showTab && item.tab) meta.appendChild(el('span', 'tag', TAB_NAME[item.tab] || ''));
-    c.appendChild(meta);
+    cbody.appendChild(meta);
 
     var head = el('div', 'card-head');
     var thumb = el('div', 'thumb');
@@ -172,33 +173,10 @@
     head.appendChild(thumb);
     var h = el('h2', 'title');
     var a = el('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
-    h.appendChild(a); head.appendChild(h); c.appendChild(head);
+    h.appendChild(a); head.appendChild(h); cbody.appendChild(head);
 
-    if (item.summary) c.appendChild(el('p', 'summary', item.summary));
+    if (item.summary) cbody.appendChild(el('p', 'summary', item.summary));
 
-    {
-      var expWrap = el('div', 'card-explain');
-      expWrap.hidden = true;
-      if (item.khulasa) {
-        var b1 = el('div', 'block explain');
-        b1.appendChild(el('span', 'lbl', 'نفهم إيه'));
-        b1.appendChild(el('p', null, item.khulasa));
-        expWrap.appendChild(b1);
-      }
-      if (item.dalala) {
-        var b2 = el('div', 'block meaning');
-        b2.appendChild(el('span', 'lbl', 'الدلالة ليك'));
-        b2.appendChild(el('p', null, item.dalala));
-        expWrap.appendChild(b2);
-      }
-      var expBtn = el('button', 'tool book-tool explain-toggle', '');
-      expBtn.type = 'button';
-      expBtn.setAttribute('aria-label', 'نفهم إيه — الشرح');
-      expBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
-      expBtn.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(item); });
-      c.appendChild(expBtn);
-      c.appendChild(expWrap);
-    }
 
 
     var foot = el('div', 'card-foot');
@@ -207,7 +185,7 @@
     open.innerHTML = 'اقرأ من المصدر <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     foot.appendChild(open);
     foot.appendChild(el('span', 'foot-time', clock(item.published)));
-    c.appendChild(foot);
+    cbody.appendChild(foot);
 
     var tools = el('div', 'card-tools');
 
@@ -260,7 +238,9 @@
     }
     tools.appendChild(bSave); tools.appendChild(bListen); tools.appendChild(bShare);
     if (bStory) tools.appendChild(bStory);
-    c.appendChild(tools);
+    cbody.appendChild(tools);
+    c.appendChild(cbody);
+    c.appendChild(explainPill(item));
     return c;
   }
 
