@@ -1,11 +1,12 @@
 (function () {
   'use strict';
-  var DATA_URL = 'news.json';
+  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json';
+  var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1';
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
-  var archive = null, archShown = 0;
+  var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var ALL_TABS = ['egypt', 'world', 'markets'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب' };
 
@@ -277,26 +278,133 @@
   }
 
   /* ===== breaking strip ===== */
+  function dayLabel(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    var now = new Date();
+    var day = 24 * 3600 * 1000;
+    var a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var b = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    var diff = Math.round((a - b) / day);
+    if (diff <= 0) return 'النهاردة';
+    if (diff === 1) return 'أمس';
+    if (diff === 2) return 'قبل أمس';
+    return 'من ' + diff + ' أيام';
+  }
+
+  function shortLine(s, max) {
+    s = (s || '').replace(/\s+/g, ' ').trim();
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.55) cut = cut.slice(0, sp);
+    return cut.replace(/[،,.؛;:\s]+$/, '') + '…';
+  }
+
+  function railIndex(rail) {
+    var c = rail.getBoundingClientRect(), mid = c.left + c.width / 2;
+    var best = 0, bd = 1e9;
+    Array.prototype.forEach.call(rail.children, function (ch, i) {
+      var r = ch.getBoundingClientRect();
+      var dd = Math.abs((r.left + r.width / 2) - mid);
+      if (dd < bd) { bd = dd; best = i; }
+    });
+    return best;
+  }
+
+  function paintRail(rail, dots, countEl) {
+    var i = railIndex(rail);
+    railIdx = i;
+    if (countEl) countEl.textContent = (i + 1) + ' من ' + rail.children.length;
+    if (dots) {
+      Array.prototype.forEach.call(dots.children, function (dt, k) {
+        dt.className = 'ddot' + (k === i ? ' on' : '');
+        dt.setAttribute('aria-current', k === i ? 'true' : 'false');
+      });
+    }
+  }
+
   function renderDaily() {
     var box = document.getElementById('daily');
     if (!box) return;
     var d = data && data.daily;
-    if (!d || !d.points || !d.points.length || view !== 'feed') { box.hidden = true; return; }
+    if (view !== 'feed') { box.hidden = true; return; }
+    var cards = [];
+    if (d && d.points && d.points.length) {
+      d.points.slice(0, 3).forEach(function (pt, i) {
+        cards.push({ title: pt, dalala: (d.card_dalala || [])[i] || '', day: 'النهاردة', num: i + 1 });
+      });
+    }
+    var hs = (highlights && highlights.items) || [];
+    hs.forEach(function (h) {
+      if (cards.length >= RAIL_MAX || !h.title) return;
+      cards.push({ title: h.title, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source });
+    });
+    if (!cards.length) { box.hidden = true; return; }
+
     box.innerHTML = '';
     var h = el('div', 'daily-h');
     h.appendChild(el('span', 'daily-dot'));
-    h.appendChild(el('span', null, 'أهم 3 حاجات حصلت النهاردة'));
+    h.appendChild(el('span', null, cards.length > 3 ? 'أهم الأخبار' : 'أهم 3 حاجات حصلت النهاردة'));
+    var countEl = el('span', 'daily-count', '1 من ' + cards.length);
+    h.appendChild(countEl);
     box.appendChild(h);
-    var ol = el('ol', 'daily-list');
-    d.points.forEach(function (pt) { ol.appendChild(el('li', null, pt)); });
-    box.appendChild(ol);
-    if (d.dalala) {
-      var dd = el('div', 'daily-dalala');
-      dd.appendChild(el('span', 'lbl', 'الدلالة'));
-      dd.appendChild(el('p', null, d.dalala));
-      box.appendChild(dd);
+
+    var rail = el('div', 'drail');
+    rail.id = 'drail';
+    cards.forEach(function (c) {
+      var art = el('article', 'dcard');
+      var top = el('div', 'dcard-top');
+      var chip = el('span', 'dchip' + (c.day === 'النهاردة' ? '' : ' old'), c.day || '');
+      top.appendChild(chip);
+      if (c.num) top.appendChild(el('span', 'dnum', String(c.num)));
+      if (c.source) top.appendChild(el('span', 'dsrc', c.source));
+      art.appendChild(top);
+      var t = el('h3', 'dtitle');
+      if (c.url) {
+        var a = el('a'); a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = c.title;
+        t.appendChild(a);
+      } else { t.textContent = c.title; }
+      art.appendChild(t);
+      if (c.dalala) {
+        var dd = el('p', 'ddal');
+        dd.appendChild(el('span', 'lbl', 'الدلالة'));
+        dd.appendChild(document.createTextNode(shortLine(c.dalala, 105)));
+        art.appendChild(dd);
+      }
+      rail.appendChild(art);
+    });
+    box.appendChild(rail);
+
+    var dots = el('div', 'ddots');
+    cards.forEach(function (c, i) {
+      var dt = el('button', 'ddot' + (i === 0 ? ' on' : ''));
+      dt.type = 'button';
+      dt.setAttribute('aria-label', 'خبر ' + (i + 1));
+      dt.onclick = function () {
+        var ch = rail.children[i];
+        if (ch) ch.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      };
+      dots.appendChild(dt);
+    });
+    box.appendChild(dots);
+
+    if (d && d.dalala) {
+      var det = document.createElement('details');
+      det.className = 'dmore';
+      var sm = document.createElement('summary'); sm.textContent = 'الدلالة العامة';
+      det.appendChild(sm);
+      det.appendChild(el('p', null, d.dalala));
+      box.appendChild(det);
     }
+
+    var tick = 0;
+    rail.addEventListener('scroll', function () {
+      if (tick) return;
+      tick = requestAnimationFrame(function () { tick = 0; paintRail(rail, dots, countEl); });
+    }, { passive: true });
+
     box.hidden = false;
+    requestAnimationFrame(function () { paintRail(rail, dots, countEl); });
   }
 
   function renderBreaking() {
@@ -401,12 +509,14 @@
     markSeen();
     if (view === 'feed') {
       var wrap = document.getElementById('more-wrap');
-      loadArchive().then(function (list) {
-        var n = list.filter(function (i) { return i.tab === activeTab; }).length;
-        if (wrap) wrap.hidden = n === 0;
-        var btn = document.getElementById('more');
-        if (btn && n) btn.textContent = 'أخبار أقدم (' + n + ')';
-      });
+      var btn0 = document.getElementById('more');
+      if (wrap) wrap.hidden = false;
+      if (btn0 && !archive) btn0.textContent = 'أخبار أقدم';
+      if (btn0 && archive) {
+        var n0 = archive.filter(function (i) { return i.tab === activeTab; }).length;
+        if (wrap) wrap.hidden = n0 === 0;
+        if (n0) btn0.textContent = 'أخبار أقدم (' + n0 + ')';
+      }
     } else {
       var w2 = document.getElementById('more-wrap');
       if (w2) w2.hidden = true;
@@ -491,8 +601,12 @@
   function load(force) {
     if (!feedEl.children.length) skeletons();
     refreshBtn.classList.add('is-loading');
-    return fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    var hlPromise = fetch(HIGHLIGHTS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (h) { if (h && h.items && h.items.length) highlights = h; })
+      .catch(function () {});
+    return Promise.all([hlPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
+      .then(function (res) { var r = res[1]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         data = d; writeJSON(K_DATA, d);
         showUpdated(d.generated_at); render(); paintBadges(); paintSources();
