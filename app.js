@@ -737,6 +737,8 @@
 
   function abDailyCounter() { return 'nabd_daily_' + abDayKey(); }
   var AB_TOTAL = 'nabd_total_unique';
+  function abViewsDaily() { return 'nabd_views_' + abDayKey(); }
+  var AB_VIEWS_TOTAL = 'nabd_views_total';
 
   function deviceId() {
     try {
@@ -747,6 +749,12 @@
       }
       return id;
     } catch (e) { return null; }
+  }
+
+  function countPageView() {
+    [abViewsDaily(), AB_VIEWS_TOTAL].forEach(function (k) {
+      try { fetch(ABACUS + '/hit/' + AB_NS + '/' + k, { mode: 'cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    });
   }
 
   function countUniqueVisit() {
@@ -781,9 +789,12 @@
     var card = el('div', 'stats-card');
     card.appendChild(el('h3', null, 'زوار نبض'));
     var rows = {};
-    [['d', 'زوار النهاردة'], ['t', 'إجمالي الزوار']].forEach(function (r) {
+    [['d', 'زوار النهاردة', 'أجهزة مختلفة'], ['t', 'إجمالي الزوار', 'أجهزة مختلفة'], ['v', 'مشاهدات الصفحة', 'كل دخول — النهاردة / الإجمالي']].forEach(function (r) {
       var row = el('div', 'stats-row');
-      row.appendChild(el('span', null, r[1]));
+      var lbl = el('span', 'stats-lbl');
+      lbl.appendChild(document.createTextNode(r[1]));
+      lbl.appendChild(el('em', 'stats-cap', r[2]));
+      row.appendChild(lbl);
       var v = el('strong', 'stats-val', '…');
       row.appendChild(v);
       rows[r[0]] = v;
@@ -798,9 +809,11 @@
     wrap.addEventListener('click', function (ev) { if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     document.body.appendChild(wrap);
 
-    Promise.all([abGet(abDailyCounter()), abGet(AB_TOTAL)]).then(function (v) {
-      rows.d.textContent = (v[0] == null) ? 'مش متاح دلوقتي' : fmtNum(v[0]);
-      rows.t.textContent = (v[1] == null) ? 'مش متاح دلوقتي' : fmtNum(v[1]);
+    Promise.all([abGet(abDailyCounter()), abGet(AB_TOTAL), abGet(abViewsDaily()), abGet(AB_VIEWS_TOTAL)]).then(function (v) {
+      rows.d.textContent = (v[0] == null) ? 'مش متاح' : fmtNum(v[0]);
+      rows.t.textContent = (v[1] == null) ? 'مش متاح' : fmtNum(v[1]);
+      if (v[2] == null && v[3] == null) rows.v.textContent = 'مش متاح';
+      else rows.v.textContent = ((v[2] == null ? '—' : fmtNum(v[2])) + ' / ' + (v[3] == null ? '—' : fmtNum(v[3])));
     });
   }
 
@@ -951,8 +964,11 @@
 
   /* ===== events ===== */
   bindVersionTaps();
-  if ('requestIdleCallback' in window) { requestIdleCallback(countUniqueVisit, { timeout: 4000 }); }
-  else { setTimeout(countUniqueVisit, 2500); }
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(function () { countUniqueVisit(); countPageView(); }, { timeout: 4000 });
+  } else {
+    setTimeout(function () { countUniqueVisit(); countPageView(); }, 2500);
+  }
   tabs.forEach(function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); });
   refreshBtn.addEventListener('click', function () { load(true); });
 
