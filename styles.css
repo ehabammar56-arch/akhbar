@@ -204,16 +204,17 @@ body {
   font-size: .74rem; font-weight: 800;
   border-inline-end: 1px solid var(--line);
 }
-.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; direction: ltr; }
+.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; direction: ltr; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .nums-track { display: flex; align-items: center; direction: ltr; will-change: transform; }
 @keyframes numsMove { from { transform: translateX(0); } to { transform: translateX(var(--nshift, -50%)); } }
 .nums-run { display: flex; align-items: center; direction: ltr; flex: 0 0 auto; }
-.num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); }
+.num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; }
 .num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
 .num-head { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; font-size: .78rem; padding: 0 4px; }
 .num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
 .num-time { color: var(--muted); font-weight: 500; font-size: .64rem; }
-.num-sep { flex: 0 0 auto; color: var(--muted); opacity: .5; padding: 0 9px; font-weight: 800; }
+.num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out infinite; }
+@keyframes numPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .nums-track { animation: none !important; } }
 
 /* ===== updated line ===== */
