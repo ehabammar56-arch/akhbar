@@ -104,19 +104,33 @@ def decode(u):
         return None
 
 
-def article_text(u):
-    """نص الخبر الحقيقي من صفحة المصدر (أول فقرات)."""
+def article_page(u):
+    """(نص الخبر, صورة og:image) من صفحة المصدر."""
     try:
         b = get(u)
-        b = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", b)
-        m = (re.search(r"(?is)<article[^>]*>(.*?)</article>", b)
-             or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', b))
-        blk = m.group(1) if m else b
+        img = ""
+        mimg = (re.search(r'(?is)<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', b)
+                or re.search(r'(?is)<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', b)
+                or re.search(r'(?is)<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', b))
+        if mimg:
+            img = html.unescape(mimg.group(1)).strip()
+            if img.startswith("//"):
+                img = "https:" + img
+            if not img.startswith("http"):
+                img = ""
+        body = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", b)
+        m = (re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
+             or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', body))
+        blk = m.group(1) if m else body
         ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
-        txt = " ".join(clean(p) for p in ps if len(clean(p)) > 40)
-        return txt
+        txt = " ".join(clean(x) for x in ps if len(clean(x)) > 40)
+        return txt, img
     except Exception:
-        return ""
+        return "", ""
+
+
+def article_text(u):
+    return article_page(u)[0]
 
 
 def summary_of(desc, title):
@@ -200,9 +214,10 @@ def build_item(c, curated):
         tkey = "t:" + re.sub(r"[^؀-ۿA-Za-z0-9]", "", title)[:45]
         if curated.get(tkey):
             cur = dict(cur, **curated[tkey])
+    art_text, art_img = article_page(url)
     summ = cur.get("summary")
     if not summ:
-        summ = from_article(article_text(url), title) or summary_of(c["desc"], title)
+        summ = from_article(art_text, title) or summary_of(c["desc"], title)
     fresh_hours = (NOW - dt).total_seconds() / 3600.0
     breaking = any(w in c["title"] for w in BREAK_WORDS) and fresh_hours < 4
     kh = cur.get("khulasa") or ""
@@ -213,6 +228,7 @@ def build_item(c, curated):
             "dalala": dl,
             "pending_explain": (not (kh and dl)),
             "source": norm_src(c["src"]) or "مصادر أخرى",
+            "image": art_img,
             "url": url, "published": dt.isoformat(), "breaking": breaking}
 
 
@@ -294,7 +310,8 @@ def main():
     except Exception as e:
         print("gold fail", e, file=sys.stderr)
 
-    payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking,
+    daily = curated.get("daily") or None
+    payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking, "daily": daily,
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
