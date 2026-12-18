@@ -46,8 +46,11 @@ MAJOR = {"اليوم السابع": 3, "الشروق": 3, "الأهرام": 3, "
 IMPORTANT = ("حكومة", "رئيس", "قرار", "البنك المركزي", "الدولار", "الذهب", "البورصة", "اتفاق",
              "وقف إطلاق النار", "غزة", "أسعار", "تعويم", "الموازنة", "ضريبة", "جمارك", "النفط",
              "أوبك", "ترامب", "الصين", "حرب", "إيران", "السودان", "الطقس", "زلزال", "إضراب")
-BREAK_WORDS = ("عاجل", "انفجار", "وفاة", "استقالة", "حريق", "زلزال", "فيضان", "إطلاق نار",
-               "وقف إطلاق النار", "انقلاب", "قرار جمهوري", "تعويم", "رفع الفائدة", "إفلاس", "انهيار")
+BREAK_WORDS = ("عاجل", "قصف", "يقصف", "غارة", "غارات", "تفجير", "انفجار", "سقوط قتلى", "مقتل",
+               "قتيل", "قتلى", "إطلاق نار", "هجوم", "اقتحام", "انهيار", "حريق", "غرق", "إقالة",
+               "استقالة", "تعويم", "رفع الفائدة", "خفض الفائدة", "إفلاس", "توقف", "إضراب",
+               "حالة طوارئ", "زلزال", "فيضان", "تحذير عاجل", "بيان عاجل", "وفاة", "انقلاب",
+               "قرار جمهوري", "وقف إطلاق النار")
 SRC_MAP = [("اليوم السابع", "اليوم السابع"), ("youm7", "اليوم السابع"), ("الشروق", "الشروق"),
            ("shorouk", "الشروق"), ("الأهرام", "الأهرام"), ("ahram", "الأهرام"),
            ("المصري اليوم", "المصري اليوم"), ("almasryalyoum", "المصري اليوم"),
@@ -60,6 +63,22 @@ SRC_MAP = [("اليوم السابع", "اليوم السابع"), ("youm7", "ا
            ("العربية", "العربية"), ("alarabiya", "العربية"), ("DW", "DW عربية"), ("CNN", "CNN عربية"),
            ("العربي الجديد", "العربي الجديد"), ("alaraby", "العربي الجديد"), ("الشرق الأوسط", "الشرق الأوسط"),
            ("aawsat", "الشرق الأوسط"), ("أموال الغد", "أموال الغد"), ("enterprise", "إنتربرايز")]
+
+OFFICIAL_HINT = ("وزارة", "البنك المركزي", "الحكومة", "مجلس الوزراء", "البرلمان", "الأمم المتحدة",
+                 "الجيش", "الشرطة", "النيابة", "الرئاسة", "السيسي", "منظمة الصحة", "الفاو", "أوتشا")
+DISASTER_HINT = ("قتلى", "قتيل", "مصاب", "وفيات", "ضحايا", "انهيار", "غرق", "حريق كبير", "زلزال", "فيضان")
+
+
+def is_breaking(title, summary, hours):
+    """عاجل بشرطين: كلمة عاجلة + دليل جدية (رقم كبير أو جهة رسمية أو كارثة)."""
+    hay = (title or "") + " " + (summary or "")
+    if not any(w in (title or "") for w in BREAK_WORDS):
+        return False
+    if hours >= 24:
+        return False
+    serious = bool(re.search(r"\d{2,}", hay)) or any(k in hay for k in OFFICIAL_HINT) or any(k in hay for k in DISASTER_HINT)
+    return serious
+
 
 
 def get(u, data=None, hdrs=None):
@@ -366,7 +385,7 @@ def build_item(c, curated):
                 summ = cand
                 break
     fresh_hours = (NOW - dt).total_seconds() / 3600.0
-    breaking = any(w in c["title"] for w in BREAK_WORDS) and fresh_hours < 4
+    breaking = is_breaking(c["title"], summ or c.get("desc") or "", fresh_hours)
     title = clean(title)
     summ = clean(summ)
     if is_dirty(title) or is_dirty(summ) or not title:
@@ -543,6 +562,33 @@ def pick_top3(items, curated):
     return out
 
 
+
+def apply_manual_breaking(items):
+    """قايمة العاجل المكتوبة يدويًا في breaking.json — بتغلب الكلمات المفتاحية."""
+    path = os.path.join(HERE, "breaking.json")
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return []
+    entries = d.get("items") if isinstance(d, dict) else d
+    if not entries:
+        return []
+    byu = {i.get("url"): i for i in items}
+    out = []
+    for e in entries:
+        it = byu.get(e.get("url"))
+        if not it:
+            continue
+        tab = e.get("tab") or it.get("tab")
+        it["tab"] = tab            # الخبر يتبع القسم اللي كاتبه في القايمة
+        it["breaking"] = True
+        out.append({"url": it["url"], "tab": tab, "rank": e.get("rank", 99),
+                    "why": e.get("why", ""), "title": it["title"],
+                    "source": it["source"], "published": it["published"]})
+    out.sort(key=lambda x: (x["tab"], x["rank"]))
+    return out
+
+
 def update_highlights():
     """يختار أهم الأخبار من آخر 7 أيام (اللي ليها شرح) في ملف صغير highlights.json."""
     ap = os.path.join(HERE, "archive.json")
@@ -704,8 +750,11 @@ def main():
                 items.append(item); taken[k] += 1; got += 1; progressed = True
             if not progressed: break
 
+    manual_breaking = apply_manual_breaking(items)
     items.sort(key=lambda i: i["published"], reverse=True)
-    breaking = [i for i in items if i.get("breaking")][:5]
+    breaking = [i for i in items if i.get("breaking")]
+    breaking.sort(key=lambda i: i["published"], reverse=True)
+    breaking = breaking[:5]
 
     markets = []
     try:
@@ -732,7 +781,8 @@ def main():
         for k in ("card_dalala", "card_khulasa"):
             if curated.get("daily", {}).get(k):
                 daily[k] = curated["daily"][k]
-    payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking, "daily": daily,
+    payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking,
+               "breaking_manual": manual_breaking, "daily": daily,
                "top3": pick_top3(items, curated),
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
