@@ -377,11 +377,6 @@
         t.appendChild(a);
       } else { t.textContent = c.title; }
       art.appendChild(t);
-      var dInfo = el('button', 'dg-info dcard-info', 'ℹ');
-      dInfo.type = 'button';
-      dInfo.setAttribute('aria-label', 'تفاصيل الخبر');
-      dInfo.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(c); });
-      art.appendChild(dInfo);
       var blocks = [];
       if (c.khulasa) blocks.push({ lbl: 'نفهم إيه', txt: c.khulasa });
       if (c.dalala) blocks.push({ lbl: 'الدلالة', txt: c.dalala });
@@ -595,7 +590,7 @@
 
     if (digest && digest.items && digest.items.length) {
       body.appendChild(el('h3', 'ypage-sub', 'أخبار أمس — ' + arDate(digest.date + 'T12:00:00')));
-      body.appendChild(el('p', 'ypage-note', 'مرتبة بالأهمية: التأثير على مصر ← حجم الحدث ← الأحدث'));
+      body.appendChild(el('p', 'ypage-note', 'الترتيب: أهمية المصدر + إن كان عاجل + حداثة الخبر'));
       var ol = el('ol', 'dg-list ypage-list');
       digest.items.forEach(function (it, i) {
         var li = document.createElement('li');
