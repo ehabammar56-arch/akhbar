@@ -459,3 +459,33 @@ html[data-theme="dark"] .primary { color: #06211f; }
   .title { font-size: 1.12rem; }
   .breaking-item { flex-basis: 48%; }
 }
+
+/* ===== stocks panel ===== */
+.stocks-panel { margin: 10px 14px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 12px; box-shadow: var(--shadow); }
+.sp-head { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .86rem; color: var(--accent-ink); margin-bottom: 6px; }
+.sp-sub { margin: 6px 0 4px; font-size: .7rem; font-weight: 800; color: var(--muted); }
+.sp-hint { margin: 4px 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.sp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.sp-chip {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: inherit; font-family: inherit; font-size: .74rem; font-weight: 700;
+  padding: 4px 9px; border-radius: 999px; cursor: pointer;
+}
+.sp-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.sp-x { color: var(--muted); font-weight: 800; }
+.sp-input {
+  width: 100%; box-sizing: border-box; margin: 6px 0; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: inherit; font-family: inherit; font-size: .84rem;
+}
+.sp-list { display: grid; gap: 2px; max-height: 208px; overflow-y: auto; }
+.sp-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.sp-row:last-child { border-bottom: 0; }
+.sp-name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; }
+.sp-name strong { font-size: .82rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-sym { font-size: .64rem; color: var(--muted); letter-spacing: .3px; flex: 0 0 auto; }
+.sp-follow {
+  border: 1px solid var(--accent); background: transparent; color: var(--accent-ink);
+  font-family: inherit; font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+}
+.sp-follow.on { background: var(--accent); color: #fff; }
+.sp-clear { margin-top: 8px; background: none; border: 0; color: var(--accent-ink); font-family: inherit; font-size: .74rem; font-weight: 800; cursor: pointer; padding: 0; }
