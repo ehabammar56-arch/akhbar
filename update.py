@@ -68,6 +68,24 @@ def get(u, data=None, hdrs=None):
 BAD_RE = re.compile(r"<|href=|&amp;|&gt;|&lt;|target=|class=|src=", re.I)
 
 
+TRACK_KEYS = ("at_", "utm_", "ocid", "cmp", "ns_", "ito", "fbclid", "gclid", "ref_", "xtor")
+
+
+def fix_url(u):
+    """ينضف الرابط: يشيل المسافات وبارامترات التتبع، ويرجّع '' لو مش صالح."""
+    u = (u or "").strip().replace("\n", "").replace("\t", "").replace("\r", "")
+    if not u:
+        return ""
+    p = urllib.parse.urlsplit(u)
+    if not p.scheme.startswith("http") or not p.netloc:
+        return ""
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+         if not k.lower().startswith(TRACK_KEYS)]
+    query = urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
+    path = urllib.parse.quote(urllib.parse.unquote(p.path), safe="/%:@!$&'()*+,;=~-._")
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, path, query, ""))
+
+
 def clean(s):
     """تنضيف كامل: فك entities ثم شيل الوسوم ثم فك تاني ثم شيل بقايا الأكواد."""
     s = s or ""
@@ -99,7 +117,7 @@ def parse_rss(b):
         except Exception: dt = None
         sm = re.search(r"<source[^>]*>(.*?)</source>", blk, re.S)
         if g("link"):
-            out.append({"title": g("title"), "url": g("link"), "desc": g("description")[:400],
+            out.append({"title": g("title"), "url": fix_url(g("link")), "desc": g("description")[:400],
                         "pub": dt, "src": clean(sm.group(1)) if sm else ""})
     return out
 
@@ -208,7 +226,9 @@ def score_of(c):
 
 
 def build_item(c, curated):
-    url = c["url"]
+    url = fix_url(c["url"])
+    if not url:
+        return None
     if c.get("google"):
         d = decode(url)
         if not d:
