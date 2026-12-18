@@ -501,3 +501,20 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .dg-h { color: inherit; font-weight: 800; text-decoration: none; }
 .dg-d { margin: 2px 0 0; font-size: .78rem; color: var(--muted); }
 .dg-s { font-size: .66rem; color: var(--muted); }
+
+/* ===== hidden stats panel ===== */
+.ver { cursor: default; }
+.stats-overlay {
+  position: fixed; inset: 0; z-index: 90; background: rgba(8, 20, 24, .45);
+  display: grid; place-items: center; padding: 20px;
+}
+.stats-card {
+  width: 100%; max-width: 320px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 16px 16px 12px; box-shadow: 0 18px 40px rgba(0,0,0,.28);
+}
+.stats-card h3 { margin: 0 0 10px; font-size: .96rem; font-weight: 800; color: var(--accent-ink); }
+.stats-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .84rem; }
+.stats-row:last-of-type { border-bottom: 0; }
+.stats-val { font-size: 1.02rem; font-weight: 800; color: var(--accent-ink); }
+.stats-note { margin: 8px 0 10px; font-size: .68rem; color: var(--muted); line-height: 1.5; }
+.stats-close { width: 100%; border: 1px solid var(--line); background: var(--bg); color: inherit; font-family: inherit; font-size: .84rem; font-weight: 800; padding: 8px; border-radius: 12px; cursor: pointer; }
