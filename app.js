@@ -8,7 +8,7 @@
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
-  var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25;
+  var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false;
   var follow = readJSON(K_FOLLOW, []);
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
@@ -646,39 +646,53 @@
     inp.type = 'search'; inp.placeholder = 'دوّر على سهم بالعربي أو بالرمز';
     inp.value = stockQ;
     inp.addEventListener('input', function () {
-      stockQ = inp.value; stockShown = 25; render();
+      stockQ = inp.value; stockShown = 25; drawerOpen = true; render();
       var again = document.querySelector('.sp-input');
       if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
     });
+    inp.addEventListener('focus', function () { if (!drawerOpen) { drawerOpen = true; render(); var a2 = document.querySelector('.sp-input'); if (a2) a2.focus(); } });
     box.appendChild(inp);
 
-    var q = stockQ.trim().toLowerCase();
-    var matched = stocksList.filter(function (s) {
-      if (!q) return true;
-      return ((s.name_ar || '') + ' ' + s.sym + ' ' + (s.name_en || '')).toLowerCase().indexOf(q) !== -1;
-    });
-    var list = matched.slice(0, q ? 60 : stockShown);
-    var wrapList = el('div', 'sp-list');
-    list.forEach(function (s) {
-      var row = el('div', 'sp-row');
-      var nm = el('div', 'sp-name');
-      nm.appendChild(el('strong', null, s.name_ar));
-      nm.appendChild(el('span', 'sp-sym', s.sym));
-      row.appendChild(nm);
-      var on = follow.indexOf(s.sym) !== -1;
-      var b = el('button', 'sp-follow' + (on ? ' on' : ''), on ? 'متابع' : 'تابع');
-      b.type = 'button';
-      b.addEventListener('click', function () { toggleFollow(s.sym); });
-      row.appendChild(b);
-      wrapList.appendChild(row);
-    });
-    if (!list.length) wrapList.appendChild(el('p', 'sp-hint', 'مفيش سهم بالاسم ده. جرّب الرمز اللاتيني.'));
-    box.appendChild(wrapList);
-    if (!q && matched.length > list.length) {
-      var moreBtn = el('button', 'sp-more', 'عرض المزيد (' + (matched.length - list.length) + ')');
-      moreBtn.type = 'button';
-      moreBtn.addEventListener('click', function () { stockShown += 25; render(); });
-      box.appendChild(moreBtn);
+    var toggle = el('button', 'sp-toggle' + (drawerOpen ? ' on' : ''), 'الأسهم (' + stocksList.length + ')');
+    toggle.type = 'button';
+    toggle.addEventListener('click', function () { drawerOpen = !drawerOpen; render(); });
+    box.appendChild(toggle);
+
+    if (drawerOpen) {
+      var drawer = el('div', 'sp-drawer');
+      var q = stockQ.trim().toLowerCase();
+      var matched = stocksList.filter(function (s) {
+        if (!q) return true;
+        return ((s.name_ar || '') + ' ' + s.sym + ' ' + (s.name_en || '')).toLowerCase().indexOf(q) !== -1;
+      });
+      var list = matched.slice(0, q ? 60 : stockShown);
+      var wrapList = el('div', 'sp-list');
+      list.forEach(function (s) {
+        var row = el('div', 'sp-row');
+        var nm = el('div', 'sp-name');
+        nm.appendChild(el('strong', null, s.name_ar || s.name_en || s.sym));
+        nm.appendChild(el('span', 'sp-sym', s.sym));
+        row.appendChild(nm);
+        var on = follow.indexOf(s.sym) !== -1;
+        var b = el('button', 'sp-follow' + (on ? ' on' : ''), on ? 'متابع' : 'تابع');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          toggleFollow(s.sym);
+          drawerOpen = false;
+          render();
+        });
+        row.appendChild(b);
+        wrapList.appendChild(row);
+      });
+      if (!list.length) wrapList.appendChild(el('p', 'sp-hint', 'مفيش سهم بالاسم ده. جرّب الرمز اللاتيني.'));
+      drawer.appendChild(wrapList);
+      if (!q && matched.length > list.length) {
+        var moreBtn = el('button', 'sp-more', 'عرض المزيد (' + (matched.length - list.length) + ')');
+        moreBtn.type = 'button';
+        moreBtn.addEventListener('click', function () { stockShown += 25; render(); });
+        drawer.appendChild(moreBtn);
+      }
+      box.appendChild(drawer);
     }
     if (followFilter) {
       var clr = el('button', 'sp-clear', 'عرض كل أخبار البورصة');
