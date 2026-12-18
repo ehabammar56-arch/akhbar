@@ -494,46 +494,57 @@
     var manual = (data && data.breaking_manual) || [];
     var list = manual.length ? manual.slice(0, 5) : ((data && data.breaking) || []).slice(0, 5);
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
-    var track = document.getElementById('ticker-track');
-    var viewEl = breakingEl.querySelector('.ticker-view');
-    if (!track || !viewEl) { breakingEl.hidden = true; return; }
+    breakingEl.innerHTML = '';
+    var h = el('div', 'breaking-h');
+    h.appendChild(el('span', 'dot'));
+    h.appendChild(el('span', null, 'عاجل'));
+    breakingEl.appendChild(h);
+    var row = el('div', 'breaking-list');
+    list.forEach(function (b) {
+      var a = el('a', 'breaking-item');
+      a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.appendChild(el('span', null, b.title));
+      a.appendChild(el('small', null, srcTimeRel(b.source, b.published)));
+      row.appendChild(a);
+    });
+    breakingEl.appendChild(row);
+    breakingEl.hidden = false;
+  }
+
+  /* ===== numbers ticker (bottom, verified numbers only) ===== */
+  function renderNumbers(n) {
+    var box = document.getElementById('nums'), track = document.getElementById('nums-track');
+    if (!box || !track) return;
+    var items = (n && n.items) || [];
+    if (!items.length) { box.hidden = true; return; }
     track.style.animation = 'none';
     track.innerHTML = '';
-    var run = el('div', 'ticker-run');
-    list.forEach(function (b, i) {
-      if (i) run.appendChild(el('span', 'ticker-sep', '•'));
-      var a = el('a', 'ticker-item');
-      a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = b.title;
-      run.appendChild(a);
+    var run = el('div', 'nums-run');
+    items.forEach(function (it, i) {
+      if (i) run.appendChild(el('span', 'num-sep', '•'));
+      var w = el('span', 'num-item');
+      w.appendChild(el('span', 'num-label', it.label));
+      w.appendChild(el('span', 'num-val', it.value));
+      if (it.time) w.appendChild(el('span', 'num-time', it.time));
+      run.appendChild(w);
     });
     track.appendChild(run);
-    breakingEl.hidden = false;
-    var viewW = viewEl.clientWidth || window.innerWidth || 360;
+    box.hidden = false;
+    var viewEl = box.querySelector('.nums-view');
+    var viewW = (viewEl && viewEl.clientWidth) || window.innerWidth || 360;
     var runW = run.getBoundingClientRect().width || 1;
     var copies = Math.max(2, Math.ceil((viewW + runW) / runW) + 1);
     for (var i = 1; i < copies; i++) track.appendChild(run.cloneNode(true));
-    var speed = 52; /* px per second */
-    var dur = Math.max(10, Math.round(runW / speed));
-    track.style.animation = 'tickerMove ' + dur + 's linear infinite';
-    track.style.setProperty('--shift', (-runW) + 'px');
-    track.style.animationDuration = dur + 's';
-    if (!breakingEl._bound) {
-      breakingEl._bound = true;
-      var resumeTimer = null;
-      var pause = function () {
-        if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
-        track.classList.add('paused');
-      };
-      var resume = function () {
-        if (resumeTimer) clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(function () { track.classList.remove('paused'); }, 1800);
-      };
-      breakingEl.addEventListener('pointerdown', pause, { passive: true });
-      breakingEl.addEventListener('pointerup', resume, { passive: true });
-      breakingEl.addEventListener('pointercancel', resume, { passive: true });
-      breakingEl.addEventListener('pointerleave', resume, { passive: true });
-    }
+    var dur = Math.max(12, Math.round(runW / 48));
+    track.style.setProperty('--nshift', (-runW) + 'px');
+    track.style.animation = 'numsMove ' + dur + 's linear infinite';
+  }
+
+  function loadNumbers() {
+    return fetch('numbers.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(renderNumbers)
+      .catch(function () { var b = document.getElementById('nums'); if (b) b.hidden = true; });
   }
 
   function renderMarkets() {
@@ -1252,6 +1263,8 @@
   if (digestBtn) digestBtn.addEventListener('click', openYesterday);
 
   bindVersionTaps();
+  loadNumbers();
+  setInterval(loadNumbers, 15 * 60 * 1000);
   if ('requestIdleCallback' in window) {
     requestIdleCallback(function () { countUniqueVisit(); countPageView(); }, { timeout: 4000 });
   } else {
