@@ -529,38 +529,97 @@
     breakingEl.hidden = false;
   }
 
-  /* ===== numbers ticker (bottom, verified numbers only) ===== */
+  /* ===== numbers ticker (bottom, verified numbers only, draggable) ===== */
+  var numPos = 0, numRunW = 1, numDragging = false, numRAF = 0, numSpeed = 20;
+
+  function numWrap() {
+    if (!numRunW) return;
+    while (numPos >= 0) numPos -= numRunW;
+    while (numPos < -numRunW) numPos += numRunW;
+  }
+
+  function numApply() {
+    var track = document.getElementById('nums-track');
+    if (track) track.style.transform = 'translateX(' + numPos + 'px)';
+  }
+
+  function numLoop(t) {
+    var now = t || performance.now();
+    if (!numLoop.last) numLoop.last = now;
+    var dt = Math.min(0.1, (now - numLoop.last) / 1000);
+    numLoop.last = now;
+    if (!numDragging) { numPos += numSpeed * dt; numWrap(); numApply(); }
+    numRAF = requestAnimationFrame(numLoop);
+  }
+
+  function numTap(ev) {
+    var el0 = document.elementFromPoint(ev.clientX, ev.clientY);
+    var item = el0 && el0.closest ? el0.closest('.num-item') : null;
+    if (!item) return;
+    var g = item.getAttribute('data-group');
+    if (g === 'بورصة ونفط') setTab('stocks');
+    else if (g === 'عملات' || g === 'ذهب وفضة') setTab('markets');
+  }
+
+  function numBind() {
+    var view = document.querySelector('.nums-view');
+    if (!view || view._bound) return;
+    view._bound = true;
+    var startX = 0, startPos = 0, moved = 0;
+    view.addEventListener('pointerdown', function (e) {
+      numDragging = true; startX = e.clientX; startPos = numPos; moved = 0;
+      if (view.setPointerCapture) { try { view.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!numDragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > moved) moved = Math.abs(dx);
+      numPos = startPos + dx;
+      numWrap(); numApply();
+    });
+    var endDrag = function (e) {
+      if (!numDragging) return;
+      numDragging = false;
+      numLoop.last = 0;
+      if (moved < 8) numTap(e);
+    };
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', function () { numDragging = false; numLoop.last = 0; });
+    view.addEventListener('pointerleave', function () { if (numDragging) { numDragging = false; numLoop.last = 0; } });
+  }
+
   function renderNumbers(n) {
     var box = document.getElementById('nums'), track = document.getElementById('nums-track');
     if (!box || !track) return;
     var items = (n && n.items) || [];
     if (!items.length) { box.hidden = true; return; }
-    track.style.animation = 'none';
+    track.style.transform = 'translateX(0px)';
     track.innerHTML = '';
     var run = el('div', 'nums-run');
     var lastGroup = null;
     items.forEach(function (it, i) {
-      if (i) run.appendChild(el('span', 'num-sep', '•'));
+      if (i) run.appendChild(el('span', 'num-dot'));
       if (it.group && it.group !== lastGroup) {
         lastGroup = it.group;
         run.appendChild(el('span', 'num-head', it.group + ' •'));
       }
       var w = el('span', 'num-item');
+      w.setAttribute('data-group', it.group || '');
       w.appendChild(el('span', 'num-label', it.label));
       w.appendChild(el('span', 'num-val', it.value));
-      if (it.time) w.appendChild(el('span', 'num-time', it.time));
       run.appendChild(w);
     });
     track.appendChild(run);
     box.hidden = false;
     var viewEl = box.querySelector('.nums-view');
     var viewW = (viewEl && viewEl.clientWidth) || window.innerWidth || 360;
-    var runW = run.getBoundingClientRect().width || 1;
-    var copies = Math.max(2, Math.ceil((viewW + runW) / runW) + 1);
+    numRunW = run.getBoundingClientRect().width || 1;
+    var copies = Math.max(2, Math.ceil((viewW + numRunW) / numRunW) + 1);
     for (var i = 1; i < copies; i++) track.appendChild(run.cloneNode(true));
-    var dur = Math.max(60, Math.round(runW / 20)); /* 20 px per second */
-    track.style.setProperty('--nshift', (-runW) + 'px');
-    track.style.animation = 'numsMove ' + dur + 's linear infinite reverse';
+    numPos = -numRunW;
+    numApply();
+    numBind();
+    if (!numRAF) { numLoop.last = 0; numRAF = requestAnimationFrame(numLoop); }
   }
 
   function loadNumbers() {
