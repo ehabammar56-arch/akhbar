@@ -1,5 +1,5 @@
-var SHELL = 'akhbar-shell-v3';
-var DATA = 'akhbar-data-v3';
+var SHELL = 'nabd-shell-v4';
+var DATA = 'nabd-data-v4';
 var ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
