@@ -13,6 +13,37 @@ def get(url, timeout=15):
 def fmt_time(dt):
     return dt.astimezone(CAIRO).strftime("%H:%M")
 
+GOVERNORATES = [
+    ("الإسكندرية", 31.20, 29.92), ("البحيرة", 31.03, 30.47), ("كفر الشيخ", 31.11, 30.94),
+    ("الدقهلية", 31.04, 31.38), ("دمياط", 31.42, 31.81), ("بورسعيد", 31.26, 32.30),
+    ("الغربية", 30.79, 31.00), ("المنوفية", 30.55, 31.01), ("الشرقية", 30.59, 31.50),
+    ("الإسماعيلية", 30.60, 32.27), ("السويس", 29.97, 32.53), ("شمال سيناء", 31.13, 33.80),
+    ("جنوب سيناء", 28.24, 33.62), ("القاهرة", 30.04, 31.24), ("الجيزة", 30.01, 31.21),
+    ("القليوبية", 30.46, 31.18), ("الفيوم", 29.31, 30.84), ("بني سويف", 29.07, 31.10),
+    ("المنيا", 28.10, 30.75), ("أسيوط", 27.18, 31.18), ("سوهاج", 26.56, 31.69),
+    ("قنا", 26.16, 32.72), ("الأقصر", 25.69, 32.64), ("أسوان", 24.09, 32.90),
+    ("البحر الأحمر", 27.26, 33.81), ("الوادي الجديد", 25.44, 30.55), ("مطروح", 31.35, 27.24),
+]
+
+def weather_all():
+    """All 27 governorates in one Open-Meteo request (multi-coordinate)."""
+    lats = ",".join("%.2f" % g[1] for g in GOVERNORATES)
+    lons = ",".join("%.2f" % g[2] for g in GOVERNORATES)
+    url = ("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s"
+           "&daily=temperature_2m_max,temperature_2m_min&timezone=Africa/Cairo&forecast_days=1" % (lats, lons))
+    d = get(url, timeout=25)
+    rows = d if isinstance(d, list) else [d]
+    if len(rows) != len(GOVERNORATES):
+        raise ValueError("got %d rows for %d governorates" % (len(rows), len(GOVERNORATES)))
+    stamp = "تحديث " + datetime.datetime.now(CAIRO).strftime("%H:%M")
+    out = []
+    for (name, _, _), r in zip(GOVERNORATES, rows):
+        mx = r["daily"]["temperature_2m_max"][0]
+        mn = r["daily"]["temperature_2m_min"][0]
+        out.append({"label": name, "value": "%d° / %d°" % (round(mx), round(mn)),
+                    "time": stamp, "source": "open-meteo.com"})
+    return out
+
 def weather():
     d = get("https://api.open-meteo.com/v1/forecast?latitude=31.11&longitude=30.94"
             "&daily=temperature_2m_max,temperature_2m_min&timezone=Africa/Cairo&forecast_days=1")
@@ -203,7 +234,7 @@ def main():
     oil = first_ok([("tradingview", brent)], "brent")
     if oil:
         items.extend(oil)
-    w = first_ok([("open-meteo", weather), ("wttr.in", weather_wttr)], "weather")
+    w = first_ok([("open-meteo-all", weather_all), ("open-meteo-one", weather)], "weather")
     if w:
         items.append(w)
     out = {"generated_at": datetime.datetime.now(CAIRO).isoformat(), "items": items}
