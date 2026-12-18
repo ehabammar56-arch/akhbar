@@ -538,8 +538,13 @@
     track.style.animation = 'none';
     track.innerHTML = '';
     var run = el('div', 'nums-run');
+    var lastGroup = null;
     items.forEach(function (it, i) {
       if (i) run.appendChild(el('span', 'num-sep', '•'));
+      if (it.group && it.group !== lastGroup) {
+        lastGroup = it.group;
+        run.appendChild(el('span', 'num-head', it.group + ' •'));
+      }
       var w = el('span', 'num-item');
       w.appendChild(el('span', 'num-label', it.label));
       w.appendChild(el('span', 'num-val', it.value));
