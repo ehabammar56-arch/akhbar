@@ -471,9 +471,11 @@ def main():
         print("gold fail", e, file=sys.stderr)
 
     daily = curated.get("daily") or None
-    if daily and curated.get("daily", {}).get("card_dalala"):
+    if daily:
         daily = dict(daily)
-        daily["card_dalala"] = curated["daily"]["card_dalala"]
+        for k in ("card_dalala", "card_khulasa"):
+            if curated.get("daily", {}).get(k):
+                daily[k] = curated["daily"][k]
     payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking, "daily": daily,
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
