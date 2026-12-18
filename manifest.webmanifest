@@ -1,0 +1,19 @@
+{
+ "name": "أخبار — مصر والعالم والأسواق",
+ "short_name": "أخبار",
+ "description": "خلاصة اللي حصل في مصر والعالم: ملخص، ونفهم إيه، والدلالة ليك — كل خبر بمصدره ووقته.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0c1a1d",
+ "theme_color": "#0c1a1d",
+ "categories": ["news", "magazines"],
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
