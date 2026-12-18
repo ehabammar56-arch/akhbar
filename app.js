@@ -771,6 +771,13 @@
         } else { t.textContent = c.title; }
         art.appendChild(t);
         art.appendChild(explainPill(c));
+        if (art.firstElementChild && !art.querySelector('.dbody')) {
+          var db = el('div', 'dbody');
+          while (art.firstElementChild && art.firstElementChild !== art.lastElementChild) {
+            db.appendChild(art.firstElementChild);
+          }
+          art.insertBefore(db, art.firstElementChild);
+        }
         rail.appendChild(art);
       });
       body.appendChild(rail);
