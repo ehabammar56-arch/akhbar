@@ -553,7 +553,7 @@
     var runW = run.getBoundingClientRect().width || 1;
     var copies = Math.max(2, Math.ceil((viewW + runW) / runW) + 1);
     for (var i = 1; i < copies; i++) track.appendChild(run.cloneNode(true));
-    var dur = 240; /* one full pass = 4 minutes */
+    var dur = Math.max(60, Math.round(runW / 20)); /* 20 px per second */
     track.style.setProperty('--nshift', (-runW) + 'px');
     track.style.animation = 'numsMove ' + dur + 's linear infinite reverse';
   }
