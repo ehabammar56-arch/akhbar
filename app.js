@@ -4,6 +4,8 @@
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1';
   var REFRESH_MS = 5 * 60 * 1000;
+  var ARCH_PAGE = 50;
+  var archive = null, archShown = 0;
   var ALL_TABS = ['egypt', 'world', 'markets'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب' };
 
@@ -157,7 +159,7 @@
     h.appendChild(a); head.appendChild(h); c.appendChild(head);
 
     if (item.summary) c.appendChild(el('p', 'summary', item.summary));
-    if (item.pending_explain) c.appendChild(el('p', 'pending-note', 'الشرح بيتكتب… هيلحق الكارت في التحديث الجاي.'));
+    if (item.pending_explain || (opts.fromArchive && !item.khulasa)) c.appendChild(el('p', 'pending-note', 'الشرح بيتكتب… هيلحق الكارت في التحديث الجاي.'));
 
     if (item.khulasa) {
       var b1 = el('div', 'block explain');
@@ -351,6 +353,38 @@
     return data.items.filter(function (i) { return i.tab === activeTab; });
   }
 
+
+  function resetArchive() {
+    archShown = 0;
+    var w = document.getElementById('more-wrap');
+    if (w) w.hidden = true;
+  }
+
+  function loadArchive() {
+    if (archive) return Promise.resolve(archive);
+    return fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP'); return r.json(); })
+      .then(function (d) { archive = (d && d.items) || []; return archive; })
+      .catch(function () { archive = []; return archive; });
+  }
+
+  function showMore() {
+    var wrap = document.getElementById('more-wrap');
+    var btn = document.getElementById('more');
+    if (!wrap || !btn) return;
+    loadArchive().then(function (list) {
+      var mine = list.filter(function (i) { return i.tab === activeTab; });
+      var slice = mine.slice(archShown, archShown + ARCH_PAGE);
+      if (!slice.length) { wrap.hidden = true; return; }
+      var frag = document.createDocumentFragment();
+      slice.forEach(function (i) { frag.appendChild(card(i, { showTab: false, fromArchive: true })); });
+      feedEl.appendChild(frag);
+      archShown += slice.length;
+      wrap.hidden = archShown >= mine.length;
+      btn.textContent = 'أخبار أقدم (' + (mine.length - archShown) + ')';
+    });
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
@@ -365,6 +399,18 @@
     items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     feedEl.appendChild(frag);
     markSeen();
+    if (view === 'feed') {
+      var wrap = document.getElementById('more-wrap');
+      loadArchive().then(function (list) {
+        var n = list.filter(function (i) { return i.tab === activeTab; }).length;
+        if (wrap) wrap.hidden = n === 0;
+        var btn = document.getElementById('more');
+        if (btn && n) btn.textContent = 'أخبار أقدم (' + n + ')';
+      });
+    } else {
+      var w2 = document.getElementById('more-wrap');
+      if (w2) w2.hidden = true;
+    }
   }
 
   function showState(title, body) {
@@ -406,7 +452,8 @@
     if (!iso) { updatedEl.hidden = true; return; }
     updatedEl.innerHTML = '';
     updatedEl.appendChild(el('span', 'live'));
-    updatedEl.appendChild(el('span', null, (window.__todayLine ? window.__todayLine + ' • ' : '') + 'آخر تحديث ' + clock(iso)));
+    var verEl = document.querySelector('meta[name=site-version]');
+    updatedEl.appendChild(el('span', null, (window.__todayLine ? window.__todayLine + ' • ' : '') + 'آخر تحديث ' + clock(iso) + (verEl ? ' • ' + verEl.content : '')));
     updatedEl.hidden = false;
   }
 
@@ -430,7 +477,7 @@
   }
 
   function setTab(tab) {
-    activeTab = tab; view = 'feed';
+    activeTab = tab; view = 'feed'; resetArchive();
     searchBar.hidden = true; qEl.value = ''; query = '';
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
@@ -507,6 +554,7 @@
   document.getElementById('btn-about').addEventListener('click', function () {
     paintSources(); sheet.hidden = true; aboutEl.hidden = false;
   });
+  document.getElementById('more').addEventListener('click', function () { showMore(); });
   document.getElementById('about-close').addEventListener('click', function () { aboutEl.hidden = true; });
   aboutEl.addEventListener('click', function (e) { if (e.target === aboutEl) aboutEl.hidden = true; });
 
