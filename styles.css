@@ -267,22 +267,63 @@ body {
 
 .pending-note { margin: -2px 0 8px; font-size: .76rem; color: var(--muted); font-style: italic; }
 
-/* ===== daily summary ===== */
+html, body { overflow-x: hidden; max-width: 100%; }
+
+/* ===== daily summary / highlights rail ===== */
 .daily {
   margin: 10px 14px 0;
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
   border-radius: 16px;
-  padding: 12px 14px;
+  padding: 12px 12px 10px;
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
-.daily-h { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .88rem; color: var(--accent-ink); margin-bottom: 6px; }
-.daily-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.daily-list { margin: 0; padding-inline-start: 18px; display: grid; gap: 5px; }
-.daily-list li { font-size: .9rem; line-height: 1.55; }
-.daily-dalala { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
-.daily-dalala .lbl { font-size: .7rem; font-weight: 800; color: var(--muted); }
-.daily-dalala p { margin: 2px 0 0; font-size: .88rem; }
+.daily-h { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .88rem; color: var(--accent-ink); margin: 0 2px 8px; }
+.daily-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+.daily-count {
+  margin-inline-start: auto; font-size: .7rem; font-weight: 700; color: var(--accent-ink);
+  background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.drail {
+  display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+  padding: 2px 2px 4px; margin: 0 -2px;
+}
+.drail::-webkit-scrollbar { display: none; }
+.dcard {
+  flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+}
+.dcard-top { display: flex; align-items: center; gap: 6px; }
+.dchip {
+  font-size: .66rem; font-weight: 800; color: var(--accent-ink);
+  background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.dchip.old { color: var(--muted); background: color-mix(in srgb, var(--line) 55%, transparent); }
+.dnum {
+  width: 19px; height: 19px; border-radius: 50%; background: var(--accent); color: #fff;
+  font-size: .7rem; font-weight: 800; display: grid; place-items: center; flex: 0 0 auto;
+}
+.dsrc { font-size: .66rem; color: var(--muted); margin-inline-start: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dtitle { margin: 0; font-size: .9rem; line-height: 1.5; font-weight: 800; }
+.dtitle a { color: inherit; text-decoration: none; }
+.ddal {
+  margin: 2px 0 0; font-size: .82rem; line-height: 1.55;
+  border-top: 1px dashed var(--line); padding-top: 6px;
+}
+.ddal .lbl { display: block; font-size: .64rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+.ddots { display: flex; gap: 5px; justify-content: center; margin-top: 7px; }
+.ddot {
+  width: 6px; height: 6px; border-radius: 999px; background: var(--line);
+  border: 0; padding: 0; cursor: pointer; transition: width .18s ease, background .18s ease;
+}
+.ddot.on { background: var(--accent); width: 16px; }
+.dmore { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.dmore summary { font-size: .7rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+.dmore p { margin: 4px 0 0; font-size: .84rem; line-height: 1.6; }
 
 /* ===== card head + thumbnail ===== */
 .card-head { display: flex; gap: 10px; align-items: flex-start; }
