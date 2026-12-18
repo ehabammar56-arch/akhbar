@@ -433,13 +433,13 @@ def build_digest():
     src_count = {}
     for score, dt, it in cands:
         src = it.get("source") or "مصادر أخرى"
-        if src_count.get(src, 0) >= 2:
+        if src_count.get(src, 0) >= 4:
             continue
         src_count[src] = src_count.get(src, 0) + 1
         out.append({"title": it.get("title"), "khulasa": it.get("khulasa"), "dalala": it.get("dalala"),
                     "summary": it.get("summary"), "source": src, "url": it.get("url"),
                     "published": it.get("published"), "tab": it.get("tab"), "image": it.get("image")})
-        if len(out) >= 5:
+        if len(out) >= 30:
             break
     payload = {"generated_at": NOW.isoformat(), "date": yday.isoformat(), "count": len(out), "items": out}
     try:
