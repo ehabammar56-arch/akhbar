@@ -350,11 +350,7 @@
         cards.push({ title: pt, khulasa: (d.card_khulasa || [])[i] || '', dalala: (d.card_dalala || [])[i] || '', day: 'النهاردة', num: i + 1, source: 'نبض', published: data.generated_at });
       });
     }
-    var hs = (highlights && highlights.items) || [];
-    hs.forEach(function (h) {
-      if (cards.length >= RAIL_MAX || !h.title) return;
-      cards.push({ title: h.title, khulasa: h.khulasa, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source, published: h.published });
-    });
+
     if (!cards.length) { box.hidden = true; return; }
 
     box.innerHTML = '';
@@ -552,6 +548,88 @@
     return AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()];
   }
 
+
+
+  /* ===== صفحة ملخص أمس ===== */
+  function openYesterday() {
+    var old = document.getElementById('ypage');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ypage'); wrap.id = 'ypage';
+    var head = el('div', 'ypage-head');
+    var back = el('button', 'ypage-back', '→');
+    back.type = 'button';
+    back.setAttribute('aria-label', 'رجوع');
+    back.addEventListener('click', closeYesterday);
+    head.appendChild(back);
+    head.appendChild(el('h2', 'ypage-title', 'ملخص أمس'));
+    wrap.appendChild(head);
+
+    var body = el('div', 'ypage-body');
+
+    var hs = (highlights && highlights.items) || [];
+    if (hs.length) {
+      body.appendChild(el('h3', 'ypage-sub', 'أهم الأسبوع'));
+      var rail = el('div', 'drail');
+      hs.slice(0, 12).forEach(function (h) {
+        var c = { title: h.title, khulasa: h.khulasa, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source, published: h.published };
+        var art = el('article', 'dcard');
+        var top = el('div', 'dcard-top');
+        top.appendChild(el('span', 'dchip' + (c.day === 'النهاردة' ? '' : ' old'), c.day || ''));
+        if (c.source) top.appendChild(el('span', 'dsrc', srcTime(c.source, c.published)));
+        art.appendChild(top);
+        var t = el('h3', 'dtitle');
+        if (c.url) {
+          var a = el('a'); a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = c.title;
+          t.appendChild(a);
+        } else { t.textContent = c.title; }
+        art.appendChild(t);
+        var info = el('button', 'dg-info dcard-info', 'ℹ');
+        info.type = 'button';
+        info.setAttribute('aria-label', 'تفاصيل الخبر');
+        info.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(c); });
+        art.appendChild(info);
+        rail.appendChild(art);
+      });
+      body.appendChild(rail);
+    }
+
+    if (digest && digest.items && digest.items.length) {
+      body.appendChild(el('h3', 'ypage-sub', 'أخبار أمس — ' + arDate(digest.date + 'T12:00:00')));
+      body.appendChild(el('p', 'ypage-note', 'مرتبة بالأهمية: التأثير على مصر ← حجم الحدث ← الأحدث'));
+      var ol = el('ol', 'dg-list ypage-list');
+      digest.items.forEach(function (it, i) {
+        var li = document.createElement('li');
+        li.appendChild(el('span', 'dg-n', String(i + 1) + '.'));
+        var line = el('div', 'dg-line');
+        var a = el('a', 'dg-h', it.title);
+        a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        line.appendChild(a);
+        var info = el('button', 'dg-info', 'ℹ');
+        info.type = 'button';
+        info.setAttribute('aria-label', 'تفاصيل الخبر');
+        info.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
+        line.appendChild(info);
+        li.appendChild(line);
+        li.appendChild(el('span', 'dg-s', srcTime(it.source, it.published)));
+        ol.appendChild(li);
+      });
+      body.appendChild(ol);
+    } else {
+      body.appendChild(el('p', 'ypage-note', 'مفيش أخبار مسجلة من أمس لحد دلوقتي.'));
+    }
+    wrap.appendChild(body);
+    document.body.appendChild(wrap);
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+  }
+
+  function closeYesterday() {
+    var w = document.getElementById('ypage');
+    if (!w) return;
+    w.classList.remove('in');
+    document.body.classList.remove('no-scroll');
+    setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 200);
+  }
 
   /* ===== bottom sheet لأي خبر ===== */
   function openStorySheet(it) {
@@ -785,7 +863,7 @@
     renderBreaking();
     renderMarkets();
     if (activeTab === 'stocks' && view === 'feed') renderStocksPanel();
-    if (view === 'feed' && activeTab !== 'stocks') renderDigest();
+
     var items = currentItems();
     if (view === 'saved' && !items.length) { showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا.'); return; }
     if (view === 'search' && !items.length) { showState('مفيش نتايج', 'جرّب كلمة تانية.'); return; }
@@ -1083,6 +1161,9 @@
   }
 
   /* ===== events ===== */
+  var digestBtn = document.getElementById('btn-digest');
+  if (digestBtn) digestBtn.addEventListener('click', openYesterday);
+
   bindVersionTaps();
   if ('requestIdleCallback' in window) {
     requestIdleCallback(function () { countUniqueVisit(); countPageView(); }, { timeout: 4000 });
