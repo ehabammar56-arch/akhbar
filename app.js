@@ -4,7 +4,7 @@
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
-      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.v1';
+      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2';
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
