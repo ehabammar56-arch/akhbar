@@ -1,3 +1,4 @@
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 var SHELL = 'nabd-shell-de017511';
 var DATA = 'nabd-data-de017511';
 var ASSETS = ['./', './index.html', './styles.5a3a0f94.css', './app.de017511.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og.png'];
