@@ -732,19 +732,35 @@
   function abDayKey() {
     var d = new Date();
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return 'd-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   }
 
-  function countVisitOnce() {
+  function abDailyCounter() { return 'nabd_daily_' + abDayKey(); }
+  var AB_TOTAL = 'nabd_total_unique';
+
+  function deviceId() {
     try {
-      if (sessionStorage.getItem('akhbar.hit.v1')) return;
-      sessionStorage.setItem('akhbar.hit.v1', '1');
-    } catch (e) { return; }
-    [abDayKey(), 'visits-total'].forEach(function (k) {
-      try {
-        fetch(ABACUS + '/hit/' + AB_NS + '/' + k, { mode: 'cors', keepalive: true }).catch(function () {});
-      } catch (e) {}
-    });
+      var id = localStorage.getItem('nabd.device');
+      if (!id) {
+        id = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem('nabd.device', id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+
+  function countUniqueVisit() {
+    if (!deviceId()) return;
+    try {
+      if (localStorage.getItem('nabd.counted.day') !== abDayKey()) {
+        localStorage.setItem('nabd.counted.day', abDayKey());
+        fetch(ABACUS + '/hit/' + AB_NS + '/' + abDailyCounter(), { mode: 'cors', keepalive: true }).catch(function () {});
+      }
+      if (!localStorage.getItem('nabd.counted.ever')) {
+        localStorage.setItem('nabd.counted.ever', '1');
+        fetch(ABACUS + '/hit/' + AB_NS + '/' + AB_TOTAL, { mode: 'cors', keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
   }
 
   function fmtNum(n) {
@@ -773,7 +789,7 @@
       rows[r[0]] = v;
       card.appendChild(row);
     });
-    card.appendChild(el('p', 'stats-note', 'الرقم بيعدّ زيارات الصفحة، مش عدد أشخاص مختلفين.'));
+    card.appendChild(el('p', 'stats-note', 'زوار مختلفين — التقدير مش دقيق لو المستخدم مسح بيانات المتصفح.'));
     var close = el('button', 'stats-close', 'تم');
     close.type = 'button';
     close.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
@@ -782,7 +798,7 @@
     wrap.addEventListener('click', function (ev) { if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     document.body.appendChild(wrap);
 
-    Promise.all([abGet(abDayKey()), abGet('visits-total')]).then(function (v) {
+    Promise.all([abGet(abDailyCounter()), abGet(AB_TOTAL)]).then(function (v) {
       rows.d.textContent = (v[0] == null) ? 'مش متاح دلوقتي' : fmtNum(v[0]);
       rows.t.textContent = (v[1] == null) ? 'مش متاح دلوقتي' : fmtNum(v[1]);
     });
@@ -935,8 +951,8 @@
 
   /* ===== events ===== */
   bindVersionTaps();
-  if ('requestIdleCallback' in window) { requestIdleCallback(countVisitOnce, { timeout: 4000 }); }
-  else { setTimeout(countVisitOnce, 2500); }
+  if ('requestIdleCallback' in window) { requestIdleCallback(countUniqueVisit, { timeout: 4000 }); }
+  else { setTimeout(countUniqueVisit, 2500); }
   tabs.forEach(function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); });
   refreshBtn.addEventListener('click', function () { load(true); });
 
