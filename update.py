@@ -394,6 +394,60 @@ def update_highlights():
     return len(out)
 
 
+
+def build_digest():
+    """ملخص الصبح: أهم 5 أخبار من يوم أمس من الأرشيف (اللي ليهم شرح)."""
+    ap = os.path.join(HERE, "archive.json")
+    items = []
+    try:
+        d = json.load(open(ap, encoding="utf-8"))
+        items = d.get("items", []) if isinstance(d, dict) else d
+    except Exception as e:
+        print("digest read fail", e, file=sys.stderr)
+    yday = (NOW - datetime.timedelta(days=1)).date()
+    seen = set()
+    cands = []
+    for it in items:
+        if not (it.get("khulasa") and it.get("dalala")):
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(it.get("published"))
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=CAIRO)
+        dt = dt.astimezone(CAIRO)
+        if dt.date() != yday:
+            continue
+        k = url_key(it.get("url"))
+        if not k or k in seen:
+            continue
+        seen.add(k)
+        score = MAJOR.get(it.get("source"), 1) * 3.0
+        if it.get("breaking"):
+            score += 4.0
+        score += dt.hour / 24.0
+        cands.append((score, dt, it))
+    cands.sort(key=lambda t: (-t[0], -t[1].timestamp()))
+    out = []
+    src_count = {}
+    for score, dt, it in cands:
+        src = it.get("source") or "مصادر أخرى"
+        if src_count.get(src, 0) >= 2:
+            continue
+        src_count[src] = src_count.get(src, 0) + 1
+        out.append({"title": it.get("title"), "khulasa": it.get("khulasa"), "dalala": it.get("dalala"),
+                    "summary": it.get("summary"), "source": src, "url": it.get("url"),
+                    "published": it.get("published"), "tab": it.get("tab"), "image": it.get("image")})
+        if len(out) >= 5:
+            break
+    payload = {"generated_at": NOW.isoformat(), "date": yday.isoformat(), "count": len(out), "items": out}
+    try:
+        json.dump(payload, open(os.path.join(HERE, "digest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("digest write fail", e, file=sys.stderr)
+    return len(out)
+
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -484,8 +538,9 @@ def main():
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     arch_n = update_archive(items)
     hl_n = update_highlights()
+    dg_n = build_digest()
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets", "stocks")},
-          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n)
+          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n, "| digest", dg_n)
 
 
 if __name__ == "__main__":
