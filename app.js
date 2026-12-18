@@ -539,12 +539,33 @@
     if (track) track.style.transform = 'translateX(' + numPos + 'px)';
   }
 
+  function numFlashCheck() {
+    var view = document.querySelector('.nums-view');
+    if (!view) return;
+    var vr = view.getBoundingClientRect();
+    var heads = document.querySelectorAll('.num-head');
+    for (var i = 0; i < heads.length; i++) {
+      var h = heads[i], r = h.getBoundingClientRect();
+      var inside = r.right > vr.left && r.left < vr.right;
+      if (inside && !h._in) {
+        h._in = true;
+        h.classList.remove('flash');
+        void h.offsetWidth;
+        h.classList.add('flash');
+      } else if (!inside && h._in) {
+        h._in = false;
+        h.classList.remove('flash');
+      }
+    }
+  }
+
   function numLoop(t) {
     var now = t || performance.now();
     if (!numLoop.last) numLoop.last = now;
     var dt = Math.min(0.1, (now - numLoop.last) / 1000);
     numLoop.last = now;
     if (!numDragging) { numPos += numSpeed * dt; numWrap(); numApply(); }
+    if (++numLoop.frames % 8 === 0) numFlashCheck();
     numRAF = requestAnimationFrame(numLoop);
   }
 
