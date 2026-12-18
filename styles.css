@@ -179,9 +179,9 @@ body {
 .bi-btn {
   flex: 0 0 auto; width: 44px; min-height: 44px;
   display: grid; place-items: center;
-  border: 0; background: transparent; color: var(--muted);
+  border: 0; background: transparent; color: var(--accent);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 .bi-btn svg { width: 18px; height: 18px; }
 .bi-btn:active { background: var(--accent-soft); color: var(--accent-ink); }
