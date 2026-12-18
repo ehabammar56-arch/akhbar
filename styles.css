@@ -295,6 +295,26 @@ body {
 .thumb-fallback { font-size: 1.25rem; font-weight: 800; color: var(--accent-ink); }
 .card-head .title { margin: 0; flex: 1; min-width: 0; }
 
+
+/* ===== colour presets ===== */
+html[data-color="blue"] { --accent:#2f6df6; --accent-ink:#1d4ed8; --accent-soft:#e3ecfe; }
+html[data-color="purple"] { --accent:#7c4dff; --accent-ink:#5b21b6; --accent-soft:#efe8ff; }
+html[data-color="orange"] { --accent:#ea7317; --accent-ink:#b45309; --accent-soft:#ffedd5; }
+html[data-theme="dark"][data-color="blue"] { --accent:#7aa7ff; --accent-ink:#a9c4ff; --accent-soft:#14243d; }
+html[data-theme="dark"][data-color="purple"] { --accent:#b39dff; --accent-ink:#cbb9ff; --accent-soft:#241a3d; }
+html[data-theme="dark"][data-color="orange"] { --accent:#ffa45c; --accent-ink:#ffc08a; --accent-soft:#3a2312; }
+
+.swatches { display: flex; gap: 10px; margin: 4px 0 2px; }
+.swatch {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  border: 3px solid transparent; box-shadow: 0 0 0 1px var(--line) inset;
+}
+.swatch[data-color-opt="teal"] { background: #0f766e; }
+.swatch[data-color-opt="blue"] { background: #2f6df6; }
+.swatch[data-color-opt="purple"] { background: #7c4dff; }
+.swatch[data-color-opt="orange"] { background: #ea7317; }
+.swatch.on { border-color: var(--ink); }
+
 /* ===== states ===== */
 .state { padding: 40px 24px; text-align: center; color: var(--muted); }
 .state strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 6px; }
