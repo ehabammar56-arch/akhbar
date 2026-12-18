@@ -253,6 +253,34 @@ BOT_MARKERS = ("captcha", "you are a bot", "unblock", "access denied", "enable j
                "just a moment", "checking your browser", "request unsuccessful", "403 forbidden")
 
 
+def _related(a, b):
+    """تشابه تقريبي بين مجموعتي كلمات (جذور عربية بتختلف في اللواحق)."""
+    for x in a:
+        if x in b:
+            return True
+        for y in b:
+            if len(x) >= 4 and len(y) >= 4 and x[:4] == y[:4]:
+                return True
+    return False
+
+
+def bad_url(u):
+    """رابط مكسور أو صفحة عرض عامة من غير معرّف خبر."""
+    u = (u or "").strip()
+    if not u.startswith("http"):
+        return True
+    try:
+        p = urllib.parse.urlsplit(u)
+    except Exception:
+        return True
+    if not p.netloc or not p.path.strip("/"):
+        return True
+    q = urllib.parse.parse_qs(p.query, keep_blank_values=True)
+    if p.query and not any(v and v[0].strip() for v in q.values()):
+        return True   # زي view.aspx?cdate — باراميتر من غير قيمة
+    return False
+
+
 def is_junk_summary(summ, title):
     """بيرفض الملخصات اللي طلعت قوائم تنقّل أو تكرار للعنوان."""
     s = re.sub(r"\s+", " ", summ or "").strip()
@@ -265,7 +293,13 @@ def is_junk_summary(summ, title):
     if hits >= 2:
         return True
     low = s.lower()
-    return any(m in low for m in BOT_MARKERS)
+    if any(m in low for m in BOT_MARKERS):
+        return True
+    # ملخص مالوش أي كلمة مشتركة مع العنوان = ملخص خبر تاني (باج ربط)
+    tw = _words(t); sw = _words(s)
+    if len(tw) >= 3 and sw and not _related(tw, sw):
+        return True
+    return False
 
 AR_STOP = set("""في من على عن إلى الى مع هذا هذه ذلك التي الذي اللي بعد قبل بين كل بعض غير حيث كما لكن أو ثم قد كان كانت يكون هناك وهو وهي ما لا أن إن هو هي هم اللي ده دي""".split())
 
@@ -292,7 +326,7 @@ def explain_matches(title, khulasa, dalala, summary=""):
     ew = _words((khulasa or "") + " " + (dalala or ""))
     if not ew:
         return True
-    if tw & ew:
+    if _related(tw, ew):
         return True
     return len(sw & ew) >= 2
 
@@ -306,6 +340,8 @@ def build_item(c, curated):
         if not d:
             return None
         url = d
+    if bad_url(url):
+        return None
     title = c["title"].split(" - ")[0].strip()
     if len(title) > 135:
         title = title[:135]
@@ -400,6 +436,70 @@ def update_archive(items):
 HIGHLIGHT_DAYS = 7
 HIGHLIGHT_MAX = 70
 HIGHLIGHT_PER_SOURCE = 6
+
+
+
+EGY_HINT = ("مصر", "المصري", "الجنيه", "الحكومة", "الداخلية", "القاهرة", "الإسكندرية", "السيسي", "البرلمان", "الوزراء")
+MONEY_HINT = ("ذهب", "دولار", "جنيه", "بورصة", "فائدة", "تضخم", "نفط", "سعر", "أسعار", "مؤشر", "استثمار", "بنك", "تمويل", "رسوم", "تعريفة", "شحن")
+SIZE_HINT = ("قتل", "مقتل", "وفيات", "قتلى", "قرار", "اتفاق", "زيادة", "رفع", "خفض", "وقف", "إغلاق", "حرب", "قصف", "استقالة", "إعلان", "توقيع", "مذكرة")
+
+
+def pick_top3(items, curated):
+    """أهم 3 لكل قسم: حكم مركّب (وزن المصدر + الحداثة + أثر على مصر + أثر على فلوس المستثمر + حجم الحدث + منع التكرار)."""
+    out = {}
+    for tab in ("egypt", "world", "markets", "stocks"):
+        pool = [i for i in items if i.get("tab") == tab]
+        scored = []
+        for it in pool:
+            hay = (it.get("title") or "") + " " + (it.get("summary") or "") + " " + (it.get("khulasa") or "")
+            score = MAJOR.get(it.get("source"), 1) * 3.0
+            try:
+                dt = datetime.datetime.fromisoformat(it["published"])
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=CAIRO)
+                age_h = max(0.0, (NOW - dt.astimezone(CAIRO)).total_seconds() / 3600.0)
+                score += max(0.0, 12.0 - age_h) / 2.0
+            except Exception:
+                pass
+            if it.get("breaking"):
+                score += 5.0
+            if it.get("khulasa") and it.get("dalala"):
+                score += 8.0          # الكارت لازم يبان فيه الشرح
+            if tab == "egypt" and any(k in hay for k in EGY_HINT):
+                score += 6.0
+            if tab in ("markets", "stocks") and any(k in hay for k in MONEY_HINT):
+                score += 6.0
+            if tab == "world" and any(k in hay for k in ("مصر", "مصري", "الجنيه")):
+                score += 4.0
+            if any(k in hay for k in MONEY_HINT):
+                score += 3.0
+            if any(k in hay for k in SIZE_HINT):
+                score += 3.0
+            scored.append((score, it))
+        scored.sort(key=lambda t: -t[0])
+        picked, used = [], []
+        for score, it in scored:
+            w = _words(it.get("title"))
+            if any(len(w & u) >= 3 for u in used):
+                continue
+            if it.get("source") and any(p.get("source") == it.get("source") for p in picked):
+                continue
+            picked.append(it); used.append(w)
+            if len(picked) >= 3:
+                break
+        manual = (curated or {}).get("top3_" + tab) or []
+        if manual:
+            byu = {i.get("url"): i for i in pool}
+            manual_items = [byu[u] for u in manual if u in byu]
+            seen = set(i.get("url") for i in manual_items)
+            for it in picked:
+                if len(manual_items) >= 3:
+                    break
+                if it.get("url") not in seen:
+                    manual_items.append(it)
+            picked = manual_items[:3]
+        out[tab] = [i.get("url") for i in picked]
+    return out
 
 
 def update_highlights():
@@ -535,6 +635,7 @@ def main():
     for c in cands:
         if not c["pub"]: continue
         if SKIP.search(c["title"]): continue
+        if bad_url(c.get("url")): continue
         key = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", c["title"])[:45]
         if key in seen: continue
         seen.add(key)
@@ -591,6 +692,7 @@ def main():
             if curated.get("daily", {}).get(k):
                 daily[k] = curated["daily"][k]
     payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking, "daily": daily,
+               "top3": pick_top3(items, curated),
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
