@@ -1,25 +1,35 @@
 {
- "generated_at": "2026-12-19T00:55:34.670475+02:00",
+ "generated_at": "2026-12-19T00:56:26.241568+02:00",
  "items": [
   {
-   "label": "ذهب 24 (عالمي)",
-   "value": "6,369 ج",
-   "time": "تحويل الأونصة 00:55"
+   "label": "ذهب 21",
+   "value": "5,810 ج",
+   "time": "تحديث 00:56",
+   "source": "masrawy.com/gold"
   },
   {
-   "label": "ذهب 21 (عالمي)",
-   "value": "5,573 ج",
-   "time": "تحويل الأونصة 00:55"
+   "label": "ذهب 24",
+   "value": "6,640 ج",
+   "time": "تحديث 00:56",
+   "source": "masrawy.com/gold"
   },
   {
    "label": "الدولار",
    "value": "54.16 ج",
-   "time": "تحديث 18 ديسمبر 02:02"
+   "time": "تحديث 18 ديسمبر 02:02",
+   "source": "open.er-api.com (exchangerate-api)"
+  },
+  {
+   "label": "EGX30",
+   "value": "50,029 (+2.09%)",
+   "time": "تأخير 15 د • 00:56",
+   "source": "tradingview scanner (delayed 15m)"
   },
   {
    "label": "كفر الشيخ",
    "value": "21° / 10°",
-   "time": "تحديث 00:55"
+   "time": "تحديث 00:56",
+   "source": "open-meteo.com"
   }
  ]
 }
