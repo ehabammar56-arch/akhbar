@@ -574,6 +574,7 @@
     if (rest.length) {
       var more = el('div', 'dg-scroll');
       var ol2 = el('ol', 'dg-list dg-list-more');
+      ol2.start = 6;
       rest.forEach(function (it) { ol2.appendChild(mkItem(it)); });
       more.appendChild(ol2);
       det.appendChild(more);
