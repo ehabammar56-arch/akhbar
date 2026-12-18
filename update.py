@@ -67,6 +67,24 @@ def get(u, data=None, hdrs=None):
     return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h), timeout=25).read().decode("utf-8", "ignore")
 
 
+EMOJI_RE = re.compile(
+    "["
+    "\U0001F000-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U0001F1E6-\U0001F1FF"
+    "\U00002B00-\U00002BFF"
+    "\U00002190-\U000021FF"
+    "\U0000FE00-\U0000FE0F"
+    "\U0000200D"
+    "\U000024C2-\U0001F251"
+    "]+",
+    flags=re.UNICODE)
+
+
+def strip_emoji(t):
+    return re.sub(r"\s{2,}", " ", EMOJI_RE.sub(" ", t or "")).strip()
+
+
 BAD_RE = re.compile(r"<|href=|&amp;|&gt;|&lt;|target=|class=|src=", re.I)
 
 
@@ -98,6 +116,7 @@ def clean(s):
     s = re.sub(r"(?i)\b(href|src|target|rel|class|style)\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", " ", s)
     s = re.sub(r"(?i)\b(a|img|div|span|p|br)\s*/?\s*>", " ", s)
     s = re.sub(r"&[a-z#0-9]{2,8};?", " ", s, flags=re.I)
+    s = EMOJI_RE.sub(" ", s)
     s = re.sub(r"\s+", " ", s)
     return s.strip()
 
