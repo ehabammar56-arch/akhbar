@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json';
+  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json';
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
@@ -8,7 +8,7 @@
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
-  var stocksList = null, stockQ = '', followFilter = null;
+  var stocksList = null, stockQ = '', followFilter = null, digest = null;
   var follow = readJSON(K_FOLLOW, []);
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
@@ -528,6 +528,37 @@
   }
 
 
+
+  function arDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()];
+  }
+
+  /* ===== ملخص الصبح ===== */
+  function renderDigest() {
+    if (!digest || !digest.items || !digest.items.length) return;
+    var det = document.createElement('details');
+    det.className = 'digest';
+    var sm = document.createElement('summary');
+    var t = el('span', 'dg-title', 'ملخص الصبح — أهم 5 أخبار امبارح');
+    sm.appendChild(t);
+    sm.appendChild(el('span', 'dg-date', arDate(digest.date + 'T12:00:00')));
+    det.appendChild(sm);
+    var ol = el('ol', 'dg-list');
+    digest.items.forEach(function (it) {
+      var li = document.createElement('li');
+      var a = el('a', 'dg-h', it.title);
+      a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      li.appendChild(a);
+      if (it.dalala) li.appendChild(el('p', 'dg-d', shortLine(it.dalala, 110)));
+      li.appendChild(el('span', 'dg-s', it.source || ''));
+      ol.appendChild(li);
+    });
+    det.appendChild(ol);
+    feedEl.appendChild(det);
+  }
+
   /* ===== البورصة: متابعة الأسهم ===== */
   function loadStocksList() {
     if (stocksList) return Promise.resolve(stocksList);
@@ -634,6 +665,7 @@
     renderBreaking();
     renderMarkets();
     if (activeTab === 'stocks' && view === 'feed') renderStocksPanel();
+    if (view === 'feed' && activeTab !== 'stocks') renderDigest();
     var items = currentItems();
     if (view === 'saved' && !items.length) { showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا.'); return; }
     if (view === 'search' && !items.length) { showState('مفيش نتايج', 'جرّب كلمة تانية.'); return; }
@@ -737,12 +769,16 @@
   function load(force) {
     if (!feedEl.children.length) skeletons();
     refreshBtn.classList.add('is-loading');
+    var dgPromise = fetch(DIGEST_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.items && d.items.length) digest = d; })
+      .catch(function () {});
     var hlPromise = fetch(HIGHLIGHTS_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (h) { if (h && h.items && h.items.length) highlights = h; })
       .catch(function () {});
-    return Promise.all([hlPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
-      .then(function (res) { var r = res[1]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    return Promise.all([dgPromise, hlPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
+      .then(function (res) { var r = res[2]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         data = d; writeJSON(K_DATA, d);
         showUpdated(d.generated_at); render(); paintBadges(); paintSources();
