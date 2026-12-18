@@ -592,12 +592,18 @@
     track.style.transform = 'translateX(0px)';
     track.innerHTML = '';
     var run = el('div', 'nums-run');
-    var shortName = { 'عملات': 'عملات', 'ذهب وفضة': 'ذهب', 'بورصة ونفط': 'بورصة', 'طقس': 'طقس' };
+    var titles = { 'عملات': 'أسعار العملات', 'ذهب وفضة': 'ذهب وفضة',
+                   'بورصة ونفط': 'بورصة ونفط', 'طقس': 'حالة الطقس' };
+    var lastGroup = null;
     items.forEach(function (it, i) {
       if (i) run.appendChild(el('span', 'num-dot'));
+      if (it.group && it.group !== lastGroup) {
+        lastGroup = it.group;
+        run.appendChild(el('span', 'num-head', titles[it.group] || it.group));
+        run.appendChild(el('span', 'num-dot'));
+      }
       var w = el('span', 'num-item');
       w.setAttribute('data-group', it.group || '');
-      if (it.group) w.appendChild(el('span', 'num-grp', (shortName[it.group] || it.group) + ' ·'));
       w.appendChild(el('span', 'num-label', it.label));
       w.appendChild(el('span', 'num-val', it.value));
       run.appendChild(w);
