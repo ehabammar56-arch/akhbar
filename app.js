@@ -541,7 +541,7 @@
 
   /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
   var numGroups = [], numGi = 0, numPhase = 'items', numX = 0, numRowW = 0,
-      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 20;
+      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 15;
 
   function numStage() { return document.getElementById('nums-track'); }
   function numViewW() {
@@ -586,7 +586,7 @@
     st.appendChild(t);
     numTitle = t;
     numPhase = 'title';
-    numHold = performance.now() + 1900;
+    numHold = performance.now() + 3000;
   }
 
   function numNextGroup() {
