@@ -315,6 +315,9 @@ html[data-theme="dark"][data-color="orange"] { --accent:#ffa45c; --accent-ink:#f
 .swatch[data-color-opt="orange"] { background: #ea7317; }
 .swatch.on { border-color: var(--ink); }
 
+.more-wrap { padding: 4px 14px 16px; }
+.more-wrap .wide-btn { padding: 13px; }
+
 /* ===== states ===== */
 .state { padding: 40px 24px; text-align: center; color: var(--muted); }
 .state strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 6px; }
