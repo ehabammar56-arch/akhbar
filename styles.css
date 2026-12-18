@@ -732,3 +732,17 @@ html[data-theme="dark"] .t3card { box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
 .card .explain-toggle { margin: 0 0 2px; align-self: flex-start; }
 .card-explain .block:first-child { margin-top: 4px; }
 .card-explain .block:last-child { margin-bottom: 4px; }
+
+/* ===== stock sheet ===== */
+.stock-price { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 10px; }
+.stock-price strong { font-size: 1.3rem; font-weight: 800; }
+.stock-chg { color: #15803d; font-weight: 800; font-size: .9rem; }
+.stock-chg.down { color: #b3261e; }
+.fund-table { display: grid; gap: 6px; margin-top: 6px; }
+.fund-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.fund-k { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.fund-v { font-weight: 800; font-size: .84rem; }
+.fund-v.na { color: var(--muted); font-weight: 600; }
+.fund-src { color: var(--muted); font-size: .68rem; margin: 8px 0 0; line-height: 1.5; }
+.stock-actions { display: flex; gap: 8px; margin: 12px 0 4px; }
+.stock-actions .ss-open { flex: 1 1 0; text-align: center; }
