@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """يبني news.json من مصادر عربية مباشرة + جوجل نيوز. Stdlib فقط — يشتغل على GitHub Actions."""
 import json, urllib.request, urllib.parse, re, html, email.utils, datetime, os, sys
+import clean_data
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
 CAIRO = datetime.timezone(datetime.timedelta(hours=2))
@@ -444,6 +445,7 @@ def update_archive(items):
     cutoff = (NOW - datetime.timedelta(days=ARCHIVE_DAYS)).isoformat()
     merged = [i for i in merged if (i.get("published") or "") >= cutoff][:ARCHIVE_MAX]
     try:
+        merged, _dropped = clean_data.clean_list(merged)
         json.dump({"updated_at": NOW.isoformat(), "count": len(merged), "items": merged},
                   open(path, "w", encoding="utf-8"), ensure_ascii=False)
     except Exception as e:
@@ -657,6 +659,7 @@ def update_highlights():
             break
     out.sort(key=lambda i: i["published"], reverse=True)
     try:
+        out, _dropped = clean_data.clean_list(out)
         json.dump({"updated_at": NOW.isoformat(), "count": len(out), "items": out},
                   open(os.path.join(HERE, "highlights.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
@@ -714,6 +717,8 @@ def build_digest():
             break
     payload = {"generated_at": NOW.isoformat(), "date": yday.isoformat(), "count": len(out), "items": out}
     try:
+        if isinstance(payload.get("items"), list):
+            payload["items"], _d = clean_data.clean_list(payload["items"])
         json.dump(payload, open(os.path.join(HERE, "digest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as e:
         print("digest write fail", e, file=sys.stderr)
@@ -821,6 +826,7 @@ def main():
                "top3": pick_top3(items, curated),
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
+    clean_data.clean_news(payload)
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     arch_n = update_archive(items)
     hl_n = update_highlights()
