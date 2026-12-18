@@ -394,7 +394,7 @@ html[data-theme="dark"][data-color="orange"] { --accent:#ffa45c; --accent-ink:#f
   display: grid; place-items: center; gap: 2px;
   border: 0; border-radius: 12px; padding: 6px 4px;
   background: transparent; color: var(--muted);
-  font-family: inherit; font-size: .72rem; cursor: pointer;
+  font-family: inherit; font-size: .68rem; cursor: pointer; white-space: nowrap;
 }
 .tab svg { width: 22px; height: 22px; }
 .tab.is-active { color: var(--accent-ink); background: var(--accent-soft); font-weight: 800; }
