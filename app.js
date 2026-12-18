@@ -1,12 +1,15 @@
 (function () {
   'use strict';
-  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json';
+  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json';
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
-      K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1';
+      K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
+      K_FOLLOW = 'akhbar.follow.v1';
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
+  var stocksList = null, stockQ = '', followFilter = null;
+  var follow = readJSON(K_FOLLOW, []);
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
 
@@ -471,7 +474,16 @@
         return (i.title + ' ' + (i.summary || '') + ' ' + (i.khulasa || '') + ' ' + (i.dalala || '') + ' ' + i.source).toLowerCase().indexOf(q) !== -1;
       });
     }
-    return data.items.filter(function (i) { return i.tab === activeTab; });
+    var base = data.items.filter(function (i) { return i.tab === activeTab; });
+    if (activeTab === 'stocks' && followFilter) {
+      var st = stockBySym(followFilter);
+      var needle = st ? st.name_ar : followFilter;
+      base = base.filter(function (i) {
+        var hay = (i.title + ' ' + (i.summary || '') + ' ' + (i.khulasa || '')).toLowerCase();
+        return hay.indexOf(needle.toLowerCase()) !== -1 || hay.indexOf(followFilter.toLowerCase()) !== -1;
+      });
+    }
+    return base;
   }
 
 
@@ -506,12 +518,113 @@
     });
   }
 
+
+  /* ===== البورصة: متابعة الأسهم ===== */
+  function loadStocksList() {
+    if (stocksList) return Promise.resolve(stocksList);
+    return fetch(STOCKS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.items) stocksList = d.items; return stocksList || []; })
+      .catch(function () { return []; });
+  }
+
+  function stockBySym(sym) {
+    if (!stocksList) return null;
+    for (var i = 0; i < stocksList.length; i++) { if (stocksList[i].sym === sym) return stocksList[i]; }
+    return null;
+  }
+
+  function toggleFollow(sym) {
+    var i = follow.indexOf(sym);
+    if (i === -1) follow.push(sym); else follow.splice(i, 1);
+    writeJSON(K_FOLLOW, follow);
+    if (followFilter === sym && follow.indexOf(sym) === -1) followFilter = null;
+    render();
+  }
+
+  function renderStocksPanel() {
+    var box = el('section', 'stocks-panel');
+    var head = el('div', 'sp-head');
+    head.appendChild(el('span', 'daily-dot'));
+    head.appendChild(el('span', null, 'الأسهم'));
+    box.appendChild(head);
+
+    if (!stocksList) {
+      box.appendChild(el('p', 'sp-hint', 'بنجيب قايمة الأسهم…'));
+      feedEl.appendChild(box);
+      loadStocksList().then(function () { render(); });
+      return;
+    }
+
+    if (follow.length) {
+      box.appendChild(el('p', 'sp-sub', 'متابعتي (' + follow.length + ')'));
+      var chips = el('div', 'sp-chips');
+      follow.forEach(function (sym) {
+        var st = stockBySym(sym) || { name_ar: sym, sym: sym };
+        var ch = el('button', 'sp-chip' + (followFilter === sym ? ' on' : ''));
+        ch.type = 'button';
+        ch.appendChild(el('span', null, st.name_ar));
+        var x = el('span', 'sp-x', '×');
+        ch.appendChild(x);
+        ch.addEventListener('click', function (ev) {
+          if (ev.target === x) { toggleFollow(sym); return; }
+          followFilter = followFilter === sym ? null : sym;
+          render();
+        });
+        chips.appendChild(ch);
+      });
+      box.appendChild(chips);
+    } else {
+      box.appendChild(el('p', 'sp-hint', 'لسه مش متابع سهم. دوّر على اسم الشركة أو رمزها تحت ودوس «تابع».'));
+    }
+
+    var inp = el('input', 'sp-input');
+    inp.type = 'search'; inp.placeholder = 'دوّر على سهم بالعربي أو بالرمز';
+    inp.value = stockQ;
+    inp.addEventListener('input', function () {
+      stockQ = inp.value; render();
+      var again = document.querySelector('.sp-input');
+      if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+    });
+    box.appendChild(inp);
+
+    var q = stockQ.trim().toLowerCase();
+    var list = stocksList.filter(function (s) {
+      if (!q) return true;
+      return (s.name_ar + ' ' + s.sym + ' ' + (s.name_en || '')).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, q ? 40 : 12);
+    var wrapList = el('div', 'sp-list');
+    list.forEach(function (s) {
+      var row = el('div', 'sp-row');
+      var nm = el('div', 'sp-name');
+      nm.appendChild(el('strong', null, s.name_ar));
+      nm.appendChild(el('span', 'sp-sym', s.sym));
+      row.appendChild(nm);
+      var on = follow.indexOf(s.sym) !== -1;
+      var b = el('button', 'sp-follow' + (on ? ' on' : ''), on ? 'متابع' : 'تابع');
+      b.type = 'button';
+      b.addEventListener('click', function () { toggleFollow(s.sym); });
+      row.appendChild(b);
+      wrapList.appendChild(row);
+    });
+    if (!list.length) wrapList.appendChild(el('p', 'sp-hint', 'مفيش سهم بالاسم ده. جرّب الرمز اللاتيني.'));
+    box.appendChild(wrapList);
+    if (followFilter) {
+      var clr = el('button', 'sp-clear', 'عرض كل أخبار البورصة');
+      clr.type = 'button';
+      clr.addEventListener('click', function () { followFilter = null; render(); });
+      box.appendChild(clr);
+    }
+    feedEl.appendChild(box);
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
     renderDaily();
     renderBreaking();
     renderMarkets();
+    if (activeTab === 'stocks' && view === 'feed') renderStocksPanel();
     var items = currentItems();
     if (view === 'saved' && !items.length) { showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا.'); return; }
     if (view === 'search' && !items.length) { showState('مفيش نتايج', 'جرّب كلمة تانية.'); return; }
@@ -601,6 +714,7 @@
 
   function setTab(tab) {
     activeTab = tab; view = 'feed'; resetArchive();
+    if (tab === 'stocks') loadStocksList().then(function () { if (activeTab === 'stocks') render(); });
     searchBar.hidden = true; qEl.value = ''; query = '';
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
