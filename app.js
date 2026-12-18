@@ -553,7 +553,7 @@
     var runW = run.getBoundingClientRect().width || 1;
     var copies = Math.max(2, Math.ceil((viewW + runW) / runW) + 1);
     for (var i = 1; i < copies; i++) track.appendChild(run.cloneNode(true));
-    var dur = Math.max(12, Math.round(runW / 48));
+    var dur = 240; /* one full pass = 4 minutes */
     track.style.setProperty('--nshift', (-runW) + 'px');
     track.style.animation = 'numsMove ' + dur + 's linear infinite reverse';
   }
@@ -1282,7 +1282,7 @@
 
   bindVersionTaps();
   loadNumbers();
-  setInterval(loadNumbers, 15 * 60 * 1000);
+  setInterval(loadNumbers, 3 * 60 * 1000);
   if ('requestIdleCallback' in window) {
     requestIdleCallback(function () { countUniqueVisit(); countPageView(); }, { timeout: 4000 });
   } else {
