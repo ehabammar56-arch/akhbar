@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v406">
+<meta name="site-version" content="v407">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -45,6 +45,7 @@ OneSignalDeferred.push(function (OneSignal) {
   return OneSignal.init({
     appId: "cb3341a7-fff1-4b99-9a51-1eb8d99a7f68",
     serviceWorkerPath: "/sw.js",
+    serviceWorkerUpdaterPath: "/OneSignalSDKUpdaterWorker.js",
     serviceWorkerParam: { scope: "/" },
     notifyButton: { enable: false },
     allowLocalhostAsSecureOrigin: false
