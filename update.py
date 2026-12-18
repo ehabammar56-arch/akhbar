@@ -261,6 +261,21 @@ def is_junk_summary(summ, title):
     hits = sum(1 for m in NAV_MARKERS if m in s)
     return hits >= 2
 
+AR_STOP = set("""في من على عن إلى الى مع هذا هذه ذلك التي الذي اللي بعد قبل بين كل بعض غير حيث كما لكن أو ثم قد كان كانت يكون هناك وهو وهي ما لا أن إن هو هي هم اللي ده دي""".split())
+
+
+def _words(t):
+    return set(w for w in re.findall(r"[\u0600-\u06FF]{3,}", t or "") if w not in AR_STOP)
+
+
+def explain_matches(title, khulasa, dalala):
+    """بيرفض الشرح لو مفيش أي تقاطع مع العنوان (حماية من ربط شرح بخبر تاني)."""
+    tw = _words(title)
+    ew = _words((khulasa or "") + " " + (dalala or ""))
+    if not tw or not ew:
+        return True
+    return len(tw & ew) >= 1
+
 
 def build_item(c, curated):
     url = fix_url(c["url"])
@@ -302,6 +317,10 @@ def build_item(c, curated):
         return None          # نص مكسور ما ينشرش
     kh = clean(cur.get("khulasa") or "")
     dl = clean(cur.get("dalala") or "")
+    if (kh or dl) and not explain_matches(title, kh, dl):
+        print("explain mismatch dropped:", title[:50], file=sys.stderr)
+        kh = ""
+        dl = ""
     return {"tab": c["tab"], "title": title,
             "summary": summ,
             "khulasa": kh,
