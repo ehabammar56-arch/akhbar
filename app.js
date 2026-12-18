@@ -790,20 +790,32 @@
 
   function bindVersionTaps() {
     var taps = 0, timer = null;
+    function openOnce() {
+      taps = 0;
+      clearTimeout(timer);
+      try { localStorage.setItem(K_STATS, '1'); } catch (e) {}
+      openStats();
+    }
+    function tap(ev) {
+      var unlocked = false;
+      try { unlocked = localStorage.getItem(K_STATS) === '1'; } catch (e) {}
+      if (unlocked) { if (ev.cancelable) ev.preventDefault(); openStats(); return; }
+      if (ev.cancelable) ev.preventDefault();
+      taps++;
+      clearTimeout(timer);
+      timer = setTimeout(function () { taps = 0; }, 3000);
+      if (taps >= 3) openOnce();
+    }
+    updatedEl.addEventListener('touchend', function (ev) {
+      var t = ev.target;
+      if (!t || !t.classList || !t.classList.contains('ver')) return;
+      tap(ev);
+    }, { passive: false });
     updatedEl.addEventListener('click', function (ev) {
       var t = ev.target;
       if (!t || !t.classList || !t.classList.contains('ver')) return;
-      var unlocked = false;
-      try { unlocked = localStorage.getItem(K_STATS) === '1'; } catch (e) {}
-      if (unlocked) { openStats(); return; }
-      taps++;
-      clearTimeout(timer);
-      timer = setTimeout(function () { taps = 0; }, 1500);
-      if (taps >= 5) {
-        taps = 0;
-        try { localStorage.setItem(K_STATS, '1'); } catch (e) {}
-        openStats();
-      }
+      if (ev.detail && ev.detail > 1) return;
+      tap(ev);
     });
   }
 
