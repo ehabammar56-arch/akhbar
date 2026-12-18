@@ -140,38 +140,66 @@ body {
   background: var(--card); color: var(--muted); font-size: 1.2rem; cursor: pointer;
 }
 
-/* ===== breaking ticker (fixed bottom) ===== */
-.ticker {
-  position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
-  display: flex; align-items: stretch; gap: 8px;
-  height: calc(42px + var(--sab));
-  padding: 0 0 var(--sab) 0;
+/* ===== breaking block (above tabs) ===== */
+.breaking {
+  margin: 4px 12px 4px;
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--line));
+  background: color-mix(in srgb, var(--warn) 7%, var(--card));
+  border-radius: 14px;
+  padding: 6px 9px 7px;
+}
+.breaking-h {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .74rem; font-weight: 800; color: var(--warn);
+  margin-bottom: 6px;
+}
+.breaking-h .dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--warn);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.breaking-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.breaking-list::-webkit-scrollbar { display: none; }
+.breaking-item {
+  flex: 0 0 78%;
+  padding: 6px 9px;
+  border-radius: 11px;
   background: var(--card);
-  border-top: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+  border: 1px solid var(--line);
+  text-decoration: none; color: var(--ink);
+  font-size: .84rem; font-weight: 700; line-height: 1.38;
+}
+.breaking-item small { display: block; font-weight: 500; color: var(--muted); font-size: .68rem; margin-top: 2px; }
+
+/* ===== numbers ticker (fixed bottom) ===== */
+.nums {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
+  display: flex; align-items: stretch;
+  height: calc(42px + var(--sab));
+  padding-bottom: var(--sab);
+  background: var(--card);
+  border-top: 1px solid var(--line);
   box-shadow: 0 -6px 18px rgba(0,0,0,.07);
 }
-.ticker[hidden] { display: none; }
-.ticker-tag {
-  flex: 0 0 auto;
-  display: inline-flex; align-items: center; gap: 5px;
+.nums[hidden] { display: none; }
+.nums-tag {
+  flex: 0 0 auto; display: inline-flex; align-items: center;
   padding: 0 10px;
-  background: #b3261e; color: #fff;
-  font-size: .76rem; font-weight: 800; letter-spacing: .2px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-size: .74rem; font-weight: 800;
+  border-inline-end: 1px solid var(--line);
 }
-.ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.4s ease-in-out infinite; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-.ticker-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; }
-.ticker-track { display: flex; align-items: center; direction: rtl; will-change: transform; }
-@keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(var(--shift, -50%)); } }
-.ticker-track.paused { animation-play-state: paused !important; }
-.ticker-run { display: flex; align-items: center; direction: rtl; flex: 0 0 auto; }
-.ticker-item {
-  flex: 0 0 auto; white-space: nowrap;
-  padding: 0 2px; text-decoration: none;
-  color: var(--ink); font-size: .84rem; font-weight: 700;
-}
-.ticker-sep { flex: 0 0 auto; color: var(--warn); font-weight: 800; padding: 0 10px; }
-@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none !important; } }
+.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.nums-track { display: flex; align-items: center; direction: rtl; will-change: transform; }
+@keyframes numsMove { from { transform: translateX(0); } to { transform: translateX(var(--nshift, -50%)); } }
+.nums-run { display: flex; align-items: center; direction: rtl; flex: 0 0 auto; }
+.num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); }
+.num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
+.num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.num-time { color: var(--muted); font-weight: 500; font-size: .64rem; }
+.num-sep { flex: 0 0 auto; color: var(--muted); opacity: .5; padding: 0 9px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .nums-track { animation: none !important; } }
+
 /* ===== updated line ===== */
 .updated {
   padding: 10px 16px 2px;
