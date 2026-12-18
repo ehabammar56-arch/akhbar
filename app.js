@@ -69,7 +69,8 @@
   }
   function setToday() {
     var d = new Date();
-    todayEl.textContent = AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    todayEl.textContent = 'أخبار مصر والعالم';
+    window.__todayLine = AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()];
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -341,7 +342,7 @@
     if (!iso) { updatedEl.hidden = true; return; }
     updatedEl.innerHTML = '';
     updatedEl.appendChild(el('span', 'live'));
-    updatedEl.appendChild(el('span', null, 'آخر تحديث ' + clock(iso) + ' — الأخبار مرتبة بالأحدث'));
+    updatedEl.appendChild(el('span', null, (window.__todayLine ? window.__todayLine + ' • ' : '') + 'آخر تحديث ' + clock(iso)));
     updatedEl.hidden = false;
   }
 
