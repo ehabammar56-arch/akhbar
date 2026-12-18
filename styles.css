@@ -527,3 +527,6 @@ html[data-theme="dark"] .primary { color: #06211f; }
 }
 .code-msg { margin: 8px 0 6px; min-height: 18px; font-size: .78rem; font-weight: 800; color: #c2410c; text-align: center; }
 .code-cancel { width: 100%; margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: .78rem; font-weight: 700; padding: 6px; cursor: pointer; }
+
+.stats-lbl { display: flex; flex-direction: column; gap: 1px; }
+.stats-cap { font-style: normal; font-size: .62rem; color: var(--muted); font-weight: 600; }
