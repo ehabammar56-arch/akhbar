@@ -1,451 +1,579 @@
 {
- "generated_at": "2026-12-19T01:52:30.678403+02:00",
+ "generated_at": "2026-12-19T01:54:23.518163+02:00",
  "items": [
   {
    "label": "الدولار",
-   "value": "54.16 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (USD/EGP)"
+   "value": "54.20 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (USD/EGP)",
+   "group": "عملات"
   },
   {
    "label": "اليورو",
-   "value": "58.02 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (EUR/EGP)"
+   "value": "58.11 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (EUR/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الإسترليني",
-   "value": "69.21 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (GBP/EGP)"
+   "value": "69.35 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (GBP/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الريال السعودي",
-   "value": "14.44 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (SAR/EGP)"
+   "value": "14.45 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (SAR/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الدرهم الإماراتي",
-   "value": "14.75 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (AED/EGP)"
+   "value": "14.76 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (AED/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الدينار الكويتي",
-   "value": "173.68 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (KWD/EGP)"
+   "value": "174.75 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (KWD/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الدينار البحريني",
-   "value": "144.03 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (BHD/EGP)"
+   "value": "143.75 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (BHD/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الريال العماني",
-   "value": "140.85 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (OMR/EGP)"
+   "value": "140.78 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (OMR/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الريال القطري",
-   "value": "14.88 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (QAR/EGP)"
+   "value": "14.87 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (QAR/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الدينار الأردني",
-   "value": "76.38 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (JOD/EGP)"
+   "value": "76.55 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (JOD/EGP)",
+   "group": "عملات"
+  },
+  {
+   "label": "الين الياباني",
+   "value": "0.337 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (JPY/EGP)",
+   "group": "عملات"
+  },
+  {
+   "label": "الفرنك السويسري",
+   "value": "62.49 ج",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "masrawy.com/currency (CHF/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الليرة التركية",
    "value": "1.05 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (TRY/EGP)"
+   "short": "er-api",
+   "at": "18/12 02:02",
+   "time": "تحديث 18/12 02:02",
+   "source": "open.er-api.com (TRY/EGP)",
+   "group": "عملات"
   },
   {
    "label": "الجنيه السوداني",
-   "value": "0.106 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (SDG/EGP)"
+   "value": "0.108 ج",
+   "short": "er-api",
+   "at": "18/12 02:02",
+   "time": "تحديث 18/12 02:02",
+   "source": "open.er-api.com (SDG/EGP)",
+   "group": "عملات"
   },
   {
    "label": "اليوان الصيني",
    "value": "8.07 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (CNY/EGP)"
-  },
-  {
-   "label": "الين الياباني",
-   "value": "0.335 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (JPY/EGP)"
-  },
-  {
-   "label": "الفرنك السويسري",
-   "value": "62.38 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (CHF/EGP)"
-  },
-  {
-   "label": "الدينار العراقي",
-   "value": "0.036 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (IQD/EGP)"
-  },
-  {
-   "label": "الدينار الليبي",
-   "value": "8.29 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (LYD/EGP)"
-  },
-  {
-   "label": "الدينار الجزائري",
-   "value": "0.387 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (DZD/EGP)"
-  },
-  {
-   "label": "الدرهم المغربي",
-   "value": "5.25 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (MAD/EGP)"
-  },
-  {
-   "label": "الدينار التونسي",
-   "value": "17.36 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (TND/EGP)"
-  },
-  {
-   "label": "الريال اليمني",
-   "value": "0.229 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (YER/EGP)"
-  },
-  {
-   "label": "الليرة السورية",
-   "value": "0.446 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (SYP/EGP)"
-  },
-  {
-   "label": "الروبية الهندية",
-   "value": "0.586 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (INR/EGP)"
-  },
-  {
-   "label": "الروبل الروسي",
-   "value": "0.650 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (RUB/EGP)"
-  },
-  {
-   "label": "الدولار الكندي",
-   "value": "37.51 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (CAD/EGP)"
-  },
-  {
-   "label": "الدولار الأسترالي",
-   "value": "34.86 ج",
-   "time": "تحديث 18 ديسمبر 02:02",
-   "group": "عملات",
-   "source": "open.er-api.com (AUD/EGP)"
+   "short": "er-api",
+   "at": "18/12 02:02",
+   "time": "تحديث 18/12 02:02",
+   "source": "open.er-api.com (CNY/EGP)",
+   "group": "عملات"
   },
   {
    "label": "ذهب عيار 24",
    "value": "6,640 ج",
-   "time": "تحديث 01:52",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "masrawy.com/gold",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 1 جم (24)",
+   "value": "6,770 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 2.5 جم (24)",
+   "value": "16,863 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 5 جم (24)",
+   "value": "33,575 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 10 جم (24)",
+   "value": "67,100 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 15.55 جم (24)",
+   "value": "104,263 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 20 جم (24)",
+   "value": "134,100 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 31.1 جم (24)",
+   "value": "208,432 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 50 جم (24)",
+   "value": "335,050 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 100 جم (24)",
+   "value": "670,000 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 116.65 جم (24)",
+   "value": "780,972 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
+   "group": "ذهب وفضة"
+  },
+  {
+   "label": "سبيكة 250 جم (24)",
+   "value": "1,667,000 ج",
+   "short": "سبايك مصر",
+   "at": "01:54",
+   "time": "تحديث 01:54",
+   "source": "sabayekegypt.com (سام للمعادن النفيسة)",
    "group": "ذهب وفضة"
   },
   {
    "label": "ذهب عيار 21",
    "value": "5,810 ج",
-   "time": "تحديث 01:52",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "masrawy.com/gold",
    "group": "ذهب وفضة"
   },
   {
    "label": "ذهب عيار 18",
    "value": "4,980 ج",
-   "time": "تحديث 01:52",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "masrawy.com/gold",
    "group": "ذهب وفضة"
   },
   {
    "label": "الجنيه الذهب",
    "value": "46,480 ج",
-   "time": "تحديث 01:52",
+   "short": "مصرواي",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "masrawy.com/gold",
    "group": "ذهب وفضة"
   },
   {
    "label": "الأونصة (عالمي)",
    "value": "$3,658",
-   "time": "تحديث 01:52",
+   "short": "gold-api",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "gold-api.com XAU",
    "group": "ذهب وفضة"
   },
   {
    "label": "الفضة (أونصة عالمية)",
    "value": "$42.91",
-   "time": "تحديث 01:52",
+   "short": "gold-api",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "gold-api.com XAG",
    "group": "ذهب وفضة"
   },
   {
    "label": "EGX30",
    "value": "50,029 (+2.09%)",
-   "time": "تأخير 15 د • 01:52",
+   "short": "TradingView متأخر 15 د",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "tradingview EGX:EGX30 (delayed 15m)",
    "group": "بورصة ونفط"
   },
   {
    "label": "EGX70",
    "value": "15,981 (-0.82%)",
-   "time": "تأخير 15 د • 01:52",
+   "short": "TradingView متأخر 15 د",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "tradingview EGX:EGX70EWI (delayed 15m)",
    "group": "بورصة ونفط"
   },
   {
    "label": "EGX100",
    "value": "21,518 (-0.29%)",
-   "time": "تأخير 15 د • 01:52",
+   "short": "TradingView متأخر 15 د",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "tradingview EGX:EGX100EWI (delayed 15m)",
    "group": "بورصة ونفط"
   },
   {
    "label": "EGX30 محدد",
    "value": "61,737 (+1.88%)",
-   "time": "تأخير 15 د • 01:52",
+   "short": "TradingView متأخر 15 د",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "tradingview EGX:EGX30CAPPED (delayed 15m)",
    "group": "بورصة ونفط"
   },
   {
    "label": "برنت",
    "value": "$90.59 (+1.25%)",
-   "time": "تأخير 15 د • 01:52",
+   "short": "TradingView متأخر 15 د",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "tradingview TVC:UKOIL (delayed 15m)",
    "group": "بورصة ونفط"
   },
   {
    "label": "الإسكندرية",
-   "value": "20° / 12°",
-   "time": "تحديث 01:52",
+   "value": "20° / 11°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "البحيرة",
    "value": "21° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "كفر الشيخ",
-   "value": "21° / 10°",
-   "time": "تحديث 01:52",
+   "value": "21° / 9°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الدقهلية",
    "value": "20° / 10°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "دمياط",
-   "value": "20° / 10°",
-   "time": "تحديث 01:52",
+   "value": "19° / 10°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "بورسعيد",
-   "value": "18° / 13°",
-   "time": "تحديث 01:52",
+   "value": "18° / 12°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الغربية",
    "value": "21° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "المنوفية",
-   "value": "21° / 9°",
-   "time": "تحديث 01:52",
+   "value": "21° / 8°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الشرقية",
-   "value": "20° / 9°",
-   "time": "تحديث 01:52",
+   "value": "20° / 8°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الإسماعيلية",
    "value": "19° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "السويس",
-   "value": "21° / 10°",
-   "time": "تحديث 01:52",
+   "value": "20° / 10°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "شمال سيناء",
    "value": "17° / 11°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "جنوب سيناء",
    "value": "20° / 11°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "القاهرة",
    "value": "21° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الجيزة",
    "value": "21° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "القليوبية",
    "value": "21° / 8°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الفيوم",
    "value": "22° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "بني سويف",
    "value": "22° / 7°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "المنيا",
    "value": "22° / 7°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "أسيوط",
    "value": "23° / 7°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "سوهاج",
    "value": "23° / 7°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "قنا",
-   "value": "23° / 8°",
-   "time": "تحديث 01:52",
+   "value": "23° / 7°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الأقصر",
    "value": "24° / 8°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "أسوان",
    "value": "24° / 9°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "البحر الأحمر",
    "value": "21° / 15°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "الوادي الجديد",
    "value": "22° / 10°",
-   "time": "تحديث 01:52",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   },
   {
    "label": "مطروح",
-   "value": "20° / 11°",
-   "time": "تحديث 01:52",
+   "value": "20° / 10°",
+   "short": "Open-Meteo",
+   "at": "01:54",
+   "time": "تحديث 01:54",
    "source": "open-meteo.com",
    "group": "طقس"
   }
