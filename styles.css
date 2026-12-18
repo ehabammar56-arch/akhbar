@@ -195,6 +195,8 @@ body {
   background: var(--card);
   border-top: 1px solid var(--line);
   box-shadow: 0 -6px 18px rgba(0,0,0,.07);
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
 }
 .nums[hidden] { display: none; }
 .nums-tag {
@@ -202,7 +204,9 @@ body {
   padding: 0 10px;
   background: var(--accent-soft); color: var(--accent-ink);
   font-size: .74rem; font-weight: 800;
-  border-inline-end: 1px solid var(--line);
+  padding: 0 12px;
+  border-radius: 10px;
+  margin: 4px 0;
 }
 .nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .nums-stage { position: absolute; inset: 0; }
