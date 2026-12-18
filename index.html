@@ -26,6 +26,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function(){try{
+  var d=document.documentElement;
+  var c=localStorage.getItem('akhbar.color.v1'); if(c) d.setAttribute('data-color', JSON.parse(c));
+  var t=localStorage.getItem('akhbar.theme.v1'); if(t){ t=JSON.parse(t);
+    var dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    d.setAttribute('data-theme', dark?'dark':'light'); }
+  var f=localStorage.getItem('akhbar.fs.v1'); if(f) d.setAttribute('data-fs', JSON.parse(f));
+}catch(e){}})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -100,6 +110,14 @@
       <button type="button" class="seg-btn" data-theme-opt="light">نهاري</button>
       <button type="button" class="seg-btn" data-theme-opt="dark">ليلي</button>
       <button type="button" class="seg-btn" data-theme-opt="auto">تلقائي</button>
+    </div>
+
+    <p class="sheet-sub">لون الموقع</p>
+    <div class="swatches" role="group" aria-label="لون الموقع">
+      <button type="button" class="swatch" data-color-opt="teal" aria-label="تركواز"></button>
+      <button type="button" class="swatch" data-color-opt="blue" aria-label="أزرق"></button>
+      <button type="button" class="swatch" data-color-opt="purple" aria-label="بنفسجي"></button>
+      <button type="button" class="swatch" data-color-opt="orange" aria-label="برتقالي"></button>
     </div>
 
     <p class="sheet-sub">حجم الخط</p>
