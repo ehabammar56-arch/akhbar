@@ -225,6 +225,22 @@ def score_of(c):
     return s
 
 
+NAV_MARKERS = ("الرئيسية", "فيديو", "فيديوهات", "المزيد", "منتدى القراء", "تواصل معنا",
+               "برنامج عضوية", "الأقسام", "صدر الصورة", "مقالات الكتاب", "ألبومات")
+
+
+def is_junk_summary(summ, title):
+    """بيرفض الملخصات اللي طلعت قوائم تنقّل أو تكرار للعنوان."""
+    s = re.sub(r"\s+", " ", summ or "").strip()
+    t = re.sub(r"\s+", " ", title or "").strip()
+    if len(s) < 30:
+        return True
+    if t and t in s and len(s) - len(t) < 20:
+        return True
+    hits = sum(1 for m in NAV_MARKERS if m in s)
+    return hits >= 2
+
+
 def build_item(c, curated):
     url = fix_url(c["url"])
     if not url:
@@ -251,9 +267,12 @@ def build_item(c, curated):
         if curated.get(tkey):
             cur = dict(cur, **curated[tkey])
     art_text, art_img = article_page(url)
-    summ = cur.get("summary")
+    summ = clean(cur.get("summary") or "")
     if not summ:
-        summ = from_article(art_text, title) or summary_of(c["desc"], title)
+        for cand in (clean(from_article(art_text, title) or ""), clean(summary_of(c["desc"], title) or "")):
+            if cand and not is_junk_summary(cand, title):
+                summ = cand
+                break
     fresh_hours = (NOW - dt).total_seconds() / 3600.0
     breaking = any(w in c["title"] for w in BREAK_WORDS) and fresh_hours < 4
     title = clean(title)
