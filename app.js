@@ -331,13 +331,13 @@
     var cards = [];
     if (d && d.points && d.points.length) {
       d.points.slice(0, 3).forEach(function (pt, i) {
-        cards.push({ title: pt, dalala: (d.card_dalala || [])[i] || '', day: 'النهاردة', num: i + 1 });
+        cards.push({ title: pt, khulasa: (d.card_khulasa || [])[i] || '', dalala: (d.card_dalala || [])[i] || '', day: 'النهاردة', num: i + 1 });
       });
     }
     var hs = (highlights && highlights.items) || [];
     hs.forEach(function (h) {
       if (cards.length >= RAIL_MAX || !h.title) return;
-      cards.push({ title: h.title, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source });
+      cards.push({ title: h.title, khulasa: h.khulasa, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source });
     });
     if (!cards.length) { box.hidden = true; return; }
 
@@ -365,11 +365,24 @@
         t.appendChild(a);
       } else { t.textContent = c.title; }
       art.appendChild(t);
-      if (c.dalala) {
-        var dd = el('p', 'ddal');
-        dd.appendChild(el('span', 'lbl', 'الدلالة'));
-        dd.appendChild(document.createTextNode(shortLine(c.dalala, 105)));
-        art.appendChild(dd);
+      var blocks = [];
+      if (c.khulasa) blocks.push({ lbl: 'نفهم إيه', txt: c.khulasa });
+      if (c.dalala) blocks.push({ lbl: 'الدلالة', txt: c.dalala });
+      blocks.forEach(function (b) {
+        var bd = el('div', 'dblock');
+        bd.appendChild(el('span', 'lbl', b.lbl));
+        var pp = el('p', 'dtext', b.txt);
+        bd.appendChild(pp);
+        art.appendChild(bd);
+      });
+      if (blocks.length) {
+        var more = el('button', 'dmore-btn', 'اقرأ المزيد');
+        more.type = 'button';
+        more.onclick = function () {
+          var open = art.classList.toggle('is-open');
+          more.textContent = open ? 'أقل' : 'اقرأ المزيد';
+        };
+        art.appendChild(more);
       }
       rail.appendChild(art);
     });
