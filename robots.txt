@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /curated.json
+Disallow: /update.py
+Disallow: /push_repo.py
+Disallow: /build_site.py
+
+Sitemap: https://akhbar-news.surge.sh/sitemap.xml
