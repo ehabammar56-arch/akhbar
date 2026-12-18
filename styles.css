@@ -489,3 +489,15 @@ html[data-theme="dark"] .primary { color: #06211f; }
 }
 .sp-follow.on { background: var(--accent); color: #fff; }
 .sp-clear { margin-top: 8px; background: none; border: 0; color: var(--accent-ink); font-family: inherit; font-size: .74rem; font-weight: 800; cursor: pointer; padding: 0; }
+
+/* ===== morning digest ===== */
+.digest { margin: 10px 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow); }
+.digest summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.digest summary::-webkit-details-marker { display: none; }
+.dg-title { font-size: .86rem; font-weight: 800; color: var(--accent-ink); }
+.dg-date { margin-inline-start: auto; font-size: .68rem; color: var(--muted); }
+.dg-list { margin: 8px 0 0; padding-inline-start: 18px; display: grid; gap: 9px; }
+.dg-list li { font-size: .84rem; line-height: 1.5; }
+.dg-h { color: inherit; font-weight: 800; text-decoration: none; }
+.dg-d { margin: 2px 0 0; font-size: .78rem; color: var(--muted); }
+.dg-s { font-size: .66rem; color: var(--muted); }
