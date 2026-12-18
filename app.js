@@ -367,6 +367,12 @@
     stateEl.innerHTML = '';
     stateEl.appendChild(el('strong', null, title));
     if (body) stateEl.appendChild(el('p', null, body));
+    var retry = el('button', 'primary', 'حدّث دلوقتي');
+    retry.type = 'button';
+    retry.style.maxWidth = '220px';
+    retry.style.margin = '14px auto 0';
+    retry.addEventListener('click', function () { load(true); });
+    stateEl.appendChild(retry);
     stateEl.hidden = false;
   }
 
