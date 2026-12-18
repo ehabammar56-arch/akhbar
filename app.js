@@ -554,6 +554,7 @@
       var w = el('span', 'num-item');
       w.appendChild(el('span', 'num-label', it.label));
       w.appendChild(el('span', 'num-val', it.value));
+      if (it.short) w.appendChild(el('span', 'num-src', it.short + (it.at ? ' · ' + it.at : '')));
       w.appendChild(el('span', 'num-dot'));
       row.appendChild(w);
     });
@@ -570,7 +571,12 @@
     if (!st) return;
     numClear();
     var g = numGroups[numGi];
-    var t = el('div', 'nums-title', g.title);
+    var lag = '';
+    for (var i = 0; i < g.items.length; i++) {
+      var m = /متأخر[^ ]* *\d+ د/.exec((g.items[i] && g.items[i].short) || '');
+      if (m) { lag = ' — ' + m[0]; break; }
+    }
+    var t = el('div', 'nums-title', g.title + lag);
     st.appendChild(t);
     numTitle = t;
     numPhase = 'title';
