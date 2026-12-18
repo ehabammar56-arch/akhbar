@@ -525,8 +525,12 @@
 
   /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
   var numGroups = [], numGi = 0, numPhase = 'items', numX = 0, numRowW = 0,
-      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 23;
+      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 35, numSpeedWeather = 55;
 
+  function numSpeedNow() {
+    var g = numGroups[numGi];
+    return (g && g.title === 'طقس') ? numSpeedWeather : numSpeed;
+  }
   function numStage() { return document.getElementById('nums-track'); }
   function numViewW() {
     var v = document.querySelector('.nums-view');
@@ -550,11 +554,21 @@
     var g = numGroups[numGi];
     var row = el('div', 'nums-run');
     row.setAttribute('data-group', g.title);
-    g.items.forEach(function (it) {
+    g.items.forEach(function (it, ii) {
       var w = el('span', 'num-item');
+      w.setAttribute('data-gi', numGi);
+      w.setAttribute('data-ii', ii);
       w.appendChild(el('span', 'num-label', it.label));
-      w.appendChild(el('span', 'num-val', it.value));
-      if (it.short) w.appendChild(el('span', 'num-src', it.short + (it.at ? ' · ' + it.at : '')));
+      if (it.buy != null && it.sell != null) {
+        [['شراء', it.buy], ['بيع', it.sell]].forEach(function (pr) {
+          var box = el('span', 'num-pair');
+          box.appendChild(el('span', 'num-k', pr[0]));
+          box.appendChild(el('span', 'num-v', pr[1] + ' ج'));
+          w.appendChild(box);
+        });
+      } else {
+        w.appendChild(el('span', 'num-val', it.value));
+      }
       w.appendChild(el('span', 'num-dot'));
       row.appendChild(w);
     });
@@ -595,7 +609,7 @@
     numTick.last = now;
     if (!numDragging) {
       if (numPhase === 'items' && numRow) {
-        numX += numSpeed * dt;
+        numX += numSpeedNow() * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
         if (numX >= numViewW()) { numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle(); }
       } else if (numPhase === 'gap') {
@@ -605,6 +619,59 @@
       }
     }
     numRAF = requestAnimationFrame(numTick);
+  }
+
+  function openNumSheet(gi, ii) {
+    var g = numGroups[gi];
+    if (!g || !g.items[ii]) return;
+    var it = g.items[ii];
+    var old = document.getElementById('numsheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'numsheet';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', it.label));
+    card.appendChild(el('div', 'ss-meta', g.title));
+
+    var tbl = el('div', 'fund-table');
+    function row(k, v) {
+      var r = el('div', 'fund-row');
+      r.appendChild(el('span', 'fund-k', k));
+      r.appendChild(el('span', 'fund-v', v));
+      tbl.appendChild(r);
+    }
+    if (it.buy != null && it.sell != null) {
+      row('شراء', it.buy + ' ج');
+      row('بيع', it.sell + ' ج');
+    } else {
+      row('السعر', it.value || '—');
+    }
+    row('المصدر', it.source || '—');
+    row('آخر قراءة', it.at || '—');
+    if (it.note) row('التفاصيل', it.note);
+    card.appendChild(tbl);
+
+    if (it.buy != null && it.sell != null) {
+      var note = el('div', 'block meaning');
+      note.appendChild(el('span', 'lbl', 'شراء / بيع'));
+      note.appendChild(el('p', null, 'شراء = السعر اللي بتشتري بيه. بيع = السعر اللي بتبيع بيه. الرقمين منشورين من المصدر، مش محسوبين.'));
+      card.appendChild(note);
+    }
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    numDragging = true;          // freeze the ticker while the sheet is open
+
+    function close() {
+      wrap.classList.remove('in');
+      numDragging = false; numTick.last = 0;
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220);
+    }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
   }
 
   function numBind() {
@@ -624,6 +691,12 @@
       numRow.style.transform = 'translateX(' + numX + 'px)';
     });
     view.addEventListener('pointerup', function () { numDragging = false; numTick.last = 0; });
+    view.addEventListener('click', function (ev) {
+      if (moved > 8) return;                     // a drag, not a tap
+      var t = ev.target.closest ? ev.target.closest('.num-item') : null;
+      if (!t) return;
+      openNumSheet(parseInt(t.getAttribute('data-gi'), 10), parseInt(t.getAttribute('data-ii'), 10));
+    });
     view.addEventListener('pointercancel', function () { numDragging = false; numTick.last = 0; });
     view.addEventListener('pointerleave', function () { numDragging = false; numTick.last = 0; });
   }
