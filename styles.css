@@ -207,7 +207,7 @@ body {
 .nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; direction: ltr; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .nums-track { display: flex; align-items: center; direction: ltr; will-change: transform; }
 @keyframes numsMove { from { transform: translateX(0); } to { transform: translateX(var(--nshift, -50%)); } }
-.nums-run { display: flex; align-items: center; direction: ltr; flex: 0 0 auto; }
+.nums-run { display: flex; align-items: center; direction: rtl; flex: 0 0 auto; }
 .num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; direction: rtl; }
 .num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
 .num-head { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; font-size: .8rem; letter-spacing: .2px; }
