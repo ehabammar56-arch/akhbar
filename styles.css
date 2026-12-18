@@ -189,7 +189,7 @@ body {
   font-size: .74rem; font-weight: 800;
   border-inline-end: 1px solid var(--line);
 }
-.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; direction: ltr; }
 .nums-track { display: flex; align-items: center; direction: ltr; will-change: transform; }
 @keyframes numsMove { from { transform: translateX(0); } to { transform: translateX(var(--nshift, -50%)); } }
 .nums-run { display: flex; align-items: center; direction: rtl; flex: 0 0 auto; }
