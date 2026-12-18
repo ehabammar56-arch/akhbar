@@ -252,6 +252,51 @@ def build_item(c, curated):
             "url": url, "published": dt.isoformat(), "breaking": breaking}
 
 
+ARCHIVE_MAX = 1000
+ARCHIVE_DAYS = 3
+
+
+def url_key(u):
+    k = (u or "").split("?")[0].split("#")[0].rstrip("/")
+    k = re.sub(r"^https?://(www\.)?", "", k)
+    return k
+
+
+def update_archive(items):
+    """يضيف أخبار الدورة على archive.json ويقصّه عند 3 أيام أو 1000 خبر."""
+    path = os.path.join(HERE, "archive.json")
+    old = []
+    try:
+        if os.path.exists(path):
+            data = json.load(open(path, encoding="utf-8"))
+            old = data.get("items", []) if isinstance(data, dict) else data
+    except Exception as e:
+        print("archive read fail", e, file=sys.stderr)
+        old = []
+    seen = {}
+    for it in items + old:
+        k = url_key(it.get("url"))
+        if not k:
+            continue
+        prev = seen.get(k)
+        if prev is None:
+            seen[k] = it
+        else:
+            # النسخة اللي فيها شرح تفضل
+            if (it.get("khulasa") and not prev.get("khulasa")):
+                seen[k] = it
+    merged = list(seen.values())
+    merged.sort(key=lambda i: i.get("published", ""), reverse=True)
+    cutoff = (NOW - datetime.timedelta(days=ARCHIVE_DAYS)).isoformat()
+    merged = [i for i in merged if (i.get("published") or "") >= cutoff][:ARCHIVE_MAX]
+    try:
+        json.dump({"updated_at": NOW.isoformat(), "count": len(merged), "items": merged},
+                  open(path, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception as e:
+        print("archive write fail", e, file=sys.stderr)
+    return len(merged)
+
+
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -335,8 +380,9 @@ def main():
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    arch_n = update_archive(items)
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets")},
-          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking))
+          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n)
 
 
 if __name__ == "__main__":
