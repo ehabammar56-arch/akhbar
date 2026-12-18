@@ -211,8 +211,9 @@ body {
 .nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .nums-stage { position: absolute; inset: 0; }
 .nums-run { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; direction: rtl; white-space: nowrap; will-change: transform; }
-.nums-title { position: absolute; inset: 0; display: grid; place-items: center; direction: rtl; color: var(--accent-ink); font-weight: 800; font-size: .9rem; letter-spacing: .2px; animation: numPulse 0.6s ease-in-out 3; }
+.nums-title { transition: opacity .24s ease; position: absolute; inset: 0; display: grid; place-items: center; direction: rtl; color: var(--accent-ink); font-weight: 800; font-size: .9rem; letter-spacing: .2px; animation: numPulse 0.6s ease-in-out 3; }
 @keyframes numPulse { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
+.nums-title.fade-out { opacity: 0 !important; animation: none; }
 .num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; direction: rtl; }
 .num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
 .num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
