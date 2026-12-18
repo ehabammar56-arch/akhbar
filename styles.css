@@ -186,7 +186,7 @@ body {
 .bi-btn svg { width: 18px; height: 18px; }
 .bi-btn:active { background: var(--accent-soft); color: var(--accent-ink); }
 
-/* ===== numbers ticker (fixed bottom) ===== */
+/* ===== numbers ticker (fixed bottom, staged) ===== */
 .nums {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
   display: flex; align-items: stretch;
@@ -204,20 +204,16 @@ body {
   font-size: .74rem; font-weight: 800;
   border-inline-end: 1px solid var(--line);
 }
-.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; display: flex; align-items: center; direction: ltr; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.nums-track { display: flex; align-items: center; direction: ltr; will-change: transform; }
-@keyframes numsMove { from { transform: translateX(0); } to { transform: translateX(var(--nshift, -50%)); } }
-.nums-run { display: flex; align-items: center; direction: rtl; flex: 0 0 auto; }
+.nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.nums-stage { position: absolute; inset: 0; }
+.nums-run { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; direction: rtl; white-space: nowrap; will-change: transform; }
+.nums-title { position: absolute; inset: 0; display: grid; place-items: center; direction: rtl; color: var(--accent-ink); font-weight: 800; font-size: .9rem; letter-spacing: .2px; animation: numPulse 0.6s ease-in-out 3; }
+@keyframes numPulse { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
 .num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; direction: rtl; }
 .num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
-.num-head { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; font-size: .8rem; letter-spacing: .2px; }
-.num-head.flash { animation: numFlash .6s ease-in-out 3; }
-@keyframes numFlash { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
-.num-time { color: var(--muted); font-weight: 500; font-size: .64rem; }
 .num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out infinite; }
-@keyframes numPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@media (prefers-reduced-motion: reduce) { .nums-track { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .num-dot, .nums-title { animation: none !important; } }
 
 /* ===== updated line ===== */
 .updated {
