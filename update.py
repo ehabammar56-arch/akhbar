@@ -65,9 +65,25 @@ def get(u, data=None, hdrs=None):
     return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h), timeout=25).read().decode("utf-8", "ignore")
 
 
+BAD_RE = re.compile(r"<|href=|&amp;|&gt;|&lt;|target=|class=|src=", re.I)
+
+
 def clean(s):
-    s = re.sub(r"<[^>]+>", " ", s or ""); s = html.unescape(s)
-    return re.sub(r"\s+", " ", s).strip()
+    """تنضيف كامل: فك entities ثم شيل الوسوم ثم فك تاني ثم شيل بقايا الأكواد."""
+    s = s or ""
+    for _ in range(2):
+        s = html.unescape(s)
+        s = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", s)
+        s = re.sub(r"<[^>]*>", " ", s)
+    s = re.sub(r"(?i)\b(href|src|target|rel|class|style)\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", " ", s)
+    s = re.sub(r"(?i)\b(a|img|div|span|p|br)\s*/?\s*>", " ", s)
+    s = re.sub(r"&[a-z#0-9]{2,8};?", " ", s, flags=re.I)
+    s = re.sub(r"\s+", " ", s)
+    return s.strip()
+
+
+def is_dirty(t):
+    return bool(BAD_RE.search(t or ""))
 
 
 def parse_rss(b):
@@ -220,8 +236,12 @@ def build_item(c, curated):
         summ = from_article(art_text, title) or summary_of(c["desc"], title)
     fresh_hours = (NOW - dt).total_seconds() / 3600.0
     breaking = any(w in c["title"] for w in BREAK_WORDS) and fresh_hours < 4
-    kh = cur.get("khulasa") or ""
-    dl = cur.get("dalala") or ""
+    title = clean(title)
+    summ = clean(summ)
+    if is_dirty(title) or is_dirty(summ) or not title:
+        return None          # نص مكسور ما ينشرش
+    kh = clean(cur.get("khulasa") or "")
+    dl = clean(cur.get("dalala") or "")
     return {"tab": c["tab"], "title": title,
             "summary": summ,
             "khulasa": kh,
