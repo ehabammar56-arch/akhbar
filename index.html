@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v404">
+<meta name="site-version" content="v405">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -37,6 +37,19 @@
     d.setAttribute('data-theme', dark?'dark':'light'); }
   var f=localStorage.getItem('akhbar.fs.v1'); if(f) d.setAttribute('data-fs', JSON.parse(f));
 }catch(e){}})();
+</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(function (OneSignal) {
+  return OneSignal.init({
+    appId: "cb3341a7-fff1-4b99-9a51-1eb8d99a7f68",
+    serviceWorkerPath: "/sw.js",
+    serviceWorkerParam: { scope: "/" },
+    notifyButton: { enable: false },
+    allowLocalhostAsSecureOrigin: false
+  });
+});
 </script>
 <link rel="stylesheet" href="styles.5a3a0f94.css">
 </head>
@@ -113,6 +126,8 @@
     <label class="check"><input type="checkbox" value="markets"> أسواق وذهب</label>
     <label class="check"><input type="checkbox" value="stocks"> البورصة</label>
 
+    <p class="sheet-sub">الإشعارات</p>
+    <button id="btn-notify" class="wide-btn" type="button">شغّل إشعارات الأخبار</button>
     <p class="sheet-sub">المظهر</p>
     <div class="seg" role="group" aria-label="المظهر">
       <button type="button" class="seg-btn" data-theme-opt="light">نهاري</button>
