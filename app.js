@@ -929,7 +929,11 @@
     if (stocksList) return Promise.resolve(stocksList);
     return fetch(STOCKS_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.items) stocksList = d.items; return stocksList || []; })
+      .then(function (d) {
+        var arr = (d && d.items) || [];
+        stocksList = arr.filter(function (x) { return x && x.sym && /[\u0600-\u06FF]/.test(x.name_ar || ''); });
+        return stocksList;
+      })
       .catch(function () { return []; });
   }
 
