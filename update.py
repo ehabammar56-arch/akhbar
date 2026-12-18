@@ -445,6 +445,34 @@ LOW_VALUE = ("استقبل", "وفد", "برقية", "تهنئة", "زيارة",
 SIZE_HINT = ("قتل", "مقتل", "وفيات", "قتلى", "قرار", "اتفاق", "زيادة", "رفع", "خفض", "وقف", "إغلاق", "حرب", "قصف", "استقالة", "إعلان", "توقيع", "مذكرة")
 
 
+
+TOPIC_MAP = (
+    ("gold", ("ذهب", "عيار", "أونصة", "الاونصة", "فضة", "سبائك")),
+    ("fx", ("الدولار", "الجنيه المصري", "سعر الصرف", "البنك المركزي", "الفائدة", "التضخم", "العملة الوطنية")),
+    ("oil", ("نفط", "برميل", "أوبك", "غاز", "وقود", "بنزين", "سولار", "الطاقة", "الكهرباء", "هرمز")),
+    ("stocks_dividends", ("توزيعات", "الأرباح النقدية", "كوبونات", "الكوبونات")),
+    ("stocks_index", ("مؤشر", "EGX30", "EGX", "نقطة", "هبوط المؤشر", "تراجع جماعي")),
+    ("stocks", ("البورصة", "الأسهم", "الاسهم", "سهم", "المساهمين")),
+    ("gaza", ("غزة", "فلسطين", "إسرائيل", "اسرائيل", "حماس", "وقف إطلاق النار", "نازحين", "المساعدات")),
+    ("iran", ("إيران", "ايران", "طهران")),
+    ("usa", ("ترامب", "أميركا", "واشنطن", "الفيدرالي")),
+    ("korea", ("كوريا", "كيم جونغ")),
+    ("energy_subsidy", ("دعم", "الأسمدة", "الاسمنت", "المصانع", "فاتورة")),
+    ("egypt_gov", ("الحكومة", "مجلس الوزراء", "البرلمان", "السيسي", "الوزراء", "قرار جمهوري")),
+    ("health", ("الصحة", "مستشفى", "دواء", "مرض", "لقاح")),
+    ("sport", ("مباراة", "منتخب", "الدوري", "لاعب")),
+)
+
+
+def topic_of(it):
+    hay = ((it.get("title") or "") + " " + (it.get("summary") or "") + " " + (it.get("khulasa") or ""))
+    for name, keys in TOPIC_MAP:
+        if any(k in hay for k in keys):
+            return name
+    w = sorted(_words(it.get("title")))
+    return ("w:" + w[0]) if w else ("u:" + (it.get("url") or ""))
+
+
 def pick_top3(items, curated):
     """أهم 3 لكل قسم: حكم مركّب (وزن المصدر + الحداثة + أثر على مصر + أثر على فلوس المستثمر + حجم الحدث + منع التكرار)."""
     out = {}
@@ -480,16 +508,26 @@ def pick_top3(items, curated):
                 score -= 7.0          # خبر بروتوكولي مش خبر أهم 3
             scored.append((score, it))
         scored.sort(key=lambda t: -t[0])
-        picked, used = [], []
+        picked, used, topics = [], [], []
         for score, it in scored:
             w = _words(it.get("title"))
             if any(len(w & u) >= 3 for u in used):
                 continue
             if it.get("source") and any(p.get("source") == it.get("source") for p in picked):
                 continue
-            picked.append(it); used.append(w)
+            tp = topic_of(it)
+            if tp in topics:
+                continue                      # تنويع إجباري: موضوع واحد مرة واحدة
+            picked.append(it); used.append(w); topics.append(tp)
             if len(picked) >= 3:
                 break
+        if len(picked) < 3:                   # لو المواضيع خلصت، كمّل من غير شرط التنويع
+            for score, it in scored:
+                if len(picked) >= 3:
+                    break
+                if any(it is p for p in picked):
+                    continue
+                picked.append(it)
         manual = (curated or {}).get("top3_" + tab) or []
         if manual:
             byu = {i.get("url"): i for i in pool}
