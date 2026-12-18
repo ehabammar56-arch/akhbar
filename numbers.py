@@ -50,7 +50,7 @@ def gold_egypt():
     import re
     h = _html("https://www.masrawy.com/gold")
     out = []
-    for k in ("21", "24"):
+    for k in ("18", "21", "24"):
         m = re.search(r'"name":"سعر الذهب عيار %s","price":"(\d+)"' % k, h)
         if not m:
             raise ValueError("no karat %s" % k)
@@ -58,6 +58,41 @@ def gold_egypt():
     stamp = "تحديث " + datetime.datetime.now(CAIRO).strftime("%H:%M")
     return [{"label": "ذهب %s" % k, "value": "{:,} ج".format(v), "time": stamp,
              "source": "masrawy.com/gold"} for k, v in out]
+
+def metals_world():
+    out = []
+    stamp = "تحديث " + datetime.datetime.now(CAIRO).strftime("%H:%M")
+    g = get("https://api.gold-api.com/price/XAU")
+    out.append({"label": "الأونصة", "value": "${:,.0f}".format(float(g["price"])), "time": stamp,
+                "source": "gold-api.com XAU"})
+    try:
+        ag = get("https://api.gold-api.com/price/XAG")
+        out.append({"label": "الفضة", "value": "${:,.2f}".format(float(ag["price"])), "time": stamp,
+                    "source": "gold-api.com XAG"})
+    except Exception as e:
+        print("fail silver: %s" % e, file=sys.stderr)
+    return out
+
+def brent():
+    body = json.dumps({"symbols": {"tickers": ["TVC:UKOIL"]}, "columns": ["close", "change"]}).encode()
+    req = urllib.request.Request("https://scanner.tradingview.com/global/scan", data=body,
+                                 headers=dict(UA, **{"Content-Type": "application/json"}))
+    with urllib.request.urlopen(req, timeout=20) as r:
+        d = json.loads(r.read().decode())
+    close, chg = d["data"][0]["d"][:2]
+    return [{"label": "برنت", "value": "${:.2f} ({:+.2f}%)".format(close, chg),
+             "time": "تأخير 15 د • " + datetime.datetime.now(CAIRO).strftime("%H:%M"),
+             "source": "tradingview TVC:UKOIL (delayed 15m)"}]
+
+def eur():
+    d = get("https://open.er-api.com/v6/latest/USD")
+    r = d["rates"]
+    egp = r["EGP"] / r["EUR"]
+    upd = datetime.datetime.fromtimestamp(d["time_last_update_unix"], CAIRO)
+    today = datetime.datetime.now(CAIRO).date()
+    stamp = fmt_time(upd) if upd.date() == today else "%d/%d %s" % (upd.day, upd.month, fmt_time(upd))
+    return {"label": "اليورو", "value": "%.2f ج" % egp, "time": "تحديث " + stamp,
+            "source": "open.er-api.com (EUR/EGP)"}
 
 def gold_world():
     g = get("https://api.gold-api.com/price/XAU")
@@ -81,19 +116,22 @@ def weather_wttr():
             "time": "تحديث " + datetime.datetime.now(CAIRO).strftime("%H:%M"),
             "source": "wttr.in"}
 
-def egx30():
-    """EGX30 index close and daily change from TradingView's public scanner (15-min delayed)."""
-    body = json.dumps({"symbols": {"tickers": ["EGX:EGX30"]},
+def egx():
+    """Egyptian index closes from TradingView's public scanner (15-min delayed)."""
+    body = json.dumps({"symbols": {"tickers": ["EGX:EGX30", "EGX:EGX70"]},
                        "columns": ["close", "change"]}).encode()
     req = urllib.request.Request("https://scanner.tradingview.com/egypt/scan", data=body,
                                  headers=dict(UA, **{"Content-Type": "application/json"}))
     with urllib.request.urlopen(req, timeout=20) as r:
         d = json.loads(r.read().decode())
-    close, chg = d["data"][0]["d"][:2]
-    return [{"label": "EGX30",
-             "value": "{:,.0f} ({:+.2f}%)".format(close, chg),
-             "time": "تأخير 15 د • " + datetime.datetime.now(CAIRO).strftime("%H:%M"),
-             "source": "tradingview scanner (delayed 15m)"}]
+    stamp = "تأخير 15 د • " + datetime.datetime.now(CAIRO).strftime("%H:%M")
+    out = []
+    for row in d.get("data", []):
+        sym = row["s"].split(":")[-1]
+        close, chg = row["d"][:2]
+        out.append({"label": sym, "value": "{:,.0f} ({:+.2f}%)".format(close, chg),
+                    "time": stamp, "source": "tradingview %s (delayed 15m)" % row["s"]})
+    return out
 
 def usd_cbe():
     import re
@@ -150,12 +188,21 @@ def main():
     gold = first_ok([("masrawy", gold_egypt), ("world", gold_world)], "gold")
     if gold:
         items.extend(gold)
+    metals = first_ok([("gold-api", metals_world)], "metals")
+    if metals:
+        items.extend(metals)
     usd_r = first_ok([("cbe", usd_cbe), ("er-api", usd), ("jsdelivr", usd_jsdelivr)], "usd")
     if usd_r:
         items.append(usd_r)
-    idx = first_ok([("tradingview", egx30)], "egx30")
+    eur_r = first_ok([("er-api", eur)], "eur")
+    if eur_r:
+        items.append(eur_r)
+    idx = first_ok([("tradingview", egx)], "egx")
     if idx:
         items.extend(idx)
+    oil = first_ok([("tradingview", brent)], "brent")
+    if oil:
+        items.extend(oil)
     w = first_ok([("open-meteo", weather), ("wttr.in", weather_wttr)], "weather")
     if w:
         items.append(w)
