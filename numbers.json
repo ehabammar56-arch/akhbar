@@ -1,17 +1,35 @@
 {
- "generated_at": "2026-12-19T00:57:49.682662+02:00",
+ "generated_at": "2026-12-19T01:00:08.231063+02:00",
  "items": [
+  {
+   "label": "ذهب 18",
+   "value": "4,980 ج",
+   "time": "تحديث 01:00",
+   "source": "masrawy.com/gold"
+  },
   {
    "label": "ذهب 21",
    "value": "5,810 ج",
-   "time": "تحديث 00:57",
+   "time": "تحديث 01:00",
    "source": "masrawy.com/gold"
   },
   {
    "label": "ذهب 24",
    "value": "6,640 ج",
-   "time": "تحديث 00:57",
+   "time": "تحديث 01:00",
    "source": "masrawy.com/gold"
+  },
+  {
+   "label": "الأونصة",
+   "value": "$3,658",
+   "time": "تحديث 01:00",
+   "source": "gold-api.com XAU"
+  },
+  {
+   "label": "الفضة",
+   "value": "$42.91",
+   "time": "تحديث 01:00",
+   "source": "gold-api.com XAG"
   },
   {
    "label": "الدولار",
@@ -20,15 +38,27 @@
    "source": "open.er-api.com (exchangerate-api)"
   },
   {
+   "label": "اليورو",
+   "value": "58.02 ج",
+   "time": "تحديث 18/12 02:02",
+   "source": "open.er-api.com (EUR/EGP)"
+  },
+  {
    "label": "EGX30",
    "value": "50,029 (+2.09%)",
-   "time": "تأخير 15 د • 00:57",
-   "source": "tradingview scanner (delayed 15m)"
+   "time": "تأخير 15 د • 01:00",
+   "source": "tradingview EGX:EGX30 (delayed 15m)"
+  },
+  {
+   "label": "برنت",
+   "value": "$90.59 (+1.25%)",
+   "time": "تأخير 15 د • 01:00",
+   "source": "tradingview TVC:UKOIL (delayed 15m)"
   },
   {
    "label": "كفر الشيخ",
    "value": "21° / 10°",
-   "time": "تحديث 00:57",
+   "time": "تحديث 01:00",
    "source": "open-meteo.com"
   }
  ]
