@@ -236,7 +236,10 @@ def main():
         items.extend(oil)
     w = first_ok([("open-meteo-all", weather_all), ("open-meteo-one", weather)], "weather")
     if w:
-        items.append(w)
+        if isinstance(w, list):
+            items.extend(w)
+        else:
+            items.append(w)
     out = {"generated_at": datetime.datetime.now(CAIRO).isoformat(), "items": items}
     with open("/downloads/egynews/numbers.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
