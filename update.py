@@ -317,6 +317,62 @@ def update_archive(items):
     return len(merged)
 
 
+
+HIGHLIGHT_DAYS = 7
+HIGHLIGHT_MAX = 70
+HIGHLIGHT_PER_SOURCE = 6
+
+
+def update_highlights():
+    """يختار أهم الأخبار من آخر 7 أيام (اللي ليها شرح) في ملف صغير highlights.json."""
+    ap = os.path.join(HERE, "archive.json")
+    items = []
+    try:
+        d = json.load(open(ap, encoding="utf-8"))
+        items = d.get("items", []) if isinstance(d, dict) else d
+    except Exception as e:
+        print("highlights read fail", e, file=sys.stderr)
+    cutoff = NOW - datetime.timedelta(days=HIGHLIGHT_DAYS)
+    cands = []
+    for it in items:
+        if not (it.get("khulasa") and it.get("dalala")):
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(it.get("published"))
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=CAIRO)
+        if dt < cutoff:
+            continue
+        age_h = max(0.0, (NOW - dt.astimezone(CAIRO)).total_seconds() / 3600.0)
+        score = MAJOR.get(it.get("source"), 1) * 3.0 + max(0.0, 24 * HIGHLIGHT_DAYS - age_h) / 6.0
+        if it.get("breaking"):
+            score += 5.0
+        cands.append((score, dt, it))
+    cands.sort(key=lambda t: (-t[0], -t[1].timestamp()))
+    per_src = {}
+    out = []
+    for score, dt, it in cands:
+        src = it.get("source") or "مصادر أخرى"
+        if per_src.get(src, 0) >= HIGHLIGHT_PER_SOURCE:
+            continue
+        per_src[src] = per_src.get(src, 0) + 1
+        out.append({"title": it.get("title"), "dalala": it.get("dalala"), "khulasa": it.get("khulasa"),
+                    "source": src, "url": it.get("url"), "published": it.get("published"),
+                    "tab": it.get("tab"), "image": it.get("image"), "breaking": bool(it.get("breaking"))})
+        if len(out) >= HIGHLIGHT_MAX:
+            break
+    out.sort(key=lambda i: i["published"], reverse=True)
+    try:
+        json.dump({"updated_at": NOW.isoformat(), "count": len(out), "items": out},
+                  open(os.path.join(HERE, "highlights.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("highlights write fail", e, file=sys.stderr)
+    return len(out)
+
+
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -396,13 +452,17 @@ def main():
         print("gold fail", e, file=sys.stderr)
 
     daily = curated.get("daily") or None
+    if daily and curated.get("daily", {}).get("card_dalala"):
+        daily = dict(daily)
+        daily["card_dalala"] = curated["daily"]["card_dalala"]
     payload = {"generated_at": NOW.isoformat(), "markets": markets, "breaking": breaking, "daily": daily,
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     arch_n = update_archive(items)
+    hl_n = update_highlights()
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets")},
-          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n)
+          "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n)
 
 
 if __name__ == "__main__":
