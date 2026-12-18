@@ -500,12 +500,30 @@
     h.appendChild(el('span', null, 'عاجل'));
     breakingEl.appendChild(h);
     var row = el('div', 'breaking-list');
+    var all = (data && data.items) || [];
     list.forEach(function (b) {
-      var a = el('a', 'breaking-item');
+      var src = null;
+      for (var i = 0; i < all.length; i++) { if (all[i].url === b.url) { src = all[i]; break; } }
+      var info = {
+        title: b.title, source: b.source, published: b.published, url: b.url,
+        khulasa: b.khulasa || (src && src.khulasa) || '',
+        dalala: b.dalala || (src && src.dalala) || ''
+      };
+      var card = el('div', 'breaking-item');
+      var a = el('a', 'bi-main');
       a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.appendChild(el('span', null, b.title));
       a.appendChild(el('small', null, srcTimeRel(b.source, b.published)));
-      row.appendChild(a);
+      card.appendChild(a);
+      if (info.khulasa || info.dalala) {
+        var bb = el('button', 'bi-btn');
+        bb.type = 'button';
+        bb.setAttribute('aria-label', 'نفهم إيه — الشرح');
+        bb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+        bb.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openStorySheet(info); });
+        card.appendChild(bb);
+      }
+      row.appendChild(card);
     });
     breakingEl.appendChild(row);
     breakingEl.hidden = false;
@@ -748,7 +766,7 @@
       card.appendChild(b2);
     }
     if (it.url) {
-      var open = el('a', 'ss-open', 'اقرأ من المصدر');
+      var open = el('a', 'ss-open', 'اقرأ الخبر كامل');
       open.href = it.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
       card.appendChild(open);
     }
