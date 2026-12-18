@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1a1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أخبار">
+<meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
+<title>أخبار — مصر والعالم والأسواق</title>
+<link rel="canonical" href="https://akhbar-news.surge.sh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أخبار">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="أخبار — نفهم إيه من اللي حصل في مصر والعالم">
+<meta property="og:description" content="كل خبر بمصدره ووقته: ملخص، نفهم إيه، ودلالة ليك في حياتك.">
+<meta property="og:url" content="https://akhbar-news.surge.sh/">
+<meta property="og:image" content="https://akhbar-news.surge.sh/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أخبار — خلاصة اللي حصل">
+<meta name="twitter:description" content="ملخص و«نفهم إيه» ودلالة لكل خبر مهم، بمصدره ووقته.">
+<meta name="twitter:image" content="https://akhbar-news.surge.sh/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h6M7 13h10M7 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div class="brand-text">
+        <h1>أخبار</h1>
+        <p id="today">—</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-search" class="icon-btn" type="button" aria-label="بحث">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-saved" class="icon-btn" type="button" aria-label="المحفوظات">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.2L6 21V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+      <button id="refresh" class="icon-btn" type="button" aria-label="تحديث الأخبار">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.6M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="pull" class="pull" hidden><span class="pull-spin"></span><span class="pull-txt">اسحب للتحديث</span></div>
+
+  <div id="searchbar" class="searchbar" hidden>
+    <input id="q" type="search" inputmode="search" placeholder="دوّر في الأخبار…" autocomplete="off">
+    <button id="q-clear" type="button" class="q-clear" aria-label="مسح">×</button>
+  </div>
+
+  <main id="main">
+    <section id="breaking" class="breaking" hidden aria-label="عاجل"></section>
+    <section id="markets" class="markets" hidden></section>
+    <div id="updated" class="updated" hidden></div>
+    <section id="feed" class="feed" aria-live="polite"></section>
+    <div id="state" class="state" hidden></div>
+  </main>
+
+  <nav class="tabbar" aria-label="الأقسام">
+    <button class="tab is-active" data-tab="egypt" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>مصر</span><i class="badge" hidden></i>
+    </button>
+    <button class="tab" data-tab="world" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 12h16.4M12 3.8c2.4 2.4 3.6 5.3 3.6 8.2s-1.2 5.8-3.6 8.2c-2.4-2.4-3.6-5.3-3.6-8.2S9.6 6.2 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>عالم</span><i class="badge" hidden></i>
+    </button>
+    <button class="tab" data-tab="markets" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l4.5-5 3.5 3 6.5-7.5M20 7h-4.2M20 7v4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>أسواق وذهب</span><i class="badge" hidden></i>
+    </button>
+  </nav>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <h3>الإعدادات</h3>
+
+    <p class="sheet-sub">الأقسام اللي تظهر في البار تحت</p>
+    <label class="check"><input type="checkbox" value="egypt"> مصر</label>
+    <label class="check"><input type="checkbox" value="world"> عالم</label>
+    <label class="check"><input type="checkbox" value="markets"> أسواق وذهب</label>
+
+    <p class="sheet-sub">المظهر</p>
+    <div class="seg" role="group" aria-label="المظهر">
+      <button type="button" class="seg-btn" data-theme-opt="light">نهاري</button>
+      <button type="button" class="seg-btn" data-theme-opt="dark">ليلي</button>
+      <button type="button" class="seg-btn" data-theme-opt="auto">تلقائي</button>
+    </div>
+
+    <p class="sheet-sub">حجم الخط</p>
+    <div class="seg" role="group" aria-label="حجم الخط">
+      <button type="button" class="seg-btn" data-fs="s">صغير</button>
+      <button type="button" class="seg-btn" data-fs="m">عادي</button>
+      <button type="button" class="seg-btn" data-fs="l">كبير</button>
+    </div>
+
+    <p class="sheet-sub">التنبيهات</p>
+    <button id="btn-notify" type="button" class="wide-btn">فعّل تنبيه الأخبار المهمة</button>
+    <p class="hint" id="notify-hint">التنبيهات الحقيقية (وصلك إشعار على الموبايل) هتتضاف في التحديث الجاي. دلوقتي في عدّاد «جديد» على كل قسم.</p>
+
+    <button id="btn-about" type="button" class="wide-btn ghost">عن الموقع والمصادر</button>
+    <button id="sheet-done" type="button" class="primary">تمام</button>
+  </div>
+</div>
+
+<div id="about" class="sheet" hidden>
+  <div class="sheet-card about-card">
+    <h3>عن الموقع</h3>
+    <p>«أخبار» بيجمع لك أهم الأخبار المصرية والعربية والعالمية وأسعار الذهب والدولار، كل خبر بمصدره ووقته، وبلغة سهلة: إيه اللي حصل، يعني إيه، ويعني إيه ليك.</p>
+    <p class="about-h">سياسة النشر</p>
+    <ul>
+      <li>مفيش خبر من غير مصدر ولينك للأصل — أي خبر بدون مصدر بيتشال.</li>
+      <li>الملخص منقول من نص الخبر نفسه، و«نفهم إيه» شرح مبسّط من غير رأي.</li>
+      <li>«الدلالة» رأي تحريري واضح إنه رأي، مش خبر.</li>
+      <li>الأرقام والأسعار بتتحدث مع كل دورة، والأسعار المرجعية مكتوب عليها إنها تقريبية.</li>
+      <li>بنفضّل التنويع: حد أقصى 3 أخبار من نفس المصدر في الدورة.</li>
+    </ul>
+    <p class="about-h">المصادر</p>
+    <p class="about-src" id="about-src">—</p>
+    <button id="about-close" type="button" class="primary">رجوع</button>
+  </div>
+</div>
+
+<div id="story" class="sheet" hidden>
+  <div class="sheet-card story-card">
+    <h3 id="story-title">القصة من الأول</h3>
+    <p class="story-brief" id="story-brief">—</p>
+    <p class="sheet-sub">آخر التطورات</p>
+    <div id="story-list" class="story-list"></div>
+    <button id="story-close" type="button" class="primary">رجوع</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
