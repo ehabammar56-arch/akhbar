@@ -788,14 +788,52 @@
     });
   }
 
+  var STATS_CODE = '5432';
+
+  function askCode() {
+    var old = document.getElementById('codebox');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'stats-overlay'); wrap.id = 'codebox';
+    var card = el('div', 'stats-card');
+    card.appendChild(el('h3', null, 'كود الدخول'));
+    var inp = el('input', 'code-input');
+    inp.type = 'tel';
+    inp.inputMode = 'numeric';
+    inp.autocomplete = 'off';
+    inp.placeholder = '••••';
+    card.appendChild(inp);
+    var msg = el('p', 'code-msg', '');
+    card.appendChild(msg);
+    var ok = el('button', 'stats-close', 'دخول');
+    ok.type = 'button';
+    var cancel = el('button', 'code-cancel', 'إلغاء');
+    cancel.type = 'button';
+    card.appendChild(ok);
+    card.appendChild(cancel);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+
+    function close() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
+    function submit() {
+      if (inp.value.trim() === STATS_CODE) {
+        try { localStorage.setItem(K_STATS, '1'); } catch (e) {}
+        close();
+        openStats();
+      } else {
+        msg.textContent = 'كود غلط';
+        inp.value = '';
+        setTimeout(close, 1200);
+      }
+    }
+    ok.addEventListener('click', submit);
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') submit(); });
+    cancel.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+  }
+
   function bindVersionTaps() {
     var taps = 0, timer = null;
-    function openOnce() {
-      taps = 0;
-      clearTimeout(timer);
-      try { localStorage.setItem(K_STATS, '1'); } catch (e) {}
-      openStats();
-    }
     function tap(ev) {
       var unlocked = false;
       try { unlocked = localStorage.getItem(K_STATS) === '1'; } catch (e) {}
@@ -804,7 +842,7 @@
       taps++;
       clearTimeout(timer);
       timer = setTimeout(function () { taps = 0; }, 3000);
-      if (taps >= 3) openOnce();
+      if (taps >= 3) { taps = 0; clearTimeout(timer); askCode(); }
     }
     updatedEl.addEventListener('touchend', function (ev) {
       var t = ev.target;
