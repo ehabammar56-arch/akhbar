@@ -570,7 +570,7 @@
     st.appendChild(t);
     numTitle = t;
     numPhase = 'title';
-    numHold = performance.now() + 1900;
+    numHold = performance.now() + 1200;
   }
 
   function numNextGroup() {
