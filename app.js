@@ -2,7 +2,7 @@
   'use strict';
   var DATA_URL = 'news.json';
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
-      K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1';
+      K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1';
   var REFRESH_MS = 5 * 60 * 1000;
   var ALL_TABS = ['egypt', 'world', 'markets'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب' };
@@ -91,9 +91,23 @@
       b.classList.toggle('on', b.getAttribute('data-theme-opt') === opt);
     });
   }
+
+  function applyColor(v) {
+    var val = v || 'teal';
+    document.documentElement.setAttribute('data-color', val);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-color-opt]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-color-opt') === val);
+    });
+  }
+
   function applyFs(v) {
     document.documentElement.setAttribute('data-fs', v || 'm');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-fs]'), function (b) {
+  
+  Array.prototype.forEach.call(document.querySelectorAll('[data-color-opt]'), function (b) {
+    b.addEventListener('click', function () { var v = b.getAttribute('data-color-opt'); writeJSON(K_COLOR, v); applyColor(v); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fs]'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-fs') === (v || 'm'));
     });
   }
@@ -527,6 +541,7 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 
+  applyColor(readJSON(K_COLOR, 'teal'));
   applyTheme(readJSON(K_THEME, 'auto'));
   applyFs(readJSON(K_FS, 'm'));
   if (window.matchMedia) {
