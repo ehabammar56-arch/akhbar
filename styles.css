@@ -211,6 +211,8 @@ body {
 .num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; direction: rtl; }
 .num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
 .num-head { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; font-size: .8rem; letter-spacing: .2px; }
+.num-head.flash { animation: numFlash .6s ease-in-out 3; }
+@keyframes numFlash { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
 .num-time { color: var(--muted); font-weight: 500; font-size: .64rem; }
 .num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out infinite; }
