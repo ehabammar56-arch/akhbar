@@ -20,7 +20,7 @@ jobs:
           git config user.name "akhbar-bot"
           git config user.email "actions@users.noreply.github.com"
           git add news.json
-          if git diff --cached --quiet; then echo no-change; else git commit -m "update news $(date -u +%FT%TZ)" && git push; fi
+          if git diff --cached --quiet; then echo no-change; else git commit -m "update news $(date -u +%FT%TZ)" && (git push || (git pull --rebase origin main && git push)); fi
       - name: deploy to surge
         run: npx --yes surge ./ --domain akhbar-news.surge.sh
         env:
