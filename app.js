@@ -578,11 +578,7 @@
           t.appendChild(a);
         } else { t.textContent = c.title; }
         art.appendChild(t);
-        var info = el('button', 'dg-info dcard-info', 'ℹ');
-        info.type = 'button';
-        info.setAttribute('aria-label', 'تفاصيل الخبر');
-        info.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(c); });
-        art.appendChild(info);
+        art.appendChild(explainPill(c));
         rail.appendChild(art);
       });
       body.appendChild(rail);
@@ -603,9 +599,11 @@
         info.type = 'button';
         info.setAttribute('aria-label', 'تفاصيل الخبر');
         info.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
-        line.appendChild(info);
         li.appendChild(line);
-        li.appendChild(el('span', 'dg-s', srcTime(it.source, it.published)));
+        var metaRow = el('div', 'dg-meta');
+        metaRow.appendChild(el('span', 'dg-s', srcTime(it.source, it.published)));
+        metaRow.appendChild(explainPill(it));
+        li.appendChild(metaRow);
         ol.appendChild(li);
       });
       body.appendChild(ol);
@@ -627,6 +625,14 @@
   }
 
   /* ===== bottom sheet لأي خبر ===== */
+  function explainPill(it) {
+    var b = el('button', 'dg-info', 'الشرح');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'نفهم إيه — الشرح');
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
+    return b;
+  }
+
   function openStorySheet(it) {
     var old = document.getElementById('storysheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
