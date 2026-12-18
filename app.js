@@ -299,11 +299,15 @@
 
   function renderBreaking() {
     var list = (data && data.breaking) || [];
+    var isBreaking = list.length > 0;
+    if (!isBreaking && data && data.items && data.items.length) {
+      list = data.items.slice(0, 4);
+    }
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
     breakingEl.innerHTML = '';
     var h = el('div', 'breaking-h');
     h.appendChild(el('span', 'dot'));
-    h.appendChild(el('span', null, 'عاجل'));
+    h.appendChild(el('span', null, isBreaking ? 'عاجل' : 'أهم الأخبار دلوقتي'));
     breakingEl.appendChild(h);
     var row = el('div', 'breaking-list');
     list.forEach(function (b) {
