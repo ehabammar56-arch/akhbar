@@ -518,3 +518,12 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .stats-val { font-size: 1.02rem; font-weight: 800; color: var(--accent-ink); }
 .stats-note { margin: 8px 0 10px; font-size: .68rem; color: var(--muted); line-height: 1.5; }
 .stats-close { width: 100%; border: 1px solid var(--line); background: var(--bg); color: inherit; font-family: inherit; font-size: .84rem; font-weight: 800; padding: 8px; border-radius: 12px; cursor: pointer; }
+
+/* ===== stats PIN ===== */
+.code-input {
+  width: 100%; box-sizing: border-box; text-align: center; letter-spacing: 8px;
+  font-size: 1.3rem; font-weight: 800; padding: 10px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg); color: inherit; font-family: inherit;
+}
+.code-msg { margin: 8px 0 6px; min-height: 18px; font-size: .78rem; font-weight: 800; color: #c2410c; text-align: center; }
+.code-cancel { width: 100%; margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: .78rem; font-weight: 700; padding: 6px; cursor: pointer; }
