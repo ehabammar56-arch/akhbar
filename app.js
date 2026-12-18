@@ -537,7 +537,7 @@
     for (var i = 1; i < copies; i++) track.appendChild(run.cloneNode(true));
     var dur = Math.max(12, Math.round(runW / 48));
     track.style.setProperty('--nshift', (-runW) + 'px');
-    track.style.animation = 'numsMove ' + dur + 's linear infinite';
+    track.style.animation = 'numsMove ' + dur + 's linear infinite reverse';
   }
 
   function loadNumbers() {
