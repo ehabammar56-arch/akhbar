@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json';
+  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json';
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
@@ -8,7 +8,7 @@
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
-  var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false;
+  var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var follow = readJSON(K_FOLLOW, []);
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
@@ -952,6 +952,112 @@
   }
 
   function renderStocksPanel() {
+  function loadFundamentals() {
+    if (fundamentals) return Promise.resolve(fundamentals);
+    return fetch(FUND_URL + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { fundamentals = d; return d; })
+      .catch(function () { return null; });
+  }
+
+  function fmtBig(n) {
+    if (n == null || isNaN(n)) return null;
+    if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.00$/, '') + ' مليار';
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + ' مليون';
+    if (n >= 1e3) return Math.round(n / 1e3) + ' ألف';
+    return String(Math.round(n));
+  }
+  function fmtNum(n, dec) {
+    if (n == null || isNaN(n)) return null;
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+  }
+
+  function openStockSheet(sym) {
+    var st = stockBySym(sym) || { sym: sym, name_ar: sym };
+    loadFundamentals().then(function (f) {
+      var old = document.getElementById('stocksheet');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var wrap = el('div', 'ss-backdrop'); wrap.id = 'stocksheet';
+      var card = el('div', 'ss-card');
+      card.appendChild(el('div', 'ss-grab'));
+      var closeBtn = el('button', 'ss-close', '×');
+      closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+      card.appendChild(closeBtn);
+      card.appendChild(el('h3', 'ss-title', st.name_ar || sym));
+      card.appendChild(el('div', 'ss-meta', 'كود السهم: ' + sym));
+
+      var d = (f && f.items && f.items[sym]) || null;
+      if (d && d.close != null) {
+        var pr = el('div', 'stock-price');
+        pr.appendChild(el('strong', null, fmtNum(d.close, 2) + ' ج'));
+        if (d.change != null) {
+          var chg = el('span', 'stock-chg' + (d.change < 0 ? ' down' : ''), (d.change > 0 ? '+' : '') + d.change.toFixed(2) + '%');
+          pr.appendChild(chg);
+        }
+        card.appendChild(pr);
+      }
+
+      var b1 = el('div', 'block explain');
+      b1.appendChild(el('span', 'lbl', 'البيانات الأساسية'));
+      var tbl = el('div', 'fund-table');
+      var rows = [
+        ['القيمة السوقية', d && fmtBig(d.market_cap_basic) ? fmtBig(d.market_cap_basic) + ' ج' : null],
+        ['مكرر الربحية', d && d.price_earnings_ttm != null ? fmtNum(d.price_earnings_ttm, 2) : null],
+        ['ربحية السهم', d && d.earnings_per_share_basic_ttm != null ? fmtNum(d.earnings_per_share_basic_ttm, 2) + ' ج' : null],
+        ['عدد الأسهم', d && d.total_shares_outstanding != null ? fmtBig(d.total_shares_outstanding) : null],
+        ['أعلى 52 أسبوع', d && d.price_52_week_high != null ? fmtNum(d.price_52_week_high, 2) + ' ج' : null],
+        ['أدنى 52 أسبوع', d && d.price_52_week_low != null ? fmtNum(d.price_52_week_low, 2) + ' ج' : null],
+        ['حجم التداول', d && d.volume != null ? fmtBig(d.volume) + ' سهم' : null]
+      ];
+      rows.forEach(function (r) {
+        var row = el('div', 'fund-row');
+        row.appendChild(el('span', 'fund-k', r[0]));
+        row.appendChild(el('span', 'fund-v' + (r[1] ? '' : ' na'), r[1] || 'غير متاح'));
+        tbl.appendChild(row);
+      });
+      b1.appendChild(tbl);
+      if (d && d.ts) {
+        var dt = new Date(d.ts);
+        b1.appendChild(el('p', 'fund-src', 'المصدر: TradingView (بيانات البورصة المصرية، متأخرة 15 دقيقة) — آخر تحديث ' +
+          dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })));
+      } else {
+        b1.appendChild(el('p', 'fund-src', 'مصدر البيانات الأساسية مش متاح دلوقتي — الأرقام هتظهر أول ما المصدر يرجع.'));
+      }
+      card.appendChild(b1);
+
+      var srcs = {};
+      ((data && data.items) || []).forEach(function (i) {
+        var hay = (i.title + ' ' + (i.summary || '')).toLowerCase();
+        if (hay.indexOf((st.name_ar || '').toLowerCase()) !== -1 || hay.indexOf(sym.toLowerCase()) !== -1) srcs[i.source] = 1;
+      });
+      var srcList = Object.keys(srcs);
+      card.appendChild(el('p', 'fund-src', 'أخبار السهم دي بتتجمع من: ' + (srcList.length ? srcList.join(' • ') : 'مفيش أخبار عن السهم ده دلوقتي')));
+
+      var actions = el('div', 'stock-actions');
+      var fin = el('a', 'ss-open', 'القوائم المالية');
+      fin.href = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym);
+      fin.target = '_blank'; fin.rel = 'noopener noreferrer';
+      actions.appendChild(fin);
+      var sh = el('button', 'ss-open', 'مشاركة');
+      sh.type = 'button';
+      sh.addEventListener('click', function () {
+        var txt = (st.name_ar || sym) + ' (' + sym + ')' + (d && d.close != null ? ' — ' + fmtNum(d.close, 2) + ' ج' : '');
+        if (navigator.share) navigator.share({ title: st.name_ar || sym, text: txt }).catch(function () {});
+        else if (navigator.clipboard) { navigator.clipboard.writeText(txt); sh.textContent = 'اتنسخ'; setTimeout(function () { sh.textContent = 'مشاركة'; }, 1600); }
+      });
+      actions.appendChild(sh);
+      card.appendChild(actions);
+      card.appendChild(el('p', 'fund-src', 'القوائم المالية بتفتح صفحة السهم على مباشر (إفصاحات وقوائم الشركة).'));
+
+      wrap.appendChild(card);
+      document.body.appendChild(wrap);
+      requestAnimationFrame(function () { wrap.classList.add('in'); });
+      function close() { wrap.classList.remove('in'); setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220); }
+      closeBtn.addEventListener('click', close);
+      wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+    });
+  }
+
     var box = el('section', 'stocks-panel');
     var head = el('div', 'sp-head');
     head.appendChild(el('span', 'daily-dot'));
@@ -1023,6 +1129,7 @@
         } else if (s.name_en) {
           row.title = s.name_en;   // الاسم الإنجليزي في تلميح بس
         }
+        row.addEventListener('click', function (ev) { if (ev.target.closest('.sp-follow')) return; openStockSheet(s.sym); });
         var on = follow.indexOf(s.sym) !== -1;
         var b = el('button', 'sp-follow' + (on ? ' on' : ''), on ? 'متابع' : 'تابع');
         b.type = 'button';
