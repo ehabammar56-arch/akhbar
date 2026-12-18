@@ -295,6 +295,10 @@ body {
   border-radius: 10px; padding: 6px 9px; font-size: .74rem; font-family: inherit; cursor: pointer;
 }
 .story-tool { color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.book-tool { position: relative; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); padding: 6px 8px; }
+.book-tool::after { content: ''; position: absolute; inset: -6px; border-radius: 12px; }
+.book-tool svg { width: 17px; height: 17px; }
+.book-tool:active { background: var(--accent-soft); }
 .tool svg { width: 15px; height: 15px; }
 .tool.on { color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
 
