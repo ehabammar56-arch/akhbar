@@ -690,10 +690,11 @@
       numX = startPos + dx;
       numRow.style.transform = 'translateX(' + numX + 'px)';
     });
-    view.addEventListener('pointerup', function () { numDragging = false; numTick.last = 0; });
-    view.addEventListener('click', function (ev) {
+    view.addEventListener('pointerup', function (ev) {
+      numDragging = false; numTick.last = 0;
       if (moved > 8) return;                     // a drag, not a tap
-      var t = ev.target.closest ? ev.target.closest('.num-item') : null;
+      var el2 = document.elementFromPoint(ev.clientX, ev.clientY);
+      var t = el2 && el2.closest ? el2.closest('.num-item') : null;
       if (!t) return;
       openNumSheet(parseInt(t.getAttribute('data-gi'), 10), parseInt(t.getAttribute('data-ii'), 10));
     });
