@@ -196,7 +196,8 @@
     bSave.addEventListener('click', function () {
       if (isSaved(item.url)) saved = saved.filter(function (s) { return s.url !== item.url; });
       else saved.unshift({ url: item.url, title: item.title, source: item.source, summary: item.summary,
-                           khulasa: item.khulasa, dalala: item.dalala, published: item.published, tab: item.tab });
+                           khulasa: item.khulasa, dalala: item.dalala, published: item.published, tab: item.tab,
+                           image: item.image });
       writeJSON(K_SAVED, saved);
       if (view === 'saved') { render(); return; }
       var on = isSaved(item.url);
@@ -470,9 +471,17 @@
     if (view === 'saved') return saved;
     if (view === 'search' && query) {
       var q = query.trim().toLowerCase();
-      return data.items.filter(function (i) {
+      var pool = data.items.slice();
+      if (archive && archive.length) {
+        var have = {};
+        pool.forEach(function (i) { have[i.url] = 1; });
+        archive.forEach(function (i) { if (!have[i.url]) pool.push(i); });
+      }
+      var hits = pool.filter(function (i) {
         return (i.title + ' ' + (i.summary || '') + ' ' + (i.khulasa || '') + ' ' + (i.dalala || '') + ' ' + i.source).toLowerCase().indexOf(q) !== -1;
       });
+      hits.sort(function (a, b) { return (b.published || '').localeCompare(a.published || ''); });
+      return hits;
     }
     var base = data.items.filter(function (i) { return i.tab === activeTab; });
     if (activeTab === 'stocks' && followFilter) {
@@ -763,7 +772,10 @@
     if (!searchBar.hidden) { searchBar.hidden = true; qEl.value = ''; query = ''; view = 'feed'; render(); return; }
     searchBar.hidden = false; view = 'search'; query = ''; qEl.focus(); render();
   });
-  qEl.addEventListener('input', function () { query = qEl.value; view = 'search'; render(); });
+  qEl.addEventListener('input', function () {
+    query = qEl.value; view = 'search'; render();
+    if (!archive && query.trim().length >= 2) loadArchive().then(function () { if (view === 'search') render(); });
+  });
   document.getElementById('q-clear').addEventListener('click', function () {
     qEl.value = ''; query = ''; searchBar.hidden = true; view = 'feed'; render();
   });
