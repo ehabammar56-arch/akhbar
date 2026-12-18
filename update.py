@@ -563,6 +563,32 @@ def pick_top3(items, curated):
 
 
 
+
+BREAKING_FEEDS = [("https://www.youm7.com/rss/SectionRss?SectionID=65", "اليوم السابع")]
+
+
+def source_breaking_titles():
+    """عناوين قسم «أخبار عاجلة» عند المصادر اللي بتوفره كـRSS — المصدر هو اللي بيحدد العاجل."""
+    out = {}
+    for url, src in BREAKING_FEEDS:
+        try:
+            xml = get(url)
+        except Exception as e:
+            print("breaking feed fail", src, e, file=sys.stderr)
+            continue
+        n = 0
+        for it in re.findall(r"<item>(.*?)</item>", xml, re.S):
+            m = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
+            if not m:
+                continue
+            t = re.sub(r"\s+", " ", m.group(1)).strip()
+            k = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", t)[:40]
+            if k:
+                out[k] = src
+                n += 1
+        print("breaking feed", src, n, file=sys.stderr)
+    return out
+
 def apply_manual_breaking(items):
     """قايمة العاجل المكتوبة يدويًا في breaking.json — بتغلب الكلمات المفتاحية."""
     path = os.path.join(HERE, "breaking.json")
@@ -750,6 +776,15 @@ def main():
                 items.append(item); taken[k] += 1; got += 1; progressed = True
             if not progressed: break
 
+    try:
+        bt = source_breaking_titles()
+        if bt:
+            for it in items:
+                k = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", it["title"])[:40]
+                if k in bt:
+                    it["breaking"] = True
+    except Exception as e:
+        print("breaking match fail", e, file=sys.stderr)
     manual_breaking = apply_manual_breaking(items)
     items.sort(key=lambda i: i["published"], reverse=True)
     breaking = [i for i in items if i.get("breaking")]
