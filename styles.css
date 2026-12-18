@@ -530,3 +530,7 @@ html[data-theme="dark"] .primary { color: #06211f; }
 
 .stats-lbl { display: flex; flex-direction: column; gap: 1px; }
 .stats-cap { font-style: normal; font-size: .62rem; color: var(--muted); font-weight: 600; }
+
+.dg-scroll { max-height: 240px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin-top: 8px; padding-top: 2px; border-top: 1px dashed var(--line); }
+.dg-list-more { margin-top: 8px; }
+.dg-fade { height: 22px; margin-top: -22px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--card)); border-radius: 0 0 12px 12px; }
