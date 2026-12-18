@@ -541,7 +541,7 @@
 
   /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
   var numGroups = [], numGi = 0, numPhase = 'items', numX = 0, numRowW = 0,
-      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 15;
+      numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 23;
 
   function numStage() { return document.getElementById('nums-track'); }
   function numViewW() {
@@ -558,7 +558,11 @@
   function numStartItems() {
     var st = numStage();
     if (!st || !numGroups.length) return;
-    numClear();
+    var oldTitle = st.querySelector('.nums-title');
+    var oldRow = st.querySelector('.nums-run');
+    if (oldRow) oldRow.remove();
+    if (oldTitle) { oldTitle.classList.add('fade-out'); setTimeout(function () { if (oldTitle.parentNode) oldTitle.remove(); }, 260); }
+    numRow = null; numTitle = null;
     var g = numGroups[numGi];
     var row = el('div', 'nums-run');
     row.setAttribute('data-group', g.title);
@@ -586,7 +590,7 @@
     st.appendChild(t);
     numTitle = t;
     numPhase = 'title';
-    numHold = performance.now() + 3000;
+    numHold = performance.now() + 1900;
   }
 
   function numNextGroup() {
@@ -603,11 +607,11 @@
       if (numPhase === 'items' && numRow) {
         numX += numSpeed * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
-        if (numX >= numViewW()) { numStartTitle(); }
+        if (numX >= numViewW()) { numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle(); }
       } else if (numPhase === 'gap') {
         if (now >= numHold) numStartTitle();
       } else if (numPhase === 'title') {
-        if (now >= numHold) numNextGroup();
+        if (now >= numHold) numStartItems();
       }
     }
     numRAF = requestAnimationFrame(numTick);
@@ -648,7 +652,7 @@
     numGroups = order;
     numGi = 0;
     box.hidden = false;
-    numStartItems();
+    numStartTitle();
     numBind();
     if (!numRAF) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); }
   }
