@@ -121,9 +121,26 @@
     if (opts.showTab && item.tab) meta.appendChild(el('span', 'tag', TAB_NAME[item.tab] || ''));
     c.appendChild(meta);
 
+    var head = el('div', 'card-head');
+    var thumb = el('div', 'thumb');
+    var initial = (item.source || 'ن').trim().charAt(0);
+    if (item.image) {
+      var im = el('img');
+      im.src = item.image; im.alt = ''; im.loading = 'lazy'; im.setAttribute('referrerpolicy', 'no-referrer');
+      im.onerror = function () {
+        thumb.innerHTML = '';
+        thumb.classList.add('is-fallback');
+        thumb.appendChild(el('span', 'thumb-fallback', initial));
+      };
+      thumb.appendChild(im);
+    } else {
+      thumb.classList.add('is-fallback');
+      thumb.appendChild(el('span', 'thumb-fallback', initial));
+    }
+    head.appendChild(thumb);
     var h = el('h2', 'title');
     var a = el('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
-    h.appendChild(a); c.appendChild(h);
+    h.appendChild(a); head.appendChild(h); c.appendChild(head);
 
     if (item.summary) c.appendChild(el('p', 'summary', item.summary));
     if (item.pending_explain) c.appendChild(el('p', 'pending-note', 'الشرح بيتكتب… هيلحق الكارت في التحديث الجاي.'));
@@ -244,6 +261,28 @@
   }
 
   /* ===== breaking strip ===== */
+  function renderDaily() {
+    var box = document.getElementById('daily');
+    if (!box) return;
+    var d = data && data.daily;
+    if (!d || !d.points || !d.points.length || view !== 'feed') { box.hidden = true; return; }
+    box.innerHTML = '';
+    var h = el('div', 'daily-h');
+    h.appendChild(el('span', 'daily-dot'));
+    h.appendChild(el('span', null, 'أهم 3 حاجات حصلت النهاردة'));
+    box.appendChild(h);
+    var ol = el('ol', 'daily-list');
+    d.points.forEach(function (pt) { ol.appendChild(el('li', null, pt)); });
+    box.appendChild(ol);
+    if (d.dalala) {
+      var dd = el('div', 'daily-dalala');
+      dd.appendChild(el('span', 'lbl', 'الدلالة'));
+      dd.appendChild(el('p', null, d.dalala));
+      box.appendChild(dd);
+    }
+    box.hidden = false;
+  }
+
   function renderBreaking() {
     var list = (data && data.breaking) || [];
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
@@ -297,6 +336,7 @@
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
+    renderDaily();
     renderBreaking();
     renderMarkets();
     var items = currentItems();
