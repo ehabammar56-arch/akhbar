@@ -65,7 +65,7 @@ body {
   top: 0;
   z-index: 30;
   padding-top: var(--sat);
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -155,7 +155,7 @@ body {
   flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: 5px;
   padding: 0 10px;
-  background: var(--warn); color: #fff;
+  background: #b3261e; color: #fff;
   font-size: .76rem; font-weight: 800; letter-spacing: .2px;
 }
 .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.4s ease-in-out infinite; }
