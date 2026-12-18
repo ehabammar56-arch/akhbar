@@ -8,7 +8,7 @@
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
-  var stocksList = null, stockQ = '', followFilter = null, digest = null;
+  var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25;
   var follow = readJSON(K_FOLLOW, []);
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
@@ -646,17 +646,18 @@
     inp.type = 'search'; inp.placeholder = 'دوّر على سهم بالعربي أو بالرمز';
     inp.value = stockQ;
     inp.addEventListener('input', function () {
-      stockQ = inp.value; render();
+      stockQ = inp.value; stockShown = 25; render();
       var again = document.querySelector('.sp-input');
       if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
     });
     box.appendChild(inp);
 
     var q = stockQ.trim().toLowerCase();
-    var list = stocksList.filter(function (s) {
+    var matched = stocksList.filter(function (s) {
       if (!q) return true;
-      return (s.name_ar + ' ' + s.sym + ' ' + (s.name_en || '')).toLowerCase().indexOf(q) !== -1;
-    }).slice(0, q ? 40 : 12);
+      return ((s.name_ar || '') + ' ' + s.sym + ' ' + (s.name_en || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    var list = matched.slice(0, q ? 60 : stockShown);
     var wrapList = el('div', 'sp-list');
     list.forEach(function (s) {
       var row = el('div', 'sp-row');
@@ -673,6 +674,12 @@
     });
     if (!list.length) wrapList.appendChild(el('p', 'sp-hint', 'مفيش سهم بالاسم ده. جرّب الرمز اللاتيني.'));
     box.appendChild(wrapList);
+    if (!q && matched.length > list.length) {
+      var moreBtn = el('button', 'sp-more', 'عرض المزيد (' + (matched.length - list.length) + ')');
+      moreBtn.type = 'button';
+      moreBtn.addEventListener('click', function () { stockShown += 25; render(); });
+      box.appendChild(moreBtn);
+    }
     if (followFilter) {
       var clr = el('button', 'sp-clear', 'عرض كل أخبار البورصة');
       clr.type = 'button';
