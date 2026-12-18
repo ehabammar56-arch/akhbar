@@ -176,7 +176,7 @@
 
     if (item.summary) c.appendChild(el('p', 'summary', item.summary));
 
-    if (item.khulasa || item.dalala) {
+    {
       var expWrap = el('div', 'card-explain');
       expWrap.hidden = true;
       if (item.khulasa) {
@@ -492,7 +492,7 @@
       var a = el('a', null, it.title);
       a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       t.appendChild(a); body.appendChild(t);
-      if (it.khulasa || it.dalala) body.appendChild(explainPill(it));
+      body.appendChild(explainPill(it));
       c.appendChild(body);
       rail.appendChild(c);
     });
@@ -525,7 +525,7 @@
       a.appendChild(el('span', null, b.title));
       a.appendChild(el('small', null, srcTimeRel(b.source, b.published)));
       card.appendChild(a);
-      if (info.khulasa || info.dalala) {
+      {
         var bb = el('button', 'bi-btn');
         bb.type = 'button';
         bb.setAttribute('aria-label', 'نفهم إيه — الشرح');
@@ -860,6 +860,12 @@
       b2.appendChild(el('span', 'lbl', 'الدلالة ليك'));
       b2.appendChild(el('p', null, it.dalala));
       card.appendChild(b2);
+    }
+    if (!it.khulasa && !it.dalala) {
+      var ph = el('div', 'block explain');
+      ph.appendChild(el('span', 'lbl', 'الشرح'));
+      ph.appendChild(el('p', null, 'الشرح لسه بيتجهز — هيتكتب هنا أول ما يخلص، والخبر نفسه متاح تقراه من المصدر.'));
+      card.appendChild(ph);
     }
     if (it.url) {
       var open = el('a', 'ss-open', 'اقرأ الخبر كامل');
