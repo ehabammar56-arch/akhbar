@@ -249,6 +249,9 @@ def score_of(c):
 NAV_MARKERS = ("الرئيسية", "فيديو", "فيديوهات", "المزيد", "منتدى القراء", "تواصل معنا",
                "برنامج عضوية", "الأقسام", "صدر الصورة", "مقالات الكتاب", "ألبومات")
 
+BOT_MARKERS = ("captcha", "you are a bot", "unblock", "access denied", "enable javascript",
+               "just a moment", "checking your browser", "request unsuccessful", "403 forbidden")
+
 
 def is_junk_summary(summ, title):
     """بيرفض الملخصات اللي طلعت قوائم تنقّل أو تكرار للعنوان."""
@@ -259,7 +262,10 @@ def is_junk_summary(summ, title):
     if t and t in s and len(s) - len(t) < 20:
         return True
     hits = sum(1 for m in NAV_MARKERS if m in s)
-    return hits >= 2
+    if hits >= 2:
+        return True
+    low = s.lower()
+    return any(m in low for m in BOT_MARKERS)
 
 AR_STOP = set("""في من على عن إلى الى مع هذا هذه ذلك التي الذي اللي بعد قبل بين كل بعض غير حيث كما لكن أو ثم قد كان كانت يكون هناك وهو وهي ما لا أن إن هو هي هم اللي ده دي""".split())
 
