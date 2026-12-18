@@ -330,7 +330,7 @@
     var box = document.getElementById('daily');
     if (!box) return;
     var d = data && data.daily;
-    if (view !== 'feed') { box.hidden = true; return; }
+    if (view !== 'feed' || activeTab === 'stocks') { box.hidden = true; return; }
     var cards = [];
     if (d && d.points && d.points.length) {
       d.points.slice(0, 3).forEach(function (pt, i) {
