@@ -191,15 +191,11 @@
         b2.appendChild(el('p', null, item.dalala));
         expWrap.appendChild(b2);
       }
-      var expBtn = el('button', 'dg-info explain-toggle', 'الشرح');
+      var expBtn = el('button', 'tool book-tool explain-toggle', '');
       expBtn.type = 'button';
-      expBtn.setAttribute('aria-expanded', 'false');
-      expBtn.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        expWrap.hidden = !expWrap.hidden;
-        expBtn.textContent = expWrap.hidden ? 'الشرح' : 'إخفاء الشرح';
-        expBtn.setAttribute('aria-expanded', String(!expWrap.hidden));
-      });
+      expBtn.setAttribute('aria-label', 'نفهم إيه — الشرح');
+      expBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+      expBtn.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(item); });
       c.appendChild(expBtn);
       c.appendChild(expWrap);
     }
@@ -263,7 +259,6 @@
       bStory.addEventListener('click', function () { openStory(tps[0].id); });
     }
     tools.appendChild(bSave); tools.appendChild(bListen); tools.appendChild(bShare);
-    if (item.khulasa || item.dalala) tools.appendChild(explainPill(item));
     if (bStory) tools.appendChild(bStory);
     c.appendChild(tools);
     return c;
