@@ -196,6 +196,10 @@ def build_item(c, curated):
     if dt > NOW + datetime.timedelta(minutes=5):
         dt = NOW - datetime.timedelta(minutes=5)
     cur = curated.get(url, {})
+    if not (cur.get("khulasa") and cur.get("dalala")):
+        tkey = "t:" + re.sub(r"[^؀-ۿA-Za-z0-9]", "", title)[:45]
+        if curated.get(tkey):
+            cur = dict(cur, **curated[tkey])
     summ = cur.get("summary")
     if not summ:
         summ = from_article(article_text(url), title) or summary_of(c["desc"], title)
