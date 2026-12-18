@@ -534,3 +534,5 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .dg-scroll { max-height: 240px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin-top: 8px; padding-top: 2px; border-top: 1px dashed var(--line); }
 .dg-list-more { margin-top: 8px; }
 .dg-fade { height: 22px; margin-top: -22px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--card)); border-radius: 0 0 12px 12px; }
+
+.sp-more { width: 100%; margin-top: 8px; border: 1px dashed var(--line); background: var(--bg); color: var(--accent-ink); font-family: inherit; font-size: .76rem; font-weight: 800; padding: 8px; border-radius: 12px; cursor: pointer; }
