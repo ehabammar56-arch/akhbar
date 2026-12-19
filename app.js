@@ -2484,10 +2484,49 @@
   document.getElementById('about-close').addEventListener('click', function () { aboutEl.hidden = true; });
   aboutEl.addEventListener('click', function (e) { if (e.target === aboutEl) aboutEl.hidden = true; });
 
-  document.getElementById('btn-notify').addEventListener('click', function () {
-    var h = document.getElementById('notify-hint');
-    h.textContent = 'التنبيهات الحقيقية (إشعار على الموبايل) جاية في التحديث الجاي. لحد ساعتها هتلاقي عدّاد «جديد» على كل قسم بيوريك عدد الأخبار اللي نزلت من آخر زيارة.';
+  function notifyHint(msg) { var h = document.getElementById('notify-hint'); if (h && msg) h.textContent = msg; }
+  function osReady(cb) {
+    if (window.OneSignal) { try { cb(window.OneSignal); } catch (e) {} return; }
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) { try { cb(OneSignal); } catch (e) {} });
+  }
+  function notifyBtnLabel(txt) {
+    ['btn-notify', 'btn-notify-2'].forEach(function (id) {
+      var b = document.getElementById(id); if (b) b.textContent = txt;
+    });
+  }
+  function refreshNotifyState() {
+    osReady(function (OneSignal) {
+      var perm = false, supported = true;
+      try { perm = OneSignal.Notifications.permission; } catch (e) {}
+      try { if (OneSignal.Notifications.isPushSupported) supported = OneSignal.Notifications.isPushSupported(); } catch (e) {}
+      if (!supported) { notifyHint('المتصفح ده مش بيدعم الإشعارات. على الآيفون ثبّت التطبيق على الشاشة الرئيسية (iOS 16.4 أو أحدث) وبعدين فعّلها.'); return; }
+      if (perm) { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('الإشعارات مفعّلة ✓ هيوصلك تنبيه على الموبايل أول ما ينزل خبر مهم.'); }
+      else { notifyBtnLabel('فعّل تنبيه الأخبار المهمة'); notifyHint('دوس الزرار ووافق على الإشعارات. على الآيفون لازم التطبيق يكون مثبّت على الشاشة الرئيسية.'); }
+    });
+  }
+  function askNotify() {
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (ios && !standalone) { notifyHint('على الآيفون: اضغط زرار المشاركة في سفاري ← «إضافة إلى الشاشة الرئيسية»، وبعدين افتح التطبيق من الأيقونة وفعّل الإشعارات من هنا.'); return; }
+    osReady(function (OneSignal) {
+      var done = function (granted) {
+        if (granted) notifyHint('تم ✓ الإشعارات اتفعّلت. هيوصلك تنبيه أول ما ينزل خبر مهم.');
+        else notifyHint('الإشعارات مرفوضة. لو غيّرت رأيك: إعدادات الآيفون ← الإشعارات ← نبض ← اسمح.');
+        refreshNotifyState();
+      };
+      try {
+        var p = OneSignal.Notifications.requestPermission();
+        if (p && p.then) p.then(done).catch(function () { notifyHint('مش قادر أطلب الإشعارات دلوقتي. افتح التطبيق من الأيقونة وجرّب تاني.'); });
+        else done(!!p);
+      } catch (e) { notifyHint('مش قادر أطلب الإشعارات دلوقتي. افتح التطبيق من الأيقونة وجرّب تاني.'); }
+    });
+  }
+  ['btn-notify', 'btn-notify-2'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', askNotify);
   });
+  refreshNotifyState();
 
 
   document.getElementById('story-close').addEventListener('click', function () { document.getElementById('story').hidden = true; });
@@ -2569,11 +2608,11 @@
   }
 
   applyColor(readJSON(K_COLOR, 'teal'));
-  applyTheme(readJSON(K_THEME, 'auto'));
+  applyTheme(readJSON(K_THEME, 'light'));
   applyFs(readJSON(K_FS, 'm'));
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) mq.addEventListener('change', function () { if (readJSON(K_THEME, 'auto') === 'auto') applyTheme('auto'); });
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (readJSON(K_THEME, 'light') === 'auto') applyTheme('auto'); });
   }
   setToday(); applyTabs(); setTab(activeTab); load(false);
 })();
