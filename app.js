@@ -320,6 +320,7 @@
   function card(item, opts) {
     opts = opts || {};
     var c = el('article', 'card');
+    if (item.tab) c.setAttribute('data-sec', item.tab);
     var cbody = el('div', 'card-body');
     var meta = el('div', 'meta');
     if (item.breaking) meta.appendChild(el('span', 'flag', 'عاجل'));
@@ -2950,8 +2951,14 @@
     var paint = function (d) {
       list.innerHTML = '';
       if (!d || !d.groups) { list.appendChild(el('p', 'horo-hint', 'مش عارفين نجيب قايمة المصادر دلوقتي. جرّب تاني بعد شوية.')); return; }
+      var SECMAP = { 'مصر': 'egypt', 'عالم': 'world', 'رياضة': 'sport', 'أسواق': 'markets', 'ذهب': 'markets',
+                     'البورصة المصرية': 'stocks', 'البورصة العالمية': 'global', 'الطقس': 'weather', 'معلومات': 'info', 'البورصة': 'stocks' };
       d.groups.forEach(function (g) {
-        list.appendChild(el('p', 'sheet-sub', g.name));
+        var sub = el('p', 'sheet-sub', g.name);
+        var sec = '';
+        Object.keys(SECMAP).forEach(function (k) { if (!sec && (g.name || '').indexOf(k) !== -1) sec = SECMAP[k]; });
+        if (sec) sub.setAttribute('data-sec', sec);
+        list.appendChild(sub);
         if (g.note) list.appendChild(el('p', 'src-note', g.note));
         g.items.forEach(function (it) {
           var a = document.createElement('a');
