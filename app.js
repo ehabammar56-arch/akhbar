@@ -1726,7 +1726,9 @@
       var closeBtn = el('button', 'ss-close', '×');
       closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
       card.appendChild(closeBtn);
-      card.appendChild(el('h3', 'ss-title', st.name_ar || sym));
+      var actName = null;
+      try { actName = (activityDoc && activityDoc.companies && activityDoc.companies[sym] && activityDoc.companies[sym].name_ar) || null; } catch (e) {}
+      card.appendChild(el('h3', 'ss-title', st.name_ar || actName || sym));
       card.appendChild(el('div', 'ss-meta', 'كود السهم: ' + sym));
 
       var d = (f && f.items && f.items[sym]) || null;
