@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v593">
+<meta name="site-version" content="v594">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -35,9 +35,9 @@
 (function(){try{
   var d=document.documentElement;
   var c=localStorage.getItem('akhbar.color.v1'); if(c) d.setAttribute('data-color', JSON.parse(c));
-  var t=localStorage.getItem('akhbar.theme.v1'); if(t){ t=JSON.parse(t);
-    var dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    d.setAttribute('data-theme', dark?'dark':'light'); }
+  var t=localStorage.getItem('akhbar.theme.v1'); t = t ? JSON.parse(t) : 'light';
+  var dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  d.setAttribute('data-theme', dark?'dark':'light');
   var f=localStorage.getItem('akhbar.fs.v1'); if(f) d.setAttribute('data-fs', JSON.parse(f));
 }catch(e){}})();
 </script>
@@ -275,8 +275,8 @@ OneSignalDeferred.push(function (OneSignal) {
     </div>
 
     <p class="sheet-sub">التنبيهات</p>
-    <button id="btn-notify" type="button" class="wide-btn">فعّل تنبيه الأخبار المهمة</button>
-    <p class="hint" id="notify-hint">التنبيهات الحقيقية (وصلك إشعار على الموبايل) هتتضاف في التحديث الجاي. دلوقتي في عدّاد «جديد» على كل قسم.</p>
+    <button id="btn-notify-2" type="button" class="wide-btn">فعّل تنبيه الأخبار المهمة</button>
+    <p class="hint" id="notify-hint">دوس الزرار ووافق على الإشعارات. على الآيفون لازم التطبيق يكون مثبّت على الشاشة الرئيسية.</p>
 
     <button id="btn-about" type="button" class="wide-btn ghost">عن التطبيق والمصادر</button>
     <button id="sheet-done" type="button" class="primary">تمام</button>
@@ -315,6 +315,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.00aea6bd.js"></script>
+<script src="app.2aecd4c2.js"></script>
 </body>
 </html>
