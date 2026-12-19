@@ -2376,10 +2376,6 @@
         frag.appendChild(feedSub('عالمي'));
         wS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
       }
-      if (fixtures && fixtures.matches && fixtures.matches.length) {
-        frag.appendChild(feedSub('ماتشات النهاردة'));
-        frag.appendChild(fixtureRail(fixtures.matches));
-      }
     } else {
       items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     }
