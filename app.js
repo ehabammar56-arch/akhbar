@@ -2330,7 +2330,8 @@
     if (activeTab === 'sport' && view === 'feed') {
       var sTop = liveStrip('sport');
       var mn = document.getElementById('main');
-      if (sTop && mn) mn.insertBefore(sTop, mn.firstChild);
+      var dg = document.getElementById('digest-card');
+      if (sTop && mn) mn.insertBefore(sTop, (dg && dg.nextSibling) || mn.firstChild);
     }
     renderTop3();
     renderBreaking();
