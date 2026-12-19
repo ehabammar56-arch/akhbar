@@ -1120,6 +1120,9 @@
     b.type = 'button';
     b.setAttribute('aria-label', 'نفهم إيه — الشرح');
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+    var dot = el('span', 'opdot', '!');
+    dot.setAttribute('aria-hidden', 'true');
+    b.appendChild(dot);
     b.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
     return b;
   }
@@ -1147,7 +1150,9 @@
     }
     if (it.dalala) {
       var b2 = el('div', 'block meaning');
-      b2.appendChild(el('span', 'lbl', 'الدلالة ليك'));
+      var lbl2 = el('span', 'lbl lbl-op', 'الدلالة ليك');
+      lbl2.appendChild(el('span', 'opdot inline', '!'));
+      b2.appendChild(lbl2);
       b2.appendChild(el('p', null, it.dalala));
       card.appendChild(b2);
     }
@@ -2282,12 +2287,30 @@
     render(); window.scrollTo(0, 0);
   }
 
+
+  function paintDigestCard() {
+    var el0 = document.getElementById('digest-card');
+    if (!el0) return;
+    if (!digest || !digest.items || !digest.items.length) { el0.hidden = true; el0.innerHTML = ''; return; }
+    var top = digest.items[0];
+    el0.innerHTML = '';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dcard-btn';
+    var k = document.createElement('span'); k.className = 'dcard-k'; k.textContent = 'ملخص أمس';
+    var v = document.createElement('span'); v.className = 'dcard-v'; v.textContent = top.title || '';
+    var go = document.createElement('span'); go.className = 'dcard-go'; go.textContent = '›';
+    b.appendChild(k); b.appendChild(v); b.appendChild(go);
+    el0.appendChild(b);
+    el0.hidden = false;
+  }
+
   function load(force) {
     if (!feedEl.children.length) skeletons();
     if (refreshBtn) refreshBtn.classList.add('is-loading');
     var dgPromise = fetch(DIGEST_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.items && d.items.length) digest = d; })
+      .then(function (d) { if (d && d.items && d.items.length) digest = d; paintDigestCard(); })
       .catch(function () {});
     var hlPromise = fetch(HIGHLIGHTS_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -2297,7 +2320,7 @@
       .then(function (res) { var r = res[2]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         data = d; writeJSON(K_DATA, d);
-        showUpdated(d.generated_at); render(); paintBadges(); paintSources();
+        showUpdated(d.generated_at); render(); paintBadges(); paintSources(); paintDigestCard();
       })
       .catch(function () {
         var c = readJSON(K_DATA, null);
@@ -2335,8 +2358,8 @@
     aboutPage();
   }, true);
 
-  var digestBtn = document.getElementById('btn-digest');
-  if (digestBtn) digestBtn.addEventListener('click', openYesterday);
+  var digestCardEl = document.getElementById('digest-card');
+  if (digestCardEl) digestCardEl.addEventListener('click', openYesterday);
 
   bindVersionTaps();
   loadNumbers();
