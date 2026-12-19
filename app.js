@@ -2939,6 +2939,9 @@
     var total = 0, got = 0;
     if (infoDoc) infoDoc.sections.forEach(function (s) {
       s.topics.forEach(function (x) { total++; if (isRead(x.id)) got++; });
+      (s.branches || []).forEach(function (b) {
+        (b.topics || []).forEach(function (x) { total++; if (isRead(x.id)) got++; });
+      });
     });
     return 'قريت ' + got + ' من ' + total;
   }
