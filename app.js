@@ -1838,6 +1838,58 @@
     return rail;
   }
 
+  /* ===== «المزيد» لأي نص مقطوع (طلب إهاب 19 ديسمبر) ===== */
+  function moreTarget(e) {
+    var a = e.closest ? e.closest('a') : null;
+    return a || e;
+  }
+  function enableMore(root) {
+    var scope = root || document.body;
+    if (!scope || !scope.querySelectorAll) return;
+    var leaves = scope.querySelectorAll('h1,h2,h3,h4,p,span,strong,em,div,li');
+    for (var i = 0; i < leaves.length; i++) {
+      var e = leaves[i];
+      if (e.children.length) continue;
+      if (e.getAttribute('data-more-ready')) continue;
+      if (e.closest('.more-btn')) continue;
+      var txt = (e.textContent || '').trim();
+      if (txt.length < 24) { e.setAttribute('data-more-ready', '1'); continue; }
+      var over = e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2;
+      if (!over) { e.setAttribute('data-more-ready', '1'); continue; }
+      var cs = getComputedStyle(e);
+      var clamped = (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') || cs.textOverflow === 'ellipsis' || cs.overflow === 'hidden';
+      if (!clamped) { e.setAttribute('data-more-ready', '1'); continue; }
+      e.setAttribute('data-more-ready', '1');
+      var btn = el('button', 'more-btn', 'المزيد');
+      btn.type = 'button';
+      (function (node, button) {
+        button.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          var open = node.classList.toggle('more-open');
+          button.textContent = open ? 'أقل' : 'المزيد';
+          if (!open) {
+            var host = node.closest('article,.icard,.t3card,.dcard,.card,.ss-card,.hcard');
+            if (host) { try { host.scrollIntoView({ block: 'nearest' }); } catch (err) {} }
+          }
+        });
+      })(e, btn);
+      var t = moreTarget(e);
+      if (t.parentNode) t.parentNode.insertBefore(btn, t.nextSibling);
+    }
+  }
+  var _moreTimer = 0;
+  function scheduleMore() {
+    if (_moreTimer) return;
+    _moreTimer = setTimeout(function () {
+      _moreTimer = 0;
+      try { enableMore(document.body); } catch (e) {}
+    }, 180);
+  }
+  try {
+    new MutationObserver(scheduleMore).observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+  window.addEventListener('load', scheduleMore);
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
