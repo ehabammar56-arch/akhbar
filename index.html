@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v637">
+<meta name="site-version" content="v638">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.87135f48.css">
+<link rel="stylesheet" href="styles.0d1e8c5f.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -143,6 +143,16 @@ OneSignalDeferred.push(function (OneSignal) {
         if (pl && xL > 92) {
           var dl = 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0';
           pl.setAttribute('d', dl); if (gl) gl.setAttribute('d', dl);
+        }
+        if (!el._draw) {
+          el._draw = 1;
+          setTimeout(function () {
+            [pr, pl].forEach(function (p) {
+              if (!p) return;
+              p.style.transition = 'stroke-dashoffset 1.25s cubic-bezier(.25,.8,.35,1)';
+              p.style.strokeDashoffset = '0';
+            });
+          }, 1100);
         }
       }
       var burst = el.querySelector('.splash-burst');
