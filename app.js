@@ -1875,7 +1875,7 @@
     if (fact) {
       var fb = el('div', 'block fact');
       fb.appendChild(el('span', 'lbl', 'هل تعلم'));
-      fb.appendChild(el('p', null, fact));
+      fb.appendChild(el('p', null, fact + '\u200F'));
       card.appendChild(fb);
     }
     if (link && link.url) {
@@ -1961,7 +1961,7 @@
     body.appendChild(el('h4', 'ititle', tp.title));
     body.appendChild(el('p', 'itext', tp.body));
     body.appendChild(el('div', 'isrc', 'المصدر: ' + tp.source_name));
-    if (tp.fact) body.appendChild(el('div', 'ifact', 'هل تعلم: ' + tp.fact));
+    if (tp.fact) body.appendChild(el('div', 'ifact', 'هل تعلم: ' + tp.fact + '\u200F'));
     c.appendChild(body);
     var b = el('button', 'wbook');
     b.type = 'button'; b.setAttribute('aria-label', 'المصدر والتفاصيل');
