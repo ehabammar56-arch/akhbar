@@ -1352,43 +1352,6 @@
     if (view !== 'feed' || activeTab !== 'markets') { marketsEl.hidden = true; return; }
     if (!numGroups.length) { marketsEl.hidden = true; return; }
 
-    /* بند 30: أربع بوكسات مؤشرات في صف واحد، وفي آخر الصف أيقونة الشارت بتفتح بحث الأسهم */
-    var idxNames = ['EGX30', 'EGX70', 'EGX100', 'EGX33 الشريعة'];
-    var irow = el('div', 'markets-row idx-row');
-    var ifound = 0;
-    idxNames.forEach(function (nm) {
-      var hit = findNum(nm);
-      if (!hit) return;
-      ifound++;
-      var it = hit.it;
-      var v = String(it.value || '');
-      var mm = v.match(/^(.*?)\s*\(([+-]?[0-9.]+)%\)\s*$/);
-      var t = el('div', 'idx-box');
-      t.appendChild(el('span', 'idx-lbl', nm));
-      t.appendChild(el('span', 'idx-val', mm ? mm[1] : v));
-      if (mm) {
-        var ch = parseFloat(mm[2]);
-        var mag = mm[2].replace(/^\+/, '');
-        t.appendChild(el('span', 'idx-chg' + (ch < 0 ? ' down' : ''), (ch > 0 ? '+' : '') + mag + '%'));
-      }
-      t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
-      irow.appendChild(t);
-    });
-    if (ifound) {
-      var cb = el('button', 'idx-chart');
-      cb.type = 'button';
-      cb.setAttribute('aria-label', 'ابحث عن سهم');
-      cb.innerHTML = CHART_SVG;
-      cb.addEventListener('click', function () {
-        view = 'feed';
-        setTab('stocks');
-        var si = document.querySelector('.co-search .sp-input');
-        if (si) { si.focus(); si.scrollIntoView({ block: 'center' }); }
-      });
-      irow.appendChild(cb);
-      marketsEl.appendChild(irow);
-    }
-
     var picks = [
       { label: 'الأونصة (عالمي)', name: 'الذهب عالميًا' },
       { label: 'الدولار', name: 'الدولار' },
