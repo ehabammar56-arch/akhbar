@@ -471,6 +471,27 @@
     return out.slice(0, 5);
   }
 
+  /* ===== safety net: خلي السحب الأفقي يثبت على أقرب كارت ===== */
+  function snapRail(rail) {
+    var cards = rail.querySelectorAll('.t3card,.dcard');
+    if (!cards.length) return;
+    var rr = rail.getBoundingClientRect();
+    var pad = parseFloat(getComputedStyle(rail).paddingInlineStart || getComputedStyle(rail).paddingRight) || 0;
+    var edge = rr.right - pad;
+    var best = null, bestD = 1e9;
+    for (var i = 0; i < cards.length; i++) {
+      var d = Math.abs(cards[i].getBoundingClientRect().right - edge);
+      if (d < bestD) { bestD = d; best = cards[i]; }
+    }
+    if (!best || bestD < 8) return;
+    try { best.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); } catch (e) {}
+  }
+  document.addEventListener('touchend', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('.top3-rail,.drail') : null;
+    if (!t) return;
+    setTimeout(function () { snapRail(t); }, 260);
+  }, { passive: true });
+
   function renderTop3() {
     if (!top3El) return;
     if (view !== 'feed') { top3El.hidden = true; top3El.innerHTML = ''; return; }
