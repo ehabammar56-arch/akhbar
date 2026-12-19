@@ -283,6 +283,8 @@ body {
 .title a { color: inherit; text-decoration: none; }
 
 .summary { overflow-wrap: anywhere; margin: 0 0 5px; font-size: .93rem; line-height: 1.55; color: color-mix(in srgb, var(--ink) 88%, var(--muted)); }
+.summary.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.card .more-btn { margin: 0 0 6px; }
 
 .block { border-radius: 12px; padding: 8px 10px; margin: 0 0 6px; }
 .block p { overflow-wrap: anywhere; margin: 1px 0 0; font-size: .9rem; line-height: 1.55; }
@@ -627,6 +629,20 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .dg-d { margin: 2px 0 0; font-size: .78rem; color: var(--muted); }
 .dg-s { font-size: .66rem; color: var(--muted); }
 
+/* ===== مربعات البورصة العالمية: صف أفقي، وكل مربع بسكرول رأسي جواه ===== */
+.wboxes { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 4px 14px 10px; margin-top: 2px; }
+.wboxes::-webkit-scrollbar { display: none; }
+.wbox { flex: 0 0 150px; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: 178px; overflow: hidden; }
+.wbox-h { flex: 0 0 auto; font-size: .72rem; font-weight: 800; color: var(--accent-ink); padding: 7px 10px 5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.wbox-list { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px 8px 6px; }
+.wbox-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.wbox-row:last-child { border-bottom: 0; }
+.wbox-n { font-size: .66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 74px; }
+.wbox-r { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.wbox-v { font-size: .72rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wbox-c { font-size: .6rem; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.wbox-c.down { color: #b3261e; }
+
 /* ===== hidden stats panel ===== */
 .ver { cursor: default; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .stats-overlay {
@@ -655,6 +671,8 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .stats-line .stats-lbl { font-size: .74rem; color: var(--ink); }
 .stats-num { font-size: .8rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stats-more { margin: 4px 0 0; font-size: .64rem; color: var(--muted); line-height: 1.5; }
+.stats-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 0; border-bottom: 1px dashed var(--line); background: none; color: var(--accent-ink); font-family: inherit; font-size: .76rem; font-weight: 800; padding: 7px 0; cursor: pointer; text-align: start; }
+.stats-link-go { font-size: .64rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
 
 /* بلوك هيدر تاب معلومات عامة: العنوان سطر، والأرقام + الأكتر فتحًا سطر */
 .tabhead.tabhead-info { flex-direction: column; align-items: stretch; gap: 3px; }
@@ -844,10 +862,9 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .onesignal-slidedown-dialog, #onesignal-slidedown-dialog { display: none !important; }
 
 /* ===== tab row: مساحة لمس أوسع وفاصل واضح بين كل تاب ===== */
-.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 10px; padding: 0 10px 8px; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab { font-size: .74rem; padding: 0 10px; flex: 0 0 auto; min-width: 0; letter-spacing: 0; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
-.tab + .tab::before { content: ''; position: absolute; inset-inline-start: -6px; top: 26%; bottom: 26%; width: 1px; background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; gap: 4px 2px; padding: 0 8px 6px; }
+.tab { font-size: .7rem; padding: 0 8px; flex: 0 0 auto; min-width: 0; letter-spacing: 0; white-space: nowrap; display: inline-flex; align-items: center; min-height: 38px; }
+.tab + .tab::before { display: none; }
 .tab.is-active::before, .tab.is-active + .tab::before { opacity: 0; }
 
 /* ===== markets rail card (أسواق وذهب) ===== */
