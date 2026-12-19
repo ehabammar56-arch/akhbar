@@ -1355,9 +1355,9 @@
         body.appendChild(a);
         var metaRow = el('div', 'dg-meta');
         metaRow.appendChild(el('span', 'dg-s', srcTime(it.source, it.published)));
-        metaRow.appendChild(explainPill(it));
         body.appendChild(metaRow);
         li.appendChild(body);
+        li.appendChild(explainPill(it));   // نفس زر الكتاب على حرف الكارت زي باقي الكروت
         ol.appendChild(li);
       });
       body.appendChild(ol);
@@ -1984,6 +1984,8 @@
     feedEl.innerHTML = '';
     stateEl.hidden = true;
     if (activeTab === 'info') { renderInfo(); return; }
+    if (activeTab === 'weather') { renderWeather(); return; }
+    if (activeTab === 'global') { renderWorld(); return; }
     if (view === 'saved') { renderSaved(); return; }
     renderTop3();
     renderBreaking();
@@ -2687,13 +2689,20 @@
     dtitle.appendChild(el('span', 'daily-title-txt', 'معلومة اليوم'));
     dtitle.appendChild(el('span', 'daily-title-sub', 'حاجة تتعلمها في دقيقة'));
     dailyEl.appendChild(dtitle);
+    var row = el('div', 'edge-row');
     var btn = el('button', 'daily-btn');
     btn.type = 'button';
     btn.appendChild(el('span', 'daily-k', didToday() ? 'خلصت النهارده ✓' : 'دقيقة واحدة'));
     btn.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
     btn.appendChild(el('span', 'daily-src', dailyPick.tp.fact_source || dailyPick.tp.source_name));
     btn.addEventListener('click', function () { markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
-    dailyEl.appendChild(btn);
+    row.appendChild(btn);
+    var dbk = el('button', 'wbook daily-book');
+    dbk.type = 'button'; dbk.setAttribute('aria-label', 'اقرا المعلومة كاملة');
+    dbk.innerHTML = BOOK_SVG;
+    dbk.addEventListener('click', function (ev) { ev.stopPropagation(); markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
+    row.appendChild(dbk);
+    dailyEl.appendChild(row);
     dailyEl.hidden = false;
   }
 
@@ -3185,6 +3194,8 @@
     if (!mine.length) { el0.hidden = true; el0.innerHTML = ''; return; }
     var top = mine[0];
     el0.innerHTML = '';
+    var row = document.createElement('div');
+    row.className = 'edge-row';
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'dcard-btn';
@@ -3192,7 +3203,14 @@
     var v = document.createElement('span'); v.className = 'dcard-v'; v.textContent = top.title || '';
     var go = document.createElement('span'); go.className = 'dcard-go'; go.textContent = '›';
     b.appendChild(k); b.appendChild(v); b.appendChild(go);
-    el0.appendChild(b);
+    row.appendChild(b);
+    var bk = document.createElement('button');
+    bk.type = 'button'; bk.className = 'wbook digest-book';
+    bk.setAttribute('aria-label', 'نفهم إيه — الشرح');
+    bk.innerHTML = BOOK_SVG;
+    bk.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(top); });
+    row.appendChild(bk);
+    el0.appendChild(row);
     el0.hidden = false;
   }
 
