@@ -2550,7 +2550,32 @@
     view = view === 'saved' ? 'feed' : 'saved';
     searchBar.hidden = true; render(); window.scrollTo(0, 0);
   });
+  function hardRefresh() {
+    var btn = document.getElementById('btn-update');
+    if (btn) { btn.disabled = true; btn.textContent = 'بيحدّث…'; }
+    var done = function () { try { location.reload(); } catch (e) {} };
+    var jobs = [];
+    if ('serviceWorker' in navigator) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister().catch(function () {}); }));
+      }).catch(function () {}));
+    }
+    if (window.caches) {
+      jobs.push(caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) { return caches.delete(k).catch(function () {}); }));
+      }).catch(function () {}));
+    }
+    Promise.all(jobs).then(function () {
+      try { sessionStorage.clear(); } catch (e) {}
+      setTimeout(done, 150);
+    }).catch(done);
+  }
+  var upBtn = document.getElementById('btn-update');
+  if (upBtn) upBtn.addEventListener('click', hardRefresh);
+  var verNum = document.getElementById('ver-num');
+  if (verNum) verNum.textContent = RUN_VERSION || '—';
   document.getElementById('btn-settings').addEventListener('click', function () {
+    if (verNum) verNum.textContent = RUN_VERSION || '—';
     sheet.hidden = false;
     sheet.querySelectorAll('input[type=checkbox]').forEach(function (cb) { cb.checked = enabled.indexOf(cb.value) !== -1; });
   });
