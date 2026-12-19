@@ -1,0 +1,250 @@
+{
+ "generated_at": "2026-12-19T02:01:40.797605+02:00",
+ "source": "tradingview.com",
+ "regions": [
+  {
+   "name": "أمريكا",
+   "items": [
+    {
+     "name": "S&P 500",
+     "sym": "SP:SPX",
+     "value": 7301.33,
+     "change": 1.4552705444237495,
+     "delay": "متأخر 10 د",
+     "at": "02:01",
+     "source": "tradingview SP:SPX"
+    },
+    {
+     "name": "ناسداك",
+     "sym": "NASDAQ:IXIC",
+     "value": 24888.1794,
+     "change": 1.9164653658995838,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview NASDAQ:IXIC"
+    },
+    {
+     "name": "داو جونز",
+     "sym": "DJ:DJI",
+     "value": 49574.63,
+     "change": 1.2268603267176106,
+     "delay": "متأخر 10 د",
+     "at": "02:01",
+     "source": "tradingview DJ:DJI"
+    },
+    {
+     "name": "راسل 2000",
+     "sym": "TVC:RUT",
+     "value": 2687.16772,
+     "change": 0.7236147950885308,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:RUT"
+    }
+   ]
+  },
+  {
+   "name": "أوروبا",
+   "items": [
+    {
+     "name": "فوتسي 100",
+     "sym": "FTSE:UKX",
+     "value": 10684.84,
+     "change": 0.8360504895599872,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview FTSE:UKX"
+    },
+    {
+     "name": "داكس",
+     "sym": "XETR:DAX",
+     "value": 25464.88,
+     "change": 1.1494106772812254,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview XETR:DAX"
+    },
+    {
+     "name": "كاك 40",
+     "sym": "EURONEXT:PX1",
+     "value": 8154.31,
+     "change": 0.9890456935147358,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview EURONEXT:PX1"
+    },
+    {
+     "name": "يورو ستوكس 50",
+     "sym": "TVC:SX5E",
+     "value": 6120.6,
+     "change": 1.1453756141252591,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:SX5E"
+    },
+    {
+     "name": "إيبكس 35",
+     "sym": "BME:IBC",
+     "value": 19003.5,
+     "change": 0.8774723699716495,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview BME:IBC"
+    },
+    {
+     "name": "فوتسي إم آي بي",
+     "sym": "TVC:FTMIB",
+     "value": 49773.76,
+     "change": 1.0755395771109308,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:FTMIB"
+    }
+   ]
+  },
+  {
+   "name": "الخليج",
+   "items": [
+    {
+     "name": "تداول السعودية",
+     "sym": "TADAWUL:TASI",
+     "value": 9831.03,
+     "change": 0.8297325266432496,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview TADAWUL:TASI"
+    },
+    {
+     "name": "دبي",
+     "sym": "DFM:DFMGI",
+     "value": 6863.3,
+     "change": -0.013694159877853919,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview DFM:DFMGI"
+    },
+    {
+     "name": "أبوظبي",
+     "sym": "ADX:FADGI",
+     "value": 10160.01,
+     "change": -0.6756201902020953,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview ADX:FADGI"
+    },
+    {
+     "name": "قطر",
+     "sym": "QSE:GNRI",
+     "value": 10436.54,
+     "change": -0.11561335372518022,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview QSE:GNRI"
+    },
+    {
+     "name": "الكويت",
+     "sym": "KSE:BKP",
+     "value": 9056.62,
+     "change": -0.18108574294199276,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview KSE:BKP"
+    },
+    {
+     "name": "مسقط",
+     "sym": "MSX:MSX30",
+     "value": 7439.114,
+     "change": -0.2968665898968398,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview MSX:MSX30"
+    }
+   ]
+  },
+  {
+   "name": "آسيا",
+   "items": [
+    {
+     "name": "نيكاي",
+     "sym": "TVC:NI225",
+     "value": 60482.13,
+     "change": 1.1986633144674514,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:NI225"
+    },
+    {
+     "name": "هانج سنج",
+     "sym": "TVC:HSI",
+     "value": 22006.65,
+     "change": 0.6124992456342851,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:HSI"
+    },
+    {
+     "name": "شنغهاي",
+     "sym": "SSE:000001",
+     "value": 3619.74,
+     "change": 0.10225543815525963,
+     "delay": "متأخر 15 د",
+     "at": "02:01",
+     "source": "tradingview SSE:000001"
+    }
+   ]
+  },
+  {
+   "name": "السلع",
+   "items": [
+    {
+     "name": "برنت",
+     "sym": "TVC:UKOIL",
+     "value": 90.59,
+     "change": 1.2518162512574098,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:UKOIL"
+    },
+    {
+     "name": "غرب تكساس",
+     "sym": "TVC:USOIL",
+     "value": 81.04,
+     "change": 0.4835709857408562,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:USOIL"
+    },
+    {
+     "name": "الذهب",
+     "sym": "TVC:GOLD",
+     "value": 3657.6,
+     "change": -0.97975250352619,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:GOLD"
+    },
+    {
+     "name": "الفضة",
+     "sym": "TVC:SILVER",
+     "value": 42.885,
+     "change": -1.1729732221044393,
+     "delay": "لحظي",
+     "at": "02:01",
+     "source": "tradingview TVC:SILVER"
+    },
+    {
+     "name": "النحاس",
+     "sym": "COMEX:HG1!",
+     "value": 5.45,
+     "change": -0.565590220762629,
+     "delay": "متأخر 10 د",
+     "at": "02:01",
+     "source": "tradingview COMEX:HG1!"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "البحرين (BHB:BHX)"
+ ]
+}
