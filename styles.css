@@ -996,7 +996,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
   100% { opacity: 0; transform: translate(calc(-50% + var(--tx) * 1.12), calc(-50% + var(--ty) * 1.12)) scale(.92) rotate(var(--rot)); }
 }
 @keyframes spTags { 0% { opacity: 0; transform: translateY(7px); } 100% { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .splash-mark, .sp-i, .splash-tags { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .splash-mark, .sp-i, .splash-tags, .sp-c { animation-duration: .01s !important; animation-delay: 0s !important; } }
 
 /* about page: fixed back bar sitting above the numbers strip */
 #aboutpage .ypage-body { padding-bottom: calc(88px + var(--sab)); }
@@ -1023,7 +1023,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .splash .c5 { animation: spCloud .55s ease-out 3.35s 1 both; }
 .splash .c6 { animation: spCloud .55s ease-out 3.6s 1 both; }
 @keyframes spCloud { 0% { opacity: 0; transform: translateY(7px) scale(.94); } 100% { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .sp-c { animation: none !important; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sp-c { opacity: 1; } }
 
 /* ===== splash v2: ECG line + live numbers ===== */
 .sp2 { position: absolute; inset: 0; display: none; pointer-events: none; }
@@ -1056,7 +1056,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 @keyframes sp2Gather { to { opacity: 0; transform: translateY(-190px) scale(.12); } }
 @keyframes sp2Logo { 0% { opacity: 0; transform: scale(.9); } 70% { opacity: 1; transform: scale(1.07); } 100% { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .splash.v2 .sp2-path, .splash.v2 .splash-mark, .splash.v2 .sp2-dot, .splash.v2 .sp2-chip { animation: none !important; opacity: 1 !important; }
+  .splash.v2 .sp2-path, .splash.v2 .splash-mark, .splash.v2 .sp2-dot, .splash.v2 .sp2-chip { animation-duration: .01s !important; animation-delay: 0s !important; }
   .splash.v2 .sp2-path { stroke-dashoffset: 0 !important; }
 }
 
