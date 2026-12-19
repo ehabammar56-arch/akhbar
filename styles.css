@@ -1041,14 +1041,14 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .sp2-chip { background: #fff; border: 1px solid #dde6e8; border-radius: 11px; padding: 6px 9px; box-shadow: 0 2px 8px rgba(8,20,24,.10); opacity: 0; transform: scale(.9); text-align: center; min-width: 0; }
 .sp2-v { display: block; font-size: 12.5px; font-weight: 700; color: #12262b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; unicode-bidi: isolate; }
 .sp2-s { display: block; font-size: 9.5px; color: #5c7278; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.splash.v2 .n1 { animation: sp2Chip .45s ease-out 1.75s 1 both, sp2Gather .5s ease-in 3.95s 1 forwards; }
-.splash.v2 .n2 { animation: sp2Chip .45s ease-out 2.05s 1 both, sp2Gather .5s ease-in 4.05s 1 forwards; }
-.splash.v2 .n3 { animation: sp2Chip .45s ease-out 2.35s 1 both, sp2Gather .5s ease-in 4.15s 1 forwards; }
-.splash.v2 .n4 { animation: sp2Chip .45s ease-out 2.65s 1 both, sp2Gather .5s ease-in 4.25s 1 forwards; }
-.splash.v2 .d1 { animation: sp2Dot .45s ease-out 1.55s 1 both, sp2DotOut .3s ease-in 3.95s 1 forwards; }
-.splash.v2 .d2 { animation: sp2Dot .45s ease-out 1.75s 1 both, sp2DotOut .3s ease-in 4.05s 1 forwards; }
-.splash.v2 .d3 { animation: sp2Dot .45s ease-out 1.95s 1 both, sp2DotOut .3s ease-in 4.15s 1 forwards; }
-.splash.v2 .d4 { animation: sp2Dot .45s ease-out 2.15s 1 both, sp2DotOut .3s ease-in 4.25s 1 forwards; }
+.splash.v2 .n1 { animation: sp2Chip .45s ease-out 1.75s 1 both, sp2Gather .55s ease-in 5.95s 1 forwards; }
+.splash.v2 .n2 { animation: sp2Chip .45s ease-out 2.05s 1 both, sp2Gather .55s ease-in 6.1s 1 forwards; }
+.splash.v2 .n3 { animation: sp2Chip .45s ease-out 2.35s 1 both, sp2Gather .55s ease-in 6.25s 1 forwards; }
+.splash.v2 .n4 { animation: sp2Chip .45s ease-out 2.65s 1 both, sp2Gather .55s ease-in 6.4s 1 forwards; }
+.splash.v2 .d1 { animation: sp2Dot .45s ease-out 1.55s 1 both, sp2DotOut .3s ease-in 5.95s 1 forwards; }
+.splash.v2 .d2 { animation: sp2Dot .45s ease-out 1.75s 1 both, sp2DotOut .3s ease-in 6.1s 1 forwards; }
+.splash.v2 .d3 { animation: sp2Dot .45s ease-out 1.95s 1 both, sp2DotOut .3s ease-in 6.25s 1 forwards; }
+.splash.v2 .d4 { animation: sp2Dot .45s ease-out 2.15s 1 both, sp2DotOut .3s ease-in 6.4s 1 forwards; }
 @keyframes sp2Draw { from { stroke-dashoffset: var(--len, 2000); } to { stroke-dashoffset: 0; } }
 @keyframes sp2Dot { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.6); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes sp2DotOut { to { opacity: 0; transform: scale(.2); } }
