@@ -1639,8 +1639,14 @@
       top3Items().forEach(function (i) { skip[i.url] = 1; });
       items = items.filter(function (i) { return !skip[i.url]; });
     }
-    if (view === 'saved' && !items.length) { showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا.'); return; }
-    if (view === 'search' && !items.length) { showState('مفيش نتايج', 'جرّب كلمة تانية.'); return; }
+    if (view === 'saved' && !items.length) {
+      showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا، وهتلاقيه في الصفحة دي.', 'رجوع للأخبار', function () { view = 'feed'; render(); });
+      return;
+    }
+    if (view === 'search' && !items.length) {
+      showState('مفيش نتايج للبحث ده', 'جرّب كلمة تانية أو امسح البحث.', 'امسح البحث', function () { qEl.value = ''; query = ''; searchBar.hidden = true; view = 'feed'; render(); });
+      return;
+    }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
     if (activeTab === 'sport' && view === 'feed') {
@@ -1678,15 +1684,15 @@
     }
   }
 
-  function showState(title, body) {
+  function showState(title, body, actionLabel, actionFn) {
     stateEl.innerHTML = '';
     stateEl.appendChild(el('strong', null, title));
     if (body) stateEl.appendChild(el('p', null, body));
-    var retry = el('button', 'primary', 'حدّث دلوقتي');
+    var retry = el('button', 'primary', actionLabel || 'حدّث دلوقتي');
     retry.type = 'button';
-    retry.style.maxWidth = '220px';
+    retry.style.maxWidth = '240px';
     retry.style.margin = '14px auto 0';
-    retry.addEventListener('click', function () { load(true); });
+    retry.addEventListener('click', actionFn || function () { load(true); });
     stateEl.appendChild(retry);
     stateEl.hidden = false;
   }
@@ -2603,8 +2609,12 @@
   });
   document.getElementById('btn-saved').addEventListener('click', function () {
     view = view === 'saved' ? 'feed' : 'saved';
-    searchBar.hidden = true; render(); window.scrollTo(0, 0);
+    searchBar.hidden = true; paintSavedIcon(); render(); window.scrollTo(0, 0);
   });
+  function paintSavedIcon() {
+    var b = document.getElementById('btn-saved');
+    if (b) b.classList.toggle('on', view === 'saved');
+  }
   function hardRefresh() {
     var btn = document.getElementById('btn-update');
     if (btn) { btn.disabled = true; btn.textContent = 'بيحدّث…'; }
