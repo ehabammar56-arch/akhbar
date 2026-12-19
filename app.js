@@ -5,12 +5,14 @@
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
-      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2';
+      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2', K_READ = 'akhbar.read.v1';
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var follow = readJSON(K_FOLLOW, []);
+  var readTopics = readJSON(K_READ, []);
+  var dailyEl = document.getElementById('daily'), dailyPick = null;
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global', 'info'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة',
                    weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
@@ -1927,8 +1929,14 @@
     var total = 0;
     infoDoc.sections.forEach(function (s) { total += s.topics.length; });
     head.appendChild(el('span', 'tabhead-sub', total + ' موضوع · ' + infoDoc.sections.length + ' أقسام'));
+    var bl = batchLine();
+    if (bl) head.appendChild(el('span', 'info-batch', bl));
     feedEl.appendChild(head);
     feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه، ومترتّب من الأساسي للأعمق.'));
+    var rl = el('div', 'readline');
+    rl.id = 'readcount';
+    rl.textContent = readLine();
+    feedEl.appendChild(rl);
     var rb = recentBar();
     if (rb) feedEl.appendChild(rb);
 
@@ -1965,7 +1973,78 @@
     });
   }
 
+  function isRead(id) { return readTopics.indexOf(id) >= 0; }
+
+  function markRead(id) {
+    if (isRead(id)) return;
+    readTopics.push(id);
+    writeJSON(K_READ, readTopics);
+    var c = document.querySelector('.icard[data-tid="' + id + '"]');
+    if (c) c.classList.add('is-read');
+    var cnt = document.getElementById('readcount');
+    if (cnt) cnt.textContent = readLine();
+  }
+
+  function readLine() {
+    var total = 0, got = 0;
+    if (infoDoc) infoDoc.sections.forEach(function (s) {
+      s.topics.forEach(function (x) { total++; if (isRead(x.id)) got++; });
+    });
+    return 'قريت ' + got + ' من ' + total;
+  }
+
+  function nextFriday() {
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    var add = (5 - d.getDay() + 7) % 7;
+    if (add === 0) add = 7;
+    d.setDate(d.getDate() + add);
+    return d;
+  }
+
+  function batchLine() {
+    if (!infoDoc || !infoDoc.batch) return '';
+    var bd = new Date(infoDoc.batch.date + 'T00:00:00');
+    var age = (Date.now() - bd.getTime()) / 86400000;
+    if (age <= 7 && infoDoc.batch.size > 0) return infoDoc.batch.size + ' موضوع جديد';
+    var f = nextFriday();
+    var days = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+    var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    return 'الدفعة الجديدة ' + days[f.getDay()] + ' ' + f.getDate() + ' ' + months[f.getMonth()];
+  }
+
+  function renderDaily() {
+    if (!dailyEl || !infoDoc) return;
+    var pool = [];
+    infoDoc.sections.forEach(function (s) {
+      s.topics.forEach(function (x) { if (x.fact) pool.push({ sec: s.name, tp: x }); });
+    });
+    if (!pool.length) { dailyEl.hidden = true; return; }
+    var day = Math.floor(Date.now() / 86400000);
+    dailyPick = pool[day % pool.length];
+    dailyEl.innerHTML = '';
+    var btn = el('button', 'daily-btn');
+    btn.type = 'button';
+    btn.appendChild(el('span', 'daily-k', 'معلومة اليوم'));
+    btn.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
+    btn.appendChild(el('span', 'daily-src', dailyPick.tp.fact_source || dailyPick.tp.source_name));
+    btn.addEventListener('click', function () { openTopic(dailyPick.sec, dailyPick.tp); });
+    dailyEl.appendChild(btn);
+    dailyEl.hidden = false;
+  }
+
+  function renderTabBadge() {
+    var b = tabs.filter(function (x) { return x.getAttribute('data-tab') === 'info'; })[0];
+    if (!b || !infoDoc || !infoDoc.batch) return;
+    var bd = new Date(infoDoc.batch.date + 'T00:00:00');
+    var fresh = (Date.now() - bd.getTime()) / 86400000 <= 7 && infoDoc.batch.size > 0;
+    var old = b.querySelector('.tab-badge');
+    if (!fresh) { if (old) old.remove(); return; }
+    if (!old) { old = el('span', 'tab-badge'); b.appendChild(old); }
+    old.textContent = String(infoDoc.batch.size);
+  }
+
   function openTopic(sectionName, tp) {
+    markRead(tp.id);
     var rows = [['المصدر', tp.source_name]];
     if (tp.fact_source) rows.push(['مصدر المعلومة', tp.fact_source]);
     openInfoSheet('infosheet', tp.title, sectionName, rows, tp.body,
@@ -1973,9 +2052,12 @@
   }
 
   function infoCard(sectionName, tp) {
-    var c = el('div', 'icard');
+    var c = el('div', 'icard' + (isRead(tp.id) ? ' is-read' : ''));
+    c.setAttribute('data-tid', tp.id);
     var body = el('div', 'ibody');
-    body.appendChild(el('h4', 'ititle', tp.title));
+    var h4 = el('h4', 'ititle', tp.title);
+    if (isRead(tp.id)) h4.appendChild(el('span', 'itick', '✓ قريت'));
+    body.appendChild(h4);
     body.appendChild(el('p', 'itext', tp.body));
     body.appendChild(el('div', 'isrc', 'المصدر: ' + tp.source_name));
     if (tp.fact) body.appendChild(el('div', 'ifact', 'هل تعلم: ' + tp.fact + '\u200F'));
@@ -2014,7 +2096,7 @@
   function loadInfo() {
     return fetch(INFO_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { infoDoc = d; if (activeTab === 'info') render(); })
+      .then(function (d) { infoDoc = d; renderDaily(); renderTabBadge(); if (activeTab === 'info') render(); })
       .catch(function () {
         if (activeTab === 'info' && !infoDoc) {
           feedEl.innerHTML = ''; hideNewsBlocks();
@@ -2087,6 +2169,7 @@
 
   bindVersionTaps();
   loadNumbers();
+  loadInfo().then(function () { renderDaily(); renderTabBadge(); });
   setInterval(loadNumbers, 3 * 60 * 1000);
   if ('requestIdleCallback' in window) {
     requestIdleCallback(function () { countUniqueVisit(); countPageView(); }, { timeout: 4000 });
