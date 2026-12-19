@@ -27,7 +27,7 @@
 
   var data = null, view = 'feed', query = '',
       saved = readJSON(K_SAVED, []), enabled = readJSON(K_TABS, ALL_TABS), seen = readJSON(K_SEEN, {});
-  var weatherDoc = null, worldDoc = null, infoDoc = null, infoOpen = null;
+  var weatherDoc = null, worldDoc = null, infoDoc = null, infoOpen = '';
   if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
     ['weather', 'global', 'info'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
@@ -1930,7 +1930,6 @@
     feedEl.appendChild(head);
     feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه. المحتوى بيتوسّع بالتدريج.'));
 
-    if (infoOpen === null && infoDoc.sections.length) infoOpen = infoDoc.sections[0].id;
     infoDoc.sections.forEach(function (s) {
       var open = (s.id === infoOpen);
       var h = el('button', 'wsec wsec-btn' + (open ? ' on' : ''));
@@ -1941,7 +1940,7 @@
       h.appendChild(el('span', 'wsec-n', String(s.topics.length)));
       h.appendChild(el('span', 'wsec-chev', open ? '▲' : '▼'));
       h.addEventListener('click', function () {
-        infoOpen = open ? null : s.id;
+        infoOpen = open ? '' : s.id;
         render();
         if (infoOpen) {
           var btn = document.querySelector('.wsec-btn[data-sec="' + infoOpen + '"]');
