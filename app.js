@@ -2683,9 +2683,13 @@
       writeJSON(K_DAILYFACT, { day: day, id: dailyPick.tp.id });
     }
     dailyEl.innerHTML = '';
+    var dtitle = el('div', 'daily-title');
+    dtitle.appendChild(el('span', 'daily-title-txt', 'معلومة اليوم'));
+    dtitle.appendChild(el('span', 'daily-title-sub', 'حاجة تتعلمها في دقيقة'));
+    dailyEl.appendChild(dtitle);
     var btn = el('button', 'daily-btn');
     btn.type = 'button';
-    btn.appendChild(el('span', 'daily-k', didToday() ? 'خلصت النهارده ✓' : 'معلومة اليوم'));
+    btn.appendChild(el('span', 'daily-k', didToday() ? 'خلصت النهارده ✓' : 'دقيقة واحدة'));
     btn.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
     btn.appendChild(el('span', 'daily-src', dailyPick.tp.fact_source || dailyPick.tp.source_name));
     btn.addEventListener('click', function () { markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
