@@ -1617,6 +1617,14 @@
     return m[1] + ' ' + mon + ' ' + m[3];
   }
   var companyDoc = null, COMPANY_URL = 'company.json';
+  var profileDoc = null, PROFILE_URL = 'companies_profile.json';
+  function loadProfile() {
+    if (profileDoc) return Promise.resolve(profileDoc);
+    return fetch(PROFILE_URL + '?t=' + Math.floor(Date.now() / 86400000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { profileDoc = d; return d; })
+      .catch(function () { return null; });
+  }
   function loadCompany() {
     if (companyDoc) return Promise.resolve(companyDoc);
     return fetch(COMPANY_URL + '?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-store' })
@@ -1646,7 +1654,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -1672,6 +1680,7 @@
 
       /* نبذة الشركة: الاسم والنشاط والرمز والمؤشرات — اللي مش منشور بنقوله مش منشور */
       var comp0 = (companyDoc && companyDoc.companies && companyDoc.companies[sym]) || null;
+      var prof0 = (rr[2] && rr[2].companies && rr[2].companies[sym]) || null;
       var about = el('div', 'block explain');
       about.appendChild(el('span', 'lbl', 'نبذة عن الشركة'));
       var facts0 = el('div', 'co-facts');
@@ -1682,8 +1691,9 @@
         host.appendChild(row);
       };
       addFact(facts0, 'الاسم', st.name_ar || st.name_en || sym);
-      addFact(facts0, 'الاسم بالإنجليزي', st.name_en || '');
+      addFact(facts0, 'الاسم بالإنجليزي', (prof0 && prof0.name) || st.name_en || '');
       addFact(facts0, 'الرمز', sym);
+      addFact(facts0, 'القطاع', (prof0 && prof0.sector_ar) || '');
       addFact(facts0, 'النشاط', (comp0 && comp0.activity) || '');
       addFact(facts0, 'المؤشرات', (comp0 && comp0.indices) || '');
       about.appendChild(facts0);
