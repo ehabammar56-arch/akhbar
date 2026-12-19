@@ -1247,3 +1247,12 @@ html { --fsx: 1; }
 .hittitle { font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
 .hitsub { font-size: .6rem; color: var(--muted); }
 .hitn { font-size: .8rem; font-weight: 800; color: var(--accent-ink); }
+
+.srclist { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.src-note { font-size: .62rem; color: var(--muted); line-height: 1.6; margin: 0 0 4px; }
+.srcrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; text-decoration: none; color: inherit; }
+.srcrow:active { background: var(--soft); }
+.srcbody { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.srcname { font-size: .82rem; font-weight: 700; color: var(--ink); }
+.srcdom { font-size: .6rem; color: var(--muted); }
+.srcgo { font-size: .9rem; color: var(--accent); font-weight: 800; }
