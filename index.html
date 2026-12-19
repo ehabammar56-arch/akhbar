@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v606">
+<meta name="site-version" content="v607">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -207,7 +207,7 @@ OneSignalDeferred.push(function (OneSignal) {
         if (delta) { d.textContent = delta.text; d.className = 'sp2-d ' + (delta.dir > 0 ? 'up' : (delta.dir < 0 ? 'down' : 'flat')); }
       }
       function splitDelta(v) {
-        var m = /^([\d,\.]+)\s*\(([+-]?[\d\.]+)%\)$/.exec(v || '');
+        var m = /^\D*([\d,\.]+)\s*\(([+-]?[\d\.]+)%\)$/.exec(v || '');
         if (!m) return null;
         var p = parseFloat(m[2]), pct = m[2].replace('+', '');
         return { num: m[1], dir: p > 0 ? 1 : (p < 0 ? -1 : 0), text: (p > 0 ? '▲ +' : '▼ ') + pct + '%' };
