@@ -1312,3 +1312,10 @@ html.locked body { overflow: hidden; }
 #lockgate button { flex: 0 0 auto; height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-family: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
 #lockgate .lg-err { min-height: 18px; margin: 10px 0 0; font-size: .76rem; font-weight: 700; color: #b3261e; }
 #lockgate .lg-note { margin: 14px 0 0; font-size: .68rem; color: var(--muted); line-height: 1.6; }
+
+/* العرض الافتتاحي: السحابات جوه الشاشة، مرايا، وبتدخل مع بعض */
+.splash.v2 .splash-clouds { position: absolute; inset: auto 16px 20%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: end; pointer-events: none; }
+.splash.v2 .sp-c { position: relative; inset: auto; right: auto; left: auto; top: auto; max-width: 100%; margin-top: 0; }
+.splash.v2 .sp-c:nth-child(odd) { justify-self: end; text-align: right; }
+.splash.v2 .sp-c:nth-child(even) { justify-self: start; text-align: left; }
+.splash.v2 .c1, .splash.v2 .c2, .splash.v2 .c3, .splash.v2 .c4, .splash.v2 .c5, .splash.v2 .c6 { animation-delay: 2.6s; }
