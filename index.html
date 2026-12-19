@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v618">
+<meta name="site-version" content="v619">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -124,6 +124,15 @@ OneSignalDeferred.push(function (OneSignal) {
       var ecg = el.querySelector('.sp2-ecg');
       var Hh = el.clientHeight || window.innerHeight || 844;
       if (ecg) ecg.style.top = (cy - 272 * Hh / 844) + 'px';
+      var mark = el.querySelector('.splash-mark');
+      if (mark && ecg) {
+        var mr = mark.getBoundingClientRect();
+        var gap = 11;
+        var xL = Math.round(mr.left - gap), xR = Math.round(mr.right + gap);
+        var pr = el.querySelector('.sp2-right'), pl = el.querySelector('.sp2-left');
+        if (pr && xR < 296) pr.setAttribute('d', 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390');
+        if (pl && xL > 92) pl.setAttribute('d', 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0');
+      }
       var burst = el.querySelector('.splash-burst');
       if (burst) {
         var bb = layoutBox(burst, el);
