@@ -1874,16 +1874,18 @@
     var leaves = scope.querySelectorAll('h1,h2,h3,h4,p,span,strong,em,div,li');
     for (var i = 0; i < leaves.length; i++) {
       var e = leaves[i];
-      if (e.children.length) continue;
+      if (e.children.length && !/^(A|B|EM|STRONG|SPAN|SMALL|I)$/.test(e.firstElementChild.tagName)) continue;
       if (e.getAttribute('data-more-ready')) continue;
       if (e.closest('.more-btn')) continue;
+      if (e.closest('.breaking-item')) continue;   // «عاجل» ليه رابطه الكامل أصلاً
       var txt = (e.textContent || '').trim();
       if (txt.length < 24) { e.setAttribute('data-more-ready', '1'); continue; }
-      var over = e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2;
-      if (!over) { e.setAttribute('data-more-ready', '1'); continue; }
       var cs = getComputedStyle(e);
       var clamped = (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') || cs.textOverflow === 'ellipsis' || cs.overflow === 'hidden';
       if (!clamped) { e.setAttribute('data-more-ready', '1'); continue; }
+      var over = e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2;
+      // النص المقطوع بالـline-clamp مابيبانش دايمًا في scrollHeight، فبنحكم بالطول كمان
+      if (!over && !(txt.length > 90)) { e.setAttribute('data-more-ready', '1'); continue; }
       e.setAttribute('data-more-ready', '1');
       var btn = el('button', 'more-btn', 'المزيد');
       btn.type = 'button';
