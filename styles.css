@@ -1104,8 +1104,8 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .c2 { animation: spCloud .5s ease-out 2.0s 1 both; top: 24%; left: 12px; }
 .splash.v2 .c3 { animation: spCloud .5s ease-out 2.15s 1 both; top: 33%; right: 16px; }
 .splash.v2 .c4 { animation: spCloud .5s ease-out 2.3s 1 both; top: 40%; left: 16px; }
-.splash.v2 .c5 { animation: spCloud .5s ease-out 2.45s 1 both; top: 5%; right: 26%; }
-.splash.v2 .c6 { animation: spCloud .5s ease-out 2.6s 1 both; top: 11%; left: 22%; }
+.splash.v2 .c5 { animation: spCloud .5s ease-out 3.6s 1 both; top: 5%; right: 26%; }
+.splash.v2 .c6 { animation: spCloud .5s ease-out 3.85s 1 both; top: 11%; left: 22%; }
 .splash.v2 .sp-i { animation-name: spFly; animation-duration: 1.6s; animation-fill-mode: forwards; }
 .splash.v2 .sp-1 { animation-delay: 1.3s; }
 .splash.v2 .sp-2 { animation-delay: 1.5s; }
@@ -1115,7 +1115,7 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .splash-tags { animation: spTagsFromWord .8s ease-out 2.55s 1 both; transform-origin: 50% 0; }
 .splash.v2 .sp2-nums { top: 58%; }
 .splash.v2 .splash-mark { margin-bottom: 300px; }
-.splash.v2 .splash-tags { position: absolute; top: 38.2%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--ink); gap: 9px; font-size: 16px; font-weight: 700; letter-spacing: .2px; }
+.splash.v2 .splash-tags { position: absolute; top: 38.2%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); gap: 7px; font-size: 12px; font-weight: 500; letter-spacing: 0; }
 
 /* v2 cards: filled, not empty */
 .sp2-chip { padding: 8px 9px 9px; text-align: right; display: block; }
@@ -1146,8 +1146,8 @@ html[data-theme="dark"] .sp2-name, html[data-theme="dark"] .sp2-d.flat { color: 
 .splash-tags { color: var(--ink); }
 html[data-theme="dark"] .splash-tags { color: #e8f0ee; }
 .splash.v2 .splash-tags { color: var(--ink); }
-html[data-theme="dark"] .splash.v2 .splash-tags { color: #ffffff; }
-.splash.v2 .splash-tags .sep { font-weight: 700; opacity: 1; font-size: 17px; line-height: 1; }
+html[data-theme="dark"] .splash.v2 .splash-tags { color: #9fb3b8; }
+.splash.v2 .splash-tags .sep { font-weight: 500; opacity: .85; font-size: 12.5px; line-height: 1; }
 
 .ab-btn{display:block;width:100%;margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:0;background:var(--accent);color:#04231f;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .ab-btn:disabled{opacity:.6}
