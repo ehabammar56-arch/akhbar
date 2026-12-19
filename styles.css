@@ -1119,8 +1119,9 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 
 /* v2 cards: filled, not empty */
 .sp2-chip { padding: 8px 9px 9px; text-align: right; display: block; }
-.sp2-ic { position: static; flex: 0 0 auto; font-size: 13px; line-height: 1; opacity: .95; }
-.sp2-name { display: block; flex: 1 1 auto; min-width: 0; font-size: 10px; color: #5c7278; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp2-ic { position: static; flex: 0 0 auto; width: 13px; height: 13px; color: var(--accent); opacity: .95; }
+.sp2-ic svg { width: 100%; height: 100%; display: block; }
+.sp2-name { display: block; flex: 0 1 auto; min-width: 0; font-size: 10px; color: #5c7278; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sp2-chip .sp2-v { font-size: 14px; line-height: 1.25; }
 .sp2-d { display: block; flex: 0 0 auto; font-size: 10px; font-weight: 700; margin-top: 2px; }
 .sp2-d.up { color: #12805c; }
