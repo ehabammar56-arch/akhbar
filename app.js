@@ -1342,7 +1342,6 @@
     render();
   }
 
-  function renderStocksPanel() {
   function loadFundamentals() {
     if (fundamentals) return Promise.resolve(fundamentals);
     return fetch(FUND_URL + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
@@ -1493,6 +1492,7 @@
     });
   }
 
+  function renderStocksPanel() {
     var box = el('section', 'stocks-panel');
     var head = el('div', 'sp-head');
     head.appendChild(el('span', 'daily-dot'));
