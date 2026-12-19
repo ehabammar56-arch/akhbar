@@ -10,20 +10,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: بناء news.json
-        run: python3 update.py
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      # مفتاح التشفير مش في الريبو (ده باسورد القفل). بيتحط كـ secret اسمه NABD_CONFIG
+      # فيه JSON بالشكل: {"password":"...","iterations":200000,"mode":"private"}
+      - name: تحضير مفتاح التشفير
+        id: cfg
+        run: |
+          if [ -n "${{ secrets.NABD_CONFIG }}" ]; then
+            printf '%s' "${{ secrets.NABD_CONFIG }}" > config.json
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "config.json اتكتب من الـsecret"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::secret NABD_CONFIG مش متعرّف — التحديث التلقائي متوقف بهدوء (مش فشل)"
+          fi
+
+      - name: بناء news.json
+        if: steps.cfg.outputs.ready == 'true'
+        run: python3 update.py
+
       - name: تشفير المحتوى
+        if: steps.cfg.outputs.ready == 'true'
         run: node build_enc.js
+
       - name: commit
+        if: steps.cfg.outputs.ready == 'true'
         run: |
           git config user.name "akhbar-bot"
           git config user.email "actions@users.noreply.github.com"
-          git rm --cached -r --ignore-unmatch news.json archive.json highlights.json digest.json curated.json numbers.json weather.json world.json fixtures.json info.json horoscope.json company.json stocks_list.json fundamentals.json breaking.json extra_batch.json sources.json || true
+          git rm --cached -r --ignore-unmatch news.json archive.json highlights.json digest.json curated.json numbers.json weather.json world.json fixtures.json info.json horoscope.json company.json stocks_list.json fundamentals.json breaking.json extra_batch.json sources.json config.json || true
           git add data.enc.json
           if git diff --cached --quiet; then echo "لا تغيير"; else git commit -m "تحديث مشفر $(date -u +%FT%TZ)"; git push; fi
+
+      - name: تنظيف المفتاح
+        if: always()
+        run: rm -f config.json
