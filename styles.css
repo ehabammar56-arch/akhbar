@@ -883,3 +883,20 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .gitem { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font-family: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; }
 .gitem:active { background: var(--accent-soft); }
 .gnum { font-size: .72rem; color: var(--muted); font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+
+/* تايلز البورصة فوق خالص + أيقونة البحث */
+.stocks-top { padding: 6px 10px 0; }
+.stocks-top-in { display: flex; align-items: stretch; gap: 6px; }
+.stocks-top-in .markets-row.four { flex: 1 1 auto; padding: 0; margin: 0; }
+.chart-btn { flex: 0 0 auto; width: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--accent); cursor: pointer; }
+.chart-btn svg { width: 20px; height: 20px; }
+.chart-btn:active { background: var(--accent-soft); }
+.stocks-panel { display: none !important; }
+.sp-input { width: 100%; margin: 10px 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: .92rem; }
+.sp-list { display: grid; gap: 6px; max-height: 46vh; overflow-y: auto; }
+.sp-row { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.sp-info { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: right; cursor: pointer; }
+.sp-name { font-size: .86rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-sym { font-size: .68rem; color: var(--muted); }
+.sp-follow { flex: 0 0 auto; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font-family: inherit; font-size: .74rem; font-weight: 700; padding: 5px 12px; cursor: pointer; }
+.sp-follow.on { background: var(--accent); color: #fff; }
