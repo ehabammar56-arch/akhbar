@@ -1582,3 +1582,26 @@ html.locked #intro3 { display: none !important; }
   padding: 7px 10px; background: var(--soft, #f4f7f8); border-radius: 10px; font-size: .8rem; }
 .co-k { color: var(--muted); font-weight: 700; }
 .co-v { color: var(--ink); font-weight: 800; text-align: end; }
+
+/* تاب البورصة: قايمة الشركات */
+.co-search { margin: 8px 0 6px; }
+.co-list { display: grid; gap: 6px; }
+.co-row { display: flex; align-items: stretch; gap: 6px; }
+.co-open { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; text-align: start;
+  background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px; font: inherit; cursor: pointer; }
+.co-name { flex: 1 1 auto; font-weight: 700; font-size: .84rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co-sym { flex: 0 0 auto; font-size: .7rem; font-weight: 800; color: var(--muted); letter-spacing: .4px; }
+.co-follow { flex: 0 0 auto; min-width: 76px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: transparent; color: var(--accent-ink, var(--accent)); font: inherit; font-size: .74rem; font-weight: 800; cursor: pointer; }
+.co-follow.on { background: var(--accent-soft); }
+.co-more { margin: 10px 0 4px; }
+.co-more-btn { width: 100%; padding: 11px; border-radius: 11px; border: 1px dashed var(--line); background: transparent;
+  font: inherit; font-size: .8rem; font-weight: 700; color: var(--accent-ink, var(--accent)); cursor: pointer; }
+
+/* تصحيح صفوف تاب البورصة: مفيش خروج بره الشاشة */
+#feed .co-list { display: grid; gap: 6px; width: 100%; }
+#feed .co-row { display: flex; align-items: stretch; gap: 6px; width: 100%; min-width: 0; direction: rtl; }
+#feed .co-open { flex: 1 1 0%; min-width: 0; overflow: hidden; }
+#feed .co-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#feed .co-follow { flex: 0 0 auto; min-width: 72px; max-width: 92px; }
+#feed .co-search .sp-input { width: 100%; box-sizing: border-box; }
