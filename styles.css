@@ -1291,3 +1291,8 @@ html { --fsx: 1; }
 .isec-body .bsec-btn.on { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
 [data-theme="dark"] .isec-card.on > .wsec-btn { background: color-mix(in srgb, var(--accent) 26%, var(--card)); }
 [data-theme="dark"] .isec-body .bsec-btn.on { background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+
+/* شريط الأرقام: العنوان بينبض 3 مرات ويختفي، وبعدها النص بيدخل كلمة كلمة */
+.num-item.nin { opacity: 0; }
+.num-item.nin.on { opacity: 1; transition: opacity .16s ease; }
+.nums-view { min-height: 34px; }
