@@ -1618,6 +1618,14 @@
   }
   var companyDoc = null, COMPANY_URL = 'company.json';
   var profileDoc = null, PROFILE_URL = 'companies_profile.json';
+  var indicesDoc = null, INDICES_URL = 'indices.json';
+  function loadIndices() {
+    if (indicesDoc) return Promise.resolve(indicesDoc);
+    return fetch(INDICES_URL + '?t=' + Math.floor(Date.now() / 86400000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { indicesDoc = d; return d; })
+      .catch(function () { return null; });
+  }
   function loadProfile() {
     if (profileDoc) return Promise.resolve(profileDoc);
     return fetch(PROFILE_URL + '?t=' + Math.floor(Date.now() / 86400000), { cache: 'no-store' })
@@ -1654,7 +1662,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany(), loadProfile()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -1695,7 +1703,8 @@
       addFact(facts0, 'الرمز', sym);
       addFact(facts0, 'القطاع', (prof0 && prof0.sector_ar) || '');
       addFact(facts0, 'النشاط', (comp0 && comp0.activity) || '');
-      addFact(facts0, 'المؤشرات', (comp0 && comp0.indices) || '');
+      var idxList = (rr[3] && rr[3].indices && rr[3].indices[sym]) || null;
+      addFact(facts0, 'المؤشرات', idxList && idxList.length ? idxList.join(' · ') : ((comp0 && comp0.indices) || ''));
       about.appendChild(facts0);
       card.appendChild(about);
 
