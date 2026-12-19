@@ -1027,7 +1027,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .splash .c4 { animation: spCloud .55s ease-out 3.65s 1 both; }
 .splash .c5 { animation: spCloud .55s ease-out 4.0s 1 both; }
 .splash .c6 { animation: spCloud .55s ease-out 4.35s 1 both; }
-@keyframes spCloud { 0% { opacity: .55; transform: translate(var(--dx,0),var(--dy,0)) scale(.12); } 18% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes spCloud { 0% { opacity: 1; transform: translate(var(--dx,0),var(--dy,0)) scale(.1); } 100% { opacity: 1; transform: none; } }
 
 
 /* ===== splash v2: ECG line + live numbers ===== */
@@ -1055,7 +1055,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .splash.v2 .d3 { animation: sp2Dot .45s ease-out 1.95s 1 both, sp2DotOut .3s ease-in 6.25s 1 forwards; }
 .splash.v2 .d4 { animation: sp2Dot .45s ease-out 2.15s 1 both, sp2DotOut .3s ease-in 6.4s 1 forwards; }
 @keyframes sp2Draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes sp2Dot { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.6); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sp2Dot { 0% { opacity: 0; transform: translate(var(--dx,0),var(--dy,0)) scale(.15); } 55% { opacity: 1; transform: translate(0,0) scale(1.5); } 100% { opacity: 1; transform: none; } }
 @keyframes sp2DotOut { to { opacity: 0; transform: scale(.2); } }
 @keyframes sp2Chip { 0% { opacity: 0; transform: translate(var(--dx,0),var(--dy,0)) scale(.18); } 70% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes sp2Gather { to { opacity: 0; transform: translateY(-190px) scale(.12); } }
