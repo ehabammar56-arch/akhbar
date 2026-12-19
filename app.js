@@ -1342,7 +1342,6 @@
     render();
   }
 
-  function renderStocksPanel() {
   function loadFundamentals() {
     if (fundamentals) return Promise.resolve(fundamentals);
     return fetch(FUND_URL + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
@@ -1593,7 +1592,6 @@
       box.appendChild(clr);
     }
     feedEl.appendChild(box);
-  }
 
   var EG_SPORT = /الأهلي|الزمالك|بيراميدز|المصري|إنبي|انبي|سموحة|المقاولون|الاتحاد السكندري|الإسماعيلي|الاسماعيلي|الجونة|سيراميكا|فاركو|طلائع|غزل المحلة|البنك الأهلي|مودرن سبورت|بتروجت|الداخلية|أسوان|اسوان|المحلة|منتخب مصر|الدوري المصري|الجبلاية|اتحاد الكرة المصري|محمد صلاح|حسام حسن|القلعة البيضاء|المارد الأحمر/;
   function isEgSport(i) {
