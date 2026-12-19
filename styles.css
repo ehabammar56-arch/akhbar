@@ -801,7 +801,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 /* ===== six tabs ===== */
 .tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { font-size: .76rem; padding: 0 3px; }
+.tab { font-size: .76rem; padding: 0 8px; flex: 0 0 auto; min-width: 54px; }
 
 /* ===== markets rail card (أسواق وذهب) ===== */
 .mkt-card { margin: 8px 14px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
@@ -849,3 +849,10 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 [data-theme="dark"] .mchg { color: #4ade80; }
 [data-theme="dark"] .mchg.down { color: #f87171; }
 .mdelay { font-size: .64rem; color: var(--muted); }
+
+/* ===== معلومات عامة ===== */
+.icard { display: flex; align-items: stretch; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 8px 10px 11px; }
+.ibody { flex: 1 1 auto; min-width: 0; }
+.ititle { margin: 0 0 4px; font-size: .9rem; font-weight: 800; line-height: 1.35; }
+.itext { margin: 0; font-size: .82rem; line-height: 1.65; color: color-mix(in srgb, var(--ink) 90%, var(--muted)); }
+.isrc { margin-top: 6px; font-size: .64rem; color: var(--muted); }
