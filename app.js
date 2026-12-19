@@ -2216,6 +2216,9 @@
       if (e.children.length && !/^(A|B|EM|STRONG|SPAN|SMALL|I)$/.test(e.firstElementChild.tagName)) continue;
       if (e.getAttribute('data-more-ready')) continue;
       if (e.closest('.more-btn')) continue;
+      if (e.classList.contains('is-clamped')) { e.setAttribute('data-more-ready', '1'); continue; }
+      var host0 = e.parentNode;
+      if (host0 && host0.querySelector && host0.querySelector(':scope > .more-btn')) { e.setAttribute('data-more-ready', '1'); continue; }
       if (e.closest('.breaking-item')) continue;   // «عاجل» ليه رابطه الكامل أصلاً
       var txt = (e.textContent || '').trim();
       if (txt.length < 24) { e.setAttribute('data-more-ready', '1'); continue; }
