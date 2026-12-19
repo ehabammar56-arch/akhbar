@@ -1,0 +1,397 @@
+{
+ "generated_at": "2026-12-19T22:40+02:00",
+ "note": "المصادر اللي التطبيق بيسحب منها فعلًا. مفيش مصدر مكتوب هنا مش مستخدم.",
+ "groups": [
+  {
+   "name": "مصر",
+   "items": [
+    {
+     "name": "الشروق",
+     "domain": "shorouknews.com",
+     "url": "https://www.shorouknews.com/",
+     "tabs": [
+      "مصر"
+     ]
+    },
+    {
+     "name": "المصري اليوم",
+     "domain": "almasryalyoum.com",
+     "url": "https://www.almasryalyoum.com/",
+     "tabs": [
+      "مصر"
+     ]
+    },
+    {
+     "name": "اليوم السابع",
+     "domain": "youm7.com",
+     "url": "https://www.youm7.com/",
+     "tabs": [
+      "مصر",
+      "رياضة"
+     ]
+    },
+    {
+     "name": "صدى البلد",
+     "domain": "elbalad.news",
+     "url": "https://www.elbalad.news/",
+     "tabs": [
+      "مصر"
+     ]
+    },
+    {
+     "name": "فيتو",
+     "domain": "vetogate.com",
+     "url": "https://www.vetogate.com/",
+     "tabs": [
+      "مصر"
+     ]
+    },
+    {
+     "name": "مدى مصر",
+     "domain": "madamasr.com",
+     "url": "https://madamasr.com/",
+     "tabs": [
+      "مصر"
+     ]
+    },
+    {
+     "name": "مصراوي",
+     "domain": "masrawy.com",
+     "url": "https://www.masrawy.com/",
+     "tabs": [
+      "مصر",
+      "الأرقام والأسعار"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "عالم",
+   "items": [
+    {
+     "name": "BBC عربي",
+     "domain": "bbc.com",
+     "url": "https://www.bbc.com/arabic",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "CNN عربية",
+     "domain": "arabic.cnn.com",
+     "url": "https://arabic.cnn.com/",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "DW عربية",
+     "domain": "dw.com",
+     "url": "https://www.dw.com/ar",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "الجزيرة نت",
+     "domain": "aljazeera.net",
+     "url": "https://www.aljazeera.net/",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "الشرق الأوسط",
+     "domain": "aawsat.com",
+     "url": "https://aawsat.com/",
+     "tabs": [
+      "عالم",
+      "رياضة"
+     ]
+    },
+    {
+     "name": "العربي الجديد",
+     "domain": "alaraby.co.uk",
+     "url": "https://www.alaraby.co.uk/",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "العربية",
+     "domain": "alarabiya.net",
+     "url": "https://www.alarabiya.net/",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "سكاي نيوز عربية",
+     "domain": "skynewsarabia.com",
+     "url": "https://www.skynewsarabia.com/",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "فرانس 24",
+     "domain": "france24.com",
+     "url": "https://www.france24.com/",
+     "tabs": [
+      "عالم",
+      "رياضة"
+     ]
+    },
+    {
+     "name": "الحرة",
+     "domain": "alhurra.com",
+     "url": "https://www.alhurra.com/",
+     "tabs": [
+      "عالم"
+     ]
+    },
+    {
+     "name": "أخبار الأمم المتحدة",
+     "domain": "news.un.org",
+     "url": "https://news.un.org/ar",
+     "tabs": [
+      "عالم"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "رياضة",
+   "items": [
+    {
+     "name": "RT عربية رياضة",
+     "domain": "arabic.rt.com",
+     "url": "https://arabic.rt.com/",
+     "tabs": [
+      "رياضة"
+     ]
+    }
+   ],
+   "note": "أخبار الرياضة بتيجي من بحث جوجل الإخباري، ومعاها اليوم السابع والشرق الأوسط وفرانس 24 (مكتوبين فوق في مصر وعالم لأنهم بيغذوا أكتر من تاب)."
+  },
+  {
+   "name": "أسواق وذهب",
+   "items": [
+    {
+     "name": "أموال الغد",
+     "domain": "amwalalghad.com",
+     "url": "https://www.amwalalghad.com/",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "إنتربرايز",
+     "domain": "enterprise.press",
+     "url": "https://www.enterprise.press/",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "جريدة البورصة",
+     "domain": "alborsaanews.com",
+     "url": "https://www.alborsaanews.com/",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "جريدة المال",
+     "domain": "almalnews.com",
+     "url": "https://www.almalnews.com/",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "إنفستنج عربي — أسواق",
+     "domain": "sa.investing.com",
+     "url": "https://sa.investing.com/",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "BBC عربي — اقتصاد",
+     "domain": "bbc.com",
+     "url": "https://www.bbc.com/arabic",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "الشرق الأوسط — اقتصاد",
+     "domain": "aawsat.com",
+     "url": "https://aawsat.com/",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    },
+    {
+     "name": "DW عربية — اقتصاد",
+     "domain": "dw.com",
+     "url": "https://www.dw.com/ar",
+     "tabs": [
+      "أسواق وذهب"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "الطقس",
+   "items": [
+    {
+     "name": "Open-Meteo",
+     "domain": "open-meteo.com",
+     "url": "https://open-meteo.com/",
+     "tabs": [
+      "الطقس"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "البورصة",
+   "items": [
+    {
+     "name": "مباشر — إفصاحات الشركات",
+     "domain": "mubasher.info",
+     "url": "https://www.mubasher.info/",
+     "tabs": [
+      "إفصاحات الشركات"
+     ]
+    },
+    {
+     "name": "Google News — بحث البورصة",
+     "domain": "news.google.com",
+     "url": "https://news.google.com/search?q=%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9&hl=ar&gl=EG&ceid=EG:ar",
+     "tabs": [
+      "البورصة",
+      "البورصة العالمية",
+      "مصر",
+      "عالم",
+      "رياضة",
+      "أسواق وذهب",
+      "الطقس"
+     ]
+    }
+   ],
+   "note": "إفصاحات الشركات بتيجي رسميًا من مباشر، وأخبار البورصة من بحث جوجل الإخباري (البورصة المصرية · EGX30 · نتائج الأعمال)."
+  },
+  {
+   "name": "البورصة العالمية",
+   "items": [
+    {
+     "name": "TradingView",
+     "domain": "tradingview.com",
+     "url": "https://www.tradingview.com/markets/",
+     "tabs": [
+      "البورصة والأسواق"
+     ]
+    },
+    {
+     "name": "FoudaLens",
+     "domain": "foudalens.com",
+     "url": "https://foudalens.com/",
+     "tabs": [
+      "البورصة والأسواق"
+     ]
+    }
+   ],
+   "note": "المؤشرات والأسعار من TradingView، ومؤشر الشريعة من FoudaLens، والأخبار من بحث جوجل."
+  },
+  {
+   "name": "الأرقام والأسعار",
+   "items": [
+    {
+     "name": "ExchangeRate-API",
+     "domain": "open.er-api.com",
+     "url": "https://open.er-api.com/",
+     "tabs": [
+      "الأرقام والأسعار"
+     ]
+    },
+    {
+     "name": "Gold API",
+     "domain": "gold-api.com",
+     "url": "https://gold-api.com/",
+     "tabs": [
+      "الأرقام والأسعار"
+     ]
+    },
+    {
+     "name": "سبايك مصر",
+     "domain": "sabayekegypt.com",
+     "url": "https://www.sabayekegypt.com/",
+     "tabs": [
+      "الأرقام والأسعار"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "الماتشات والنتايج",
+   "items": [
+    {
+     "name": "365scores",
+     "domain": "365scores.com",
+     "url": "https://www.365scores.com/ar",
+     "tabs": [
+      "الماتشات والنتايج"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "معلومات عامة",
+   "items": [
+    {
+     "name": "القرآن الكريم",
+     "domain": "quran.com",
+     "url": "https://quran.com/",
+     "tabs": [
+      "معلومات عامة"
+     ]
+    },
+    {
+     "name": "موسوعة بريتانيكا",
+     "domain": "britannica.com",
+     "url": "https://www.britannica.com/",
+     "tabs": [
+      "معلومات عامة"
+     ]
+    },
+    {
+     "name": "ناسا",
+     "domain": "science.nasa.gov",
+     "url": "https://science.nasa.gov/",
+     "tabs": [
+      "معلومات عامة"
+     ]
+    },
+    {
+     "name": "ويكيبيديا الإنجليزية",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/",
+     "tabs": [
+      "معلومات عامة"
+     ]
+    },
+    {
+     "name": "ويكيبيديا العربية",
+     "domain": "ar.wikipedia.org",
+     "url": "https://ar.wikipedia.org/",
+     "tabs": [
+      "معلومات عامة"
+     ]
+    }
+   ]
+  }
+ ]
+}
