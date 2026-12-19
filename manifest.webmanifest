@@ -10,10 +10,49 @@
  "orientation": "portrait",
  "background_color": "#0c1a1d",
  "theme_color": "#0c1a1d",
- "categories": ["news", "magazines"],
+ "categories": [
+  "news",
+  "magazines"
+ ],
  "icons": [
-  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "shortcuts": [
+  {
+   "name": "مصر",
+   "url": "./#مصر"
+  },
+  {
+   "name": "أسواق وذهب",
+   "url": "./#markets"
+  },
+  {
+   "name": "معلومات",
+   "url": "./#info"
+  }
  ]
 }
