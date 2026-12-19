@@ -1029,15 +1029,15 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .sp2 { position: absolute; inset: 0; display: none; pointer-events: none; }
 .splash.v2 .sp2 { display: block; }
 .splash.v2 .splash-burst, .splash.v2 .splash-tags, .splash.v2 .splash-clouds { display: none; }
-.splash.v2 .splash-mark { opacity: 0; margin-bottom: 150px; animation: sp2Logo 1s ease-out 1.45s 1 both; }
+.splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; animation: sp2Logo 1s ease-out 1.45s 1 both; }
 .sp2-ecg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
 .splash.v2 .sp2-path { animation: sp2Draw 1.5s linear .15s 1 both; }
 .sp2-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
-.d1 { right: 130px; top: 372px; }
-.d2 { right: 192px; top: 372px; }
-.d3 { right: 254px; top: 372px; }
-.d4 { right: 322px; top: 372px; }
-.sp2-nums { position: absolute; top: 47%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px; }
+.d1 { right: 130px; top: 400px; }
+.d2 { right: 192px; top: 400px; }
+.d3 { right: 254px; top: 400px; }
+.d4 { right: 322px; top: 400px; }
+.sp2-nums { position: absolute; top: 52%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px; }
 .sp2-chip { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 6px 9px; box-shadow: var(--shadow); opacity: 0; transform: scale(.9); text-align: center; min-width: 0; }
 .sp2-v { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; unicode-bidi: isolate; }
 .sp2-s { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1059,3 +1059,23 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
   .splash.v2 .sp2-path, .splash.v2 .splash-mark, .splash.v2 .sp2-dot, .splash.v2 .sp2-chip { animation: none !important; opacity: 1 !important; }
   .splash.v2 .sp2-path { stroke-dashoffset: 0 !important; }
 }
+
+/* ===== slim "ملخص أمس" card under عاجل ===== */
+.digest-card { padding: 0 14px 2px; }
+.dcard-btn { width: 100%; display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 9px 11px; font-family: inherit; cursor: pointer; text-align: right; }
+.dcard-btn:active { transform: scale(.995); }
+.dcard-k { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 7px; padding: 2px 7px; }
+.dcard-v { flex: 1 1 auto; font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dcard-go { flex: 0 0 auto; font-size: 15px; color: var(--muted); }
+
+/* opinion marker: red, pulsing 3 times */
+.opdot { position: absolute; top: -4px; inset-inline-start: -4px; width: 15px; height: 15px; border-radius: 50%; background: #d32f2f; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 15px; text-align: center; box-shadow: 0 0 0 2px var(--card); animation: opPulse 3 .9s ease-in-out; }
+.opdot.inline { position: static; display: inline-block; vertical-align: middle; margin-inline-start: 5px; box-shadow: none; }
+@keyframes opPulse {
+  0% { box-shadow: 0 0 0 2px var(--card), 0 0 0 0 rgba(211, 47, 47, .55); }
+  45% { box-shadow: 0 0 0 2px var(--card), 0 0 0 7px rgba(211, 47, 47, 0); }
+  100% { box-shadow: 0 0 0 2px var(--card), 0 0 0 0 rgba(211, 47, 47, 0); }
+}
+.tool { position: relative; }
+.lbl-op { color: #d32f2f !important; }
+@media (prefers-reduced-motion: reduce) { .opdot { animation: none; } }
