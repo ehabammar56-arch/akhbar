@@ -1376,3 +1376,14 @@ html:not(.locked) .splash.v2 .splash-stage { opacity: 1 !important; }
 .splash.v2 .c4 { margin-left: -130px; margin-top: -75px; }
 .splash.v2 .c5 { margin-left: 0;     margin-top: -150px; }
 .splash.v2 .c6 { margin-left: 130px; margin-top: -75px; }
+
+/* رجوع لشكل السحابات الأصلي: حلقة متبعترة حول «نبض» — بس مضغوطة فوق الكروت */
+.splash.v2 .splash-clouds { position: absolute; inset: 0; display: block; }
+.splash.v2 .sp-c { position: absolute; left: auto; right: auto; top: auto; margin: 0 !important; min-width: 0; max-width: 42vw;
+  display: block; text-align: right; transform: none !important; }
+.splash.v2 .c1 { right: 12px; top: 21%; }
+.splash.v2 .c2 { left: 12px;  top: 26%; }
+.splash.v2 .c3 { right: 20px; top: 31%; }
+.splash.v2 .c4 { left: 20px;  top: 36%; }
+.splash.v2 .c5 { right: 14px; top: 40.5%; }
+.splash.v2 .c6 { left: 14px;  top: 45%; }
