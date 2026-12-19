@@ -356,33 +356,10 @@
     var a = el('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
     h.appendChild(a); head.appendChild(h); cbody.appendChild(head);
 
-    function sameText(a, b) {
-      function n(t) { return String(t || '').replace(/[\s\u200f\u200e.,،؛:!؟\-–—«»"']/g, ''); }
-      var x = n(a), y = n(b);
-      if (!x || !y) return false;
-      if (x === y) return true;
-      return (x.indexOf(y) === 0 && y.length > 24) || (y.indexOf(x) === 0 && x.length > 24);
-    }
-    // راس الخبر هو الخلاصة: مفيش سطر ملخص بيكرر العنوان
-    var _kh = item.khulasa && !sameText(item.khulasa, item.title) ? item.khulasa : '';
-    var _dl = item.dalala && !sameText(item.dalala, item.title) && !sameText(item.dalala, _kh) ? item.dalala : '';
-    if (_kh) {
-      var kb = el('div', 'cblock explain');
-      kb.appendChild(el('span', 'lbl', 'نفهم إيه'));
-      var kp = el('p', null, _kh); kp.setAttribute('dir', 'auto');
-      kb.appendChild(kp); cbody.appendChild(kb);
-    }
-    if (_dl) {
-      var db = el('div', 'cblock meaning');
-      db.appendChild(el('span', 'lbl', 'الدلالة ليك'));
-      var dp = el('p', null, _dl); dp.setAttribute('dir', 'auto');
-      db.appendChild(dp); cbody.appendChild(db);
-    }
-    if (!_kh && !_dl && item.summary && !sameText(item.summary, item.title)) {
+    // راس الخبر هو الخلاصة: السطرين («نفهم إيه»/«الدلالة ليك») في شيت الكتاب بس
+    if (item.summary && item.summary.trim() !== (item.title || '').trim()) {
       var sp = el('p', 'summary', item.summary); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
     }
-
-
 
     var foot = el('div', 'card-foot');
 
@@ -698,18 +675,6 @@
       var a = el('a', null, it.title);
       a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       t.appendChild(a); body.appendChild(t);
-      if (it.khulasa) {
-        var k3 = el('div', 'cblock explain');
-        k3.appendChild(el('span', 'lbl', 'نفهم إيه'));
-        k3.appendChild(el('p', null, it.khulasa));
-        body.appendChild(k3);
-      }
-      if (it.dalala) {
-        var d3 = el('div', 'cblock meaning');
-        d3.appendChild(el('span', 'lbl', 'الدلالة ليك'));
-        d3.appendChild(el('p', null, it.dalala));
-        body.appendChild(d3);
-      }
       c.appendChild(body);
       c.appendChild(explainPill(it));
       rail.appendChild(c);
