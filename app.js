@@ -1092,6 +1092,15 @@
       body.appendChild(el('p', 'ypage-note', 'مفيش أخبار مسجلة من أمس لحد دلوقتي.'));
     }
     wrap.appendChild(body);
+    var bar = el('div', 'ypage-bar');
+    var backBtn = el('button', 'ypage-cta', 'رجوع');
+    backBtn.type = 'button';
+    backBtn.addEventListener('click', function () {
+      wrap.style.opacity = '0';
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 180);
+    });
+    bar.appendChild(backBtn);
+    wrap.appendChild(bar);
     document.body.appendChild(wrap);
     document.body.classList.add('no-scroll');
     requestAnimationFrame(function () { wrap.classList.add('in'); });
@@ -2205,6 +2214,20 @@
     body.appendChild(el('h3', 'ypage-sub', 'بياخد منين؟'));
     body.appendChild(el('p', 'ab-p', 'من وكالات وصحف ومصادر رسمية وموسوعات: مواقع الأخبار المصرية والعالمية، وبيانات البنك المركزي والبنوك، ومنصات أسعار السوق، وهيئة الأرصاد والطقس، وويكيبيديا وناسا وموسوعة بريتانيكا للتبسيط العلمي. وكل حاجة معروض في التطبيق مكتوب جنبها مصدرها.'));
 
+    body.appendChild(el('h3', 'ypage-sub', 'سياسة النشر'));
+    var pol = el('div', 'ab-tabs');
+    [['مفيش خبر من غير مصدر', 'أي خبر من غير لينك للأصل مابينشرش.'],
+     ['«نفهم إيه» شرح', 'ملخص من نص الخبر نفسه، من غير رأي.'],
+     ['«الدلالة ليك» رأي', 'رأي تحريري واضح إنه رأي، مش خبر.'],
+     ['الأرقام بمصدرها', 'كل سعر أو مؤشر مكتوب جنبه مصدره ووقت قراءته.'],
+     ['تنويع المصادر', 'حد أقصى 3 أخبار من نفس المصدر في الدورة.']].forEach(function (x) {
+      var row = el('div', 'ab-row');
+      row.appendChild(el('strong', 'ab-k', x[0]));
+      row.appendChild(el('span', 'ab-v', x[1]));
+      pol.appendChild(row);
+    });
+    body.appendChild(pol);
+
     body.appendChild(el('h3', 'ypage-sub', 'خصوصيتك'));
     body.appendChild(el('p', 'ab-p', 'مفيش حساب ومفيش تسجيل. المحفوظات وعلامة «قريت» وإنجاز اليوم بيتحفظوا على جهازك انت بس، ومش بيتبعتوا لأي مكان.'));
 
@@ -2214,6 +2237,15 @@
     body.appendChild(el('p', 'ab-note', 'الإصدار ' + (document.querySelector('meta[name=site-version]') ? document.querySelector('meta[name=site-version]').content : '')));
 
     wrap.appendChild(body);
+    var bar = el('div', 'ypage-bar');
+    var backBtn = el('button', 'ypage-cta', 'رجوع');
+    backBtn.type = 'button';
+    backBtn.addEventListener('click', function () {
+      wrap.style.opacity = '0';
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 180);
+    });
+    bar.appendChild(backBtn);
+    wrap.appendChild(bar);
     document.body.appendChild(wrap);
     requestAnimationFrame(function () { wrap.style.opacity = '1'; wrap.style.transform = 'none'; });
   }
@@ -2289,8 +2321,19 @@
   }
 
   /* ===== events ===== */
-  var aboutBtn = document.getElementById('btn-about');
+  var aboutBtn = document.getElementById('btn-about2');
   if (aboutBtn) aboutBtn.addEventListener('click', aboutPage);
+  var aboutBtn2 = document.getElementById('btn-about');
+  if (aboutBtn2) aboutBtn2.addEventListener('click', function (ev) {
+    ev.preventDefault(); ev.stopPropagation();
+    var sh = document.querySelector('#about');
+    if (sh) sh.hidden = true;
+    var st = document.getElementById('sheet');
+    if (st) st.hidden = true;
+    var done = document.getElementById('sheet-done');
+    if (done) done.click();
+    aboutPage();
+  }, true);
 
   var digestBtn = document.getElementById('btn-digest');
   if (digestBtn) digestBtn.addEventListener('click', openYesterday);
