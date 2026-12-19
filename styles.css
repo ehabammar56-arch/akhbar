@@ -1498,3 +1498,59 @@ html.locked #intro3 { display: none !important; }
   position: sticky; bottom: calc(46px + env(safe-area-inset-bottom)); z-index: 4; margin-top: 6px;
   box-shadow: 0 -8px 14px color-mix(in srgb, var(--card) 88%, transparent);
 }
+
+/* ===== الافتتاحية: سحابات حقيقية، تاجلاين في باند لوحده، وخروج من الكلمة ===== */
+#intro3 .i3-c {
+  background: none; box-shadow: none; padding: 0;
+  display: grid; place-items: center; width: var(--cw, 150px); height: 78px;
+}
+#intro3 .i3-c .cl { position: absolute; inset: 0; width: 100%; height: 100%;
+  fill: url(#i3cg); filter: drop-shadow(0 0 14px rgba(120,215,240,.55)) drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+#intro3 .i3-c b { position: relative; font-size: .76rem; font-weight: 800; color: #0d2530; text-align: center; line-height: 1.15; padding: 0 14px; }
+#intro3 .i3-c .ic { position: absolute; top: -8px; width: 26px; height: 26px; border-radius: 50%;
+  background: #eaf6fb; color: #0f6f68; display: grid; place-items: center;
+  box-shadow: 0 2px 8px rgba(6,20,28,.35); }
+#intro3 .i3-c .ic svg { width: 15px; height: 15px; }
+#intro3 .c1 .ic, #intro3 .c3 .ic, #intro3 .c5 .ic { inset-inline-end: -6px; }
+#intro3 .c2 .ic, #intro3 .c4 .ic, #intro3 .c6 .ic { inset-inline-start: -6px; }
+
+#intro3 .c1 { --cw: 118px; } #intro3 .c2 { --cw: 178px; } #intro3 .c3 { --cw: 116px; }
+#intro3 .c4 { --cw: 96px; }  #intro3 .c5 { --cw: 118px; } #intro3 .c6 { --cw: 146px; }
+
+/* التاجلاين في باند لوحده تحت الكلمة */
+#intro3 .i3-tag { top: calc(42% + 132px); z-index: 3; font-size: 1rem; }
+
+/* السحابات والأشكال بتطلع من كلمة «نبض» مش كلها مرة واحدة */
+#intro3 .i3-clouds { transform-origin: 50% 47%; animation: i3emerge 1s cubic-bezier(.18,.85,.25,1) 1.35s both; }
+#intro3 .i3-shapes { transform-origin: 50% 47%; animation: i3emerge 1s cubic-bezier(.18,.85,.25,1) 1.75s both; }
+@keyframes i3emerge { from { opacity: 0; transform: scale(.08); } 55% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+
+#intro3 .i3-shapes { position: absolute; inset: 0; pointer-events: none; }
+/* حلقة أوسع: ٣ يمين و٣ شمال حوالين الكلمة، فوقها وتحت التاجلاين */
+#intro3 .c1 { right: 8px;  top: 10%; }
+#intro3 .c2 { left: 8px;   top: 15%; }
+#intro3 .c3 { right: 10px; top: 21%; }
+#intro3 .c4 { left: 10px;  top: 26%; }
+#intro3 .c5 { right: 12px; top: 62%; }
+#intro3 .c6 { left: 12px;  top: 56%; }
+#intro3 .c1 { --cw: 108px; } #intro3 .c2 { --cw: 160px; } #intro3 .c3 { --cw: 104px; }
+#intro3 .c4 { --cw: 92px; }  #intro3 .c5 { --cw: 108px; } #intro3 .c6 { --cw: 132px; }
+#intro3 .i3-c { height: 70px; }
+/* الأشكال الملونة تبعد عن باند التاجلاين */
+#intro3 .t1 { left: 26%; top: 30%; } #intro3 .t2 { left: 40%; top: 27%; } #intro3 .t3 { left: 52%; top: 33%; }
+#intro3 .t4 { left: 66%; top: 31%; } #intro3 .t5 { left: 30%; top: 50%; } #intro3 .t6 { left: 64%; top: 50%; }
+#intro3 .t7 { left: 72%; top: 46%; } #intro3 .t8 { left: 24%; top: 46%; } #intro3 .t9 { left: 58%; top: 40%; }
+
+/* الأشكال تفضل بره باند الكلمة والتاجلاين */
+#intro3 .t5 { left: 30%; top: 37%; }
+#intro3 .t6 { left: 66%; top: 36%; }
+#intro3 .t7 { left: 74%; top: 41%; }
+#intro3 .t8 { left: 22%; top: 34%; }
+#intro3 .t9 { left: 60%; top: 33%; }
+
+/* الخط البارز: يمين وشمال الكلمة، بفجوة حوالين «نبض» */
+#intro3 .i3-ecg .e1a, #intro3 .i3-ecg .e1b {
+  stroke-width: 2.6; filter: drop-shadow(0 0 9px rgba(25,240,220,.8));
+  stroke-dasharray: 800; stroke-dashoffset: 800; animation: i3draw 1.5s ease-out .25s forwards;
+}
+#intro3 .i3-ecg .e1b { animation-delay: .45s; }
