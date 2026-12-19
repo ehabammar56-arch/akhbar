@@ -954,7 +954,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .achv-k { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 
 /* ===== about page ===== */
-.ab-body { padding-bottom: calc(24px + var(--sab)); }
+.ab-body { padding: 10px 14px calc(26px + var(--sab)); overflow-wrap: anywhere; }
 .ab-lead { font-size: 14px; line-height: 1.75; color: var(--ink); margin: 2px 0 14px; }
 .ab-p { font-size: 13.5px; line-height: 1.8; color: var(--ink-2, #33484d); margin: 0 0 14px; }
 .ab-tabs { display: grid; gap: 7px; margin: 0 0 16px; }
