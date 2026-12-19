@@ -925,3 +925,19 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .inew-chip:active { transform: scale(.98); }
 .inew-sec { font-size: 10px; color: var(--muted); }
 .inew-name { font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; }
+
+/* ===== daily fact strip above tabs ===== */
+.daily { padding: 6px 14px 7px; border-bottom: 1px solid var(--line); }
+.daily-btn { width: 100%; display: flex; align-items: center; gap: 7px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); border-radius: 11px; padding: 7px 10px; font-family: inherit; cursor: pointer; text-align: right; }
+.daily-k { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--accent); }
+.daily-v { flex: 1 1 auto; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.daily-src { flex: 0 0 auto; font-size: 10px; color: var(--muted); }
+
+/* tab badge */
+.tab-badge { display: inline-block; margin-inline-start: 4px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; text-align: center; vertical-align: middle; }
+
+/* info tab: read counter, batch line, read tick */
+.info-batch { display: block; font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 3px; }
+.readline { font-size: 11.5px; color: var(--muted); padding: 0 2px; }
+.itick { font-size: 10.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 7px; padding: 1px 6px; margin-inline-start: 6px; vertical-align: middle; }
+.icard.is-read .ititle { color: var(--muted); }
