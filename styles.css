@@ -1323,3 +1323,12 @@ html.locked body { overflow: hidden; }
 /* سحابات العرض: شريط سفلي ثابت تحت الكروت، مفيش تراكب */
 .splash.v2 .splash-clouds { position: fixed; left: 16px; right: 16px; bottom: 16px; top: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
 .splash.v2 .sp-c { transform: none !important; }
+
+/* المحفوظات: فلتر التابات + عناوين المجموعات */
+.sv-filters { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 6px; scrollbar-width: none; }
+.sv-filters::-webkit-scrollbar { display: none; }
+.sv-chip { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: inherit; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 7px 11px; min-height: 34px; cursor: pointer; }
+.sv-chip.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--accent-ink); }
+.sv-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 4px; }
+.sv-head strong { font-size: .84rem; font-weight: 800; }
+.sv-n { font-size: .64rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
