@@ -1364,3 +1364,15 @@ html.locked body { overflow: hidden; }
 html:not(.locked) .splash.v2 .splash-mark,
 html:not(.locked) .splash.v2 .splash-tags { opacity: 1 !important; }
 html:not(.locked) .splash.v2 .splash-stage { opacity: 1 !important; }
+
+/* السحابات في دايرة حول «نبض» — 6 نقط متساوية على نفس نصف القطر */
+.splash.v2 .splash-clouds { position: fixed; inset: 0; display: block; }
+.splash.v2 .sp-c { position: absolute; left: 50%; top: 30.8%; min-width: 86px; max-width: 96px;
+  text-align: center; display: inline-flex; align-items: center; justify-content: center;
+  transform: translate(-50%, -50%) !important; }
+.splash.v2 .c1 { margin-left: 130px; margin-top: 75px; }
+.splash.v2 .c2 { margin-left: 0;     margin-top: 150px; }
+.splash.v2 .c3 { margin-left: -130px; margin-top: 75px; }
+.splash.v2 .c4 { margin-left: -130px; margin-top: -75px; }
+.splash.v2 .c5 { margin-left: 0;     margin-top: -150px; }
+.splash.v2 .c6 { margin-left: 130px; margin-top: -75px; }
