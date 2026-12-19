@@ -2521,6 +2521,27 @@
     if (!document.hidden && data && data.generated_at && (Date.now() - new Date(data.generated_at).getTime()) > 3 * 60 * 1000) load(false);
   });
   setInterval(function () { if (!document.hidden) load(false); }, REFRESH_MS);
+  /* ===== splash v2: كل الحركة تطلع من مركز كلمة «نبض» ===== */
+  function splashFromWord() {
+    var sp = document.getElementById('splash');
+    if (!sp || !sp.classList.contains('v2')) return;
+    var word = sp.querySelector('.splash-mark b');
+    if (!word) return;
+    var wr = word.getBoundingClientRect();
+    var cx = wr.left + wr.width / 2, cy = wr.top + wr.height / 2;
+    var els = sp.querySelectorAll('.sp-c,.sp2-chip');
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      var ex = r.left + r.width / 2, ey = r.top + r.height / 2;
+      els[i].style.setProperty('--dx', (cx - ex) + 'px');
+      els[i].style.setProperty('--dy', (cy - ey) + 'px');
+    }
+    var tags = sp.querySelector('.splash-tags');
+    if (tags) {
+      var tr = tags.getBoundingClientRect();
+      tags.style.setProperty('--dy', (cy - (tr.top + tr.height / 2)) + 'px');
+    }
+  }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     window.__nabdInstall = e;
