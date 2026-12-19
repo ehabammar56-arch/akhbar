@@ -2439,7 +2439,7 @@
   if (digestCardEl) digestCardEl.addEventListener('click', openYesterday);
 
   bindVersionTaps();
-  loadNumbers();
+  loadNumbers(); startNumCycle();
   loadInfo().then(function () { renderDaily(); renderTabBadge(); });
   setInterval(loadNumbers, 3 * 60 * 1000);
   if ('requestIdleCallback' in window) {
