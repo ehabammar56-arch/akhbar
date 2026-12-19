@@ -1,6 +1,7 @@
 (function () {
   'use strict';
-  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json';
+  var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
+      WEATHER_URL = 'weather.json', WORLD_URL = 'world.json';
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
@@ -10,8 +11,11 @@
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var follow = readJSON(K_FOLLOW, []);
-  var ALL_TABS = ['egypt', 'world', 'markets', 'stocks'];
-  var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة' };
+  var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global'];
+  var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة',
+                   weather: 'الطقس', global: 'البورصة العالمية' };
+  var K_TABS_V2 = 'akhbar.tabs.v2';
+  var BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
   var feedEl = document.getElementById('feed'), marketsEl = document.getElementById('markets'),
       stateEl = document.getElementById('state'), todayEl = document.getElementById('today'),
@@ -23,6 +27,11 @@
 
   var data = null, view = 'feed', query = '',
       saved = readJSON(K_SAVED, []), enabled = readJSON(K_TABS, ALL_TABS), seen = readJSON(K_SEEN, {});
+  var weatherDoc = null, worldDoc = null;
+  if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
+    ['weather', 'global'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
+    writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
+  }
   var activeTab = (location.hash || '').replace('#', '') || 'egypt';
   if (ALL_TABS.indexOf(activeTab) === -1) activeTab = 'egypt';
 
@@ -543,6 +552,25 @@
     numRow = null; numTitle = null;
   }
 
+  function numItemEl(it, gi, ii) {
+    var w = el('span', 'num-item');
+    w.setAttribute('data-gi', gi);
+    w.setAttribute('data-ii', ii);
+    w.appendChild(el('span', 'num-label', it.label));
+    if (it.buy != null && it.sell != null) {
+      [['شراء', it.buy], ['بيع', it.sell]].forEach(function (pr) {
+        var box = el('span', 'num-pair');
+        box.appendChild(el('span', 'num-k', pr[0]));
+        box.appendChild(el('span', 'num-v', pr[1] + ' ج'));
+        w.appendChild(box);
+      });
+    } else {
+      w.appendChild(el('span', 'num-val', it.value));
+    }
+    w.appendChild(el('span', 'num-dot'));
+    return w;
+  }
+
   function numStartItems() {
     var st = numStage();
     if (!st || !numGroups.length) return;
@@ -555,22 +583,7 @@
     var row = el('div', 'nums-run');
     row.setAttribute('data-group', g.title);
     g.items.forEach(function (it, ii) {
-      var w = el('span', 'num-item');
-      w.setAttribute('data-gi', numGi);
-      w.setAttribute('data-ii', ii);
-      w.appendChild(el('span', 'num-label', it.label));
-      if (it.buy != null && it.sell != null) {
-        [['شراء', it.buy], ['بيع', it.sell]].forEach(function (pr) {
-          var box = el('span', 'num-pair');
-          box.appendChild(el('span', 'num-k', pr[0]));
-          box.appendChild(el('span', 'num-v', pr[1] + ' ج'));
-          w.appendChild(box);
-        });
-      } else {
-        w.appendChild(el('span', 'num-val', it.value));
-      }
-      w.appendChild(el('span', 'num-dot'));
-      row.appendChild(w);
+      row.appendChild(numItemEl(it, numGi, ii));
     });
     st.appendChild(row);
     numRow = row;
@@ -731,19 +744,59 @@
   function renderMarkets() {
     marketsEl.innerHTML = '';
     if (view !== 'feed' || activeTab !== 'markets') { marketsEl.hidden = true; return; }
-    var list = (data && data.markets) || [];
-    if (!list.length) { marketsEl.hidden = true; return; }
-    var row = null;
-    list.forEach(function (m) {
-      var t = el('div', 'tile' + (m.wide ? ' wide' : ''));
-      t.appendChild(el('span', 'lbl', m.label));
-      t.appendChild(el('span', 'val', m.value));
-      if (m.sub) t.appendChild(el('span', 'sub', m.sub));
-      if (m.wide) { row = null; marketsEl.appendChild(t); }
-      else { if (!row) { row = el('div', 'markets-row'); marketsEl.appendChild(row); } row.appendChild(t); if (row.children.length === 2) row = null; }
+    if (!numGroups.length) { marketsEl.hidden = true; return; }
+
+    var PRIORITY = ['الدولار', 'ذهب عيار 21', 'ذهب عيار 24', 'الأونصة (عالمي)', 'EGX30', 'برنت'];
+    var seenKey = {}, picks = [], rest = [];
+    numGroups.forEach(function (g, gi) {
+      if (g.title === 'طقس') return;                 // weather lives in its own tab
+      g.items.forEach(function (it, ii) {
+        var r = PRIORITY.indexOf(it.label);
+        if (r !== -1) picks.push({ gi: gi, ii: ii, rank: r });
+        else rest.push({ gi: gi, ii: ii });
+        seenKey[gi + ':' + ii] = 1;
+      });
     });
-    if (data.markets_note) marketsEl.appendChild(el('div', 'markets-note', data.markets_note));
+    picks.sort(function (a, b) { return a.rank - b.rank; });
+
+    var card = el('div', 'mkt-card');
+    var head = el('div', 'mkt-head');
+    head.appendChild(el('strong', null, 'أسعار السوق'));
+    head.appendChild(el('span', 'mkt-hint', 'اسحب أفقيًا'));
+    card.appendChild(head);
+    var rail = el('div', 'mkt-rail');
+    picks.concat(rest).forEach(function (p) {
+      rail.appendChild(numItemEl(numGroups[p.gi].items[p.ii], p.gi, p.ii));
+    });
+    card.appendChild(rail);
+    marketsEl.appendChild(card);
     marketsEl.hidden = false;
+    bindRail(rail);
+  }
+
+  function bindRail(rail) {
+    var down = false, startX = 0, startLeft = 0, moved = 0;
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;        // native touch scrolling
+      down = true; startX = e.clientX; startLeft = rail.scrollLeft; moved = 0;
+      if (rail.setPointerCapture) { try { rail.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    rail.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > moved) moved = Math.abs(dx);
+      rail.scrollLeft = startLeft - dx;
+    });
+    function up() { down = false; }
+    rail.addEventListener('pointerup', up);
+    rail.addEventListener('pointercancel', up);
+    rail.addEventListener('pointerleave', up);
+    rail.addEventListener('click', function (ev) {
+      if (moved > 8) { ev.preventDefault(); return; }
+      var t = ev.target.closest ? ev.target.closest('.num-item') : null;
+      if (!t) return;
+      openNumSheet(parseInt(t.getAttribute('data-gi'), 10), parseInt(t.getAttribute('data-ii'), 10));
+    });
   }
 
   function currentItems() {
@@ -1257,6 +1310,8 @@
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
+    if (activeTab === 'weather') { renderWeather(); return; }
+    if (activeTab === 'global') { renderWorld(); return; }
     renderTop3();
     renderBreaking();
     renderMarkets();
@@ -1516,9 +1571,196 @@
     if (enabled.indexOf(activeTab) === -1) activeTab = enabled[0] || 'egypt';
   }
 
+  /* ===== تاب الطقس ===== */
+  function hideNewsBlocks() {
+    top3El.hidden = true; marketsEl.hidden = true; updatedEl.hidden = true;
+    var mw = document.getElementById('more-wrap'); if (mw) mw.hidden = true;
+  }
+
+  function renderWeather() {
+    hideNewsBlocks();
+    if (!weatherDoc) { feedEl.appendChild(el('div', 'tabnote', 'بنجيب الطقس دلوقتي…')); return; }
+    var head = el('div', 'tabhead');
+    head.appendChild(el('strong', null, 'الطقس في مصر'));
+    head.appendChild(el('span', 'tabhead-sub', '٢٧ محافظة · تحديث ' + relTime(weatherDoc.generated_at)));
+    feedEl.appendChild(head);
+
+    var first = { 'القاهرة': 0, 'الجيزة': 1, 'الإسكندرية': 2 };
+    var places = weatherDoc.places.slice().sort(function (a, b) {
+      var ra = first[a.name] == null ? 99 : first[a.name];
+      var rb = first[b.name] == null ? 99 : first[b.name];
+      return ra - rb;
+    });
+    var grid = el('div', 'wgrid');
+    places.forEach(function (p) { grid.appendChild(weatherCard(p)); });
+    feedEl.appendChild(grid);
+    feedEl.appendChild(el('div', 'tabnote', 'الأرقام من Open-Meteo لحظة آخر تحديث. دوس على أيقونة الكتاب في أي محافظة تشوف مصدرها ووقت القراءة.'));
+  }
+
+  function weatherCard(p) {
+    var c = el('div', 'wcard');
+    var body = el('div', 'wbody');
+    var top = el('div', 'wtop');
+    top.appendChild(el('span', 'wname', p.name));
+    top.appendChild(el('span', 'wtemp', p.temp == null ? '—' : p.temp + '°'));
+    body.appendChild(top);
+    body.appendChild(el('div', 'wcond', p.cond || '—'));
+    if (p.max != null && p.min != null) body.appendChild(el('div', 'wmeta', 'عليا ' + p.max + '° · دنيا ' + p.min + '°'));
+    var m2 = [];
+    if (p.humidity != null) m2.push('رطوبة ' + p.humidity + '%');
+    if (p.wind != null) m2.push('رياح ' + p.wind + ' كم/س');
+    if (m2.length) body.appendChild(el('div', 'wmeta', m2.join(' · ')));
+    body.appendChild(el('div', 'wsrc', p.source + ' · ' + p.at));
+    c.appendChild(body);
+    var b = el('button', 'wbook');
+    b.type = 'button'; b.setAttribute('aria-label', 'تفاصيل الطقس');
+    b.innerHTML = BOOK_SVG;
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); openWeatherSheet(p); });
+    c.appendChild(b);
+    return c;
+  }
+
+  function openWeatherSheet(p) {
+    var rows = [];
+    rows.push(['الحالة', p.cond || '—']);
+    rows.push(['الحرارة دلوقتي', p.temp == null ? '—' : p.temp + '°']);
+    if (p.feels != null) rows.push(['بيتحس كأنه', p.feels + '°']);
+    if (p.max != null && p.min != null) rows.push(['عليا / دنيا', p.max + '° / ' + p.min + '°']);
+    if (p.humidity != null) rows.push(['الرطوبة', p.humidity + '%']);
+    if (p.wind != null) rows.push(['الرياح', p.wind + ' كم/س']);
+    rows.push(['المصدر', p.source]);
+    rows.push(['آخر قراءة', p.at]);
+    openInfoSheet('weathersheet', p.name, 'الطقس', rows, null);
+  }
+
+  /* ===== تاب البورصة العالمية ===== */
+  function renderWorld() {
+    hideNewsBlocks();
+    if (!worldDoc) { feedEl.appendChild(el('div', 'tabnote', 'بنجيب البورصات العالمية دلوقتي…')); return; }
+    var head = el('div', 'tabhead');
+    head.appendChild(el('strong', null, 'البورصة العالمية'));
+    head.appendChild(el('span', 'tabhead-sub', 'مؤشرات وسلع · TradingView · تحديث ' + relTime(worldDoc.generated_at)));
+    feedEl.appendChild(head);
+
+    worldDoc.regions.forEach(function (r) {
+      var h = el('div', 'wsec');
+      h.appendChild(el('span', 'wsec-dot'));
+      h.appendChild(el('strong', null, r.name));
+      h.appendChild(el('span', 'wsec-n', String(r.items.length)));
+      feedEl.appendChild(h);
+      var box = el('div', 'mrow-wrap');
+      r.items.forEach(function (it) { box.appendChild(worldRow(it)); });
+      feedEl.appendChild(box);
+    });
+    if (worldDoc.missing && worldDoc.missing.length) {
+      feedEl.appendChild(el('div', 'tabnote', 'مفيش مصدر شغال لـ: ' + worldDoc.missing.join('، ')));
+    }
+    feedEl.appendChild(el('div', 'tabnote', 'كل مؤشر جنبه تأخيره ووقت آخر قراءة. دوس على الكتاب تشوف المصدر كامل.'));
+  }
+
+  function idxVal(v) {
+    var dec = Math.abs(v) >= 1000 ? 2 : (Math.abs(v) >= 10 ? 2 : 3);
+    try { return Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    catch (e) { return String(v); }
+  }
+
+  function worldRow(it) {
+    var row = el('div', 'mrow');
+    var body = el('div', 'mbody');
+    var top = el('div', 'mtop');
+    top.appendChild(el('span', 'mname', it.name));
+    top.appendChild(el('span', 'mval', idxVal(it.value)));
+    body.appendChild(top);
+    var meta = el('div', 'mmeta');
+    var up = (it.change || 0) >= 0;
+    meta.appendChild(el('span', 'mchg' + (up ? '' : ' down'), (up ? '+' : '') + (it.change == null ? '—' : it.change.toFixed(2) + '%')));
+    meta.appendChild(el('span', 'mdelay', it.delay + ' · ' + it.at));
+    body.appendChild(meta);
+    row.appendChild(body);
+    var b = el('button', 'wbook');
+    b.type = 'button'; b.setAttribute('aria-label', 'مصدر الرقم');
+    b.innerHTML = BOOK_SVG;
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); openWorldSheet(it); });
+    row.appendChild(b);
+    return row;
+  }
+
+  function openWorldSheet(it) {
+    var rows = [
+      ['القيمة', idxVal(it.value)],
+      ['التغيير', (it.change == null ? '—' : (it.change >= 0 ? '+' : '') + it.change.toFixed(2) + '%')],
+      ['التأخير', it.delay],
+      ['المصدر', it.source],
+      ['آخر قراءة', it.at]
+    ];
+    openInfoSheet('worldsheet', it.name, 'البورصة العالمية', rows, null);
+  }
+
+  function openInfoSheet(id, title, sub, rows, note) {
+    var old = document.getElementById(id);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = id;
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', title));
+    card.appendChild(el('div', 'ss-meta', sub));
+    var tbl = el('div', 'fund-table');
+    rows.forEach(function (r) {
+      var line = el('div', 'fund-row');
+      line.appendChild(el('span', 'fund-k', r[0]));
+      line.appendChild(el('span', 'fund-v', r[1] == null ? '—' : r[1]));
+      tbl.appendChild(line);
+    });
+    card.appendChild(tbl);
+    if (note) {
+      var b = el('div', 'block meaning');
+      b.appendChild(el('span', 'lbl', 'ملاحظة'));
+      b.appendChild(el('p', null, note));
+      card.appendChild(b);
+    }
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    function close() {
+      wrap.classList.remove('in');
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220);
+    }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+  }
+
+  function loadWeather() {
+    return fetch(WEATHER_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { weatherDoc = d; if (activeTab === 'weather') render(); })
+      .catch(function () {
+        if (activeTab === 'weather' && !weatherDoc) {
+          feedEl.innerHTML = ''; hideNewsBlocks();
+          showState('مش قادر يجيب الطقس', 'اتأكد من الاتصال وجرّب تحديث.');
+        }
+      });
+  }
+
+  function loadWorld() {
+    return fetch(WORLD_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { worldDoc = d; if (activeTab === 'global') render(); })
+      .catch(function () {
+        if (activeTab === 'global' && !worldDoc) {
+          feedEl.innerHTML = ''; hideNewsBlocks();
+          showState('مش قادر يجيب البورصات العالمية', 'اتأكد من الاتصال وجرّب تحديث.');
+        }
+      });
+  }
+
   function setTab(tab) {
     activeTab = tab; view = 'feed'; resetArchive();
     if (tab === 'stocks') loadStocksList().then(function () { if (activeTab === 'stocks') render(); });
+    if (tab === 'weather') loadWeather();
+    if (tab === 'global') loadWorld();
     searchBar.hidden = true; qEl.value = ''; query = '';
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
@@ -1551,7 +1793,11 @@
         if (c) { data = c; showUpdated(c.generated_at); render(); }
         else { feedEl.innerHTML = ''; showState('مش قادر يجيب الأخبار', 'اتأكد من الاتصال وجرّب تاني.'); }
       })
-      .then(function () { if (refreshBtn) refreshBtn.classList.remove('is-loading'); });
+      .then(function () {
+        if (refreshBtn) refreshBtn.classList.remove('is-loading');
+        if (weatherDoc) loadWeather();
+        if (worldDoc) loadWorld();
+      });
   }
 
   function paintSources() {
