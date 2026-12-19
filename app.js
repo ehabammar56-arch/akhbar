@@ -14,10 +14,10 @@
   var readTopics = readJSON(K_READ, []);
   var dailyDays = readJSON(K_DAILY, []);
   var dailyEl = document.getElementById('daily'), dailyPick = null;
-  var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global', 'info'];
-  var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة',
+  var ALL_TABS = ['egypt', 'world', 'sport', 'markets', 'stocks', 'weather', 'global', 'info'];
+  var TAB_NAME = { egypt: 'مصر', world: 'عالم', sport: 'رياضة', markets: 'أسواق وذهب', stocks: 'البورصة',
                    weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
-  var K_TABS_V2 = 'akhbar.tabs.v3';
+  var K_TABS_V2 = 'akhbar.tabs.v4';
   var BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
   var feedEl = document.getElementById('feed'), marketsEl = document.getElementById('markets'),
@@ -32,7 +32,7 @@
       saved = readJSON(K_SAVED, []), enabled = readJSON(K_TABS, ALL_TABS), seen = readJSON(K_SEEN, {});
   var weatherDoc = null, worldDoc = null, infoDoc = null, infoOpen = '';
   if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
-    ['weather', 'global', 'info'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
+    ['weather', 'global', 'info', 'sport'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
   }
   var activeTab = (location.hash || '').replace('#', '') || 'egypt';
