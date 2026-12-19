@@ -1228,16 +1228,17 @@
       card.appendChild(b2);
     }
     if (!it.khulasa && !it.dalala) {
-      if (it.summary) {
-        var sb = el('div', 'block explain');
-        sb.appendChild(el('span', 'lbl', 'الخبر باختصار'));
-        sb.appendChild(el('p', null, it.summary));
-        card.appendChild(sb);
+      // never leave the reader with an empty sheet: show what the story itself says
+      var sb = el('div', 'block explain');
+      sb.appendChild(el('span', 'lbl', 'الخبر باختصار'));
+      sb.appendChild(el('p', null, it.summary || it.title || ''));
+      card.appendChild(sb);
+      if (it.source) {
+        var src = el('div', 'block');
+        src.appendChild(el('span', 'lbl', 'المصدر'));
+        src.appendChild(el('p', null, it.source + (it.published ? ' · ' + fmtAt(it.published) : '')));
+        card.appendChild(src);
       }
-      var ph = el('div', 'block');
-      ph.appendChild(el('span', 'lbl', 'نفهم إيه'));
-      ph.appendChild(el('p', null, 'الشرح مش جاهز للخبر ده لحد دلوقتي. الخبر نفسه متاح من المصدر — دوس تحت.'));
-      card.appendChild(ph);
     }
     if (it.url) {
       var open = el('a', 'ss-open', 'اقرأ الخبر كامل');
@@ -2383,6 +2384,51 @@
 
 
 
+  var horoDoc = null, HORO_URL = 'horoscope.json';
+  function openHoroscope() {
+    var old = document.getElementById('horosheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'horosheet';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', 'حظك اليوم'));
+    card.appendChild(el('div', 'ss-meta', 'تسلية مش أخبار — محتوى منشور في مواقع مصرية، وبيتجدد كل يوم'));
+    var list = el('div', 'horo-list');
+    list.appendChild(el('p', 'horo-hint', 'بنجيب حظك اليوم…'));
+    card.appendChild(list);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    function close() {
+      wrap.classList.remove('in');
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220);
+    }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+
+    var paint = function (d) {
+      list.innerHTML = '';
+      var items = (d && d.items) || [];
+      if (!items.length) { list.appendChild(el('p', 'horo-hint', 'حظك اليوم لسه ما نزلش النهاردة. جرّب بعد شوية.')); return; }
+      items.forEach(function (x) {
+        var row = el('div', 'horo-row');
+        row.appendChild(el('span', 'horo-sign', 'برج ' + (x.sign || '')));
+        row.appendChild(el('span', 'horo-text', x.text || ''));
+        if (x.source) row.appendChild(el('span', 'horo-src', x.source));
+        list.appendChild(row);
+      });
+      list.appendChild(el('p', 'horo-note', 'المحتوى ده ترفيهي وملوش أساس علمي — القرارات الحقيقية بتتاخد بالمعلومات والأرقام.'));
+    };
+    if (horoDoc) { paint(horoDoc); return; }
+    fetch(HORO_URL + '?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { horoDoc = d; paint(d); })
+      .catch(function () { paint(null); });
+  }
+
   function aboutPage() {
     var old = document.getElementById('aboutpage');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2603,6 +2649,8 @@
     });
   }
 
+  var horoBtn = document.getElementById('btn-horo');
+  if (horoBtn) horoBtn.addEventListener('click', openHoroscope);
   var aboutBtn = document.getElementById('btn-about2');
   if (aboutBtn) aboutBtn.addEventListener('click', aboutPage);
   var aboutBtn2 = document.getElementById('btn-about');
