@@ -101,6 +101,7 @@
     var main = document.querySelector('main'), t3 = document.querySelector('.top3');
     if (!main || !t3) return;
     main.style.paddingTop = '';
+    if (window.pageYOffset > 5) return;
     var cur = t3.getBoundingClientRect().top + window.pageYOffset;
     if (cur < 80) { setTimeout(fitCardStart, 500); return; }
     var target = Math.round((window.innerHeight || 844) * 0.49);
