@@ -359,13 +359,14 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 .drail {
   display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain; scrollbar-width: none;
+  scroll-padding-inline: 14px;
   padding: 2px 2px 4px; margin: 0 -2px;
 }
 .drail::-webkit-scrollbar { display: none; }
 .dcard {
-  flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always;
+  flex: 0 0 84%; scroll-snap-align: start;
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
   padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
   box-shadow: 0 1px 2px rgba(20, 33, 42, .05);
@@ -714,7 +715,8 @@ html[data-theme="dark"] .ypage-list li { box-shadow: 0 1px 2px rgba(0, 0, 0, .35
 .top3 { margin: 10px 0 4px; display: block; }
 .top3-rail {
   display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; scroll-padding-inline: 14px;
   padding: 2px 14px 8px; scrollbar-width: none;
 }
 .top3-rail::-webkit-scrollbar { display: none; }
@@ -724,7 +726,7 @@ html[data-theme="dark"] .ypage-list li { box-shadow: 0 1px 2px rgba(0, 0, 0, .35
 .t3card { display: flex; align-items: stretch; overflow: hidden;
   position: relative;
   flex: 0 0 80%; min-width: 0;
-  scroll-snap-align: start; scroll-snap-stop: always;
+  scroll-snap-align: start;
   display: flex; align-items: flex-start; gap: 10px;
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
   padding: 12px 12px 8px; box-shadow: 0 1px 2px rgba(20, 33, 42, .05);
