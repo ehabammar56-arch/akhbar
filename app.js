@@ -171,7 +171,10 @@
     var srcIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v14H6a2 2 0 0 1-2-2V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8h4v9a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8h6M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
     if (item.image) {
       var im = el('img');
-      im.src = item.image; im.alt = ''; im.loading = 'lazy'; im.setAttribute('referrerpolicy', 'no-referrer');
+      var imgUrl = item.image;
+      try { imgUrl = encodeURI(item.image); } catch (e) {}
+      im.src = imgUrl; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      im.setAttribute('referrerpolicy', 'no-referrer');
       im.onerror = function () {
         thumb.innerHTML = '';
         thumb.classList.add('is-fallback');
@@ -1152,9 +1155,15 @@
       card.appendChild(b2);
     }
     if (!it.khulasa && !it.dalala) {
-      var ph = el('div', 'block explain');
-      ph.appendChild(el('span', 'lbl', 'الشرح'));
-      ph.appendChild(el('p', null, 'الشرح لسه بيتجهز — هيتكتب هنا أول ما يخلص، والخبر نفسه متاح تقراه من المصدر.'));
+      if (it.summary) {
+        var sb = el('div', 'block explain');
+        sb.appendChild(el('span', 'lbl', 'الخبر باختصار'));
+        sb.appendChild(el('p', null, it.summary));
+        card.appendChild(sb);
+      }
+      var ph = el('div', 'block');
+      ph.appendChild(el('span', 'lbl', 'نفهم إيه'));
+      ph.appendChild(el('p', null, 'الشرح مش جاهز للخبر ده لحد دلوقتي. الخبر نفسه متاح من المصدر — دوس تحت.'));
       card.appendChild(ph);
     }
     if (it.url) {
