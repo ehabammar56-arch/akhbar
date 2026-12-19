@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v578">
+<meta name="site-version" content="v579">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.ebc029e5.css">
+<link rel="stylesheet" href="styles.695ad7de.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -133,7 +133,7 @@ OneSignalDeferred.push(function (OneSignal) {
       if (!word) return;
       var wr = word.getBoundingClientRect();
       var cx = wr.left + wr.width / 2, cy = wr.top + wr.height / 2;
-      var list = el.querySelectorAll('.sp-c, .sp2-chip');
+      var list = el.querySelectorAll('.sp-c, .sp2-chip, .sp2-dot');
       for (var i = 0; i < list.length; i++) {
         var r = list[i].getBoundingClientRect();
         list[i].style.setProperty('--dx', (cx - (r.left + r.width / 2)) + 'px');
