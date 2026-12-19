@@ -1491,3 +1491,10 @@ html.locked #intro3 { display: none !important; }
 .card[data-sec] { border-inline-start: 3px solid color-mix(in srgb, var(--sec) 55%, transparent); }
 .sheet-sub[data-sec] { color: var(--sec); }
 .sheet-sub[data-sec]::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sec); margin-inline-end: 6px; vertical-align: middle; }
+
+/* «تمام» في لوحة الإعدادات: ثابت في الآخر، ظاهر دايمًا فوق شريط الأرقام */
+.sheet-card { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.sheet-card > #sheet-done {
+  position: sticky; bottom: calc(46px + env(safe-area-inset-bottom)); z-index: 4; margin-top: 6px;
+  box-shadow: 0 -8px 14px color-mix(in srgb, var(--card) 88%, transparent);
+}
