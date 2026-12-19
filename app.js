@@ -2184,21 +2184,40 @@
       ((numDoc && numDoc.items) || []).forEach(function (x) {
         if (x.group === 'رياضة' && x.label) scores[x.label] = x;
       });
-      ms.sort(function (a, b) {
-        if (!!b.eg !== !!a.eg) return a.eg ? -1 : 1;
-        return String(a.time || '').localeCompare(String(b.time || ''));
-      });
-      /* فوق: ماتشات النهاردة اللي لسه ما خلصتش. النتايج بتظهر في شريط الأرقام تحت. */
-      ms.filter(function (m) {
+      var up = ms.filter(function (m) {
         var sc0 = scores[(m.home || '') + ' × ' + (m.away || '')];
         return !(sc0 && /انتهت/.test(sc0.note || ''));
-      })
-        .slice(0, 10).forEach(function (m) {
-        var c = liveBox('match');
-        c.appendChild(el('div', 'lb-top', m.league || ''));
-        c.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
-        c.appendChild(el('div', 'lb-val', m.time || ''));
-        c.appendChild(el('div', 'lb-sub', m.eg ? 'مصري · النهاردة' : 'النهاردة'));
+      });
+      if (!up.length) return null;
+      /* بند 31: بوكس لكل بطولة، والماتشات جوه البوكس الواحد */
+      var groups = [], gmap = {};
+      up.forEach(function (m) {
+        var k = m.league || 'ماتشات';
+        if (!gmap[k]) { gmap[k] = { league: k, eg: !!m.eg, items: [] }; groups.push(gmap[k]); }
+        if (m.eg) gmap[k].eg = true;
+        gmap[k].items.push(m);
+      });
+      groups.sort(function (a, b) {
+        if (a.eg !== b.eg) return a.eg ? -1 : 1;
+        return String(a.items[0].time || '').localeCompare(String(b.items[0].time || ''));
+      });
+      groups.forEach(function (g) {
+        var c = el('div', 'lbox lbox-match');
+        var head = el('div', 'lb-top lb-comp', g.league);
+        if (g.eg) head.appendChild(el('span', 'lb-badge', 'مصري'));
+        c.appendChild(head);
+        var list = el('div', 'lb-matches');
+        g.items.forEach(function (m) {
+          var row = el('div', 'lb-match');
+          row.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
+          var sc = scores[(m.home || '') + ' × ' + (m.away || '')];
+          var meta = el('div', 'lb-mrow');
+          meta.appendChild(el('span', 'lb-val', sc && sc.value ? sc.value : (m.time || '')));
+          meta.appendChild(el('span', 'lb-sub', sc && sc.note ? sc.note : 'النهاردة'));
+          row.appendChild(meta);
+          list.appendChild(row);
+        });
+        c.appendChild(list);
         rail.appendChild(c);
       });
       return rail.children.length ? rail : null;
