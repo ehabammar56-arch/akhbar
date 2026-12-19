@@ -1813,6 +1813,185 @@
    "site": "https://www.zahraa-elmaadi.com",
    "status": "ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce",
    "v": 2
+  },
+  "APPF": {
+   "site": "https://www.alamalalsharif.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "ANCC": {
+   "site": "https://www.elnahdacement.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "ELNA": {
+   "site": "https://www.bashaier.net",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "BIGP": {
+   "site": "https://big.com.eg/ar",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "GBCO": {
+   "site": "https://gb-corporation.com/",
+   "disclosures": "https://gb-corporation.com/investor-relations/",
+   "results": null,
+   "statements": null,
+   "status": "ok",
+   "v": 2
+  },
+  "GGCC": {
+   "site": "https://www.al-giza.com",
+   "status": "ERR HTTP Error 403: Forbidden",
+   "v": 2
+  },
+  "GROV": {
+   "site": "https://www.grovadevelopments.com",
+   "status": "ERR HTTP Error 308: Permanent Redirect",
+   "v": 2
+  },
+  "HDST": {
+   "site": "https://www.hedgestone.com.eg",
+   "disclosures": null,
+   "results": null,
+   "statements": "https://www.hedgestone.com.eg/Financial-Statements/",
+   "status": "ok",
+   "v": 2
+  },
+  "MBEG": {
+   "site": "https://www.mb.com.eg",
+   "status": "ERR <urlopen error [Errno -3] Temporary failure in nam",
+   "v": 2
+  },
+  "CEFM": {
+   "site": "https://www.middlegyptmills.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "MFSC": {
+   "site": "https://efsco.com.eg/",
+   "disclosures": "https://efsco.com.eg/contact-investor-relations/",
+   "results": null,
+   "statements": null,
+   "status": "ok",
+   "v": 2
+  },
+  "MFPC": {
+   "site": "https://www.mopco-eg.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "MHOT": {
+   "site": "https://www.misrhotels.com.eg",
+   "disclosures": "https://www.misrhotels.com.eg/disclosure-reports",
+   "results": null,
+   "statements": "https://www.misrhotels.com.eg/budget",
+   "status": "ok",
+   "v": 2
+  },
+  "NAMI": {
+   "site": "https://www.mi-asset.com",
+   "status": "ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce",
+   "v": 2
+  },
+  "OFH": {
+   "site": "https://www.obfinancialholding.com",
+   "status": "ERR HTTP Error 308: Permanent Redirect",
+   "v": 2
+  },
+  "POCO": {
+   "site": "https://www.pscchc.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "PHGC": {
+   "site": "https://www.phg.global",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "RKAZ": {
+   "site": "https://www.rikazholding.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "UPMS": {
+   "site": "https://www.unionpharmacist.com",
+   "status": "ERR <urlopen error [Errno 111] Connection refused>",
+   "v": 2
+  },
+  "UNIT": {
+   "site": "https://united-housing.com/",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "UEFM": {
+   "site": "https://www.upperegyptmills.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "AIH": {
+   "site": "https://www.aih-group.com",
+   "status": "ERR HTTP Error 500: Internal Server Error",
+   "v": 2
+  },
+  "EGOTH": {
+   "site": "https://www.egoth.com.eg",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "EGS65861C014": {
+   "site": "https://www.alabdegypt.net",
+   "disclosures": "https://www.alabdegypt.net/News_a.aspx",
+   "results": null,
+   "statements": null,
+   "status": "ok",
+   "v": 2
+  },
+  "EGS65621C012": {
+   "site": "https://www.hccd-construction.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
   }
  }
 }
