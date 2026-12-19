@@ -1372,8 +1372,6 @@
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
-    if (activeTab === 'weather') { renderWeather(); return; }
-    if (activeTab === 'global') { renderWorld(); return; }
     if (activeTab === 'info') { renderInfo(); return; }
     renderTop3();
     renderBreaking();
