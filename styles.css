@@ -1101,7 +1101,7 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 
 /* v2 keeps the clouds, the small shapes and the tagline, on its own timeline */
 .splash.v2 .c1 { animation: spCloud .5s ease-out 1.85s 1 both; top: 17%; right: 12px; }
-.splash.v2 .c2 { animation: spCloud .5s ease-out 2.0s 1 both; top: 24%; left: 12px; }
+.splash.v2 .c2 { animation: spCloud .5s ease-out 2.0s 1 both; top: 19%; left: 12px; }
 .splash.v2 .c3 { animation: spCloud .5s ease-out 2.15s 1 both; top: 33%; right: 16px; }
 .splash.v2 .c4 { animation: spCloud .5s ease-out 2.3s 1 both; top: 40%; left: 16px; }
 .splash.v2 .c5 { animation: spCloud .5s ease-out 3.6s 1 both; top: 5%; right: 26%; }
