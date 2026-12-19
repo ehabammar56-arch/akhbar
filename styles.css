@@ -861,3 +861,10 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .block.fact { background: transparent; border: 1px dashed var(--line); }
 .block.fact .lbl { color: var(--muted); }
 .block.fact p { color: var(--muted); font-size: .84rem; }
+
+/* أسواق وذهب: 3 تايلز في صف واحد بعرض الشاشة */
+.markets-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.markets-row.three .tile { padding: 10px 8px; cursor: pointer; }
+.markets-row.three .tile .lbl { font-size: .66rem; }
+.markets-row.three .tile .val { font-size: .95rem; }
+.markets-row.three .tile .sub { font-size: .58rem; line-height: 1.45; }
