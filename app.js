@@ -1570,7 +1570,24 @@
     return b;
   }
 
+  function fillExplain(it) {
+    if (!it || (it.khulasa && it.dalala)) return it;
+    var pool = [];
+    try { if (data && data.digest) { Object.keys(data.digest).forEach(function (k) { pool.push(data.digest[k]); }); } } catch (e) {}
+    try { if (digest && digest.items) pool = pool.concat(digest.items); } catch (e) {}
+    for (var i = 0; i < pool.length; i++) {
+      var c = pool[i];
+      if (c && c.url === it.url) {
+        if (!it.khulasa && c.khulasa) it.khulasa = c.khulasa;
+        if (!it.dalala && c.dalala) it.dalala = c.dalala;
+        break;
+      }
+    }
+    return it;
+  }
+
   function openStorySheet(it) {
+    it = fillExplain(it) || it;
     var old = document.getElementById('storysheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var wrap = el('div', 'ss-backdrop'); wrap.id = 'storysheet';
