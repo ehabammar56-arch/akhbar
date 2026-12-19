@@ -1335,3 +1335,11 @@ html.locked body { overflow: hidden; }
 
 /* علامة «محفوظ» على الكارت في البحث والفيد */
 .savedmark { font-size: .62rem; font-weight: 800; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+
+/* السحابات تظهر مع الكروت، مش قبلها، ومفيش فريم فاضي */
+.splash.v2 .sp-c { opacity: 0; }
+.splash.v2 .sp-c.c1, .splash.v2 .sp-c.c2, .splash.v2 .sp-c.c3,
+.splash.v2 .sp-c.c4, .splash.v2 .sp-c.c5, .splash.v2 .sp-c.c6 {
+  animation: spCloudIn .45s ease-out 2.6s 1 both !important;
+}
+@keyframes spCloudIn { from { opacity: 0; } to { opacity: 1; } }
