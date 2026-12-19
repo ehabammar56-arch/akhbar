@@ -1359,3 +1359,8 @@ html.locked body { overflow: hidden; }
 .splash.v2 .sp-c { font-size: .62rem; }
 .splash.v2 .splash-clouds { grid-template-columns: repeat(3, 1fr); justify-items: center; column-gap: 4px; }
 .splash.v2 .sp-c { min-width: 94px; text-align: center; justify-content: center; display: inline-flex; align-items: center; }
+
+/* مفيش فريم فاضي: الشعار والخط ظاهرين من أول لحظة بعد الباسورد */
+html:not(.locked) .splash.v2 .splash-mark,
+html:not(.locked) .splash.v2 .splash-tags { opacity: 1 !important; }
+html:not(.locked) .splash.v2 .splash-stage { opacity: 1 !important; }
