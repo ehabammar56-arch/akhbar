@@ -2234,6 +2234,41 @@
     body.appendChild(el('h3', 'ypage-sub', 'وبيكبر'));
     body.appendChild(el('p', 'ab-p', 'المحتوى بيتوسّع كل أسبوع: دفعة مواضيع جديدة بمصادرها في تاب المعلومات، والأخبار والأرقام بتتحدث على مدار اليوم.'));
 
+    body.appendChild(el('h3', 'ypage-sub', 'ثبّته على شاشتك'));
+    body.appendChild(el('p', 'ab-p', 'على الآيفون: افتح اللينك في Safari، دوس زرار المشاركة (المربع اللي فيه سهم طالع)، اختار «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة». هتلاقي أيقونة «نبض» على شاشتك، وتفتح التطبيق على طول من غير شريط المتصفح.'));
+    body.appendChild(el('p', 'ab-p', 'على أندرويد: من Chrome دوس على النقط الثلاثة فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'));
+    var installBtn = null;
+    if (window.__nabdInstall) {
+      installBtn = el('button', 'ab-btn', 'ثبّت التطبيق');
+      installBtn.type = 'button';
+      installBtn.addEventListener('click', function () {
+        var d = window.__nabdInstall;
+        if (!d) return;
+        try { d.prompt(); } catch (e) {}
+        window.__nabdInstall = null;
+        installBtn.textContent = 'اتثبّت ✓';
+        installBtn.disabled = true;
+      });
+      body.appendChild(installBtn);
+    }
+    var updBtn = el('button', 'ab-btn ab-btn-ghost', 'حدّث التطبيق دلوقتي');
+    updBtn.type = 'button';
+    updBtn.addEventListener('click', function () {
+      updBtn.textContent = 'بيحدّث…';
+      updBtn.disabled = true;
+      var jobs = [];
+      try {
+        if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }));
+      } catch (e) {}
+      try { if (window.__nabdSW && window.__nabdSW.update) jobs.push(window.__nabdSW.update()); } catch (e) {}
+      var done = function () { try { location.reload(); } catch (e) {} };
+      Promise.all(jobs).then(done, done);
+    });
+    body.appendChild(updBtn);
+    body.appendChild(el('p', 'ab-note', 'لو لسه شايف نسخة قديمة: اقفل التطبيق من قائمة التطبيقات المفتوحة وافتحه تاني، أو دوس «حدّث التطبيق دلوقتي».'));
+
     body.appendChild(el('p', 'ab-note', 'الإصدار ' + (document.querySelector('meta[name=site-version]') ? document.querySelector('meta[name=site-version]').content : '')));
 
     wrap.appendChild(body);
@@ -2456,11 +2491,21 @@
     if (!document.hidden && data && data.generated_at && (Date.now() - new Date(data.generated_at).getTime()) > 3 * 60 * 1000) load(false);
   });
   setInterval(function () { if (!document.hidden) load(false); }, REFRESH_MS);
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.__nabdInstall = e;
+  });
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
-        try { reg.update(); } catch (e) {}
-        setInterval(function () { try { reg.update(); } catch (e) {} }, 60 * 1000);
+        window.__nabdSW = reg;
+        var chk = function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } };
+        chk();
+        setInterval(chk, 60 * 1000);
+        document.addEventListener('visibilitychange', chk);
+        window.addEventListener('pageshow', chk);
+        window.addEventListener('focus', chk);
+        window.addEventListener('online', chk);
       }).catch(function () {});
       var reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
