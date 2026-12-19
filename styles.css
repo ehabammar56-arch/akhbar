@@ -1109,8 +1109,8 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .sp-5 { animation-delay: 4.8s; }
 .splash.v2 .splash-tags { animation: spTags .8s ease-out 4.4s 1 both; }
 .splash.v2 .sp2-nums { top: 50%; }
-.splash.v2 .splash-mark { margin-bottom: 210px; }
-.splash.v2 .splash-tags { position: absolute; top: 41%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); gap: 12px; font-size: 12.5px; }
+.splash.v2 .splash-mark { margin-bottom: 300px; }
+.splash.v2 .splash-tags { position: absolute; top: 38.5%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); gap: 12px; font-size: 12.5px; }
 
 /* v2 cards: filled, not empty */
 .sp2-chip { padding: 8px 9px 9px; text-align: right; display: block; }
@@ -1128,3 +1128,10 @@ html[data-theme="dark"] .sp2-name, html[data-theme="dark"] .sp2-d.flat { color: 
 .sp2-chip { display: flex; flex-direction: column; justify-content: space-between; min-height: 84px; }
 .sp2-chip .sp2-v { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; overflow: hidden; }
 .sp2-nums { grid-auto-rows: 1fr; }
+
+/* v2: keep the small shapes well clear of the wordmark and the tagline */
+.splash.v2 .sp-1 { --tx: -132px; --ty: -168px; }
+.splash.v2 .sp-2 { --tx: 132px; --ty: -168px; }
+.splash.v2 .sp-3 { --tx: -150px; --ty: 190px; }
+.splash.v2 .sp-4 { --tx: 150px; --ty: 190px; }
+.splash.v2 .sp-5 { --tx: 0px; --ty: -196px; }
