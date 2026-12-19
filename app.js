@@ -2679,24 +2679,48 @@
     e.preventDefault();
     window.__nabdInstall = e;
   });
+  var RUN_VERSION = (document.querySelector('meta[name="site-version"]') || {}).content || '';
+  function reloadOnce(tag) {
+    try {
+      if (sessionStorage.getItem('nabd.reload') === tag) return;
+      sessionStorage.setItem('nabd.reload', tag);
+    } catch (e) {}
+    try { location.reload(); } catch (e) {}
+  }
+  function checkFresh() {
+    if (document.hidden) return;
+    fetch('./index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /<meta name="site-version" content="([^"]+)"/.exec(t || '');
+      if (!m || !RUN_VERSION || m[1] === RUN_VERSION) return;
+      var ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (ctl) { try { ctl.postMessage('SKIP_WAITING'); } catch (e) {} }
+      reloadOnce('v:' + m[1]);
+    }).catch(function () {});
+  }
+  window.__nabdCheckFresh = checkFresh;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         window.__nabdSW = reg;
-        var chk = function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } };
+        var chk = function () { if (!document.hidden) { try { reg.update(); } catch (e) {} checkFresh(); } };
         chk();
-        setInterval(chk, 60 * 1000);
+        setInterval(chk, 45 * 1000);
         document.addEventListener('visibilitychange', chk);
         window.addEventListener('pageshow', chk);
         window.addEventListener('focus', chk);
         window.addEventListener('online', chk);
       }).catch(function () {});
+      navigator.serviceWorker.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'NABD_UPDATED') {
+          try { window.__nabdSW && window.__nabdSW.update(); } catch (err) {}
+          reloadOnce('sw:' + (e.data.shell || ''));
+        }
+      });
       var reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (reloaded) return;
         reloaded = true;
-        if (!document.getElementById('splash')) return;
-        try { location.reload(); } catch (e) {}
+        reloadOnce('ctl:' + RUN_VERSION);
       });
     });
   }
