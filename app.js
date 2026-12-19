@@ -1099,6 +1099,40 @@
   }
 
   var coQuery = '', coLimit = 60;
+
+  /* بند 30: أربع بوكسات مؤشرات + أيقونة الشارت — في تاب البورصة المصرية */
+  function indexRow(onChart) {
+    var names = ['EGX30', 'EGX70', 'EGX100', 'EGX33 الشريعة'];
+    var row = el('div', 'markets-row idx-row');
+    var found = 0;
+    names.forEach(function (nm) {
+      var hit = findNum(nm);
+      if (!hit) return;
+      found++;
+      var it = hit.it;
+      var v = String(it.value || '');
+      var mm = v.match(/^(.*?)\s*\(([+-]?[0-9.]+)%\)\s*$/);
+      var t = el('div', 'idx-box');
+      t.appendChild(el('span', 'idx-lbl', nm));
+      t.appendChild(el('span', 'idx-val', mm ? mm[1] : v));
+      if (mm) {
+        var ch = parseFloat(mm[2]);
+        var mag = mm[2].replace(/^\+/, '');
+        t.appendChild(el('span', 'idx-chg' + (ch < 0 ? ' down' : ''), (ch > 0 ? '+' : '') + mag + '%'));
+      }
+      t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
+      row.appendChild(t);
+    });
+    if (!found) return null;
+    var cb = el('button', 'idx-chart');
+    cb.type = 'button';
+    cb.setAttribute('aria-label', 'ابحث عن سهم');
+    cb.innerHTML = CHART_SVG;
+    cb.addEventListener('click', onChart);
+    row.appendChild(cb);
+    return row;
+  }
+
   function renderStocksTab() {
     hideNewsBlocks();
     feedEl.innerHTML = '';
@@ -1106,6 +1140,11 @@
     head.appendChild(el('strong', null, 'البورصة المصرية'));
     head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + ' شركة مدرجة'));
     feedEl.appendChild(head);
+    var irow = indexRow(function () {
+      var si = document.querySelector('.co-search .sp-input');
+      if (si) { si.focus(); si.scrollIntoView({ block: 'center' }); }
+    });
+    if (irow) feedEl.appendChild(irow);
     feedEl.appendChild(el('p', 'tabnote', 'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.'));
 
     var box = el('div', 'co-search');
@@ -1223,6 +1262,51 @@
   }
 
   function stocksTiles() {
+    var picks = [
+      { label: 'EGX30', name: 'EGX30' },
+      { label: 'EGX70', name: 'EGX70' },
+      { label: 'EGX100', name: 'EGX100' },
+      { label: 'EGX33 الشريعة', name: 'الشريعة EGX33' }
+    ];
+    var row = el('div', 'markets-row four stocks-row');
+    var found = 0;
+    picks.forEach(function (p) {
+      var hit = findNum(p.label);
+      if (!hit) return;
+      found++;
+      var t = el('div', 'tile');
+      t.appendChild(el('span', 'lbl', p.name));
+      var raw = String(hit.it.value);
+      var mm = /\(([+-][\d.]+%)\)/.exec(raw);
+      t.appendChild(el('span', 'val', raw.split(' ')[0]));
+      if (mm) {
+        var chgEl = el('span', 'sub', mm[1]);
+        chgEl.setAttribute('dir', 'ltr');
+        t.appendChild(chgEl);
+      }
+      t.appendChild(el('span', 'sub', hit.it.short || ''));
+      t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
+      row.appendChild(t);
+    });
+    if (!found) return null;
+    return row;
+  }
+
+  function findNum(label) {
+    for (var gi = 0; gi < numGroups.length; gi++) {
+      var items = numGroups[gi].items;
+      for (var ii = 0; ii < items.length; ii++) {
+        if (items[ii].label === label) return { gi: gi, ii: ii, it: items[ii] };
+      }
+    }
+    return null;
+  }
+
+  function renderMarkets() {
+    marketsEl.innerHTML = '';
+    if (view !== 'feed' || activeTab !== 'markets') { marketsEl.hidden = true; return; }
+    if (!numGroups.length) { marketsEl.hidden = true; return; }
+
     var picks = [
       { label: 'EGX30', name: 'EGX30' },
       { label: 'EGX70', name: 'EGX70' },
