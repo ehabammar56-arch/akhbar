@@ -1173,3 +1173,11 @@ html[data-theme="dark"] .splash.v2 .splash-tags { color: #dcebe8; }
 /* notifications row: make the action look like an action, and its state readable */
 #btn-notify, #btn-notify-2 { background: var(--accent); color: #04231f; border: 0; font-weight: 800; padding: 13px; border-radius: 13px; box-shadow: 0 2px 8px rgba(8,20,24,.12); }
 #btn-notify.on, #btn-notify-2.on { background: var(--accent-soft); color: var(--accent-ink); border: 1.5px solid var(--accent); }
+
+/* version row + one-tap update in settings */
+.ver-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 4px; }
+.ver-num { font-size: 12.5px; color: var(--muted); }
+.ver-num b { color: var(--ink); font-weight: 700; letter-spacing: .3px; }
+.update-btn { width: auto; margin: 0; padding: 9px 14px; font-size: 13px; font-weight: 700; border: 0; border-radius: 10px; background: var(--accent); color: #06282a; }
+.update-btn[disabled] { opacity: .6; }
+.ver-hint { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; }
