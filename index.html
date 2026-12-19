@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v689">
+<meta name="site-version" content="v691">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -62,58 +62,109 @@ OneSignalDeferred.push(function (OneSignal) {
 });
 </script>
 <link rel="stylesheet" href="styles.51cc4349.css">
+
 <script>
 (function(){
-  var H='692bbc42390e8737631a497aee829dd9984df3c3682b4976a1555499e437a91f', K='nabd.lock.v1', DAYS=30;
-  function unlocked(){
-    try{
-      var v=JSON.parse(localStorage.getItem(K)||'null');
-      return !!(v && v.h===H && (Date.now()-v.t) < DAYS*86400000);
-    }catch(e){ return false; }
+  var NAMES={'news.json':1,'archive.json':1,'highlights.json':1,'digest.json':1,'curated.json':1,'numbers.json':1,
+    'weather.json':1,'world.json':1,'fixtures.json':1,'info.json':1,'horoscope.json':1,'company.json':1,
+    'stocks_list.json':1,'fundamentals.json':1,'breaking.json':1,'extra_batch.json':1,'sources.json':1};
+  var K='nabd.key.v1', DAYS=30;
+  var origFetch = window.fetch ? window.fetch.bind(window) : null;
+  var READY = new Promise(function(res){ window.__nabdReady = res; });
+  function norm(u){
+    var t = String(u || '');
+    t = t.split('#')[0].split('?')[0];
+    var m = t.match(/([^\/]+\.json)$/);
+    return m ? m[1] : '';
   }
-  function sha(txt){
-    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
-      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(function(buf){
-        var b=new Uint8Array(buf), out='';
-        for (var i=0;i<b.length;i++) out += ('0'+b[i].toString(16)).slice(-2);
-        return out;
+  if (origFetch) {
+    window.fetch = function(u, o){
+      var n = norm(u);
+      if (!n || !NAMES[n]) return origFetch(u, o);
+      return READY.then(function(data){
+        var payload = (data && data[n] !== undefined) ? data[n] : {};
+        return new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
       });
-    }
-    return Promise.resolve('x');
+    };
   }
-  function build(){
-    var d=document.createElement('div');
-    d.id='lockgate';
+  function b64ToBytes(s){ var bin=atob(s), a=new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+  function hexToBytes(h){ var a=new Uint8Array(h.length/2); for (var i=0;i<a.length;i++) a[i]=parseInt(h.substr(i*2,2),16); return a; }
+  function bytesToB64(b){ var s=''; for (var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+  function cat(a,b){ var o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
+  function storedKey(){
+    try { var v=JSON.parse(localStorage.getItem(K)||'null');
+      if (v && v.k && (Date.now()-v.t) < DAYS*86400000) return b64ToBytes(v.k);
+    } catch(e){}
+    return null;
+  }
+  function saveKey(raw){ try { localStorage.setItem(K, JSON.stringify({k:bytesToB64(raw),t:Date.now()})); } catch(e){} }
+  function deriveKey(pass, env){
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits'])
+      .then(function(base){
+        return crypto.subtle.deriveBits({name:'PBKDF2', salt:hexToBytes(env.salt), iterations:env.it, hash:'SHA-256'}, base, 256);
+      })
+      .then(function(bits){ return new Uint8Array(bits); });
+  }
+  function decrypt(raw, env){
+    return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
+      .then(function(k){
+        return crypto.subtle.decrypt({name:'AES-GCM', iv:hexToBytes(env.iv), tagLength:128}, k, cat(b64ToBytes(env.ct), hexToBytes(env.tag)));
+      })
+      .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function finish(data){
+    document.documentElement.classList.remove('locked');
+    var g=document.getElementById('lockgate'); if (g && g.parentNode) g.parentNode.removeChild(g);
+    window.__nabdReady(data || {});
+  }
+  function showLock(env, msg){
+    var d=document.createElement('div'); d.id='lockgate';
     d.innerHTML='<div class="lg-card">'+
       '<div class="lg-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
       '<h1>نبض</h1><p class="lg-sub">أخبار مصر والعالم</p>'+
-      '<form class="lg-form" autocomplete="off"><input id="lg-pass" type="password" inputmode="text" placeholder="اكتب كلمة المرور" aria-label="كلمة المرور"><button type="submit">دخول</button></form>'+
+      '<form class="lg-form" autocomplete="off"><input id="lg-pass" type="password" placeholder="اكتب كلمة المرور" aria-label="كلمة المرور"><button type="submit">دخول</button></form>'+
       '<p class="lg-err" id="lg-err" role="alert"></p>'+
-      '<p class="lg-note">التطبيق مقفول بكلمة مرور. لو مش عارفها اطلبها من اللي بعتلك اللينك.</p></div>';
+      '<p class="lg-note">التطبيق محمي بكلمة مرور. لو مش عارفها اطلبها من اللي بعتلك اللينك.</p></div>';
     document.body.appendChild(d);
-    document.documentElement.classList.add('locked');
     var f=d.querySelector('.lg-form'), inp=d.querySelector('#lg-pass'), err=d.querySelector('#lg-err');
+    if (msg) err.textContent=msg;
     f.addEventListener('submit', function(ev){
       ev.preventDefault();
       var v=(inp.value||'').trim();
       if(!v){ err.textContent='اكتب كلمة المرور الأول.'; return; }
-      sha(v).then(function(hh){
-        if(hh===H){
-          try{ localStorage.setItem(K, JSON.stringify({h:H,t:Date.now()})); }catch(e){}
-          document.documentElement.classList.remove('locked');
-          d.parentNode && d.parentNode.removeChild(d);
-        } else {
+      if(!env){ err.textContent='مش قادر أحمّل البيانات. اتأكد من النت وجرب تاني.'; return; }
+      err.textContent='بيفتح...';
+      deriveKey(v, env).then(function(raw){
+        return decrypt(raw, env).then(function(data){ saveKey(raw); finish(data); });
+      }).catch(function(){
+        setTimeout(function(){
           err.textContent='كلمة المرور غلط. جرب تاني.';
-          inp.value=''; inp.focus();
-        }
+          inp.value=''; try{ inp.focus(); }catch(e){}
+        }, 700);
       });
     });
-    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 300);
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
   }
-  if(!unlocked()){
-    document.documentElement.classList.add('locked');
-    if(document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  document.documentElement.classList.add('locked');
+  function boot(){
+    origFetch('data.enc.json?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(env){
+        if (!env || env.mode === 'public') { finish(env ? env.data : {}); return; }
+        var raw = storedKey();
+        if (raw) {
+          decrypt(raw, env).then(finish).catch(function(){
+            try{ localStorage.removeItem(K); }catch(e){}
+            showLock(env);
+          });
+        } else {
+          showLock(env);
+        }
+      })
+      .catch(function(){ showLock(null); });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
 </head>
