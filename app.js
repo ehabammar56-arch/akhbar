@@ -1529,6 +1529,24 @@
       b1.appendChild(el('span', 'lbl', 'نفهم إيه'));
       b1.appendChild(el('p', null, it.khulasa));
       card.appendChild(b1);
+
+      /* ثلاث بوكسات منفصلة: الإفصاحات / نتائج الأعمال / القوائم المالية — آخر حاجة في الكارت */
+      var site = (act0 && act0.site) || null;
+      var mub = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym);
+      var boxes = el('div', 'link-boxes');
+      [
+        ['الإفصاحات', (act0 && act0.disclosures) || (site || mub + '/disclosures')],
+        ['نتائج الأعمال', (act0 && act0.results) || (site || mub + '/financial-statements')],
+        ['القوائم المالية', (act0 && act0.statements) || (site || mub + '/financial-statements')]
+      ].forEach(function (bx) {
+        var a = el('a', 'link-box');
+        a.href = bx[1];
+        a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.appendChild(el('span', 'lbx-title', bx[0]));
+        a.appendChild(el('span', 'lbx-sub', (act0 && (act0.disclosures || act0.results || act0.statements)) ? 'الموقع الرسمي' : (site ? 'الموقع الرسمي' : 'صفحة مباشر')));
+        boxes.appendChild(a);
+      });
+      card.appendChild(boxes);
     }
     if (it.dalala) {
       var b2 = el('div', 'block meaning');
@@ -1656,6 +1674,14 @@
   }
   var companyDoc = null, COMPANY_URL = 'company.json';
   var profileDoc = null, PROFILE_URL = 'companies_profile.json';
+  var activityDoc = null, ACTIVITY_URL = 'activity.json';
+  function loadActivity() {
+    if (activityDoc) return Promise.resolve(activityDoc);
+    return fetch(ACTIVITY_URL + '?t=' + Math.floor(Date.now() / 86400000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { activityDoc = d; return d; })
+      .catch(function () { return null; });
+  }
   var indicesDoc = null, INDICES_URL = 'indices.json';
   function loadIndices() {
     if (indicesDoc) return Promise.resolve(indicesDoc);
@@ -1700,7 +1726,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -1740,7 +1766,8 @@
       addFact(facts0, 'الاسم بالإنجليزي', (prof0 && prof0.name) || st.name_en || '');
       addFact(facts0, 'الرمز', sym);
       addFact(facts0, 'القطاع', (prof0 && prof0.sector_ar) || '');
-      addFact(facts0, 'النشاط', (comp0 && comp0.activity) || '');
+      var act0 = (rr[4] && rr[4].companies && rr[4].companies[sym]) || null;
+      addFact(facts0, 'النشاط', (act0 && act0.activity) || (comp0 && comp0.activity) || '');
       var idxList = (rr[3] && rr[3].indices && rr[3].indices[sym]) || null;
       addFact(facts0, 'المؤشرات', idxList && idxList.length ? idxList.join(' · ') : ((comp0 && comp0.indices) || ''));
       about.appendChild(facts0);
@@ -1793,20 +1820,6 @@
       }
       card.appendChild(nb);
 
-      /* الإفصاحات والنتائج والقوائم: صفحات الشركة الرسمية على مباشر */
-      var b3 = el('div', 'block meaning');
-      b3.appendChild(el('span', 'lbl', 'إفصاحات الشركة ونتائج الأعمال والقوائم المالية'));
-      b3.appendChild(el('p', null, 'الصفحات الرسمية للشركة على مباشر — إفصاحات القوائم المالية، نتائج الأعمال، والقوائم المنشورة:'));
-      var links = el('div', 'stock-links');
-      [['الإفصاحات', 'disclosures'], ['نتائج الأعمال والقوائم المالية', 'financial-statements']].forEach(function (pair) {
-        var aa = el('a', 'stock-link');
-        aa.href = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym) + '/' + pair[1];
-        aa.target = '_blank'; aa.rel = 'noopener noreferrer';
-        aa.textContent = pair[0];
-        links.appendChild(aa);
-      });
-      b3.appendChild(links);
-      card.appendChild(b3);
 
       var comp = (companyDoc && companyDoc.companies && companyDoc.companies[sym]) || null;
       if (comp && comp.disclosures && comp.disclosures.length) {
@@ -1863,11 +1876,6 @@
       var srcList = Object.keys(srcs);
       card.appendChild(el('p', 'fund-src', 'أخبار السهم دي بتتجمع من: ' + (srcList.length ? srcList.join(' • ') : 'مفيش أخبار عن السهم ده دلوقتي')));
 
-      var actions = el('div', 'stock-actions');
-      var fin = el('a', 'ss-open', 'القوائم المالية');
-      fin.href = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym);
-      fin.target = '_blank'; fin.rel = 'noopener noreferrer';
-      actions.appendChild(fin);
       var sh = el('button', 'ss-open', 'مشاركة');
       sh.type = 'button';
       sh.addEventListener('click', function () {
@@ -1875,9 +1883,9 @@
         if (navigator.share) navigator.share({ title: st.name_ar || sym, text: txt }).catch(function () {});
         else if (navigator.clipboard) { navigator.clipboard.writeText(txt); sh.textContent = 'اتنسخ'; setTimeout(function () { sh.textContent = 'مشاركة'; }, 1600); }
       });
-      actions.appendChild(sh);
-      card.appendChild(actions);
-      card.appendChild(el('p', 'fund-src', 'القوائم المالية بتفتح صفحة السهم على مباشر (إفصاحات وقوائم الشركة).'));
+      var shareRow = el('div', 'stock-actions');
+      shareRow.appendChild(sh);
+      card.appendChild(shareRow);
 
       wrap.appendChild(card);
       document.body.appendChild(wrap);
