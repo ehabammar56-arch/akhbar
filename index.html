@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v553">
+<meta name="site-version" content="v554">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -54,7 +54,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.7f84e0a8.css">
+<link rel="stylesheet" href="styles.3ce3fdf6.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -81,10 +81,10 @@ OneSignalDeferred.push(function (OneSignal) {
     <span class="sp2-dot d3"></span>
     <span class="sp2-dot d4"></span>
     <div class="sp2-nums">
-      <div class="sp2-chip n1"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
-      <div class="sp2-chip n2"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
-      <div class="sp2-chip n3"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
-      <div class="sp2-chip n4"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
+      <div class="sp2-chip n1"><span class="sp2-ic">📈</span><span class="sp2-name">EGX30</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
+      <div class="sp2-chip n2"><span class="sp2-ic">💵</span><span class="sp2-name">الدولار</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
+      <div class="sp2-chip n3"><span class="sp2-ic">🪙</span><span class="sp2-name">الذهب عيار 21</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
+      <div class="sp2-chip n4"><span class="sp2-ic">📰</span><span class="sp2-name">أهم خبر</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
     </div>
   </div>
   <div class="splash-clouds">
@@ -125,25 +125,39 @@ OneSignalDeferred.push(function (OneSignal) {
       (doc.items || []).forEach(function (it) { if (!out && it.label === label) out = it; });
       return out;
     }
-    function setChip(i, value, src) {
+    function setChip(i, value, src, delta) {
       var chip = s.querySelector('.sp2-chip.n' + i);
       if (!chip || !value) return;
       chip.querySelector('.sp2-v').textContent = value;
       chip.querySelector('.sp2-s').textContent = src || '';
+      var d = chip.querySelector('.sp2-d');
+      if (delta) {
+        d.textContent = delta.text;
+        d.className = 'sp2-d ' + (delta.dir > 0 ? 'up' : (delta.dir < 0 ? 'down' : 'flat'));
+      }
+    }
+    function splitDelta(v) {
+      var m = /^([\d,\.]+)\s*\(([+-]?[\d\.]+)%\)$/.exec(v || '');
+      if (!m) return null;
+      var p = parseFloat(m[2]);
+      return { num: m[1], dir: p > 0 ? 1 : (p < 0 ? -1 : 0), text: (p > 0 ? '▲ +' : '▼ ') + m[2] + '%' };
     }
     function fill() {
       fetch('numbers.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), gold = pick(d, 'ذهب عيار 21');
-        if (egx) setChip(1, egx.value, 'TradingView');
-        if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy');
-        if (gold) setChip(3, gold.buy, 'masrawy');
+        if (egx) {
+          var dl = splitDelta(egx.value);
+          setChip(1, dl ? dl.num : egx.value, 'TradingView · متأخر 15 د', dl ? { text: dl.text, dir: dl.dir } : null);
+        }
+        if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy · ' + (usd.note || 'سعر البيع والشراء'), { text: 'بيع / شراء', dir: 0 });
+        if (gold) setChip(3, gold.buy, 'masrawy', { text: 'جنيه / جرام', dir: 0 });
       }).catch(function () {});
       fetch('news.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         var it = (d.items || [])[0];
         if (!it) return;
         var t = it.title || '';
-        if (t.length > 34) t = t.slice(0, 33) + '…';
-        setChip(4, t, it.source || '');
+        if (t.length > 60) t = t.slice(0, 59) + '…';
+        setChip(4, t, it.source || '', { text: 'من الأخبار', dir: 0 });
       }).catch(function () {});
     }
     fill();
