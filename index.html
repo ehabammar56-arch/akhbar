@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v619">
+<meta name="site-version" content="v620">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -127,7 +127,10 @@ OneSignalDeferred.push(function (OneSignal) {
       var mark = el.querySelector('.splash-mark');
       if (mark && ecg) {
         var mr = mark.getBoundingClientRect();
-        var gap = 11;
+        var wb = mark.querySelector('b'), lg = mark.querySelector('svg');
+        if (wb) { var wr = wb.getBoundingClientRect(); mr = { left: Math.min(mr.left, wr.left), right: Math.max(mr.right, wr.right) }; }
+        if (lg) { var lr = lg.getBoundingClientRect(); mr = { left: Math.min(mr.left, lr.left), right: Math.max(mr.right, lr.right) }; }
+        var gap = 10;
         var xL = Math.round(mr.left - gap), xR = Math.round(mr.right + gap);
         var pr = el.querySelector('.sp2-right'), pl = el.querySelector('.sp2-left');
         if (pr && xR < 296) pr.setAttribute('d', 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390');
