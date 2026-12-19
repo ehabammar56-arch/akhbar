@@ -1036,7 +1036,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 
 .splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; animation: sp2Logo .9s cubic-bezier(.2,.9,.3,1) 1.5s 1 both; }
 .sp2-ecg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
-.splash.v2 .sp2-path { stroke-dasharray: 100; animation: sp2Draw 1.25s cubic-bezier(.25,.8,.35,1) .95s 1 both; }
+.splash.v2 .sp2-path { stroke-dasharray: 100; stroke-dashoffset: 100; }
 .sp2-glow { opacity: 0; }
 .splash.v2 .sp2-glow { stroke-dasharray: 13 87; animation: sp2GlowIn .5s ease-out 2.4s 1 both, sp2Flow 3.4s linear 2.9s infinite; }
 .sp2-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
