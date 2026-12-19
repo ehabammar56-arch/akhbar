@@ -356,7 +356,31 @@
     var a = el('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
     h.appendChild(a); head.appendChild(h); cbody.appendChild(head);
 
-    if (item.summary) { var sp = el('p', 'summary', item.summary); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp); }
+    function sameText(a, b) {
+      function n(t) { return String(t || '').replace(/[\s\u200f\u200e.,،؛:!؟\-–—«»"']/g, ''); }
+      var x = n(a), y = n(b);
+      if (!x || !y) return false;
+      if (x === y) return true;
+      return (x.indexOf(y) === 0 && y.length > 24) || (y.indexOf(x) === 0 && x.length > 24);
+    }
+    // راس الخبر هو الخلاصة: مفيش سطر ملخص بيكرر العنوان
+    var _kh = item.khulasa && !sameText(item.khulasa, item.title) ? item.khulasa : '';
+    var _dl = item.dalala && !sameText(item.dalala, item.title) && !sameText(item.dalala, _kh) ? item.dalala : '';
+    if (_kh) {
+      var kb = el('div', 'cblock explain');
+      kb.appendChild(el('span', 'lbl', 'نفهم إيه'));
+      var kp = el('p', null, _kh); kp.setAttribute('dir', 'auto');
+      kb.appendChild(kp); cbody.appendChild(kb);
+    }
+    if (_dl) {
+      var db = el('div', 'cblock meaning');
+      db.appendChild(el('span', 'lbl', 'الدلالة ليك'));
+      var dp = el('p', null, _dl); dp.setAttribute('dir', 'auto');
+      db.appendChild(dp); cbody.appendChild(db);
+    }
+    if (!_kh && !_dl && item.summary && !sameText(item.summary, item.title)) {
+      var sp = el('p', 'summary', item.summary); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
+    }
 
 
 
@@ -674,6 +698,18 @@
       var a = el('a', null, it.title);
       a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       t.appendChild(a); body.appendChild(t);
+      if (it.khulasa) {
+        var k3 = el('div', 'cblock explain');
+        k3.appendChild(el('span', 'lbl', 'نفهم إيه'));
+        k3.appendChild(el('p', null, it.khulasa));
+        body.appendChild(k3);
+      }
+      if (it.dalala) {
+        var d3 = el('div', 'cblock meaning');
+        d3.appendChild(el('span', 'lbl', 'الدلالة ليك'));
+        d3.appendChild(el('p', null, it.dalala));
+        body.appendChild(d3);
+      }
       c.appendChild(body);
       c.appendChild(explainPill(it));
       rail.appendChild(c);
@@ -2523,7 +2559,17 @@
     });
     if (!pool.length) { dailyEl.hidden = true; return; }
     var day = Math.floor(Date.now() / 86400000);
-    dailyPick = pool[day % pool.length];
+    // نفس المعلومة طول اليوم: بنحفظ اختيار اليوم، ولو الملف كبر الاختيار مايتغيرش
+    var K_DAILYFACT = 'akhbar.dailyfact.v1';
+    var savedDaily = readJSON(K_DAILYFACT, null);
+    var byId = {};
+    pool.forEach(function (p) { byId[p.tp.id] = p; });
+    if (savedDaily && savedDaily.day === day && byId[savedDaily.id]) {
+      dailyPick = byId[savedDaily.id];
+    } else {
+      dailyPick = pool[day % pool.length];
+      writeJSON(K_DAILYFACT, { day: day, id: dailyPick.tp.id });
+    }
     dailyEl.innerHTML = '';
     var btn = el('button', 'daily-btn');
     btn.type = 'button';
@@ -2545,6 +2591,18 @@
     if (!old) { old = el('span', 'tab-badge'); b.appendChild(old); }
     old.textContent = String(infoDoc.batch.size);
   }
+
+  // تصفير العدادات مرة واحدة (طلب إهاب 19 ديسمبر): يبدأ العد من الأول على الجهاز
+  try {
+    var K_RESET = 'akhbar.reset.v1', RESET_TAG = '2026-12-19-r1';
+    if (localStorage.getItem(K_RESET) !== RESET_TAG) {
+      localStorage.removeItem('akhbar.info.hits.v1');
+      localStorage.removeItem('akhbar.read.v1');
+      localStorage.removeItem('akhbar.daily.v1');
+      localStorage.removeItem('akhbar.dailyfact.v1');
+      localStorage.setItem(K_RESET, RESET_TAG);
+    }
+  } catch (e) {}
 
   var K_HITS = 'akhbar.info.hits.v1';
   var infoHits = readJSON(K_HITS, {});
