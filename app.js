@@ -1097,6 +1097,69 @@
     box.hidden = false;
   }
 
+  var coQuery = '', coLimit = 60;
+  function renderStocksTab() {
+    hideNewsBlocks();
+    feedEl.innerHTML = '';
+    var head = el('div', 'tabhead');
+    head.appendChild(el('strong', null, 'البورصة المصرية'));
+    head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + ' شركة مدرجة'));
+    feedEl.appendChild(head);
+    feedEl.appendChild(el('p', 'tabnote', 'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.'));
+
+    var box = el('div', 'co-search');
+    var inp = document.createElement('input');
+    inp.type = 'search'; inp.className = 'sp-input'; inp.dir = 'rtl';
+    inp.placeholder = 'دوّر بالاسم أو بالرمز…';
+    inp.value = coQuery;
+    box.appendChild(inp);
+    feedEl.appendChild(box);
+
+    var list = el('div', 'co-list');
+    feedEl.appendChild(list);
+    var moreBox = el('div', 'co-more');
+    feedEl.appendChild(moreBox);
+
+    function paint() {
+      list.innerHTML = ''; moreBox.innerHTML = '';
+      if (!stocksList) { list.appendChild(el('p', 'tabnote', 'بنجيب قايمة الأسهم…')); return; }
+      var q = coQuery.trim().toLowerCase();
+      var rows = stocksList.filter(function (x) {
+        if (!q) return true;
+        return (x.name_ar || '').toLowerCase().indexOf(q) !== -1 ||
+               (x.name_en || '').toLowerCase().indexOf(q) !== -1 ||
+               (x.sym || '').toLowerCase().indexOf(q) !== -1;
+      });
+      rows.slice(0, coLimit).forEach(function (x) {
+        var row = el('div', 'co-row');
+        var info = el('button', 'co-open');
+        info.type = 'button';
+        var nm = el('span', 'co-name', x.name_ar || x.name_en || x.sym);
+        info.appendChild(nm);
+        info.appendChild(el('span', 'co-sym', x.sym));
+        info.addEventListener('click', function () { openStockSheet(x.sym); });
+        row.appendChild(info);
+        var on = follow.indexOf(x.sym) !== -1;
+        var f = el('button', 'co-follow' + (on ? ' on' : ''), on ? 'متابع ✓' : 'متابعة');
+        f.type = 'button';
+        f.setAttribute('aria-label', (on ? 'إلغاء متابعة ' : 'متابعة ') + (x.name_ar || x.sym));
+        f.addEventListener('click', function (ev) { ev.stopPropagation(); toggleFollow(x.sym); paint(); });
+        row.appendChild(f);
+        list.appendChild(row);
+      });
+      if (!rows.length) list.appendChild(el('p', 'tabnote', 'مفيش شركة بالاسم ده.'));
+      if (rows.length > coLimit) {
+        var b = el('button', 'co-more-btn', 'شوف باقي الشركات (' + (rows.length - coLimit) + ')');
+        b.type = 'button';
+        b.addEventListener('click', function () { coLimit += 120; paint(); });
+        moreBox.appendChild(b);
+      }
+    }
+    inp.addEventListener('input', function () { coQuery = inp.value; coLimit = 60; paint(); });
+    paint();
+    loadStocksList().then(paint);
+  }
+
   function openStockSearch() {
     var old = document.getElementById('stocksheet2');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2034,6 +2097,7 @@
     feedEl.innerHTML = '';
     stateEl.hidden = true;
     if (activeTab === 'info') { renderInfo(); return; }
+    if (activeTab === 'stocks') { renderStocksTab(); return; }
     if (activeTab === 'weather') { renderWeather(); return; }
     if (activeTab === 'global') { renderWorld(); return; }
     if (view === 'saved') { renderSaved(); return; }
