@@ -327,6 +327,13 @@
     return out;
   }
 
+  var SRC_PALETTE = ['#0f6f68', '#b4531a', '#7b3fa0', '#1f5fa8', '#a11d4a', '#2f7d32', '#8a6d0b', '#0b7285', '#5a3e9c', '#a63b1f', '#166a8f', '#7a4a12'];
+  function srcColor(name) {
+    var h = 0, str = String(name || '');
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 1000003;
+    return SRC_PALETTE[h % SRC_PALETTE.length];
+  }
+
   function card(item, opts) {
     opts = opts || {};
     var c = el('article', 'card');
@@ -334,7 +341,9 @@
     var cbody = el('div', 'card-body');
     var meta = el('div', 'meta');
     if (item.breaking) meta.appendChild(el('span', 'flag', 'عاجل'));
-    meta.appendChild(el('span', 'src', item.source));
+    var srcSpan = el('span', 'src', item.source);
+    try { srcSpan.style.setProperty('--src', srcColor(item.source)); } catch (e) {}
+    meta.appendChild(srcSpan);
     meta.appendChild(el('span', 'time', relTime(item.published)));
     if (opts.showTab && item.tab) meta.appendChild(el('span', 'tag', TAB_NAME[item.tab] || ''));
     if (view !== 'saved' && isSaved(item.url)) meta.appendChild(el('span', 'savedmark', 'محفوظ'));
@@ -3763,7 +3772,8 @@
   var upBtn = document.getElementById('btn-update');
   if (upBtn) upBtn.addEventListener('click', hardRefresh);
   var verNum = document.getElementById('ver-num');
-  if (verNum) verNum.textContent = RUN_VERSION || '—';
+  var _verMeta = (document.querySelector('meta[name="site-version"]') || {}).content || '';
+  if (verNum) verNum.textContent = RUN_VERSION || _verMeta || '—';
   document.getElementById('btn-settings').addEventListener('click', function () {
     if (verNum) verNum.textContent = RUN_VERSION || '—';
     sheet.hidden = false;
