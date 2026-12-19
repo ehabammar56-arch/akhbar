@@ -2329,25 +2329,18 @@
   function orderMain() {
     var mn = document.getElementById('main');
     if (!mn) return;
-    var seq = [];
-    var ix = mn.querySelector(':scope > .idx-row');
-    var st = mn.querySelector(':scope > .lstrip');
     var dg = document.getElementById('digest-card');
-    if (dg && dg.parentNode === mn && activeTab === 'info') { dg.hidden = true; }
-    if (activeTab === 'stocks') {
-      if (ix) seq.push(ix);
-      ['top3', 'digest-card', 'stocks-top', 'markets', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
-        var e = document.getElementById(id);
-        if (e && e.parentNode === mn) seq.push(e);
-      });
-    } else {
-      if (dg && dg.parentNode === mn) seq.push(dg);
-      if (st) seq.push(st);
-      ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
-        var e = document.getElementById(id);
-        if (e && e.parentNode === mn && e !== dg) seq.push(e);
-      });
-    }
+    if (dg && dg.parentNode === mn && activeTab === 'info') dg.hidden = true;
+    var seq = [];
+    if (dg && dg.parentNode === mn) seq.push(dg);
+    var ix = mn.querySelector(':scope > .idx-row');
+    if (ix) seq.push(ix);
+    var st = mn.querySelector(':scope > .lstrip');
+    if (st) seq.push(st);
+    ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e && e.parentNode === mn && e !== dg) seq.push(e);
+    });
     seq.forEach(function (e) { mn.appendChild(e); });
   }
 
@@ -2355,7 +2348,14 @@
     feedEl.innerHTML = '';
     stateEl.hidden = true;
     try { paintDigestCard(); } catch (e) {}
+    renderBody();
     try { orderMain(); } catch (e) {}
+  }
+  function renderBody() {
+    if (activeTab !== 'stocks') {
+      var oix = document.querySelector('#main > .idx-row');
+      if (oix && oix.parentNode) oix.parentNode.removeChild(oix);
+    }
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
     if (activeTab === 'weather') { renderWeather(); return; }
@@ -3600,8 +3600,8 @@
   function paintDigestCard() {
     var el0 = document.getElementById('digest-card');
     if (!el0) return;
-    if (!digest || !digest.items || !digest.items.length) { el0.hidden = true; el0.innerHTML = ''; return; }
-    var mine = digest.items.filter(function (i) { return i.tab === activeTab; });
+    var allItems = (digest && digest.items) ? digest.items : [];
+    var mine = allItems.filter(function (i) { return i.tab === activeTab; });
     if (!mine.length) {
       el0.innerHTML = '';
       var erow = document.createElement('div');
