@@ -2316,10 +2316,26 @@
     return null;
   }
 
+
+  /* ترتيب موحّد لأول التاب: الشريط الحي، بعده «ملخص أمس»، وبعده باقي المحتوى */
+  function orderMain() {
+    var mn = document.getElementById('main');
+    if (!mn) return;
+    var seq = [];
+    var st = mn.querySelector(':scope > .lstrip');
+    if (st) seq.push(st);
+    ['markets', 'digest-card', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e && e.parentNode === mn) seq.push(e);
+    });
+    seq.forEach(function (e) { mn.appendChild(e); });
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
     try { paintDigestCard(); } catch (e) {}
+    try { orderMain(); } catch (e) {}
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
     if (activeTab === 'weather') { renderWeather(); return; }
@@ -2382,6 +2398,7 @@
       items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     }
     feedEl.appendChild(frag);
+    orderMain();
     translateNode(feedEl);
     markSeen();
     if (view === 'feed') {
