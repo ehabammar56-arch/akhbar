@@ -1332,3 +1332,6 @@ html.locked body { overflow: hidden; }
 .sv-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 4px; }
 .sv-head strong { font-size: .84rem; font-weight: 800; }
 .sv-n { font-size: .64rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
+
+/* علامة «محفوظ» على الكارت في البحث والفيد */
+.savedmark { font-size: .62rem; font-weight: 800; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
