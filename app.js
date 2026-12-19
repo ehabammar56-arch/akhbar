@@ -792,6 +792,88 @@
       .catch(function () { var b = document.getElementById('nums'); if (b) b.hidden = true; });
   }
 
+  var CHART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 15.5l4-4.5 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7.5" r="1.4" fill="currentColor"/></svg>';
+
+  function renderStocksTop() {
+    var box = document.getElementById('stocks-top');
+    if (!box) return;
+    box.innerHTML = '';
+    if (activeTab !== 'stocks' || view !== 'feed') { box.hidden = true; return; }
+    var tiles = stocksTiles();
+    if (!tiles) { box.hidden = true; return; }
+    var wrap = el('div', 'stocks-top-in');
+    var chartBtn = el('button', 'chart-btn');
+    chartBtn.type = 'button';
+    chartBtn.setAttribute('aria-label', 'بحث الأسهم');
+    chartBtn.innerHTML = CHART_SVG;
+    chartBtn.addEventListener('click', openStockSearch);
+    wrap.appendChild(chartBtn);
+    wrap.appendChild(tiles);
+    box.appendChild(wrap);
+    box.hidden = false;
+  }
+
+  function openStockSearch() {
+    var old = document.getElementById('stocksheet2');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'stocksheet2';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', 'الأسهم'));
+    card.appendChild(el('div', 'ss-meta', 'دوّر على سهم بالعربي أو بالرمز، ودوس «تابع» يتحفظ على جهازك'));
+    var inp = document.createElement('input');
+    inp.type = 'search';
+    inp.className = 'sp-input';
+    inp.placeholder = 'دوّر على سهم بالعربي أو بالرمز…';
+    inp.setAttribute('dir', 'rtl');
+    card.appendChild(inp);
+    var listBox = el('div', 'sp-list');
+    card.appendChild(listBox);
+
+    function paint() {
+      listBox.innerHTML = '';
+      if (!stocksList) { listBox.appendChild(el('p', 'sp-hint', 'بنجيب قايمة الأسهم…')); return; }
+      var q = inp.value.trim().toLowerCase();
+      var rows = stocksList.filter(function (s) {
+        if (!q) return true;
+        return (s.name_ar || '').toLowerCase().indexOf(q) !== -1 ||
+               (s.name_en || '').toLowerCase().indexOf(q) !== -1 ||
+               (s.sym || '').toLowerCase().indexOf(q) !== -1;
+      }).slice(0, q ? 60 : 25);
+      rows.forEach(function (s) {
+        var row = el('div', 'sp-row');
+        var info = el('button', 'sp-info');
+        info.type = 'button';
+        info.appendChild(el('span', 'sp-name', s.name_ar || s.name_en || s.sym));
+        info.appendChild(el('span', 'sp-sym', s.sym));
+        info.addEventListener('click', function () { close(); openStockSheet(s.sym); });
+        row.appendChild(info);
+        var on = follow.indexOf(s.sym) !== -1;
+        var f = el('button', 'sp-follow' + (on ? ' on' : ''), on ? 'متابع' : 'تابع');
+        f.type = 'button';
+        f.addEventListener('click', function () { toggleFollow(s.sym); paint(); });
+        row.appendChild(f);
+        listBox.appendChild(row);
+      });
+      if (!rows.length) listBox.appendChild(el('p', 'sp-hint', 'مفيش سهم بالاسم ده.'));
+    }
+    inp.addEventListener('input', paint);
+    paint();
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    loadStocksList().then(function () { paint(); });
+    function close() {
+      wrap.classList.remove('in');
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220);
+    }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+  }
+
   function stocksTiles() {
     var picks = [
       { label: 'EGX30', name: 'EGX30' },
@@ -799,7 +881,7 @@
       { label: 'EGX100', name: 'EGX100' },
       { label: 'EGX33 الشريعة', name: 'الشريعة EGX33' }
     ];
-    var row = el('div', 'markets-row four');
+    var row = el('div', 'markets-row four stocks-row');
     var found = 0;
     picks.forEach(function (p) {
       var hit = findNum(p.label);
@@ -1382,11 +1464,7 @@
     renderTop3();
     renderBreaking();
     renderMarkets();
-    if (activeTab === 'stocks' && view === 'feed') {
-      var stTiles = stocksTiles();
-      if (stTiles) feedEl.appendChild(stTiles);
-      renderStocksPanel();
-    }
+    renderStocksTop();
 
     var items = currentItems();
     if (view === 'feed') {
