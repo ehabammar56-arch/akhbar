@@ -1135,6 +1135,8 @@
 
   function renderStocksTab() {
     hideNewsBlocks();
+    top3El.hidden = false;
+    renderTop3();
     feedEl.innerHTML = '';
     var head = el('div', 'tabhead');
     head.appendChild(el('strong', null, 'البورصة المصرية'));
@@ -2324,7 +2326,10 @@
     var seq = [];
     var st = mn.querySelector(':scope > .lstrip');
     if (st) seq.push(st);
-    ['markets', 'digest-card', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
+    var ids = (activeTab === 'stocks')
+      ? ['stocks-top', 'top3', 'digest-card', 'markets', 'updated', 'feed', 'more-wrap', 'state']
+      : ['markets', 'digest-card', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'];
+    ids.forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn) seq.push(e);
     });
