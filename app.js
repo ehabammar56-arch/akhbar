@@ -2256,6 +2256,10 @@
     if (activeTab === 'weather') { renderWeather(); return; }
     if (activeTab === 'global') { renderWorld(); return; }
     if (view === 'saved') { renderSaved(); return; }
+    if (activeTab === 'sport' && view === 'feed') {
+      var sTop = liveStrip('sport');
+      if (sTop) feedEl.appendChild(sTop);
+    }
     renderTop3();
     renderBreaking();
     renderMarkets();
@@ -2292,8 +2296,6 @@
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
     if (activeTab === 'sport' && view === 'feed') {
-      var sStrip = liveStrip('sport');
-      if (sStrip) frag.appendChild(sStrip);
       var egS = items.filter(isEgSport), wS = items.filter(function (i) { return !isEgSport(i); });
       if (egS.length) {
         frag.appendChild(feedSub('مصري'));
