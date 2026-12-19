@@ -980,11 +980,11 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .sp-3 { border-radius: 50%; background: #6f8fa8; width: 16px; height: 16px; }
 .sp-4 { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: #c9a227; }
 .sp-5 { border-radius: 50% 50% 50% 2px; background: #4a7c59; }
-.splash .sp-1 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.3s 1 both; }
-.splash .sp-2 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.5s 1 both; }
-.splash .sp-3 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.7s 1 both; }
-.splash .sp-4 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.9s 1 both; }
-.splash .sp-5 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 2.1s 1 both; }
+.splash .sp-1 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.3s 1 forwards; }
+.splash .sp-2 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.5s 1 forwards; }
+.splash .sp-3 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.7s 1 forwards; }
+.splash .sp-4 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.9s 1 forwards; }
+.splash .sp-5 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 2.1s 1 forwards; }
 .splash .sp-1 { --tx: -118px; --ty: -74px; --rot: -10deg; }
 .splash .sp-2 { --tx: 116px; --ty: -70px; --rot: 9deg; }
 .splash .sp-3 { --tx: -96px; --ty: 62px; --rot: -4deg; }
@@ -994,7 +994,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .splash .splash-tags { animation: spTags 1.4s ease-out 3.6s 1 both; }
 @keyframes spPulse { 0%,100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.09); } 48% { transform: scale(1); } 60% { transform: scale(1.06); } 72% { transform: scale(1); } }
 @keyframes spFly {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
   22% { opacity: 1; transform: translate(calc(-50% + var(--tx) * .55), calc(-50% + var(--ty) * .55)) scale(1.06) rotate(var(--rot)); }
   70% { opacity: 1; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); }
   100% { opacity: 0; transform: translate(calc(-50% + var(--tx) * 1.12), calc(-50% + var(--ty) * 1.12)) scale(.92) rotate(var(--rot)); }
