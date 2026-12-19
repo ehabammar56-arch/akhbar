@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v717">
+<meta name="site-version" content="v720">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -61,7 +61,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.9a7b5d1b.css">
+<link rel="stylesheet" href="styles.da719cc1.css">
 
 <script>
 (function(){
@@ -149,6 +149,17 @@ OneSignalDeferred.push(function (OneSignal) {
       }, 460);
     }, rest);
   }
+  function replayIntro(){
+    var el = document.getElementById('intro3');
+    if (!el || el.classList.contains('on')) return;   // حماية من الدوس المتكرر
+    document.documentElement.classList.remove('locked');
+    i3show();
+    i3done();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('brand-replay');
+    if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); replayIntro(); });
+  });
   function finish(data){
     document.documentElement.classList.remove('locked');
     i3show();   // التايملاين يبدأ من لحظة فتح البوابة، مش من تحميل الصفحة
@@ -252,13 +263,13 @@ OneSignalDeferred.push(function (OneSignal) {
 <div class="app">
   <div class="topwrap">
   <header class="topbar">
-    <div class="brand">
+    <button class="brand" id="brand-replay" type="button" aria-label="إعادة تشغيل العرض الافتتاحي">
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-text">
         <h1>نبض</h1>
         <p id="today">—</p>
       </div>
-    </div>
+    </button>
     <div class="actions">
       <button id="btn-search" class="icon-btn" type="button" aria-label="بحث">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -406,6 +417,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.d1284790.js"></script>
+<script src="app.41116f40.js"></script>
 </body>
 </html>
