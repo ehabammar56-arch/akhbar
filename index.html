@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v617">
+<meta name="site-version" content="v618">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.0c11e7b9.css">
+<link rel="stylesheet" href="styles.2039eb39.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -121,6 +121,9 @@ OneSignalDeferred.push(function (OneSignal) {
       if (!word) return;
       var wb = layoutBox(word, el);
       var cx = wb.x + wb.w / 2, cy = wb.y + wb.h / 2;
+      var ecg = el.querySelector('.sp2-ecg');
+      var Hh = el.clientHeight || window.innerHeight || 844;
+      if (ecg) ecg.style.top = (cy - 272 * Hh / 844) + 'px';
       var burst = el.querySelector('.splash-burst');
       if (burst) {
         var bb = layoutBox(burst, el);
