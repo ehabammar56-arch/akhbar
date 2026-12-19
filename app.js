@@ -1943,15 +1943,18 @@
         infoOpen = open ? '' : s.id;
         render();
         if (infoOpen) {
-          var btn = document.querySelector('.wsec-btn[data-sec="' + infoOpen + '"]');
+          var btn = document.querySelector('.isec-card.on');
           if (btn && btn.scrollIntoView) { try { btn.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
         }
       });
-      feedEl.appendChild(h);
-      if (!open) return;
-      var box = el('div', 'mrow-wrap');
-      s.topics.forEach(function (tp) { box.appendChild(infoCard(s.name, tp)); });
-      feedEl.appendChild(box);
+      var wrap = el('div', 'isec-card' + (open ? ' on' : ''));
+      wrap.appendChild(h);
+      if (open) {
+        var box = el('div', 'isec-body');
+        s.topics.forEach(function (tp) { box.appendChild(infoCard(s.name, tp)); });
+        wrap.appendChild(box);
+      }
+      feedEl.appendChild(wrap);
     });
   }
 
