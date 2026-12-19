@@ -1110,7 +1110,7 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .splash-tags { animation: spTags .8s ease-out 4.4s 1 both; }
 .splash.v2 .sp2-nums { top: 50%; }
 .splash.v2 .splash-mark { margin-bottom: 210px; }
-.splash.v2 .splash-tags { position: absolute; top: 45.5%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); }
+.splash.v2 .splash-tags { position: absolute; top: 41%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); gap: 12px; font-size: 12.5px; }
 
 /* v2 cards: filled, not empty */
 .sp2-chip { padding: 8px 9px 9px; text-align: right; display: block; }
