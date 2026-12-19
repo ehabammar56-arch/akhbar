@@ -1144,10 +1144,7 @@
     feedEl.appendChild(head);
     var oldIdx = document.querySelector('#main > .idx-row');
     if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
-    var irow = indexRow(function () {
-      var si = document.querySelector('.co-search .sp-input');
-      if (si) { si.focus(); si.scrollIntoView({ block: 'center' }); }
-    });
+    var irow = indexRow(function () { openStockSearch(); });
     if (irow) {
       var mn0 = document.getElementById('main');
       var dg0 = document.getElementById('digest-card');
@@ -2332,9 +2329,14 @@
     var dg = document.getElementById('digest-card');
     if (dg && dg.parentNode === mn && activeTab === 'info') dg.hidden = true;
     var seq = [];
-    if (dg && dg.parentNode === mn) seq.push(dg);
     var ix = mn.querySelector(':scope > .idx-row');
-    if (ix) seq.push(ix);
+    if (activeTab === 'stocks') {
+      if (ix) seq.push(ix);
+      if (dg && dg.parentNode === mn) seq.push(dg);
+    } else {
+      if (dg && dg.parentNode === mn) seq.push(dg);
+      if (ix) seq.push(ix);
+    }
     var st = mn.querySelector(':scope > .lstrip');
     if (st) seq.push(st);
     ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
@@ -2358,7 +2360,6 @@
     }
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
-    if (activeTab === 'weather') { renderWeather(); return; }
     if (activeTab === 'global') { renderWorld(); return; }
     if (view === 'saved') { renderSaved(); return; }
     var oldStrip = document.querySelector('#main > .lstrip');
@@ -2668,27 +2669,6 @@
     var mw = document.getElementById('more-wrap'); if (mw) mw.hidden = true;
   }
 
-  function renderWeather() {
-    hideNewsBlocks();
-    if (!weatherDoc) { feedEl.appendChild(el('div', 'tabnote', 'بنجيب الطقس دلوقتي…')); return; }
-    var head = el('div', 'tabhead');
-    head.appendChild(el('strong', null, 'الطقس في مصر'));
-    head.appendChild(el('span', 'tabhead-sub', '٢٧ محافظة · تحديث ' + relTime(weatherDoc.generated_at)));
-    feedEl.appendChild(head);
-    var wStrip = liveStrip('weather');
-    if (wStrip) feedEl.appendChild(wStrip);
-
-    var first = { 'القاهرة': 0, 'الجيزة': 1, 'الإسكندرية': 2 };
-    var places = weatherDoc.places.slice().sort(function (a, b) {
-      var ra = first[a.name] == null ? 99 : first[a.name];
-      var rb = first[b.name] == null ? 99 : first[b.name];
-      return ra - rb;
-    });
-    var grid = el('div', 'wgrid');
-    places.forEach(function (p) { grid.appendChild(weatherCard(p)); });
-    feedEl.appendChild(grid);
-    feedEl.appendChild(el('div', 'tabnote', 'الأرقام من Open-Meteo لحظة آخر تحديث. دوس على أيقونة الكتاب في أي محافظة تشوف مصدرها ووقت القراءة.'));
-  }
 
   function weatherCard(p) {
     var c = el('div', 'wcard');
@@ -3597,22 +3577,41 @@
   }
 
 
+  function digestFromItems(tab) {
+    if (!data || !data.items) return null;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var best = null, bestDay = null, anyBest = null;
+    data.items.forEach(function (i) {
+      if (i.tab !== tab || !i.khulasa || !i.dalala || !i.published) return;
+      var d = new Date(i.published);
+      if (isNaN(d.getTime())) return;
+      var day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      if (!anyBest || day > new Date(anyBest.published)) anyBest = i;
+      if (day >= today) return;
+      if (!bestDay || day > bestDay) { bestDay = day; best = i; }
+    });
+    var it = best || anyBest;
+    if (!it) return null;
+    var out = { title: it.title, khulasa: it.khulasa, dalala: it.dalala, summary: it.summary,
+                source: it.source, url: it.url, published: it.published, tab: tab, image: it.image };
+    if (bestDay && bestDay.getTime() !== today.getTime() - 86400000) {
+      var M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      out.label = 'ملخص ' + bestDay.getDate() + ' ' + M[bestDay.getMonth()];
+    }
+    return out;
+  }
+
   function paintDigestCard() {
     var el0 = document.getElementById('digest-card');
     if (!el0) return;
-    var allItems = (digest && digest.items) ? digest.items : [];
-    var mine = allItems.filter(function (i) { return i.tab === activeTab; });
+    var mine = [];
+    if (data && data.digest && data.digest[activeTab]) mine = [data.digest[activeTab]];
+    if (!mine.length && digest && digest.items) mine = digest.items.filter(function (i) { return i.tab === activeTab; });
     if (!mine.length) {
-      el0.innerHTML = '';
-      var erow = document.createElement('div');
-      erow.className = 'edge-row digest-empty';
-      var ek = document.createElement('span'); ek.className = 'dcard-k'; ek.textContent = 'ملخص أمس';
-      var ev = document.createElement('span'); ev.className = 'dcard-v'; ev.textContent = 'مفيش ملخص لسه للقسم ده امبارح';
-      erow.appendChild(ek); erow.appendChild(ev);
-      el0.appendChild(erow);
-      el0.hidden = false;
-      return;
+      var pick = digestFromItems(activeTab);
+      if (pick) mine = [pick];
     }
+    if (!mine.length) { el0.innerHTML = ''; el0.hidden = true; return; }
     var top = mine[0];
     el0.innerHTML = '';
     var row = document.createElement('div');
@@ -3620,7 +3619,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'dcard-btn';
-    var k = document.createElement('span'); k.className = 'dcard-k'; k.textContent = 'ملخص أمس';
+    var k = document.createElement('span'); k.className = 'dcard-k'; k.textContent = top.label || 'ملخص أمس';
     var v = document.createElement('span'); v.className = 'dcard-v'; v.textContent = top.title || '';
     var go = document.createElement('span'); go.className = 'dcard-go'; go.textContent = '›';
     b.appendChild(k); b.appendChild(v); b.appendChild(go);
