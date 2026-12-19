@@ -785,7 +785,30 @@
     view.addEventListener('pointerleave', function () { numDragging = false; numTick.last = 0; });
   }
 
+  var NUMS_AT = '', NEWS_AT = '';
+  function fmtAt(iso) {
+    if (!iso) return '';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      var h = d.getHours(), m = d.getMinutes();
+      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    } catch (e) { return ''; }
+  }
+  function refreshLine() {
+    var box = el('div', 'refresh-line');
+    var tab = activeTab;
+    var txt = '';
+    if (tab === 'markets') txt = 'الأسعار بتتجدد كل 5 دقايق' + (fmtAt(NUMS_AT) ? ' · آخر تحديث ' + fmtAt(NUMS_AT) : '');
+    else if (tab === 'stocks') txt = 'أسعار البورصة بتتجدد كل 5 دقايق، وبيانات السوق متأخرة 15 دقيقة' + (fmtAt(NUMS_AT) ? ' · آخر تحديث ' + fmtAt(NUMS_AT) : '');
+    else if (tab === 'weather') txt = 'درجات الحرارة بتتجدد كل 5 دقايق' + (fmtAt(NUMS_AT) ? ' · آخر تحديث ' + fmtAt(NUMS_AT) : '');
+    else if (tab === 'info') txt = 'المعلومات بتتحدث كل يوم · كل معلومة مكتوب مصدرها جنبها';
+    else txt = 'الأخبار بتتجدد كل ساعة تقريبًا' + (fmtAt(NEWS_AT) ? ' · آخر تحديث ' + fmtAt(NEWS_AT) : '');
+    box.textContent = txt;
+    return box;
+  }
   function renderNumbers(n) {
+    NUMS_AT = (n && n.generated_at) || NUMS_AT;
     var box = document.getElementById('nums');
     if (!box) return;
     var items = (n && n.items) || [];
@@ -1511,7 +1534,7 @@
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
-    if (activeTab === 'info') { renderInfo(); return; }
+    if (activeTab === 'info') { renderInfo(); feedEl.appendChild(refreshLine()); return; }
     renderTop3();
     renderBreaking();
     renderMarkets();
@@ -1529,6 +1552,7 @@
     var frag = document.createDocumentFragment();
     items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     feedEl.appendChild(frag);
+    feedEl.appendChild(refreshLine());
     markSeen();
     if (view === 'feed') {
       var wrap = document.getElementById('more-wrap');
@@ -2388,7 +2412,7 @@
     return Promise.all([dgPromise, hlPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
       .then(function (res) { var r = res[2]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
-        data = d; writeJSON(K_DATA, d);
+        data = d; NEWS_AT = d.generated_at || ''; writeJSON(K_DATA, d);
         showUpdated(d.generated_at); render(); paintBadges(); paintSources(); paintDigestCard();
       })
       .catch(function () {
