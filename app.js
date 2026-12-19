@@ -326,6 +326,7 @@
     meta.appendChild(el('span', 'src', item.source));
     meta.appendChild(el('span', 'time', relTime(item.published)));
     if (opts.showTab && item.tab) meta.appendChild(el('span', 'tag', TAB_NAME[item.tab] || ''));
+    if (view !== 'saved' && isSaved(item.url)) meta.appendChild(el('span', 'savedmark', 'محفوظ'));
     cbody.appendChild(meta);
 
     var head = el('div', 'card-head');
