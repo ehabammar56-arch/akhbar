@@ -971,11 +971,12 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .splash-mark svg { width: 54px; height: 54px; }
 .splash-mark b { font-size: 50px; font-weight: 800; letter-spacing: -1.5px; color: var(--ink); }
 .splash-burst { position: absolute; inset: 0; pointer-events: none; }
-.sp-i { position: absolute; left: 50%; top: 50%; font-size: 21px; line-height: 1; color: var(--accent); opacity: 0; transform: translate(-50%, -50%) scale(.5); }
-.sp-2 { color: #c0563f; }
-.sp-3 { color: #6f8fa8; font-size: 24px; }
-.sp-4 { color: #c9a227; font-size: 19px; }
-.sp-5 { color: #4a7c59; }
+.sp-i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; background: var(--accent); opacity: 0; transform: translate(-50%, -50%) scale(.5); border-radius: 2px; }
+.sp-1 { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.sp-2 { clip-path: polygon(0 0, 100% 0, 50% 100%); background: #c0563f; }
+.sp-3 { border-radius: 50%; background: #6f8fa8; width: 16px; height: 16px; }
+.sp-4 { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: #c9a227; }
+.sp-5 { border-radius: 50% 50% 50% 2px; background: #4a7c59; }
 .splash .sp-1 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.3s 1 both; }
 .splash .sp-2 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.5s 1 both; }
 .splash .sp-3 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.7s 1 both; }
@@ -1006,10 +1007,10 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 
 /* splash: section clouds */
 .splash-clouds { position: absolute; inset: 0; pointer-events: none; }
-.sp-c { position: absolute; max-width: 46vw; font-size: 11.5px; line-height: 1.35; color: #12262b; background: #fff; border: 0; border-radius: 16px; padding: 11px 13px 9px; margin-top: 6px; opacity: 0; transform: translateY(6px) scale(.96); filter: drop-shadow(0 2px 7px rgba(8, 20, 24, .13)); }
+.sp-c { position: absolute; max-width: 46vw; font-size: 11.5px; line-height: 1.35; color: #12262b; background: #fff; border: 0; border-radius: 16px; padding: 13px 13px 9px; margin-top: 6px; opacity: 0; transform: translateY(6px) scale(.96); filter: drop-shadow(0 2px 7px rgba(8, 20, 24, .13)); }
 .sp-c::before, .sp-c::after { content: ''; position: absolute; background: #fff; border-radius: 50%; z-index: -1; }
-.sp-c::before { width: 24px; height: 24px; top: -17px; inset-inline-start: 13px; }
-.sp-c::after { width: 16px; height: 16px; top: -14px; inset-inline-start: 33px; }
+.sp-c::before { width: 24px; height: 24px; top: -13px; inset-inline-start: 13px; }
+.sp-c::after { width: 16px; height: 16px; top: -10px; inset-inline-start: 33px; }
 .c1 { right: 12px; top: 26%; }
 .c2 { left: 12px; top: 31%; }
 .c3 { right: 20px; top: 39%; }
