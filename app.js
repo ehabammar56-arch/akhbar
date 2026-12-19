@@ -15,6 +15,78 @@
   var readTopics = readJSON(K_READ, []);
   var dailyDays = readJSON(K_DAILY, []);
   var dailyEl = document.getElementById('daily'), dailyPick = null;
+  var K_LANG = 'akhbar.lang.v1';
+  var LANG = (function () { try { return readJSON(K_LANG, 'ar') || 'ar'; } catch (e) { return 'ar'; } })();
+  var EN = {
+    'نبض': 'Nabd', 'أخبار مصر والعالم': 'Egypt & world news',
+    'مصر': 'Egypt', 'عالم': 'World', 'رياضة': 'Sport', 'أسواق وذهب': 'Markets & gold',
+    'البورصة': 'EGX', 'البورصة المصرية': 'EGX', 'الطقس': 'Weather', 'البورصة العالمية': 'World markets', 'معلومات عامة': 'Facts',
+    'أرقام': 'Numbers', 'أهم أخبار في': 'Top stories in', 'أهم أخبار': 'Top stories',
+    'عاجل': 'Breaking', 'معلومات': 'Facts', 'ملخص أمس': 'Yesterday', 'اقرأ من المصدر': 'Read at source',
+    'حفظ': 'Save', 'استمع': 'Listen', 'شارك': 'Share', 'القصة من الأول': 'The story', 'نفهم إيه': "What it means",
+    'الدلالة ليك': 'For you', 'الخبر باختصار': 'In short', 'المصدر': 'Source',
+    'أخبار أقدم': 'Older stories', 'حدّث دلوقتي': 'Refresh now', 'رجوع للأخبار': 'Back to news',
+    'امسح البحث': 'Clear search', 'مفيش محفوظات لسه': 'Nothing saved yet',
+    'مفيش نتايج للبحث ده': 'No results for this search', 'لا أخبار في القسم ده دلوقتي': 'No stories in this section right now',
+    'جرّب تحديث بعد شوية.': 'Try refreshing in a moment.',
+    'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا، وهتلاقيه في الصفحة دي.': 'Tap save on any story and it will show up here.',
+    'جرّب كلمة تانية أو امسح البحث.': 'Try another word or clear the search.',
+    'الإعدادات': 'Settings', 'الإشعارات': 'Notifications', 'المظهر': 'Theme', 'لون الموقع': 'Accent colour',
+    'حجم الخط': 'Text size', 'التنبيهات': 'Alerts', 'اللغة': 'Language', 'تمام': 'Done',
+    'نهاري': 'Light', 'ليلي': 'Dark', 'تلقائي': 'Auto', 'صغير': 'Small', 'عادي': 'Medium', 'كبير': 'Large',
+    'عن التطبيق': 'About', 'عن التطبيق والمصادر': 'About & sources', 'الإصدار': 'Version', 'تحديث التطبيق': 'Update app',
+    'حظك اليوم': 'Daily horoscope', 'أقسام الأرقام': 'Number sections', 'دوس على القسم يظهر على طول': 'Tap a section to show it',
+    'الأسهم': 'Stocks', 'تابع': 'Follow', 'متابع': 'Following', 'متابعتي': 'My watchlist',
+    'البيانات الأساسية': 'Key data', 'إفصاحات الشركة الرسمية': 'Official company disclosures',
+    'أخبار السهم': 'Stock news', 'القوائم المالية': 'Financial statements', 'غير متاح': 'n/a',
+    'بحث': 'Search', 'المحفوظات': 'Saved', 'إغلاق': 'Close', 'رجوع': 'Back',
+    'معلومات عامة': 'Facts', 'إنجازك النهارده': 'Your progress today', 'معلومة اليوم': 'Fact of the day'
+  };
+  function isEN() { return LANG === 'en'; }
+  function tr(s) { return isEN() && EN[s] ? EN[s] : s; }
+  function translateNode(root) {
+    if (!isEN() || !root) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walk.nextNode())) {
+      var raw = n.nodeValue;
+      var key = raw.trim();
+      if (!key) continue;
+      if (EN[key]) { n.nodeValue = raw.replace(key, EN[key]); continue; }
+      // relative times
+      var tm = /^قبل\s+(\d+)?\s*(دقيقة|دقائق|ساعة|ساعات|يوم|أيام)$/.exec(key);
+      if (tm) {
+        var n2 = tm[1] || '1', unit = tm[2];
+        var u = /دقيق/.test(unit) ? (n2 === '1' ? 'min' : 'mins') : /ساع/.test(unit) ? (n2 === '1' ? 'hour' : 'hours') : (n2 === '1' ? 'day' : 'days');
+        n.nodeValue = raw.replace(key, n2 + ' ' + u + ' ago');
+        continue;
+      }
+      if (key === 'الآن') { n.nodeValue = raw.replace(key, 'now'); continue; }
+      if (key === 'أمس') { n.nodeValue = raw.replace(key, 'Yesterday'); continue; }
+      // prefixes like "أهم أخبار في مصر"
+      var m = /^(أهم أخبار في|معلومات|أخبار)\s+(.+)$/.exec(key);
+      if (m && EN[m[1]] && EN[m[2]]) { n.nodeValue = raw.replace(key, EN[m[1]] + ' ' + EN[m[2]]); }
+    }
+  }
+  function applyLang(l) {
+    LANG = l === 'en' ? 'en' : 'ar';
+    try { writeJSON(K_LANG, LANG); } catch (e) {}
+    var d = document.documentElement;
+    d.setAttribute('lang', LANG);
+    d.setAttribute('dir', LANG === 'en' ? 'ltr' : 'rtl');
+    d.classList.toggle('lang-en', LANG === 'en');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-opt]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-opt') === LANG);
+    });
+    translateNode(document.body);
+    try { render(); } catch (e) {}
+  }
+  function bindLang() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-opt]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-opt') === LANG);
+      b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang-opt')); });
+    });
+  }
   var ALL_TABS = ['egypt', 'world', 'sport', 'markets', 'stocks', 'weather', 'global', 'info'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', sport: 'رياضة', markets: 'أسواق وذهب', stocks: 'البورصة',
                    weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
@@ -206,11 +278,11 @@
       thumb.appendChild(fb2);
     }
     head.appendChild(thumb);
-    var h = el('h2', 'title');
+    var h = el('h2', 'title'); h.setAttribute('dir', 'auto');
     var a = el('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
     h.appendChild(a); head.appendChild(h); cbody.appendChild(head);
 
-    if (item.summary) cbody.appendChild(el('p', 'summary', item.summary));
+    if (item.summary) { var sp = el('p', 'summary', item.summary); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp); }
 
 
 
@@ -1704,6 +1776,7 @@
       items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     }
     feedEl.appendChild(frag);
+    translateNode(feedEl);
     markSeen();
     if (view === 'feed') {
       var wrap = document.getElementById('more-wrap');
@@ -2851,6 +2924,14 @@
   });
   paintNotify();
   document.addEventListener('visibilitychange', function () { if (!document.hidden) paintNotify(); });
+  bindLang();
+  if (LANG === 'en') { document.documentElement.setAttribute('lang', 'en'); document.documentElement.setAttribute('dir', 'ltr'); document.documentElement.classList.add('lang-en'); }
+  new MutationObserver(function (muts) {
+    if (!isEN()) return;
+    muts.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) {
+      if (n.nodeType === 1) translateNode(n); else if (n.nodeType === 3 && n.parentNode) translateNode(n.parentNode);
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
 
 
   document.getElementById('story-close').addEventListener('click', function () { document.getElementById('story').hidden = true; });
