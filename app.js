@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  var FIX_URL = 'fixtures.json', fixtures = null;
   var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
       WEATHER_URL = 'weather.json', WORLD_URL = 'world.json', INFO_URL = 'info.json';
   var RAIL_MAX = 12;
@@ -866,7 +867,7 @@
     return fetch('numbers.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(renderNumbers)
-      .catch(function () { var b = document.getElementById('nums'); if (b) b.hidden = true; });
+      .catch(function () { /* keep the last numbers on screen; never hide the bar on a failed refresh */ });
   }
 
   var CHART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 15.5l4-4.5 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7.5" r="1.4" fill="currentColor"/></svg>';
@@ -1602,6 +1603,25 @@
     var h = el('div', 'feed-sub', t);
     return h;
   }
+  function fixtureRail(list) {
+    var rail = el('div', 'drail fixrail');
+    var sorted = list.slice().sort(function (a, b) {
+      if (!!b.eg !== !!a.eg) return a.eg ? -1 : 1;
+      return String(a.time || '').localeCompare(String(b.time || ''));
+    });
+    sorted.forEach(function (m) {
+      var c = el('div', 'fixcard');
+      var top = el('div', 'fix-top');
+      top.appendChild(el('span', 'fix-league', m.league || ''));
+      if (m.eg) top.appendChild(el('span', 'fix-badge', 'مصري'));
+      c.appendChild(top);
+      c.appendChild(el('div', 'fix-teams', (m.home || '') + ' × ' + (m.away || '')));
+      c.appendChild(el('div', 'fix-time', m.time || ''));
+      c.appendChild(el('div', 'fix-note', 'النهاردة · بتوقيت القاهرة'));
+      rail.appendChild(c);
+    });
+    return rail;
+  }
 
   function render() {
     feedEl.innerHTML = '';
@@ -1631,6 +1651,10 @@
       if (wS.length) {
         frag.appendChild(feedSub('عالمي'));
         wS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
+      }
+      if (fixtures && fixtures.matches && fixtures.matches.length) {
+        frag.appendChild(feedSub('ماتشات النهاردة'));
+        frag.appendChild(fixtureRail(fixtures.matches));
       }
     } else {
       items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
@@ -2492,12 +2516,16 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.items && d.items.length) digest = d; paintDigestCard(); })
       .catch(function () {});
+    var fxPromise = fetch(FIX_URL + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.matches && d.matches.length) { fixtures = d; if (activeTab === 'sport' && view === 'feed') render(); } })
+      .catch(function () {});
     var hlPromise = fetch(HIGHLIGHTS_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (h) { if (h && h.items && h.items.length) highlights = h; })
       .catch(function () {});
-    return Promise.all([dgPromise, hlPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
-      .then(function (res) { var r = res[2]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    return Promise.all([dgPromise, hlPromise, fxPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
+      .then(function (res) { var r = res[3]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         data = d; NEWS_AT = d.generated_at || ''; writeJSON(K_DATA, d);
         showUpdated(d.generated_at); render(); paintBadges(); paintSources(); paintDigestCard();
@@ -2643,31 +2671,46 @@
       var b = document.getElementById(id); if (b) b.textContent = txt;
     });
   }
+  function notifyCtx() {
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    return { ios: ios, standalone: standalone };
+  }
+  var IOS_STEPS = 'خطوات التثبيت: ١) اضغط زرار المشاركة في سفاري (المربع اللي فيه سهم لفوق). ٢) اختار «إضافة إلى الشاشة الرئيسية». ٣) افتح «نبض» من الأيقونة اللي على الشاشة، وبعدين ارجع هنا ودوس الزرار تاني.';
   function refreshNotifyState() {
+    var ctx = notifyCtx();
     osReady(function (OneSignal) {
       var perm = false, supported = true;
       try { perm = OneSignal.Notifications.permission; } catch (e) {}
       try { if (OneSignal.Notifications.isPushSupported) supported = OneSignal.Notifications.isPushSupported(); } catch (e) {}
-      if (!supported) { notifyHint('المتصفح ده مش بيدعم الإشعارات. على الآيفون ثبّت التطبيق على الشاشة الرئيسية (iOS 16.4 أو أحدث) وبعدين فعّلها.'); return; }
+      if (ctx.ios && !ctx.standalone) { notifyBtnLabel('ثبّت التطبيق الأول'); notifyHint(IOS_STEPS); return; }
+      if (!supported) { notifyBtnLabel('الإشعارات مش مدعومة هنا'); notifyHint('المتصفح ده مش بيدعم الإشعارات. على الآيفون ثبّت التطبيق على الشاشة الرئيسية (iOS 16.4 أو أحدث) وبعدين فعّلها.'); return; }
       if (perm) { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('الإشعارات مفعّلة ✓ هيوصلك تنبيه على الموبايل أول ما ينزل خبر مهم.'); }
       else { notifyBtnLabel('فعّل تنبيه الأخبار المهمة'); notifyHint('دوس الزرار ووافق على الإشعارات. على الآيفون لازم التطبيق يكون مثبّت على الشاشة الرئيسية.'); }
     });
   }
   function askNotify() {
-    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-    if (ios && !standalone) { notifyHint('على الآيفون: اضغط زرار المشاركة في سفاري ← «إضافة إلى الشاشة الرئيسية»، وبعدين افتح التطبيق من الأيقونة وفعّل الإشعارات من هنا.'); return; }
+    var ctx = notifyCtx();
+    if (ctx.ios && !ctx.standalone) { notifyBtnLabel('ثبّت التطبيق الأول'); notifyHint(IOS_STEPS); return; }
+    // visible feedback on the tap itself, before anything async happens
+    notifyBtnLabel('بفتح إذن الإشعارات…');
+    notifyHint('استنى ثانية… بنجهّز الإشعارات على الجهاز.');
+    var settled = false;
+    var done = function (granted) {
+      settled = true;
+      if (granted) { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('تم ✓ الإشعارات اتفعّلت. هيوصلك تنبيه أول ما ينزل خبر مهم.'); }
+      else { notifyBtnLabel('الإشعارات مرفوضة'); notifyHint('الإشعارات مرفوضة. لو غيّرت رأيك: إعدادات المتصفح أو الآيفون ← الإشعارات ← نبض ← اسمح، وبعدين ارجع دوس الزرار.'); }
+      setTimeout(refreshNotifyState, 1800);
+    };
+    setTimeout(function () {
+      if (!settled) { notifyBtnLabel('الإشعارات مش متاحة دلوقتي'); notifyHint('مش قادر أوصل لخدمة الإشعارات من المتصفح ده. جرّب تفتح «نبض» من الأيقونة على الشاشة الرئيسية، أو من كروم/سفاري.'); setTimeout(refreshNotifyState, 2500); }
+    }, 6000);
     osReady(function (OneSignal) {
-      var done = function (granted) {
-        if (granted) notifyHint('تم ✓ الإشعارات اتفعّلت. هيوصلك تنبيه أول ما ينزل خبر مهم.');
-        else notifyHint('الإشعارات مرفوضة. لو غيّرت رأيك: إعدادات الآيفون ← الإشعارات ← نبض ← اسمح.');
-        refreshNotifyState();
-      };
       try {
         var p = OneSignal.Notifications.requestPermission();
-        if (p && p.then) p.then(done).catch(function () { notifyHint('مش قادر أطلب الإشعارات دلوقتي. افتح التطبيق من الأيقونة وجرّب تاني.'); });
+        if (p && p.then) p.then(done).catch(function () { done(false); });
         else done(!!p);
-      } catch (e) { notifyHint('مش قادر أطلب الإشعارات دلوقتي. افتح التطبيق من الأيقونة وجرّب تاني.'); }
+      } catch (e) { done(false); }
     });
   }
   ['btn-notify', 'btn-notify-2'].forEach(function (id) {
