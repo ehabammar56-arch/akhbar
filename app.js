@@ -102,11 +102,12 @@
     if (!main || !t3) return;
     main.style.paddingTop = '';
     var cur = t3.getBoundingClientRect().top + window.pageYOffset;
+    if (cur < 80) { setTimeout(fitCardStart, 500); return; }
     var target = Math.round((window.innerHeight || 844) * 0.49);
     var d = target - cur;
     if (d > 0) main.style.paddingTop = d + 'px';
   }
-  window.addEventListener('load', function () { fitCardStart(); });
+  window.addEventListener('load', function () { fitCardStart(); setTimeout(fitCardStart, 900); setTimeout(fitCardStart, 2400); });
   window.addEventListener('resize', function () { fitCardStart(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) fitCardStart(); });
 
