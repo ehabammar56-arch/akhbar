@@ -2710,6 +2710,59 @@
     requestAnimationFrame(function () { wrap.classList.add('in'); });
   }
 
+  var srcDoc = null, SRC_URL = 'sources.json';
+  function openSources() {
+    var old = document.getElementById('srcsheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'srcsheet';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', 'المصادر'));
+    card.appendChild(el('div', 'ss-meta', 'كل المصادر اللي بنسحب منها فعلًا — دوس على أي مصدر يفتح موقعه'));
+    var list = el('div', 'srclist');
+    list.appendChild(el('p', 'horo-hint', 'بنجيب المصادر…'));
+    card.appendChild(list);
+    wrap.appendChild(card);
+    function close() { wrap.classList.remove('in'); setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 200); }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    var paint = function (d) {
+      list.innerHTML = '';
+      if (!d || !d.groups) { list.appendChild(el('p', 'horo-hint', 'مش عارفين نجيب قايمة المصادر دلوقتي. جرّب تاني بعد شوية.')); return; }
+      d.groups.forEach(function (g) {
+        list.appendChild(el('p', 'sheet-sub', g.name));
+        if (g.note) list.appendChild(el('p', 'src-note', g.note));
+        g.items.forEach(function (it) {
+          var a = document.createElement('a');
+          a.className = 'srcrow';
+          a.href = it.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          var body = el('span', 'srcbody');
+          body.appendChild(el('span', 'srcname', it.name));
+          var sub = it.domain || '';
+          if (it.tabs && it.tabs.length >= 4) sub += ' · بيغذي كل التابات';
+          else if (it.tabs && it.tabs.length > 1) sub += ' · بيغذي: ' + it.tabs.join('، ');
+          body.appendChild(el('span', 'srcdom', sub));
+          a.appendChild(body);
+          a.appendChild(el('span', 'srcgo', '↗'));
+          list.appendChild(a);
+        });
+      });
+      list.appendChild(el('p', 'horo-note', 'مفيش مصدر في القايمة دي مش مستخدم في التطبيق. المصادر اللي مش بنسحب منها مابتظهرش.'));
+    };
+    if (srcDoc) { paint(srcDoc); return; }
+    fetch(SRC_URL + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { srcDoc = d; paint(d); })
+      .catch(function () { paint(null); });
+  }
+
   function openHoroscope() {
     var old = document.getElementById('horosheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2987,6 +3040,8 @@
     });
   }
 
+  var srcBtn = document.getElementById('btn-src');
+  if (srcBtn) srcBtn.addEventListener('click', openSources);
   var horoBtn = document.getElementById('btn-horo');
   if (horoBtn) horoBtn.addEventListener('click', openHoroscope);
   var aboutBtn = document.getElementById('btn-about2');
