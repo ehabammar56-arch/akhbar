@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -10,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v688">
+<meta name="site-version" content="v689">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -58,7 +61,61 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.9af3bbf0.css">
+<link rel="stylesheet" href="styles.51cc4349.css">
+<script>
+(function(){
+  var H='692bbc42390e8737631a497aee829dd9984df3c3682b4976a1555499e437a91f', K='nabd.lock.v1', DAYS=30;
+  function unlocked(){
+    try{
+      var v=JSON.parse(localStorage.getItem(K)||'null');
+      return !!(v && v.h===H && (Date.now()-v.t) < DAYS*86400000);
+    }catch(e){ return false; }
+  }
+  function sha(txt){
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(function(buf){
+        var b=new Uint8Array(buf), out='';
+        for (var i=0;i<b.length;i++) out += ('0'+b[i].toString(16)).slice(-2);
+        return out;
+      });
+    }
+    return Promise.resolve('x');
+  }
+  function build(){
+    var d=document.createElement('div');
+    d.id='lockgate';
+    d.innerHTML='<div class="lg-card">'+
+      '<div class="lg-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+      '<h1>نبض</h1><p class="lg-sub">أخبار مصر والعالم</p>'+
+      '<form class="lg-form" autocomplete="off"><input id="lg-pass" type="password" inputmode="text" placeholder="اكتب كلمة المرور" aria-label="كلمة المرور"><button type="submit">دخول</button></form>'+
+      '<p class="lg-err" id="lg-err" role="alert"></p>'+
+      '<p class="lg-note">التطبيق مقفول بكلمة مرور. لو مش عارفها اطلبها من اللي بعتلك اللينك.</p></div>';
+    document.body.appendChild(d);
+    document.documentElement.classList.add('locked');
+    var f=d.querySelector('.lg-form'), inp=d.querySelector('#lg-pass'), err=d.querySelector('#lg-err');
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var v=(inp.value||'').trim();
+      if(!v){ err.textContent='اكتب كلمة المرور الأول.'; return; }
+      sha(v).then(function(hh){
+        if(hh===H){
+          try{ localStorage.setItem(K, JSON.stringify({h:H,t:Date.now()})); }catch(e){}
+          document.documentElement.classList.remove('locked');
+          d.parentNode && d.parentNode.removeChild(d);
+        } else {
+          err.textContent='كلمة المرور غلط. جرب تاني.';
+          inp.value=''; inp.focus();
+        }
+      });
+    });
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 300);
+  }
+  if(!unlocked()){
+    document.documentElement.classList.add('locked');
+    if(document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  }
+})();
+</script>
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -461,6 +518,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.2ac768be.js"></script>
+<script src="app.476b9871.js"></script>
 </body>
 </html>
