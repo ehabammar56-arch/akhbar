@@ -73,7 +73,9 @@
     'الدولار': 'US dollar', 'اليورو': 'Euro', 'الإسترليني': 'Sterling', 'الريال السعودي': 'Saudi riyal',
     'الدرهم الإماراتي': 'UAE dirham', 'الدينار الكويتي': 'Kuwaiti dinar', 'الدينار البحريني': 'Bahraini dinar',
     'الذهب عيار 21': 'Gold 21k', 'الذهب عيار 24': 'Gold 24k', 'الذهب عيار 18': 'Gold 18k', 'الفضة': 'Silver',
-    'الجنيه المصري': 'Egyptian pound', 'الدينار الأردني': 'Jordanian dinar', 'الليرة': 'Lira'
+    'الجنيه المصري': 'Egyptian pound', 'الدينار الأردني': 'Jordanian dinar', 'الليرة': 'Lira',
+
+    'على أندرويد: من Chrome دوس على النقطة الثلاثة فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».': 'On Android: in Chrome tap the three dots, then Install app or Add to Home screen.' ,
   };
   function isEN() { return LANG === 'en'; }
   function tr(s) { return isEN() && EN[s] ? EN[s] : s; }
