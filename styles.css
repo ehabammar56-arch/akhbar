@@ -157,7 +157,7 @@ body {
 }
 .breaking-h .dot {
   width: 7px; height: 7px; border-radius: 50%; background: var(--warn);
-  animation: pulse 1.6s ease-in-out infinite;
+  animation: pulse 1.6s ease-in-out 3;
 }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 .breaking-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
@@ -222,7 +222,7 @@ body {
 .num-pair { display: inline-flex; align-items: baseline; gap: 3px; }
 .num-k { color: var(--muted); font-size: .58rem; font-weight: 700; }
 .num-v { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
-.num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out infinite; }
+.num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .num-dot, .nums-title { animation: none !important; } }
 
 /* ===== updated line ===== */
