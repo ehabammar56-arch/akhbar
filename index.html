@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v624">
+<meta name="site-version" content="v625">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -131,7 +131,7 @@ OneSignalDeferred.push(function (OneSignal) {
         var lg = mark.querySelector('svg'), lb = lg ? layoutBox(lg, el) : null;
         var inkL = eRect.left + Math.min(mb.x, wbx.x);
         var inkR = eRect.left + Math.max(mb.x + mb.w, lb ? lb.x + lb.w : 0);
-        var xL = Math.round(inkL - 6), xR = Math.round(inkR + 2);
+        var xL = Math.round(inkL - 13), xR = Math.round(inkR + 8);
         var pr = el.querySelector('.sp2-right'), pl = el.querySelector('.sp2-left');
         if (pr && xR < 296) pr.setAttribute('d', 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390');
         if (pl && xL > 92) pl.setAttribute('d', 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0');
