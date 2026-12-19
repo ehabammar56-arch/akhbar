@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v691">
+<meta name="site-version" content="v692">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -115,6 +115,7 @@ OneSignalDeferred.push(function (OneSignal) {
   }
   function finish(data){
     document.documentElement.classList.remove('locked');
+    try { window.dispatchEvent(new Event('nabd:unlocked')); } catch(e) {}
     var g=document.getElementById('lockgate'); if (g && g.parentNode) g.parentNode.removeChild(g);
     window.__nabdReady(data || {});
   }
@@ -409,7 +410,17 @@ OneSignalDeferred.push(function (OneSignal) {
     window.__bootSplash(el);
   };
 
-  window.__bootSplash(s);
+  function startSplash(){
+    var el = document.getElementById('splash');
+    if (!el || el._booted) return;
+    el._booted = 1;
+    window.__bootSplash(el);
+  }
+  if (document.documentElement.classList.contains('locked')) {
+    window.addEventListener('nabd:unlocked', startSplash, { once: true });
+  } else {
+    startSplash();
+  }
 })();
 </script>
 <div class="app">
@@ -569,6 +580,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.476b9871.js"></script>
+<script src="app.e85585a7.js"></script>
 </body>
 </html>
