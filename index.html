@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v592">
+<meta name="site-version" content="v593">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.3a9faddc.css">
+<link rel="stylesheet" href="styles.0059c1af.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -74,7 +74,7 @@ OneSignalDeferred.push(function (OneSignal) {
       <b>نبض</b>
     </div>
   </div>
-  <div class="splash-tags"><span>أقرأ</span><span class="sep">←</span><span>أفهم</span><span class="sep">←</span><span>أتعلم</span></div>
+  <div class="splash-tags"><span>أقرأ</span><span>أفهم</span><span>أتعلم</span></div>
   <div class="sp2" aria-hidden="true">
     <svg class="sp2-ecg" viewBox="0 0 390 844" preserveAspectRatio="none">
       <path class="sp2-path sp2-right" pathLength="100" d="M164 272 H300 L312 254 L326 292 L338 270 L348 272 H390" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -90,22 +90,6 @@ OneSignalDeferred.push(function (OneSignal) {
       <div class="sp2-chip n3"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="7" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 9v6c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="sp2-name">الذهب عيار 21</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
       <div class="sp2-chip n4"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13v12H6a2 2 0 0 1-2-2V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9h3v7a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 9h7M7 12h7M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="sp2-name">أهم خبر</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
     </div>
-  </div>
-  
-  <div class="sp3" aria-hidden="true">
-    <span class="w3" data-i="1">الحرارة</span>
-    <span class="w3" data-i="2">الدولار</span>
-    <span class="w3" data-i="3">والذهب</span>
-    <span class="w3" data-i="4">أخبار</span>
-    <span class="w3" data-i="5">مصر</span>
-    <span class="w3" data-i="6">العالم</span>
-    <span class="w3" data-i="7">البورصة</span>
-    <span class="w3" data-i="8">معلومات</span>
-    <span class="w3" data-i="9">الطقس</span>
-    <span class="sp3-pulse"></span>
-    <div class="sp3-brand"><span class="sp3-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>نبض</b></div>
-    <div class="sp3-sub">نبضة واحدة والباقي بيتظبط</div>
-    <div class="sp3-tags"><span>أقرأ</span><i>·</i><span>أفهم</span><i>·</i><span>أتعلم</span></div>
   </div>
   <div class="splash-clouds">
     <span class="sp-c c1">أخبار محلية وعالمية</span>
@@ -124,95 +108,14 @@ OneSignalDeferred.push(function (OneSignal) {
   window.__splashHTML = s.outerHTML;
 
   window.__bootSplash = function (el) {
-    var v3 = /[?&]splash=3/.test(location.search);
-    var v2 = !v3;
+    var v2 = /[?&]splash=2/.test(location.search);
     if (v2) el.classList.add('v2');
-    function layoutBox(node, root) {
-      var x = 0, y = 0, n = node;
-      while (n && n !== root) { x += n.offsetLeft || 0; y += n.offsetTop || 0; n = n.offsetParent; }
-      return { x: x, y: y, w: node.offsetWidth || 0, h: node.offsetHeight || 0 };
-    }
-    function originFromWord() {
-      if (!v2) return;
-      var word = el.querySelector('.splash-mark b');
-      if (!word) return;
-      var wb = layoutBox(word, el);
-      var cx = wb.x + wb.w / 2, cy = wb.y + wb.h / 2;
-      var burst = el.querySelector('.splash-burst');
-      if (burst) {
-        var bb = layoutBox(burst, el);
-        var sis = burst.querySelectorAll('.sp-i');
-        for (var k = 0; k < sis.length; k++) {
-          sis[k].style.left = (cx - bb.x) + 'px';
-          sis[k].style.top = (cy - bb.y) + 'px';
-        }
-      }
-      var offs = [96, 34, -34, -96];
-      var dots0 = el.querySelectorAll('.sp2-dot');
-      for (var j = 0; j < dots0.length; j++) {
-        dots0[j].style.right = 'auto';
-        dots0[j].style.left = (cx + (offs[j] || 0) - 3.5) + 'px';
-        dots0[j].style.top = (cy - 3.5) + 'px';
-      }
-      var list = el.querySelectorAll('.sp-c, .sp2-chip, .sp2-dot');
-      for (var i = 0; i < list.length; i++) {
-        var b = layoutBox(list[i], el);
-        list[i].style.setProperty('--dx', (cx - (b.x + b.w / 2)) + 'px');
-        list[i].style.setProperty('--dy', (cy - (b.y + b.h / 2)) + 'px');
-      }
-      var tg = el.querySelector('.splash-tags');
-      if (tg) {
-        var tb = layoutBox(tg, el);
-        tg.style.setProperty('--dx', '0px');
-        tg.style.setProperty('--dy', (cy - (tb.y + tb.h / 2)) + 'px');
-      }
-    }
-    if (v2) { originFromWord(); setTimeout(originFromWord, 200); setTimeout(originFromWord, 700); setTimeout(originFromWord, 1300); setTimeout(originFromWord, 1900); }
-    if (v3) el.classList.add('v3');
     var done = false;
     function end() {
       if (done || !el.parentNode) return;
       done = true;
       el.classList.add('out');
       setTimeout(function () { el.hidden = true; }, 240);
-    }
-    if (v3) {
-      setTimeout(function () {
-        var words = el.querySelectorAll('.sp3 .w3');
-        var brand = el.querySelector('.sp3-brand b');
-        var cx = 195, cy = 492;
-        if (brand) { var br = brand.getBoundingClientRect(); cx = br.left + br.width / 2; cy = br.top + br.height / 2; }
-        ['sp3-brand', 'sp3-sub', 'sp3-tags'].forEach(function (cls) {
-          var e2 = el.querySelector('.' + cls);
-          if (!e2) return;
-          var r2 = e2.getBoundingClientRect();
-          e2.style.setProperty('--dx', (cx - (r2.left + r2.width / 2)) + 'px');
-          e2.style.setProperty('--dy', (cy - (r2.top + r2.height / 2)) + 'px');
-        });
-        var pos = [[26, 205], [26, 252], [26, 299], [26, 346], [26, 393]];
-        var txt = ['أخبار مصر والعالم في مكان واحد', 'الدولار والذهب بأسعار البيع والشراء', 'البورصة المصرية والعالمية', 'الطقس في 27 محافظة', 'معلومات عامة بلغة سهلة'];
-        for (var i = 0; i < words.length; i++) {
-          if (i < 5) {
-            var wr = words[i].getBoundingClientRect();
-            var ex = wr.left + wr.width / 2, ey = wr.top + wr.height / 2;
-            words[i].style.transition = 'none';
-            words[i].style.transform = 'translate(' + (cx - ex) + 'px,' + (cy - ey) + 'px) scale(.18)';
-            words[i].style.opacity = '0';
-            void words[i].offsetWidth;
-            words[i].style.transition = 'all 1.05s cubic-bezier(.2,.8,.2,1)';
-            words[i].style.right = pos[i][0] + 'px';
-            words[i].style.top = pos[i][1] + 'px';
-            words[i].style.fontSize = '14.5px';
-            words[i].classList.add('on');
-            words[i].textContent = txt[i];
-            words[i].style.transform = 'none';
-            words[i].style.opacity = '1';
-          } else {
-            words[i].style.opacity = '0';
-            words[i].style.transform = 'scale(.8)';
-          }
-        }
-      }, 1800);
     }
     el.addEventListener('click', end);
     el.addEventListener('touchstart', end, { passive: true });
