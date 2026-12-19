@@ -812,6 +812,15 @@
     tag.addEventListener('click', function (ev) { ev.stopPropagation(); openNumGroups(); });
   }
 
+  var __numTimer = null;
+  function startNumCycle() {
+    if (__numTimer) return;
+    __numTimer = setInterval(function () {
+      if (document.hidden) return;
+      loadNumbers();
+    }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) loadNumbers(); });
+  }
   function loadNumbers() {
     return fetch('numbers.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
