@@ -1420,18 +1420,12 @@
       b2.appendChild(el('p', null, it.dalala));
       card.appendChild(b2);
     }
+    // شيت الكتاب: بلوكين بس — «نفهم إيه» و«الدلالة ليك» + لينك الخبر الكامل
     if (!it.khulasa && !it.dalala) {
-      // never leave the reader with an empty sheet: show what the story itself says
-      var sb = el('div', 'block explain');
-      sb.appendChild(el('span', 'lbl', 'الخبر باختصار'));
-      sb.appendChild(el('p', null, it.summary || it.title || ''));
-      card.appendChild(sb);
-      if (it.source) {
-        var src = el('div', 'block');
-        src.appendChild(el('span', 'lbl', 'المصدر'));
-        src.appendChild(el('p', null, it.source + (it.published ? ' · ' + fmtAt(it.published) : '')));
-        card.appendChild(src);
-      }
+      var miss = el('div', 'block explain');
+      miss.appendChild(el('span', 'lbl', 'نفهم إيه'));
+      miss.appendChild(el('p', null, 'الشرح بيتجهز للخبر ده، وهتلاقيه هنا أول ما يخلص.'));
+      card.appendChild(miss);
     }
     if (it.url) {
       var open = el('a', 'ss-open', 'اقرأ الخبر كامل');
