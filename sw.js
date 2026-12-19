@@ -1,22 +1,38 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-var SHELL = 'nabd-shell-54a95c8b';
-var DATA = 'nabd-data-54a95c8b';
-var ASSETS = ['./', './index.html', './styles.50ca04fc.css', './app.54a95c8b.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-24b1b51b';
+var DATA = 'nabd-data-24b1b51b';
+var ASSETS = ['./', './index.html', './styles.50ca04fc.css', './app.24b1b51b.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(
+    caches.open(SHELL).then(function (c) {
+      return Promise.all(ASSETS.map(function (u) {
+        return c.add(u).catch(function () { return null; });
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== DATA; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== DATA; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); }).then(function () {
+      return self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    }).then(function (cs) {
+      cs.forEach(function (c) { try { c.postMessage({ type: 'NABD_UPDATED', shell: SHELL }); } catch (err) {} });
+    })
+  );
 });
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
+  if (/\/(sw\.js|manifest\.webmanifest)$/.test(url.pathname)) {
+    e.respondWith(fetch(req, { cache: 'no-store' }).catch(function () { return caches.match(req); }));
+    return;
+  }
   if (url.pathname.indexOf('/news.json') !== -1) {
     e.respondWith(
       fetch(req).then(function (res) {
@@ -32,7 +48,7 @@ self.addEventListener('fetch', function (e) {
   var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (isDoc) {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         if (res && res.status === 200) {
           var copy = res.clone();
           caches.open(SHELL).then(function (c) { c.put(req, copy); });
