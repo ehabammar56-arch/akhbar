@@ -1314,7 +1314,7 @@ html.locked body { overflow: hidden; }
 #lockgate .lg-note { margin: 14px 0 0; font-size: .68rem; color: var(--muted); line-height: 1.6; }
 
 /* العرض الافتتاحي: السحابات جوه الشاشة، مرايا، وبتدخل مع بعض */
-.splash.v2 .splash-clouds { position: absolute; inset: auto 16px 20%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: end; pointer-events: none; }
+.splash.v2 .splash-clouds { position: absolute; inset: auto 16px 5.5%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; align-items: end; pointer-events: none; }
 .splash.v2 .sp-c { position: relative; inset: auto; right: auto; left: auto; top: auto; max-width: 100%; margin-top: 0; }
 .splash.v2 .sp-c:nth-child(odd) { justify-self: end; text-align: right; }
 .splash.v2 .sp-c:nth-child(even) { justify-self: start; text-align: left; }
