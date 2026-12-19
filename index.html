@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v542">
+<meta name="site-version" content="v543">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -54,7 +54,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.f996d3fc.css">
+<link rel="stylesheet" href="styles.cd17da3d.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -72,6 +72,19 @@ OneSignalDeferred.push(function (OneSignal) {
     </div>
   </div>
   <div class="splash-tags"><span>أعرف</span><span>أفهم</span><span>أتعلم</span></div>
+  <div class="sp2" aria-hidden="true">
+    <svg class="sp2-ecg" viewBox="0 0 390 844" preserveAspectRatio="none">
+      <path class="sp2-path" d="M390 422 L262 422 L244 422 L234 396 L222 452 L210 422 L150 422 L138 404 L126 440 L114 422 L0 422" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="sp2-dot d1"></span>
+    <span class="sp2-dot d2"></span>
+    <span class="sp2-dot d3"></span>
+    <span class="sp2-dot d4"></span>
+    <div class="sp2-chip n1"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
+    <div class="sp2-chip n2"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
+    <div class="sp2-chip n3"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
+    <div class="sp2-chip n4"><b class="sp2-v">—</b><i class="sp2-s"></i></div>
+  </div>
   <div class="splash-clouds">
     <span class="sp-c c1">أخبار محلية وعالمية</span>
     <span class="sp-c c2">بورصة</span>
@@ -89,6 +102,8 @@ OneSignalDeferred.push(function (OneSignal) {
     if (sessionStorage.getItem('akhbar.splash')) { s.parentNode.removeChild(s); return; }
     sessionStorage.setItem('akhbar.splash', '1');
   } catch (e) {}
+  var v2 = /[?&]splash=2/.test(location.search);
+  if (v2) s.classList.add('v2');
   var done = false;
   function end() {
     if (done || !s.parentNode) return;
@@ -98,6 +113,42 @@ OneSignalDeferred.push(function (OneSignal) {
   }
   s.addEventListener('click', end);
   s.addEventListener('touchstart', end, { passive: true });
+  if (v2) {
+    var path = s.querySelector('.sp2-path');
+    if (path && path.getTotalLength) {
+      var L = path.getTotalLength();
+      path.style.strokeDasharray = L;
+      path.style.strokeDashoffset = L;
+      path.style.setProperty('--len', L);
+    }
+    function pick(doc, label) {
+      var out = null;
+      (doc.items || []).forEach(function (it) { if (!out && it.label === label) out = it; });
+      return out;
+    }
+    function setChip(i, value, src) {
+      var chip = s.querySelector('.sp2-chip.n' + i);
+      if (!chip || !value) return;
+      chip.querySelector('.sp2-v').textContent = value;
+      chip.querySelector('.sp2-s').textContent = src || '';
+    }
+    function fill() {
+      fetch('numbers.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), gold = pick(d, 'ذهب عيار 21');
+        if (egx) setChip(1, egx.value, 'TradingView');
+        if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy');
+        if (gold) setChip(3, gold.buy, 'masrawy');
+      }).catch(function () {});
+      fetch('news.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var it = (d.items || [])[0];
+        if (!it) return;
+        var t = it.title || '';
+        if (t.length > 34) t = t.slice(0, 33) + '…';
+        setChip(4, t, it.source || '');
+      }).catch(function () {});
+    }
+    fill();
+  }
   setTimeout(end, 5000);
 })();
 </script>
