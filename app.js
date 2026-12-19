@@ -1284,7 +1284,8 @@
       t.appendChild(el('span', 'idx-val', mm ? mm[1] : v));
       if (mm) {
         var ch = parseFloat(mm[2]);
-        t.appendChild(el('span', 'idx-chg' + (ch < 0 ? ' down' : ''), (ch > 0 ? '+' : '') + mm[2] + '%'));
+        var mag = mm[2].replace(/^\+/, '');
+        t.appendChild(el('span', 'idx-chg' + (ch < 0 ? ' down' : ''), (ch > 0 ? '+' : '') + mag + '%'));
       }
       t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
       irow.appendChild(t);
@@ -2170,7 +2171,10 @@
         return String(a.time || '').localeCompare(String(b.time || ''));
       });
       /* فوق: ماتشات النهاردة اللي لسه ما خلصتش. النتايج بتظهر في شريط الأرقام تحت. */
-      ms.filter(function (m) { return !scores[(m.home || '') + ' × ' + (m.away || '')]; })
+      ms.filter(function (m) {
+        var sc0 = scores[(m.home || '') + ' × ' + (m.away || '')];
+        return !(sc0 && /انتهت/.test(sc0.note || ''));
+      })
         .slice(0, 10).forEach(function (m) {
         var c = liveBox('match');
         c.appendChild(el('div', 'lb-top', m.league || ''));
