@@ -1027,7 +1027,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .splash .c4 { animation: spCloud .55s ease-out 3.65s 1 both; }
 .splash .c5 { animation: spCloud .55s ease-out 4.0s 1 both; }
 .splash .c6 { animation: spCloud .55s ease-out 4.35s 1 both; }
-@keyframes spCloud { 0% { opacity: 0; transform: translateY(7px) scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes spCloud { 0% { opacity: 1; transform: translate(var(--dx,0),var(--dy,0)) scale(.12); } 100% { opacity: 1; transform: none; } }
 
 
 /* ===== splash v2: ECG line + live numbers ===== */
