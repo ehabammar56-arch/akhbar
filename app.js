@@ -1142,11 +1142,17 @@
     head.appendChild(el('strong', null, 'البورصة المصرية'));
     head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + ' شركة مدرجة'));
     feedEl.appendChild(head);
+    var oldIdx = document.querySelector('#main > .idx-row');
+    if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
     var irow = indexRow(function () {
       var si = document.querySelector('.co-search .sp-input');
       if (si) { si.focus(); si.scrollIntoView({ block: 'center' }); }
     });
-    if (irow) feedEl.appendChild(irow);
+    if (irow) {
+      var mn0 = document.getElementById('main');
+      var dg0 = document.getElementById('digest-card');
+      if (mn0) mn0.insertBefore(irow, dg0 || mn0.firstChild);
+    }
     feedEl.appendChild(el('p', 'tabnote', 'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.'));
 
     var box = el('div', 'co-search');
@@ -2324,6 +2330,8 @@
     var mn = document.getElementById('main');
     if (!mn) return;
     var seq = [];
+    var ix = mn.querySelector(':scope > .idx-row');
+    if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip');
     if (st) seq.push(st);
     var ids = (activeTab === 'stocks')
