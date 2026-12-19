@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
-      WEATHER_URL = 'weather.json', WORLD_URL = 'world.json';
+      WEATHER_URL = 'weather.json', WORLD_URL = 'world.json', INFO_URL = 'info.json';
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
@@ -11,9 +11,9 @@
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var follow = readJSON(K_FOLLOW, []);
-  var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global'];
+  var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global', 'info'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة',
-                   weather: 'الطقس', global: 'البورصة العالمية' };
+                   weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
   var K_TABS_V2 = 'akhbar.tabs.v2';
   var BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
@@ -27,9 +27,9 @@
 
   var data = null, view = 'feed', query = '',
       saved = readJSON(K_SAVED, []), enabled = readJSON(K_TABS, ALL_TABS), seen = readJSON(K_SEEN, {});
-  var weatherDoc = null, worldDoc = null;
+  var weatherDoc = null, worldDoc = null, infoDoc = null;
   if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
-    ['weather', 'global'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
+    ['weather', 'global', 'info'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
   }
   var activeTab = (location.hash || '').replace('#', '') || 'egypt';
@@ -1314,6 +1314,7 @@
     stateEl.hidden = true;
     if (activeTab === 'weather') { renderWeather(); return; }
     if (activeTab === 'global') { renderWorld(); return; }
+    if (activeTab === 'info') { renderInfo(); return; }
     renderTop3();
     renderBreaking();
     renderMarkets();
@@ -1700,7 +1701,7 @@
     openInfoSheet('worldsheet', it.name, 'البورصة العالمية', rows, null);
   }
 
-  function openInfoSheet(id, title, sub, rows, note) {
+  function openInfoSheet(id, title, sub, rows, note, link) {
     var old = document.getElementById(id);
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var wrap = el('div', 'ss-backdrop'); wrap.id = id;
@@ -1721,9 +1722,14 @@
     card.appendChild(tbl);
     if (note) {
       var b = el('div', 'block meaning');
-      b.appendChild(el('span', 'lbl', 'ملاحظة'));
+      b.appendChild(el('span', 'lbl', 'التفاصيل'));
       b.appendChild(el('p', null, note));
       card.appendChild(b);
+    }
+    if (link && link.url) {
+      var a = el('a', 'ss-open', link.label || 'افتح المصدر');
+      a.href = link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      card.appendChild(a);
     }
     wrap.appendChild(card);
     document.body.appendChild(wrap);
@@ -1760,11 +1766,67 @@
       });
   }
 
+  /* ===== تاب معلومات عامة ===== */
+  function renderInfo() {
+    hideNewsBlocks();
+    if (!infoDoc) { feedEl.appendChild(el('div', 'tabnote', 'بنجيب المعلومات…')); return; }
+    var head = el('div', 'tabhead');
+    head.appendChild(el('strong', null, 'معلومات عامة'));
+    var total = 0;
+    infoDoc.sections.forEach(function (s) { total += s.topics.length; });
+    head.appendChild(el('span', 'tabhead-sub', total + ' موضوع · ' + infoDoc.sections.length + ' أقسام'));
+    feedEl.appendChild(head);
+    feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه. المحتوى بيتوسّع بالتدريج.'));
+
+    infoDoc.sections.forEach(function (s) {
+      var h = el('div', 'wsec');
+      h.appendChild(el('span', 'wsec-dot'));
+      h.appendChild(el('strong', null, s.name));
+      h.appendChild(el('span', 'wsec-n', String(s.topics.length)));
+      feedEl.appendChild(h);
+      var box = el('div', 'mrow-wrap');
+      s.topics.forEach(function (tp) { box.appendChild(infoCard(s.name, tp)); });
+      feedEl.appendChild(box);
+    });
+  }
+
+  function infoCard(sectionName, tp) {
+    var c = el('div', 'icard');
+    var body = el('div', 'ibody');
+    body.appendChild(el('h4', 'ititle', tp.title));
+    body.appendChild(el('p', 'itext', tp.body));
+    body.appendChild(el('div', 'isrc', 'المصدر: ' + tp.source_name));
+    c.appendChild(body);
+    var b = el('button', 'wbook');
+    b.type = 'button'; b.setAttribute('aria-label', 'المصدر والتفاصيل');
+    b.innerHTML = BOOK_SVG;
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      openInfoSheet('infosheet', tp.title, sectionName,
+        [['المصدر', tp.source_name]], tp.body, { label: 'افتح المصدر', url: tp.url });
+    });
+    c.appendChild(b);
+    return c;
+  }
+
+  function loadInfo() {
+    return fetch(INFO_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { infoDoc = d; if (activeTab === 'info') render(); })
+      .catch(function () {
+        if (activeTab === 'info' && !infoDoc) {
+          feedEl.innerHTML = ''; hideNewsBlocks();
+          showState('مش قادر يجيب المعلومات', 'اتأكد من الاتصال وجرّب تحديث.');
+        }
+      });
+  }
+
   function setTab(tab) {
     activeTab = tab; view = 'feed'; resetArchive();
     if (tab === 'stocks') loadStocksList().then(function () { if (activeTab === 'stocks') render(); });
     if (tab === 'weather') loadWeather();
     if (tab === 'global') loadWorld();
+    if (tab === 'info') loadInfo();
     searchBar.hidden = true; qEl.value = ''; query = '';
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
