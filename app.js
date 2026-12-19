@@ -14,7 +14,7 @@
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global', 'info'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة',
                    weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
-  var K_TABS_V2 = 'akhbar.tabs.v2';
+  var K_TABS_V2 = 'akhbar.tabs.v3';
   var BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
   var feedEl = document.getElementById('feed'), marketsEl = document.getElementById('markets'),
@@ -693,6 +693,43 @@
     wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
   }
 
+  function openNumGroups() {
+    var old = document.getElementById('numgroupsheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'numgroupsheet';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', 'أقسام الأرقام'));
+    card.appendChild(el('div', 'ss-meta', 'دوس على القسم يظهر على طول'));
+    var list = el('div', 'glist');
+    numGroups.forEach(function (g, gi) {
+      var b = el('button', 'gitem');
+      b.type = 'button';
+      b.appendChild(el('span', 'gname', g.title));
+      b.appendChild(el('span', 'gnum', String(g.items.length)));
+      b.addEventListener('click', function () {
+        numGi = gi;
+        numDragging = false; numTick.last = 0;
+        numStartTitle();
+        close();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    function close() {
+      wrap.classList.remove('in');
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 220);
+    }
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+  }
+
   function numBind() {
     var view = document.querySelector('.nums-view');
     if (!view || view._bound) return;
@@ -737,7 +774,15 @@
     box.hidden = false;
     numStartTitle();
     numBind();
+    bindNumTag();
     if (!numRAF) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); }
+  }
+
+  function bindNumTag() {
+    var tag = document.getElementById('nums-tag');
+    if (!tag || tag._bound) return;
+    tag._bound = true;
+    tag.addEventListener('click', function (ev) { ev.stopPropagation(); openNumGroups(); });
   }
 
   function loadNumbers() {
@@ -745,6 +790,31 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(renderNumbers)
       .catch(function () { var b = document.getElementById('nums'); if (b) b.hidden = true; });
+  }
+
+  function stocksTiles() {
+    var picks = [
+      { label: 'EGX30', name: 'EGX30' },
+      { label: 'EGX70', name: 'EGX70' },
+      { label: 'EGX100', name: 'EGX100' },
+      { label: 'EGX33 الشريعة', name: 'الشريعة EGX33' }
+    ];
+    var row = el('div', 'markets-row four');
+    var found = 0;
+    picks.forEach(function (p) {
+      var hit = findNum(p.label);
+      if (!hit) return;
+      found++;
+      var t = el('div', 'tile');
+      t.appendChild(el('span', 'lbl', p.name));
+      t.appendChild(el('span', 'val', String(hit.it.value).split(' ')[0]));
+      var sub = String(hit.it.value).replace(/^[^()]*\(?/, '').replace(/\)$/, '');
+      t.appendChild(el('span', 'sub', (sub || '') + ' · ' + (hit.it.short || '')));
+      t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
+      row.appendChild(t);
+    });
+    if (!found) return null;
+    return row;
   }
 
   function findNum(label) {
@@ -1308,7 +1378,11 @@
     renderTop3();
     renderBreaking();
     renderMarkets();
-    if (activeTab === 'stocks' && view === 'feed') renderStocksPanel();
+    if (activeTab === 'stocks' && view === 'feed') {
+      var stTiles = stocksTiles();
+      if (stTiles) feedEl.appendChild(stTiles);
+      renderStocksPanel();
+    }
 
     var items = currentItems();
     if (view === 'feed') {
