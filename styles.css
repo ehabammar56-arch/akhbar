@@ -30,9 +30,9 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
-html[data-fs="s"] { --fs: 14.5px; }
-html[data-fs="m"] { --fs: 16px; }
-html[data-fs="l"] { --fs: 18px; }
+html[data-fs="s"] { --fs: 14.5px; --fsx: .90; }
+html[data-fs="m"] { --fs: 16px; --fsx: 1; }
+html[data-fs="l"] { --fs: 18px; --fsx: 1.15; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
@@ -1186,3 +1186,7 @@ html[data-theme="dark"] .splash.v2 .splash-tags { color: #dcebe8; }
 .feed-sub { display: flex; align-items: center; gap: 8px; margin: 14px 2px 8px; font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
 .feed-sub::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: var(--accent); }
 .feed-sub::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* font size actually scales the text surfaces */
+html { --fsx: 1; }
+#feed, .tabs, .nums-view, .sheet-card, .ypage-body, .stocks-top-in, .digest-card, .top3, .breaking, .markets { zoom: var(--fsx); }
