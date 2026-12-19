@@ -1100,19 +1100,19 @@ html[data-theme="dark"] .sp2-v { color: #12262b; }
 html[data-theme="dark"] .sp2-s { color: #5c7278; }
 
 /* v2 keeps the clouds, the small shapes and the tagline, on its own timeline */
-.splash.v2 .c1 { animation: spCloud .5s ease-out 3.1s 1 both; top: 17%; right: 12px; }
-.splash.v2 .c2 { animation: spCloud .5s ease-out 3.35s 1 both; top: 24%; left: 12px; }
-.splash.v2 .c3 { animation: spCloud .5s ease-out 3.6s 1 both; top: 33%; right: 16px; }
-.splash.v2 .c4 { animation: spCloud .5s ease-out 3.85s 1 both; top: 40%; left: 16px; }
-.splash.v2 .c5 { animation: spCloud .5s ease-out 4.1s 1 both; top: 5%; right: 26%; }
-.splash.v2 .c6 { animation: spCloud .5s ease-out 4.35s 1 both; top: 11%; left: 22%; }
+.splash.v2 .c1 { animation: spCloud .5s ease-out 1.85s 1 both; top: 17%; right: 12px; }
+.splash.v2 .c2 { animation: spCloud .5s ease-out 2.0s 1 both; top: 24%; left: 12px; }
+.splash.v2 .c3 { animation: spCloud .5s ease-out 2.15s 1 both; top: 33%; right: 16px; }
+.splash.v2 .c4 { animation: spCloud .5s ease-out 2.3s 1 both; top: 40%; left: 16px; }
+.splash.v2 .c5 { animation: spCloud .5s ease-out 2.45s 1 both; top: 5%; right: 26%; }
+.splash.v2 .c6 { animation: spCloud .5s ease-out 2.6s 1 both; top: 11%; left: 22%; }
 .splash.v2 .sp-i { animation-name: spFly; animation-duration: 1.6s; animation-fill-mode: forwards; }
 .splash.v2 .sp-1 { animation-delay: 1.3s; }
 .splash.v2 .sp-2 { animation-delay: 1.5s; }
 .splash.v2 .sp-3 { animation-delay: 1.7s; }
 .splash.v2 .sp-4 { animation-delay: 1.9s; }
 .splash.v2 .sp-5 { animation-delay: 2.1s; }
-.splash.v2 .splash-tags { animation: spTagsFromWord .8s ease-out 3.9s 1 both; transform-origin: 50% 0; }
+.splash.v2 .splash-tags { animation: spTagsFromWord .8s ease-out 2.55s 1 both; transform-origin: 50% 0; }
 .splash.v2 .sp2-nums { top: 58%; }
 .splash.v2 .splash-mark { margin-bottom: 300px; }
 .splash.v2 .splash-tags { position: absolute; top: 38.2%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--ink); gap: 9px; font-size: 16px; font-weight: 700; letter-spacing: .2px; }
