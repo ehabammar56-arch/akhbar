@@ -1840,6 +1840,10 @@
       b.setAttribute('aria-current', on ? 'page' : 'false');
     });
     try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    var activeBtn = tabs.filter(function (b) { return b.getAttribute('data-tab') === tab; })[0];
+    if (activeBtn && activeBtn.scrollIntoView) {
+      try { activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (err) {}
+    }
     render(); window.scrollTo(0, 0);
   }
 
