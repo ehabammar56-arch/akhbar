@@ -999,7 +999,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
   70% { opacity: 1; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); }
   100% { opacity: 0; transform: translate(calc(-50% + var(--tx) * 1.12), calc(-50% + var(--ty) * 1.12)) scale(.92) rotate(var(--rot)); }
 }
-@keyframes spTagsFromWord { 0% { opacity: 0; transform: translateY(-53px) scale(.68); } 100% { opacity: 1; transform: none; } }
+@keyframes spTagsFromWord { 0% { opacity: 0; transform: translate(var(--dx,0),var(--dy,-53px)) scale(.4); } 100% { opacity: 1; transform: none; } }
 @keyframes spTags { 0% { opacity: 0; transform: translateY(7px); } 100% { opacity: 1; transform: none; } }
 /* the opening animation always plays: it is the product's first impression */
 
