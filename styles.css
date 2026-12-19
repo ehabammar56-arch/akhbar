@@ -915,3 +915,13 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .isec-body .icard + .icard { border-top: 1px solid var(--line); }
 .wsec-chev { margin-inline-start: auto; font-size: .62rem; color: var(--muted); }
 .ifact { margin-top: 6px; font-size: .68rem; line-height: 1.6; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+
+/* ===== info tab: «أضيف حديثًا» bar ===== */
+.inew { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 12px 11px; }
+.inew-t { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 7px; }
+.inew-list { display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 1px; }
+.inew-list::-webkit-scrollbar { display: none; }
+.inew-chip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 11px; padding: 7px 10px; font-family: inherit; cursor: pointer; max-width: 190px; }
+.inew-chip:active { transform: scale(.98); }
+.inew-sec { font-size: 10px; color: var(--muted); }
+.inew-name { font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; }
