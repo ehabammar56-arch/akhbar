@@ -1115,7 +1115,7 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .splash-tags { animation: spTagsFade .5s ease-out 2.55s 1 both; }
 .splash.v2 .sp2-nums { top: 58%; }
 .splash.v2 .splash-mark { margin-bottom: 344px; }
-.splash.v2 .splash-tags { position: absolute; top: 32.5%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 88%; justify-content: center; z-index: 3; color: var(--ink); gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.splash.v2 .splash-tags { position: absolute; top: 38.6%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 88%; justify-content: center; z-index: 3; color: var(--ink); gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
 
 /* v2 cards: filled, not empty */
 .sp2-chip { padding: 8px 9px 9px; text-align: right; display: block; }
