@@ -644,6 +644,26 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .stats-note { margin: 8px 0 10px; font-size: .68rem; color: var(--muted); line-height: 1.5; }
 .stats-close { width: 100%; border: 1px solid var(--line); background: var(--bg); color: inherit; font-family: inherit; font-size: .84rem; font-weight: 800; padding: 8px; border-radius: 12px; cursor: pointer; }
 
+/* لوحة بيانات نبض (v + 5432): أقسام مقروءة على الموبايل */
+.stats-card.stats-wide { max-width: 344px; max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.stats-lead { margin: 0 0 4px; }
+.stats-sec { margin-top: 8px; }
+.stats-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: .72rem; font-weight: 800; color: var(--accent-ink); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin-bottom: 2px; }
+.stats-sec-h em { font-style: normal; font-size: .6rem; font-weight: 600; color: var(--muted); }
+.stats-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.stats-line:last-child { border-bottom: 0; }
+.stats-line .stats-lbl { font-size: .74rem; color: var(--ink); }
+.stats-num { font-size: .8rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats-more { margin: 4px 0 0; font-size: .64rem; color: var(--muted); line-height: 1.5; }
+
+/* بلوك هيدر تاب معلومات عامة: العنوان سطر، والأرقام + الأكتر فتحًا سطر */
+.tabhead.tabhead-info { flex-direction: column; align-items: stretch; gap: 3px; }
+.tabhead-info .ih-meta { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+.tabhead-info .ih-meta .tabhead-sub { white-space: nowrap; }
+.tabhead-info .ih-meta .ih-dot { color: var(--muted); font-size: .7rem; line-height: 1; margin-inline: 2px; }
+.tabhead-info .ih-meta .info-batch { display: inline-block; margin-top: 0; white-space: nowrap; }
+.tabhead-info .ih-meta .info-stats-btn { margin-inline-start: auto; white-space: nowrap; }
+
 /* ===== stats PIN ===== */
 .code-input {
   width: 100%; box-sizing: border-box; text-align: center; letter-spacing: 8px;
