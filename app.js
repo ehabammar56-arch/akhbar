@@ -2330,6 +2330,10 @@
     var total = 0;
     infoDoc.sections.forEach(function (s) { total += s.topics.length; });
     head.appendChild(el('span', 'tabhead-sub', total + ' موضوع · ' + infoDoc.sections.length + ' أقسام'));
+    var stBtn = el('button', 'info-stats-btn', 'الأكتر فتحًا');
+    stBtn.type = 'button';
+    stBtn.addEventListener('click', openInfoStats);
+    head.appendChild(stBtn);
     var bl = batchLine();
     if (bl) head.appendChild(el('span', 'info-batch', bl));
     feedEl.appendChild(head);
@@ -2509,8 +2513,62 @@
     old.textContent = String(infoDoc.batch.size);
   }
 
+  var K_HITS = 'akhbar.info.hits.v1';
+  var infoHits = readJSON(K_HITS, {});
+  function bumpHit(id) {
+    try {
+      infoHits[id] = (infoHits[id] || 0) + 1;
+      writeJSON(K_HITS, infoHits);
+    } catch (e) {}
+  }
+  function openInfoStats() {
+    var old = document.getElementById('infostats');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var all = [];
+    (infoDoc ? infoDoc.sections : []).forEach(function (s) {
+      s.topics.forEach(function (tp) { all.push({ id: tp.id, title: tp.title, sec: s.name, n: infoHits[tp.id] || 0 }); });
+    });
+    var opened = all.filter(function (x) { return x.n > 0; });
+    opened.sort(function (a, b) { return b.n - a.n || a.title.localeCompare(b.title); });
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'infostats';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', 'الأكتر فتحًا'));
+    card.appendChild(el('div', 'ss-meta', 'العدّ على الجهاز ده بس — ' + opened.length + ' موضوع مفتوح من ' + all.length));
+    if (!opened.length) {
+      card.appendChild(el('p', 'horo-hint', 'لسه مفتحتش أي موضوع. افتح أي كارت برمز الكتاب وهتلاقي الترتيب هنا.'));
+    } else {
+      var list = el('div', 'hitlist');
+      opened.slice(0, 30).forEach(function (x, i) {
+        var row = el('div', 'hitrow');
+        row.appendChild(el('span', 'hitrank', String(i + 1)));
+        var b2 = el('div', 'hitbody');
+        b2.appendChild(el('span', 'hittitle', x.title));
+        b2.appendChild(el('span', 'hitsub', x.sec));
+        row.appendChild(b2);
+        row.appendChild(el('span', 'hitn', String(x.n)));
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+    }
+    card.appendChild(el('p', 'horo-note', 'الأرقام دي محفوظة على جهازك انت بس، مش مجمّعة من كل الزوار — التجميع محتاج خدمة عدّ على السيرفر لسه مش متفعّلة.'));
+    var done = el('button', 'primary', 'تمام'); done.type = 'button';
+    card.appendChild(done);
+    wrap.appendChild(card);
+    function close() { wrap.classList.remove('in'); setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 200); }
+    done.addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+  }
+
   function openTopic(sectionName, tp) {
     markRead(tp.id);
+    bumpHit(tp.id);
     var rows = [['المصدر', tp.source_name]];
     if (tp.fact_source) rows.push(['مصدر المعلومة', tp.fact_source]);
     openInfoSheet('infosheet', tp.title, sectionName, rows, tp.body,
@@ -2518,21 +2576,22 @@
   }
 
   function infoCard(sectionName, tp) {
-    var c = el('div', 'icard' + (isRead(tp.id) ? ' is-read' : ''));
+    // collapsed: title only. النص والمصدر و«هل تعلم» كلهم جوه شيت رمز الكتاب
+    var c = el('div', 'icard is-closed' + (isRead(tp.id) ? ' is-read' : ''));
     c.setAttribute('data-tid', tp.id);
+    c.setAttribute('role', 'button');
+    c.tabIndex = 0;
     var body = el('div', 'ibody');
     var h4 = el('h4', 'ititle', tp.title);
     if (isRead(tp.id)) h4.appendChild(el('span', 'itick', '✓ قريت'));
     body.appendChild(h4);
-    body.appendChild(el('p', 'itext', tp.body));
-    body.appendChild(el('div', 'isrc', 'المصدر: ' + tp.source_name));
-    if (tp.fact) body.appendChild(el('div', 'ifact', 'هل تعلم: ' + tp.fact + '\u200F'));
     c.appendChild(body);
     var b = el('button', 'wbook');
-    b.type = 'button'; b.setAttribute('aria-label', 'المصدر والتفاصيل');
+    b.type = 'button'; b.setAttribute('aria-label', 'افتح الموضوع والمصدر');
     b.innerHTML = BOOK_SVG;
     b.addEventListener('click', function (ev) { ev.stopPropagation(); openTopic(sectionName, tp); });
     c.appendChild(b);
+    c.addEventListener('click', function () { openTopic(sectionName, tp); });
     return c;
   }
 
