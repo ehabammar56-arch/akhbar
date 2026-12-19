@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v642">
+<meta name="site-version" content="v643">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -45,11 +45,12 @@
 <script>
 window.OneSignalDeferred = window.OneSignalDeferred || [];
 OneSignalDeferred.push(function (OneSignal) {
+  var base = location.pathname.replace(/[^\/]*$/, '') || '/';
   return OneSignal.init({
     appId: "cb3341a7-fff1-4b99-9a51-1eb8d99a7f68",
-    serviceWorkerPath: "/sw.js",
-    serviceWorkerUpdaterPath: "/OneSignalSDKUpdaterWorker.js",
-    serviceWorkerParam: { scope: "/" },
+    serviceWorkerPath: base + 'sw.js',
+    serviceWorkerUpdaterPath: base + 'sw.js',
+    serviceWorkerParam: { scope: base },
     notifyButton: { enable: false },
     promptOptions: { slidedown: { enabled: false, autoPrompt: false } },
     autoResubscribe: false,
@@ -57,7 +58,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.91c17da8.css">
+<link rel="stylesheet" href="styles.e011e20a.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -282,6 +283,9 @@ OneSignalDeferred.push(function (OneSignal) {
         });
       }).catch(function () {});
     }
+    // the splash must never eat a tap: once the settled frame is on screen
+    // (≈3.6s) the page underneath becomes tappable, and any tap ends it now.
+    setTimeout(function () { try { el.style.pointerEvents = 'none'; } catch (e) {} }, 3600);
     setTimeout(end, 7000);
   };
 
@@ -445,6 +449,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.e427c316.js"></script>
+<script src="app.addaaf2d.js"></script>
 </body>
 </html>
