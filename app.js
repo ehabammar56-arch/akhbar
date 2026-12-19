@@ -1656,6 +1656,14 @@
   }
   var companyDoc = null, COMPANY_URL = 'company.json';
   var profileDoc = null, PROFILE_URL = 'companies_profile.json';
+  var irDoc = null, IR_URL = 'ir.json';
+  function loadIr() {
+    if (irDoc) return Promise.resolve(irDoc);
+    return fetch(IR_URL + '?t=' + Math.floor(Date.now() / 86400000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { irDoc = d; return d; })
+      .catch(function () { return null; });
+  }
   var activityDoc = null, ACTIVITY_URL = 'activity.json';
   function loadActivity() {
     if (activityDoc) return Promise.resolve(activityDoc);
@@ -1708,7 +1716,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -1871,18 +1879,20 @@
 
       /* ثلاث بوكسات منفصلة: الإفصاحات / نتائج الأعمال / القوائم المالية — آخر حاجة في الكارت */
       var site = (act0 && act0.site) || null;
+      var ir0 = (rr[5] && rr[5].companies && rr[5].companies[sym]) || null;
       var mub = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym);
       var boxes = el('div', 'link-boxes');
       [
-        ['الإفصاحات', (act0 && act0.disclosures) || (site || mub + '/disclosures')],
-        ['نتائج الأعمال', (act0 && act0.results) || (site || mub + '/financial-statements')],
-        ['القوائم المالية', (act0 && act0.statements) || (site || mub + '/financial-statements')]
+        ['الإفصاحات', (act0 && act0.disclosures) || (ir0 && ir0.disclosures), 'disclosures'],
+        ['نتائج الأعمال', (act0 && act0.results) || (ir0 && ir0.results), 'results'],
+        ['القوائم المالية', (act0 && act0.statements) || (ir0 && ir0.statements), 'statements']
       ].forEach(function (bx) {
+        var own = bx[1] || null;
         var a = el('a', 'link-box');
-        a.href = bx[1];
+        a.href = own || site || mub + '/' + (bx[2] === 'disclosures' ? 'disclosures' : 'financial-statements');
         a.target = '_blank'; a.rel = 'noopener noreferrer';
         a.appendChild(el('span', 'lbx-title', bx[0]));
-        a.appendChild(el('span', 'lbx-sub', (act0 && (act0.disclosures || act0.results || act0.statements)) ? 'الموقع الرسمي' : (site ? 'الموقع الرسمي' : 'صفحة مباشر')));
+        a.appendChild(el('span', 'lbx-sub', own ? 'صفحة الشركة الرسمية' : (site ? 'موقع الشركة' : 'صفحة مباشر')));
         boxes.appendChild(a);
       });
       card.appendChild(boxes);
