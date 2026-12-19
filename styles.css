@@ -799,9 +799,9 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .onesignal-slidedown-dialog, #onesignal-slidedown-dialog { display: none !important; }
 
 /* ===== six tabs ===== */
-.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 4px; padding: 0 8px 8px; }
+.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 3px; padding: 0 6px 8px; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { font-size: .74rem; padding: 0 6px; flex: 0 0 auto; min-width: 0; }
+.tab { font-size: .70rem; padding: 0 5px; flex: 0 0 auto; min-width: 0; letter-spacing: -.1px; }
 
 /* ===== markets rail card (أسواق وذهب) ===== */
 .mkt-card { margin: 8px 14px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
@@ -930,11 +930,11 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .daily { padding: 6px 14px 7px; border-bottom: 1px solid var(--line); }
 .daily-btn { width: 100%; display: flex; align-items: center; gap: 7px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); border-radius: 11px; padding: 7px 10px; font-family: inherit; cursor: pointer; text-align: right; }
 .daily-k { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--accent); }
-.daily-v { flex: 1 1 auto; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.daily-v { flex: 1 1 auto; font-size: 12px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
 .daily-src { flex: 0 0 auto; font-size: 10px; color: var(--muted); }
 
 /* tab badge */
-.tab-badge { display: inline-block; margin-inline-start: 4px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; text-align: center; vertical-align: middle; }
+.tab-badge { display: inline-block; margin-inline-start: 3px; min-width: 14px; height: 14px; line-height: 14px; padding: 0 3px; border-radius: 7px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; text-align: center; vertical-align: middle; }
 
 /* info tab: read counter, batch line, read tick */
 .info-batch { display: block; font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 3px; }
