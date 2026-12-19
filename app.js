@@ -1593,6 +1593,16 @@
     feedEl.appendChild(box);
   }
 
+  var EG_SPORT = /الأهلي|الزمالك|بيراميدز|المصري|إنبي|انبي|سموحة|المقاولون|الاتحاد السكندري|الإسماعيلي|الاسماعيلي|الجونة|سيراميكا|فاركو|طلائع|غزل المحلة|البنك الأهلي|مودرن سبورت|بتروجت|الداخلية|أسوان|اسوان|المحلة|منتخب مصر|الدوري المصري|الجبلاية|اتحاد الكرة المصري|محمد صلاح|حسام حسن|القلعة البيضاء|المارد الأحمر/;
+  function isEgSport(i) {
+    var hay = ((i.title || '') + ' ' + (i.summary || '') + ' ' + (i.khulasa || ''));
+    return EG_SPORT.test(hay);
+  }
+  function feedSub(t) {
+    var h = el('div', 'feed-sub', t);
+    return h;
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
@@ -1612,7 +1622,19 @@
     if (view === 'search' && !items.length) { showState('مفيش نتايج', 'جرّب كلمة تانية.'); return; }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
-    items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
+    if (activeTab === 'sport' && view === 'feed') {
+      var egS = items.filter(isEgSport), wS = items.filter(function (i) { return !isEgSport(i); });
+      if (egS.length) {
+        frag.appendChild(feedSub('مصري'));
+        egS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
+      }
+      if (wS.length) {
+        frag.appendChild(feedSub('عالمي'));
+        wS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
+      }
+    } else {
+      items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
+    }
     feedEl.appendChild(frag);
     markSeen();
     if (view === 'feed') {
