@@ -1135,3 +1135,9 @@ html[data-theme="dark"] .sp2-name, html[data-theme="dark"] .sp2-d.flat { color: 
 .splash.v2 .sp-3 { --tx: -150px; --ty: 190px; }
 .splash.v2 .sp-4 { --tx: 150px; --ty: 190px; }
 .splash.v2 .sp-5 { --tx: 0px; --ty: -196px; }
+
+/* tagline must stay light on the dark theme */
+.splash-tags { color: var(--ink); }
+html[data-theme="dark"] .splash-tags { color: #e8f0ee; }
+.splash.v2 .splash-tags { color: var(--ink); }
+html[data-theme="dark"] .splash.v2 .splash-tags { color: #e8f0ee; }
