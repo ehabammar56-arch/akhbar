@@ -1534,7 +1534,7 @@
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
-    if (activeTab === 'info') { renderInfo(); feedEl.appendChild(refreshLine()); return; }
+    if (activeTab === 'info') { renderInfo(); return; }
     renderTop3();
     renderBreaking();
     renderMarkets();
@@ -1552,7 +1552,6 @@
     var frag = document.createDocumentFragment();
     items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     feedEl.appendChild(frag);
-    feedEl.appendChild(refreshLine());
     markSeen();
     if (view === 'feed') {
       var wrap = document.getElementById('more-wrap');
