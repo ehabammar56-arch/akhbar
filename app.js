@@ -852,8 +852,12 @@
     if (it.buy != null && it.sell != null) {
       row('شراء', it.buy + ' ج');
       row('بيع', it.sell + ' ج');
+    } else if (it.group === 'رياضة' && it.home && it.away) {
+      var sc = String(it.value || '').replace(/[\u2066\u2069]/g, '').split('-');
+      row(it.home, (sc[0] || '—').trim());
+      row(it.away, (sc[1] || '—').trim());
     } else {
-      row(it.group === 'رياضة' ? 'النتيجة' : 'السعر', it.value || '—');
+      row(it.kickoff ? 'الموعد' : (it.group === 'رياضة' ? 'النتيجة' : 'السعر'), it.value || '—');
     }
     row('المصدر', it.source || '—');
     row('آخر قراءة', it.at || '—');
