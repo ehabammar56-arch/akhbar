@@ -5,13 +5,14 @@
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
-      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2', K_READ = 'akhbar.read.v1';
+      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2', K_READ = 'akhbar.read.v1', K_DAILY = 'akhbar.daily.v1';
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var follow = readJSON(K_FOLLOW, []);
   var readTopics = readJSON(K_READ, []);
+  var dailyDays = readJSON(K_DAILY, []);
   var dailyEl = document.getElementById('daily'), dailyPick = null;
   var ALL_TABS = ['egypt', 'world', 'markets', 'stocks', 'weather', 'global', 'info'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', markets: 'أسواق وذهب', stocks: 'البورصة',
@@ -1933,6 +1934,7 @@
     if (bl) head.appendChild(el('span', 'info-batch', bl));
     feedEl.appendChild(head);
     feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه، ومترتّب من الأساسي للأعمق.'));
+    feedEl.appendChild(achieveCard());
     var rl = el('div', 'readline');
     rl.id = 'readcount';
     rl.textContent = readLine();
@@ -1971,6 +1973,59 @@
       }
       feedEl.appendChild(wrap);
     });
+  }
+
+
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function didToday() { return dailyDays.indexOf(dayKey()) >= 0; }
+
+  function markDailyDone() {
+    if (didToday()) return;
+    dailyDays.push(dayKey());
+    if (dailyDays.length > 400) dailyDays = dailyDays.slice(-400);
+    writeJSON(K_DAILY, dailyDays);
+    renderDaily();
+    if (activeTab === 'info') render();
+  }
+
+  function streakDays() {
+    var n = 0, d = new Date();
+    if (!didToday()) d.setDate(d.getDate() - 1);
+    while (dailyDays.indexOf(dayKey(d)) >= 0) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function weekDays() {
+    var d = new Date(), n = 0;
+    var back = (d.getDay() + 1) % 7; // Egypt week starts Saturday
+    for (var i = 0; i <= back; i++) {
+      var x = new Date(); x.setDate(d.getDate() - i);
+      if (dailyDays.indexOf(dayKey(x)) >= 0) n++;
+    }
+    return n;
+  }
+
+  function achieveCard() {
+    var c = el('div', 'achv' + (didToday() ? ' done' : ''));
+    var top = el('div', 'achv-top');
+    top.appendChild(el('strong', 'achv-t', didToday() ? 'خلصت النهارده ✓' : 'إنجازك النهارده'));
+    top.appendChild(el('span', 'achv-hint', didToday() ? 'شوفك بكرة' : 'اقرا معلومة اليوم'));
+    c.appendChild(top);
+    var row = el('div', 'achv-row');
+    [['النهارده', (didToday() ? 1 : 0) + ' من 1'],
+     ['الأسبوع ده', weekDays() + ' أيام'],
+     ['السلسلة', streakDays() + ' يوم']].forEach(function (p) {
+      var b = el('div', 'achv-cell');
+      b.appendChild(el('span', 'achv-v', p[1]));
+      b.appendChild(el('span', 'achv-k', p[0]));
+      row.appendChild(b);
+    });
+    c.appendChild(row);
+    return c;
   }
 
   function isRead(id) { return readTopics.indexOf(id) >= 0; }
@@ -2028,10 +2083,10 @@
     dailyEl.innerHTML = '';
     var btn = el('button', 'daily-btn');
     btn.type = 'button';
-    btn.appendChild(el('span', 'daily-k', 'معلومة اليوم'));
+    btn.appendChild(el('span', 'daily-k', didToday() ? 'خلصت النهارده ✓' : 'معلومة اليوم'));
     btn.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
     btn.appendChild(el('span', 'daily-src', dailyPick.tp.fact_source || dailyPick.tp.source_name));
-    btn.addEventListener('click', function () { openTopic(dailyPick.sec, dailyPick.tp); });
+    btn.addEventListener('click', function () { markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
     dailyEl.appendChild(btn);
     dailyEl.hidden = false;
   }
