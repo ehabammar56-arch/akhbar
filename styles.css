@@ -1220,7 +1220,15 @@ html { --fsx: 1; }
 .horo-btn { position: relative; }
 .horo-btn::after { content: ''; position: absolute; top: 6px; inset-inline-start: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
 .horo-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
-.horo-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; padding: 9px 11px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; }
+.horo-row { display: flex; align-items: center; gap: 8px; padding: 9px 11px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; cursor: pointer; }
+.horo-row:active { background: var(--soft); }
+.horo-body { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; }
+.horo-head { display: flex; align-items: baseline; gap: 6px; flex: 1 1 100%; }
+.horo-range { font-size: .6rem; color: var(--muted); font-weight: 600; }
+.horo-row .wbook::before { top: 18%; bottom: 18%; }
+.sign-today { font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.6; background: var(--soft); border-radius: 10px; padding: 8px 10px; margin: 8px 0 2px; }
+.sign-p { font-size: .78rem; color: var(--ink); line-height: 1.7; margin: 2px 0 0; }
+.sign-src { font-size: .6rem; color: var(--muted); margin: 8px 0 0; }
 .horo-sign { font-size: .72rem; font-weight: 800; color: var(--accent-ink); }
 .horo-text { font-size: .84rem; font-weight: 700; color: var(--ink); line-height: 1.5; flex: 1 1 100%; }
 .horo-src { font-size: .6rem; color: var(--muted); }
