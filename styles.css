@@ -1283,3 +1283,11 @@ html { --fsx: 1; }
 .more-btn { display: inline-block; background: none; border: 0; padding: 1px 0; margin: 0 2px; font-family: inherit; font-size: .7rem; font-weight: 800; color: var(--accent-ink); cursor: pointer; }
 .more-btn:active { opacity: .65; }
 .more-open { display: block !important; -webkit-line-clamp: unset !important; -webkit-box-orient: initial !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; max-height: none !important; }
+
+/* معلومات: عنوان القسم المفتوح بياخد شريط مظلل (طلب إهاب 19 ديسمبر) */
+.isec-card.on > .wsec-btn { background: color-mix(in srgb, var(--accent-soft) 78%, transparent); color: var(--accent-ink); border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 13px 13px 0 0; }
+.isec-card.on > .wsec-btn strong { font-weight: 800; }
+.isec-card.on > .wsec-btn .wsec-chev { color: var(--accent-ink); }
+.isec-body .bsec-btn.on { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+[data-theme="dark"] .isec-card.on > .wsec-btn { background: color-mix(in srgb, var(--accent) 26%, var(--card)); }
+[data-theme="dark"] .isec-body .bsec-btn.on { background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
