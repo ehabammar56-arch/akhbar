@@ -1006,7 +1006,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 
 /* splash: section clouds */
 .splash-clouds { position: absolute; inset: 0; pointer-events: none; }
-.sp-c { position: absolute; max-width: 46vw; font-size: 11.5px; line-height: 1.25; color: var(--ink); background: #fff; border: 0; border-radius: 16px; padding: 9px 13px 8px; margin-top: 6px; opacity: 0; transform: translateY(6px) scale(.96); filter: drop-shadow(0 2px 7px rgba(8, 20, 24, .13)); }
+.sp-c { position: absolute; max-width: 46vw; font-size: 11.5px; line-height: 1.25; color: #12262b; background: #fff; border: 0; border-radius: 16px; padding: 9px 13px 8px; margin-top: 6px; opacity: 0; transform: translateY(6px) scale(.96); filter: drop-shadow(0 2px 7px rgba(8, 20, 24, .13)); }
 .sp-c::before, .sp-c::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
 .sp-c::before { width: 24px; height: 24px; top: -10px; inset-inline-start: 13px; }
 .sp-c::after { width: 16px; height: 16px; top: -6px; inset-inline-start: 33px; }
@@ -1038,9 +1038,9 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .d3 { right: 254px; top: 400px; }
 .d4 { right: 322px; top: 400px; }
 .sp2-nums { position: absolute; top: 52%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px; }
-.sp2-chip { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 6px 9px; box-shadow: var(--shadow); opacity: 0; transform: scale(.9); text-align: center; min-width: 0; }
-.sp2-v { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; unicode-bidi: isolate; }
-.sp2-s { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp2-chip { background: #fff; border: 1px solid #dde6e8; border-radius: 11px; padding: 6px 9px; box-shadow: 0 2px 8px rgba(8,20,24,.10); opacity: 0; transform: scale(.9); text-align: center; min-width: 0; }
+.sp2-v { display: block; font-size: 12.5px; font-weight: 700; color: #12262b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; unicode-bidi: isolate; }
+.sp2-s { display: block; font-size: 9.5px; color: #5c7278; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .splash.v2 .n1 { animation: sp2Chip .45s ease-out 1.75s 1 both, sp2Gather .5s ease-in 3.95s 1 forwards; }
 .splash.v2 .n2 { animation: sp2Chip .45s ease-out 2.05s 1 both, sp2Gather .5s ease-in 4.05s 1 forwards; }
 .splash.v2 .n3 { animation: sp2Chip .45s ease-out 2.35s 1 both, sp2Gather .5s ease-in 4.15s 1 forwards; }
@@ -1086,3 +1086,10 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
   100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
 }
 @media (prefers-reduced-motion: reduce) { #btn-about2 { animation: none; } }
+
+/* splash clouds/chips keep a white surface + dark ink in both themes */
+html[data-theme="dark"] .sp-c, html[data-theme="dark"] .sp2-chip { background: #fff; }
+html[data-theme="dark"] .sp-c::before, html[data-theme="dark"] .sp-c::after { background: #fff; }
+html[data-theme="dark"] .sp-c { color: #12262b; }
+html[data-theme="dark"] .sp2-v { color: #12262b; }
+html[data-theme="dark"] .sp2-s { color: #5c7278; }
