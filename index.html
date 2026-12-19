@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v605">
+<meta name="site-version" content="v606">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -88,7 +88,7 @@ OneSignalDeferred.push(function (OneSignal) {
       <div class="sp2-chip n1"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 15l4-4 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sp2-name">EGX30</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
       <div class="sp2-chip n2"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="sp2-name">الدولار</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
       <div class="sp2-chip n3"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="7" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 9v6c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="sp2-name">الذهب عيار 21</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
-      <div class="sp2-chip n4"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13v12H6a2 2 0 0 1-2-2V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9h3v7a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 9h7M7 12h7M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="sp2-name">أهم خبر</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
+      <div class="sp2-chip n4"><span class="sp2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13v12H6a2 2 0 0 1-2-2V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9h3v7a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 9h7M7 12h7M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="sp2-name">برنت</span><b class="sp2-v">—</b><span class="sp2-d"></span><i class="sp2-s"></i></div>
     </div>
   </div>
   <div class="splash-clouds">
@@ -197,9 +197,10 @@ OneSignalDeferred.push(function (OneSignal) {
         (doc.items || []).forEach(function (it) { if (!out && it.label === label) out = it; });
         return out;
       }
-      function setChip(i, value, src, delta) {
+      function setChip(i, value, src, delta, name) {
         var chip = el.querySelector('.sp2-chip.n' + i);
         if (!chip || !value) return;
+        if (name) { var nmEl = chip.querySelector('.sp2-name'); if (nmEl) nmEl.textContent = name; }
         chip.querySelector('.sp2-v').textContent = value;
         chip.querySelector('.sp2-s').textContent = src || '';
         var d = chip.querySelector('.sp2-d');
@@ -212,18 +213,13 @@ OneSignalDeferred.push(function (OneSignal) {
         return { num: m[1], dir: p > 0 ? 1 : (p < 0 ? -1 : 0), text: (p > 0 ? '▲ +' : '▼ ') + pct + '%' };
       }
       fetch('numbers.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-        var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), gold = pick(d, 'ذهب عيار 21');
-        if (egx) { var dl = splitDelta(egx.value); setChip(1, dl ? dl.num : egx.value, 'TradingView · متأخر 15 د', dl ? { text: dl.text, dir: dl.dir } : null); }
-        if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy · ' + (usd.note || 'سعر البيع والشراء'), { text: 'بيع / شراء', dir: 0 });
-        if (gold) setChip(3, gold.buy, 'masrawy', { text: 'جنيه / جرام', dir: 0 });
+        var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), gold = pick(d, 'ذهب عيار 21'), oil = pick(d, 'برنت');
+        if (egx) { var dl = splitDelta(egx.value); setChip(1, dl ? dl.num : egx.value, 'TradingView · متأخر 15 د', dl ? { text: dl.text, dir: dl.dir } : null, 'EGX30'); }
+        if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy · ' + (usd.note || 'سعر البيع والشراء'), { text: 'بيع / شراء', dir: 0 }, 'الدولار');
+        if (gold) setChip(3, gold.buy, 'masrawy', { text: 'جنيه / جرام', dir: 0 }, 'الذهب عيار 21');
+        if (oil) { var do2 = splitDelta(oil.value); setChip(4, do2 ? do2.num : oil.value, 'TradingView · متأخر 15 د', do2 ? { text: do2.text, dir: do2.dir } : null, 'برنت'); }
       }).catch(function () {});
-      fetch('news.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-        var it = (d.items || [])[0];
-        if (!it) return;
-        var t = it.title || '';
-        if (t.length > 60) t = t.slice(0, 59) + '…';
-        setChip(4, t, it.source || '', { text: 'من الأخبار', dir: 0 });
-      }).catch(function () {});
+
     }
     setTimeout(end, 7000);
   };
