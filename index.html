@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v638">
+<meta name="site-version" content="v639">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -129,21 +129,26 @@ OneSignalDeferred.push(function (OneSignal) {
       var mark = el.querySelector('.splash-mark');
       if (mark && ecg) {
         var eRect = el.getBoundingClientRect();
+        var Wsp = el.clientWidth || window.innerWidth || 390;
+        var kv = 390 / Wsp;                     // css px -> viewBox units (viewBox is 390 wide)
         var mb = layoutBox(mark, el), wbx = layoutBox(word, el);
-        var lg = mark.querySelector('svg'), lb = lg ? layoutBox(lg, el) : null;
-        var inkL = eRect.left + Math.min(mb.x, wbx.x);
-        var inkR = eRect.left + Math.max(mb.x + mb.w, lb ? lb.x + lb.w : 0);
-        var xL = Math.round(inkL - 13), xR = Math.round(inkR + 13);
+        var lg = mark.querySelector('svg');
+        var lbW = 0, lbX = 0;
+        if (lg) { var lr0 = lg.getBoundingClientRect(); lbX = lr0.left - eRect.left; lbW = lr0.width; }
+        var inkL = Math.min(mb.x, wbx.x);
+        var inkR = Math.max(mb.x + mb.w, lbX + lbW);
+        var xL = Math.round((inkL - 13) * kv);
+        var xR = Math.round((inkR + 13) * kv);
         var pr = el.querySelector('.sp2-right'), pl = el.querySelector('.sp2-left');
         var gr = el.querySelector('.sp2-glow-right'), gl = el.querySelector('.sp2-glow-left');
-        if (pr && xR < 296) {
-          var dr = 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390';
-          pr.setAttribute('d', dr); if (gr) gr.setAttribute('d', dr);
-        }
-        if (pl && xL > 92) {
-          var dl = 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0';
-          pl.setAttribute('d', dl); if (gl) gl.setAttribute('d', dl);
-        }
+        var dr = (xR < 300) ? ('M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390')
+                            : ('M' + xR + ' 272 H390');
+        var dl = (xL > 88) ? ('M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0')
+                           : ('M' + xL + ' 272 H0');
+        if (pr) pr.setAttribute('d', dr);
+        if (gr) gr.setAttribute('d', dr);
+        if (pl) pl.setAttribute('d', dl);
+        if (gl) gl.setAttribute('d', dl);
         if (!el._draw) {
           el._draw = 1;
           setTimeout(function () {
