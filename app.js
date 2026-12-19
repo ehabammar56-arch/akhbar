@@ -673,6 +673,12 @@
       note.appendChild(el('p', null, 'شراء = السعر اللي بتشتري بيه. بيع = السعر اللي بتبيع بيه. الرقمين منشورين من المصدر، مش محسوبين.'));
       card.appendChild(note);
     }
+    if (it.fact) {
+      var f = el('div', 'block fact');
+      f.appendChild(el('span', 'lbl', 'هل تعلم'));
+      f.appendChild(el('p', null, it.fact));
+      card.appendChild(f);
+    }
     wrap.appendChild(card);
     document.body.appendChild(wrap);
     requestAnimationFrame(function () { wrap.classList.add('in'); });
@@ -1633,7 +1639,7 @@
     if (p.wind != null) rows.push(['الرياح', p.wind + ' كم/س']);
     rows.push(['المصدر', p.source]);
     rows.push(['آخر قراءة', p.at]);
-    openInfoSheet('weathersheet', p.name, 'الطقس', rows, null);
+    openInfoSheet('weathersheet', p.name, 'الطقس', rows, p.fact || null, null, 'هل تعلم');
   }
 
   /* ===== تاب البورصة العالمية ===== */
@@ -1698,10 +1704,10 @@
       ['المصدر', it.source],
       ['آخر قراءة', it.at]
     ];
-    openInfoSheet('worldsheet', it.name, 'البورصة العالمية', rows, null);
+    openInfoSheet('worldsheet', it.name, 'البورصة العالمية', rows, it.fact || null, null, 'هل تعلم');
   }
 
-  function openInfoSheet(id, title, sub, rows, note, link) {
+  function openInfoSheet(id, title, sub, rows, note, link, noteLabel) {
     var old = document.getElementById(id);
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var wrap = el('div', 'ss-backdrop'); wrap.id = id;
@@ -1722,7 +1728,7 @@
     card.appendChild(tbl);
     if (note) {
       var b = el('div', 'block meaning');
-      b.appendChild(el('span', 'lbl', 'التفاصيل'));
+      b.appendChild(el('span', 'lbl', noteLabel || 'التفاصيل'));
       b.appendChild(el('p', null, note));
       card.appendChild(b);
     }
