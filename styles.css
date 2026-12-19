@@ -903,8 +903,15 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .sp-follow.on { background: var(--accent); color: #fff; }
 
 /* معلومات عامة: أكورديون + سطر «هل تعلم» */
-.wsec-btn { width: 100%; border: 0; background: transparent; font-family: inherit; color: var(--ink); cursor: pointer; text-align: right; padding: 12px 16px 8px; border-radius: 12px; }
+.wsec-btn { width: 100%; border: 0; background: transparent; font-family: inherit; color: var(--ink); cursor: pointer; text-align: right; padding: 14px 14px; border-radius: 0; }
 .wsec-btn:active { background: var(--accent-soft); }
-.wsec-btn.on { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.wsec-btn.on { background: transparent; }
+
+/* info tab: each section is a normal white card; the open one grows inside the same frame */
+.isec-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.isec-card.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.isec-body { border-top: 1px solid var(--line); padding: 2px 0 4px; }
+.isec-body .icard { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 12px 14px; }
+.isec-body .icard + .icard { border-top: 1px solid var(--line); }
 .wsec-chev { margin-inline-start: auto; font-size: .62rem; color: var(--muted); }
 .ifact { margin-top: 6px; font-size: .68rem; line-height: 1.6; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
