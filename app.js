@@ -807,9 +807,15 @@
       found++;
       var t = el('div', 'tile');
       t.appendChild(el('span', 'lbl', p.name));
-      t.appendChild(el('span', 'val', String(hit.it.value).split(' ')[0]));
-      var sub = String(hit.it.value).replace(/^[^()]*\(?/, '').replace(/\)$/, '');
-      t.appendChild(el('span', 'sub', (sub || '') + ' · ' + (hit.it.short || '')));
+      var raw = String(hit.it.value);
+      var mm = /\(([+-][\d.]+%)\)/.exec(raw);
+      t.appendChild(el('span', 'val', raw.split(' ')[0]));
+      if (mm) {
+        var chgEl = el('span', 'sub', mm[1]);
+        chgEl.setAttribute('dir', 'ltr');
+        t.appendChild(chgEl);
+      }
+      t.appendChild(el('span', 'sub', hit.it.short || ''));
       t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
       row.appendChild(t);
     });
