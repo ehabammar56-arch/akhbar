@@ -747,64 +747,48 @@
       .catch(function () { var b = document.getElementById('nums'); if (b) b.hidden = true; });
   }
 
+  function findNum(label) {
+    for (var gi = 0; gi < numGroups.length; gi++) {
+      var items = numGroups[gi].items;
+      for (var ii = 0; ii < items.length; ii++) {
+        if (items[ii].label === label) return { gi: gi, ii: ii, it: items[ii] };
+      }
+    }
+    return null;
+  }
+
   function renderMarkets() {
     marketsEl.innerHTML = '';
     if (view !== 'feed' || activeTab !== 'markets') { marketsEl.hidden = true; return; }
     if (!numGroups.length) { marketsEl.hidden = true; return; }
 
-    var PRIORITY = ['الدولار', 'ذهب عيار 21', 'ذهب عيار 24', 'الأونصة (عالمي)', 'EGX30', 'برنت'];
-    var seenKey = {}, picks = [], rest = [];
-    numGroups.forEach(function (g, gi) {
-      if (g.title === 'طقس') return;                 // weather lives in its own tab
-      g.items.forEach(function (it, ii) {
-        var r = PRIORITY.indexOf(it.label);
-        if (r !== -1) picks.push({ gi: gi, ii: ii, rank: r });
-        else rest.push({ gi: gi, ii: ii });
-        seenKey[gi + ':' + ii] = 1;
-      });
+    var picks = [
+      { label: 'الأونصة (عالمي)', name: 'الذهب عالميًا' },
+      { label: 'الدولار', name: 'الدولار' },
+      { label: 'ذهب عيار 21', name: 'الذهب عيار 21' }
+    ];
+    var row = el('div', 'markets-row three');
+    var found = 0;
+    picks.forEach(function (p) {
+      var hit = findNum(p.label);
+      if (!hit) return;
+      found++;
+      var it = hit.it;
+      var t = el('div', 'tile');
+      t.appendChild(el('span', 'lbl', p.name));
+      if (it.buy != null && it.sell != null) {
+        t.appendChild(el('span', 'val', it.buy + ' ج'));
+        t.appendChild(el('span', 'sub', 'شراء ' + it.buy + ' · بيع ' + it.sell));
+      } else {
+        t.appendChild(el('span', 'val', it.value));
+        t.appendChild(el('span', 'sub', 'الأونصة العالمية · ' + it.at));
+      }
+      t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
+      row.appendChild(t);
     });
-    picks.sort(function (a, b) { return a.rank - b.rank; });
-
-    var card = el('div', 'mkt-card');
-    var head = el('div', 'mkt-head');
-    head.appendChild(el('strong', null, 'أسعار السوق'));
-    head.appendChild(el('span', 'mkt-hint', 'اسحب أفقيًا'));
-    card.appendChild(head);
-    var rail = el('div', 'mkt-rail');
-    picks.concat(rest).forEach(function (p) {
-      rail.appendChild(numItemEl(numGroups[p.gi].items[p.ii], p.gi, p.ii));
-    });
-    card.appendChild(rail);
-    marketsEl.appendChild(card);
+    if (!found) { marketsEl.hidden = true; return; }
+    marketsEl.appendChild(row);
     marketsEl.hidden = false;
-    bindRail(rail);
-  }
-
-  function bindRail(rail) {
-    var down = false, startX = 0, startLeft = 0, moved = 0;
-    rail.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'touch') return;        // native touch scrolling
-      down = true; startX = e.clientX; startLeft = rail.scrollLeft; moved = 0;
-      if (rail.setPointerCapture) { try { rail.setPointerCapture(e.pointerId); } catch (err) {} }
-    });
-    rail.addEventListener('pointermove', function (e) {
-      if (!down) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > moved) moved = Math.abs(dx);
-      rail.scrollLeft = startLeft - dx;
-    });
-    function up() { down = false; moved = moved || 0; }
-    rail.addEventListener('pointerup', up);
-    rail.addEventListener('pointercancel', up);
-    rail.addEventListener('pointerleave', up);
-    rail.addEventListener('click', function (ev) {
-      if (moved > 8) { ev.preventDefault(); return; }
-      // pointer capture makes ev.target the rail itself, so look up the item under the finger
-      var under = document.elementFromPoint(ev.clientX, ev.clientY);
-      var t = under && under.closest ? under.closest('.num-item') : null;
-      if (!t) return;
-      openNumSheet(parseInt(t.getAttribute('data-gi'), 10), parseInt(t.getAttribute('data-ii'), 10));
-    });
   }
 
   function currentItems() {
