@@ -868,3 +868,18 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .markets-row.three .tile .lbl { font-size: .66rem; }
 .markets-row.three .tile .val { font-size: .95rem; }
 .markets-row.three .tile .sub { font-size: .58rem; line-height: 1.45; }
+
+/* تاب البورصة: تايلز المؤشرات */
+.markets-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 14px 2px; gap: 6px; }
+.markets-row.four .tile { padding: 9px 6px; cursor: pointer; }
+.markets-row.four .tile .lbl { font-size: .62rem; }
+.markets-row.four .tile .val { font-size: .84rem; }
+.markets-row.four .tile .sub { font-size: .55rem; line-height: 1.4; }
+
+/* «أرقام» كزرار + لستة الأقسام */
+.nums-tag { font-family: inherit; cursor: pointer; }
+.nums-tag:active { background: var(--accent-soft); color: var(--accent-ink); }
+.glist { display: grid; gap: 8px; margin-top: 10px; }
+.gitem { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font-family: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; }
+.gitem:active { background: var(--accent-soft); }
+.gnum { font-size: .72rem; color: var(--muted); font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
