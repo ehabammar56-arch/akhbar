@@ -1141,3 +1141,7 @@ html[data-theme="dark"] .sp2-name, html[data-theme="dark"] .sp2-d.flat { color: 
 html[data-theme="dark"] .splash-tags { color: #e8f0ee; }
 .splash.v2 .splash-tags { color: var(--ink); }
 html[data-theme="dark"] .splash.v2 .splash-tags { color: #e8f0ee; }
+
+.ab-btn{display:block;width:100%;margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:0;background:var(--accent);color:#04231f;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.ab-btn:disabled{opacity:.6}
+.ab-btn-ghost{background:transparent;border:1.5px solid var(--line,#2a3a3f);color:inherit;margin-top:8px}
