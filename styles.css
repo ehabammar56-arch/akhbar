@@ -1256,3 +1256,7 @@ html { --fsx: 1; }
 .srcname { font-size: .82rem; font-weight: 700; color: var(--ink); }
 .srcdom { font-size: .6rem; color: var(--muted); }
 .srcgo { font-size: .9rem; color: var(--accent); font-weight: 800; }
+
+.bsec-card { margin: 6px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.bsec-card .bsec-btn { border: 0; background: transparent; width: 100%; }
+.bsec-card .wsec-n { margin-inline-start: auto; }
