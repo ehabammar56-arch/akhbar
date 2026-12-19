@@ -1980,7 +1980,11 @@
     readTopics.push(id);
     writeJSON(K_READ, readTopics);
     var c = document.querySelector('.icard[data-tid="' + id + '"]');
-    if (c) c.classList.add('is-read');
+    if (c) {
+      c.classList.add('is-read');
+      var t = c.querySelector('.ititle');
+      if (t && !t.querySelector('.itick')) t.appendChild(el('span', 'itick', '✓ قريت'));
+    }
     var cnt = document.getElementById('readcount');
     if (cnt) cnt.textContent = readLine();
   }
