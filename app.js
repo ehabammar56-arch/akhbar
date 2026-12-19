@@ -27,7 +27,7 @@
 
   var data = null, view = 'feed', query = '',
       saved = readJSON(K_SAVED, []), enabled = readJSON(K_TABS, ALL_TABS), seen = readJSON(K_SEEN, {});
-  var weatherDoc = null, worldDoc = null, infoDoc = null;
+  var weatherDoc = null, worldDoc = null, infoDoc = null, infoOpen = null;
   if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
     ['weather', 'global', 'info'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
@@ -1847,7 +1847,7 @@
     openInfoSheet('worldsheet', it.name, 'البورصة العالمية', rows, it.fact || null, null, 'هل تعلم');
   }
 
-  function openInfoSheet(id, title, sub, rows, note, link, noteLabel) {
+  function openInfoSheet(id, title, sub, rows, note, link, noteLabel, fact) {
     var old = document.getElementById(id);
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var wrap = el('div', 'ss-backdrop'); wrap.id = id;
@@ -1871,6 +1871,12 @@
       b.appendChild(el('span', 'lbl', noteLabel || 'التفاصيل'));
       b.appendChild(el('p', null, note));
       card.appendChild(b);
+    }
+    if (fact) {
+      var fb = el('div', 'block fact');
+      fb.appendChild(el('span', 'lbl', 'هل تعلم'));
+      fb.appendChild(el('p', null, fact));
+      card.appendChild(fb);
     }
     if (link && link.url) {
       var a = el('a', 'ss-open', link.label || 'افتح المصدر');
@@ -1924,12 +1930,26 @@
     feedEl.appendChild(head);
     feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه. المحتوى بيتوسّع بالتدريج.'));
 
+    if (infoOpen === null && infoDoc.sections.length) infoOpen = infoDoc.sections[0].id;
     infoDoc.sections.forEach(function (s) {
-      var h = el('div', 'wsec');
+      var open = (s.id === infoOpen);
+      var h = el('button', 'wsec wsec-btn' + (open ? ' on' : ''));
+      h.type = 'button';
+      h.setAttribute('data-sec', s.id);
       h.appendChild(el('span', 'wsec-dot'));
       h.appendChild(el('strong', null, s.name));
       h.appendChild(el('span', 'wsec-n', String(s.topics.length)));
+      h.appendChild(el('span', 'wsec-chev', open ? '▲' : '▼'));
+      h.addEventListener('click', function () {
+        infoOpen = open ? null : s.id;
+        render();
+        if (infoOpen) {
+          var btn = document.querySelector('.wsec-btn[data-sec="' + infoOpen + '"]');
+          if (btn && btn.scrollIntoView) { try { btn.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
+        }
+      });
       feedEl.appendChild(h);
+      if (!open) return;
       var box = el('div', 'mrow-wrap');
       s.topics.forEach(function (tp) { box.appendChild(infoCard(s.name, tp)); });
       feedEl.appendChild(box);
@@ -1942,14 +1962,17 @@
     body.appendChild(el('h4', 'ititle', tp.title));
     body.appendChild(el('p', 'itext', tp.body));
     body.appendChild(el('div', 'isrc', 'المصدر: ' + tp.source_name));
+    if (tp.fact) body.appendChild(el('div', 'ifact', 'هل تعلم: ' + tp.fact));
     c.appendChild(body);
     var b = el('button', 'wbook');
     b.type = 'button'; b.setAttribute('aria-label', 'المصدر والتفاصيل');
     b.innerHTML = BOOK_SVG;
     b.addEventListener('click', function (ev) {
       ev.stopPropagation();
-      openInfoSheet('infosheet', tp.title, sectionName,
-        [['المصدر', tp.source_name]], tp.body, { label: 'افتح المصدر', url: tp.url });
+      var rows = [['المصدر', tp.source_name]];
+      if (tp.fact_source) rows.push(['مصدر المعلومة', tp.fact_source]);
+      openInfoSheet('infosheet', tp.title, sectionName, rows, tp.body,
+        { label: 'افتح المصدر', url: tp.url }, 'الموضوع', tp.fact);
     });
     c.appendChild(b);
     return c;
