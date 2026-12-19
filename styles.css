@@ -1006,7 +1006,10 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 
 /* splash: section clouds */
 .splash-clouds { position: absolute; inset: 0; pointer-events: none; }
-.sp-c { position: absolute; max-width: 46vw; font-size: 11.5px; line-height: 1.2; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 9px; box-shadow: var(--shadow); opacity: 0; transform: translateY(6px) scale(.96); }
+.sp-c { position: absolute; max-width: 46vw; font-size: 11.5px; line-height: 1.25; color: var(--ink); background: #fff; border: 0; border-radius: 16px; padding: 9px 13px 8px; margin-top: 6px; opacity: 0; transform: translateY(6px) scale(.96); filter: drop-shadow(0 2px 7px rgba(8, 20, 24, .13)); }
+.sp-c::before, .sp-c::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.sp-c::before { width: 24px; height: 24px; top: -10px; inset-inline-start: 13px; }
+.sp-c::after { width: 16px; height: 16px; top: -6px; inset-inline-start: 33px; }
 .c1 { right: 12px; top: 26%; }
 .c2 { left: 12px; top: 31%; }
 .c3 { right: 20px; top: 39%; }
