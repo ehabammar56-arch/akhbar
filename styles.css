@@ -1034,9 +1034,11 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .sp2 { position: absolute; inset: 0; display: none; pointer-events: none; }
 .splash.v2 .sp2 { display: block; }
 
-.splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; animation: sp2Logo 1s ease-out 1.45s 1 both; }
+.splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; animation: sp2Logo .9s cubic-bezier(.2,.9,.3,1) 1.5s 1 both; }
 .sp2-ecg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
-.splash.v2 .sp2-path { stroke-dasharray: 100; animation: sp2Draw 1.15s cubic-bezier(.25,.8,.35,1) 1.25s 1 both; }
+.splash.v2 .sp2-path { stroke-dasharray: 100; animation: sp2Draw 1.25s cubic-bezier(.25,.8,.35,1) .95s 1 both; }
+.sp2-glow { opacity: 0; }
+.splash.v2 .sp2-glow { stroke-dasharray: 13 87; animation: sp2GlowIn .5s ease-out 2.4s 1 both, sp2Flow 3.4s linear 2.9s infinite; }
 .sp2-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
 .d1 { right: 130px; top: 269px; }
 .d2 { right: 192px; top: 269px; }
@@ -1055,11 +1057,13 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .splash.v2 .d3 { animation: sp2Dot .9s cubic-bezier(.2,.9,.3,1) 2.15s 1 forwards, sp2DotOut .3s ease-in 6.25s 1 forwards; }
 .splash.v2 .d4 { animation: sp2Dot .9s cubic-bezier(.2,.9,.3,1) 2.25s 1 forwards, sp2DotOut .3s ease-in 6.4s 1 forwards; }
 @keyframes sp2Draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes sp2GlowIn { from { opacity: 0; } to { opacity: .5; } }
+@keyframes sp2Flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 @keyframes sp2Dot { 0% { opacity: 1; transform: translate(var(--dx,0),var(--dy,0)) scale(1.7); } 22% { opacity: 1; transform: translate(var(--dx,0),var(--dy,0)) scale(1.7); } 70% { opacity: 1; transform: translate(0,0) scale(1.5); } 100% { opacity: 1; transform: none; } }
 @keyframes sp2DotOut { to { opacity: 0; transform: scale(.2); } }
 @keyframes sp2Chip { 0% { opacity: 1; transform: translate(var(--dx,0),var(--dy,0)) scale(.55); } 100% { opacity: 1; transform: none; } }
 @keyframes sp2Gather { to { opacity: 0; transform: translateY(-190px) scale(.12); } }
-@keyframes sp2Logo { 0% { opacity: 0; transform: scale(.9); } 70% { opacity: 1; transform: scale(1.07); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sp2Logo { 0% { opacity: 0; transform: translateY(-18px) scale(.84); } 62% { opacity: 1; transform: translateY(3px) scale(1.07); } 100% { opacity: 1; transform: none; } }
 
 
 /* ===== slim "ملخص أمس" card under عاجل ===== */
