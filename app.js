@@ -232,6 +232,16 @@
     var h = d.getHours(), m = d.getMinutes();
     return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
   }
+  // تنظيف أي بقايا من المصدر: فواصل زيادة، فراغات، إنجليزي ملزوق
+  function tidy(t) {
+    if (!t) return '';
+    var out = String(t)
+      .replace(/\s*[\u00b7\u2022|]\s*(?=[\u00b7\u2022|]|$)/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/^[\s\u00b7\u2022|\-]+/, '')
+      .trim();
+    return out;
+  }
   function srcTime(source, iso) {
     var t = clock(iso);
     return (source || '') + (t ? ' · ' + t : '');
@@ -711,7 +721,7 @@
       var card = el('div', 'breaking-item');
       var a = el('a', 'bi-main');
       a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.appendChild(el('span', null, b.title));
+      a.appendChild(el('span', null, tidy(b.title)));
       a.appendChild(el('small', null, srcTimeRel(b.source, b.published)));
       card.appendChild(a);
       {
