@@ -2449,7 +2449,19 @@
   });
   setInterval(function () { if (!document.hidden) load(false); }, REFRESH_MS);
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        setInterval(function () { try { reg.update(); } catch (e) {} }, 60 * 1000);
+      }).catch(function () {});
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (reloaded) return;
+        reloaded = true;
+        if (!document.getElementById('splash')) return;
+        try { location.reload(); } catch (e) {}
+      });
+    });
   }
 
   applyColor(readJSON(K_COLOR, 'teal'));
