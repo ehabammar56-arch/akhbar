@@ -1278,3 +1278,8 @@ html { --fsx: 1; }
 .t3card .cblock.explain .lbl { color: var(--accent-ink); }
 .t3card .cblock.meaning { background: transparent; border: 1px dashed var(--line); }
 .t3card .cblock.meaning .lbl { color: var(--muted); }
+
+/* «المزيد / أقل» لأي نص مقطوع */
+.more-btn { display: inline-block; background: none; border: 0; padding: 1px 0; margin: 0 2px; font-family: inherit; font-size: .7rem; font-weight: 800; color: var(--accent-ink); cursor: pointer; }
+.more-btn:active { opacity: .65; }
+.more-open { display: block !important; -webkit-line-clamp: unset !important; -webkit-box-orient: initial !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; max-height: none !important; }
