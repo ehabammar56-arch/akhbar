@@ -1673,7 +1673,9 @@
     body.appendChild(top);
     var meta = el('div', 'mmeta');
     var up = (it.change || 0) >= 0;
-    meta.appendChild(el('span', 'mchg' + (up ? '' : ' down'), (up ? '+' : '') + (it.change == null ? '—' : it.change.toFixed(2) + '%')));
+    var chgEl = el('span', 'mchg' + (up ? '' : ' down'), (it.change == null ? '—' : (up ? '+' : '') + it.change.toFixed(2) + '%'));
+    chgEl.setAttribute('dir', 'ltr');
+    meta.appendChild(chgEl);
     meta.appendChild(el('span', 'mdelay', it.delay + ' · ' + it.at));
     body.appendChild(meta);
     row.appendChild(body);
