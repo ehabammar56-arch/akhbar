@@ -886,15 +886,16 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 
 /* تايلز البورصة فوق خالص + أيقونة البحث */
 .stocks-top { padding: 6px 10px 0; }
-.stocks-top-in { display: flex; align-items: stretch; gap: 6px; }
-.stocks-top-in .markets-row.four { flex: 1 1 auto; padding: 0; margin: 0; }
+.stocks-top-in { display: flex; align-items: stretch; gap: 6px; overflow: hidden; }
+.stocks-top-in .markets-row.four { flex: 1 1 0; min-width: 0; padding: 0; margin: 0; gap: 5px; }
+.stocks-top-in .markets-row.four .tile { min-width: 0; padding: 8px 4px; }
 .chart-btn { flex: 0 0 auto; width: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--accent); cursor: pointer; }
 .chart-btn svg { width: 20px; height: 20px; }
 .chart-btn:active { background: var(--accent-soft); }
 .stocks-panel { display: none !important; }
 .sp-input { width: 100%; margin: 10px 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: .92rem; }
-.sp-list { display: grid; gap: 6px; max-height: 46vh; overflow-y: auto; }
-.sp-row { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.sp-list { display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 46vh; overflow-y: auto; }
+.sp-row { display: flex; align-items: center; gap: 8px; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 .sp-info { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: right; cursor: pointer; }
 .sp-name { font-size: .86rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-sym { font-size: .68rem; color: var(--muted); }
