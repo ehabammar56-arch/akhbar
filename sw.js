@@ -1,7 +1,7 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-var SHELL = 'nabd-shell-2178c99c';
-var DATA = 'nabd-data-2178c99c';
-var ASSETS = ['./', './index.html', './styles.d9e43858.css', './app.2178c99c.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-a98d908d';
+var DATA = 'nabd-data-a98d908d';
+var ASSETS = ['./', './index.html', './styles.d9e43858.css', './app.a98d908d.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
