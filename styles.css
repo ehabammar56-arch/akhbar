@@ -1575,3 +1575,10 @@ html.locked #intro3 { display: none !important; }
 #intro3 .c2 { top: 12%; }
 #intro3 .c3 { top: 16%; }
 #intro3 .c4 { top: 20%; }
+
+/* كارت الشركة: صفوف حقيقة/رقم تحت بعض */
+.co-facts { display: grid; gap: 6px; margin-top: 6px; }
+.co-fact { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 7px 10px; background: var(--soft, #f4f7f8); border-radius: 10px; font-size: .8rem; }
+.co-k { color: var(--muted); font-weight: 700; }
+.co-v { color: var(--ink); font-weight: 800; text-align: end; }
