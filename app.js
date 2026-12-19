@@ -725,6 +725,7 @@
   /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
   var numGroups = [], numGi = 0, numPhase = 'items', numPhaseStart = 0, numPhaseLimit = 0, numX = 0, numRowW = 0,
       numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 35, numSpeedWeather = 55;
+  var NUM_SECONDS_PER_ITEM = 6;   // ← سرعة شريط الأرقام: ثواني لكل خبر (زوّد الرقم = أبطأ)
 
   function numSpeedNow() {
     // one speed for every group: the ticker must not change shape or pace between sections
@@ -789,7 +790,7 @@
         setTimeout(function () { node.classList.add('on'); }, 110 * k);
       })(_its[_k], _k);
     }
-    numPhaseLimit = performance.now() + ((numViewW() + numRowW) / numSpeedNow() + 1.2) * 1000;
+    numPhaseLimit = performance.now() + (((numRowW / (row.children.length || 1)) / NUM_SECONDS_PER_ITEM ? (numViewW() + numRowW) / ((numRowW / (row.children.length || 1)) / NUM_SECONDS_PER_ITEM) : 14) + 1.2) * 1000;
     numPhase = 'items';
   }
 
@@ -822,8 +823,9 @@
     numTick.last = now;
     if (!numDragging) {
       if (numPhase === 'items' && numRow) {
-        var _sp = numSpeedNow();
-        if (numRowW > numViewW()) _sp = Math.max(_sp, (numViewW() + numRowW) / 13);
+        // كل خبر في الشريط بياخد NUM_SECONDS_PER_ITEM ثانية (البطء/السرعة من الرقم ده بس)
+        var _n = numRow.children.length || 1;
+        var _sp = (numRowW / _n) / NUM_SECONDS_PER_ITEM;
         numX += _sp * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
         if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
