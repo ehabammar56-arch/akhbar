@@ -162,7 +162,7 @@
     });
   }
   var ALL_TABS = ['egypt', 'world', 'sport', 'markets', 'stocks', 'weather', 'global', 'info'];
-  var TAB_NAME = { egypt: 'مصر', world: 'عالم', sport: 'رياضة', markets: 'أسواق وذهب', stocks: 'البورصة',
+  var TAB_NAME = { egypt: 'مصر', world: 'عالم', sport: 'رياضة', markets: 'أسواق وذهب', stocks: 'البورصة المصرية',
                    weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
   var K_TABS_V2 = 'akhbar.tabs.v4';
   var BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -360,29 +360,20 @@
     cbody.appendChild(meta);
 
     var head = el('div', 'card-head');
-    var thumb = el('div', 'thumb');
+    var thumb = null;
     var srcIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v14H6a2 2 0 0 1-2-2V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8h4v9a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8h6M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    // صورة الكارت: لو مفيش صورة أصلًا مفيش مربع فاضي، ولو الصورة باظت بنشيلها
     if (item.image) {
+      thumb = el('div', 'thumb');
       var im = el('img');
       var imgUrl = item.image;
       try { imgUrl = encodeURI(item.image); } catch (e) {}
       im.src = imgUrl; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
       im.setAttribute('referrerpolicy', 'no-referrer');
-      im.onerror = function () {
-        thumb.innerHTML = '';
-        thumb.classList.add('is-fallback');
-        var fb = el('span', 'thumb-fallback');
-        fb.innerHTML = srcIcon;
-        thumb.appendChild(fb);
-      };
+      im.onerror = function () { if (thumb && thumb.parentNode) thumb.parentNode.removeChild(thumb); };
       thumb.appendChild(im);
-    } else {
-      thumb.classList.add('is-fallback');
-      var fb2 = el('span', 'thumb-fallback');
-      fb2.innerHTML = srcIcon;
-      thumb.appendChild(fb2);
+      head.appendChild(thumb);
     }
-    head.appendChild(thumb);
     var h = el('h2', 'title'); h.setAttribute('dir', 'auto');
     var a = el('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
     h.appendChild(a); head.appendChild(h); cbody.appendChild(head);
@@ -390,6 +381,17 @@
     // راس الخبر هو الخلاصة: السطرين («نفهم إيه»/«الدلالة ليك») في شيت الكتاب بس
     if (item.summary && item.summary.trim() !== (item.title || '').trim()) {
       var sp = el('p', 'summary', item.summary); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
+      if (item.summary.length > 150) {
+        sp.classList.add('is-clamped');
+        var mb = el('button', 'more-btn', 'المزيد');
+        mb.type = 'button';
+        mb.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          var open = sp.classList.toggle('more-open');
+          mb.textContent = open ? 'أقل' : 'المزيد';
+        });
+        cbody.appendChild(mb);
+      }
     }
 
     var foot = el('div', 'card-foot');
@@ -698,7 +700,7 @@
     top3El.innerHTML = '';
     var h = el('div', 'top3-h');
     h.appendChild(el('span', 'dot'));
-    h.appendChild(el('strong', null, 'أهم أخبار في ' + (TAB_NAME[activeTab] || '')));
+    h.appendChild(el('strong', null, 'أهم الأخبار'));
     top3El.appendChild(h);
     var rail = el('div', 'top3-rail');
     items.forEach(function (it, i) {
@@ -1177,6 +1179,7 @@
     }
     if (newsItems.length) {
       var nfrag = document.createDocumentFragment();
+      if (view === 'feed') nfrag.appendChild(feedSub('باقي الأخبار'));
       newsItems.forEach(function (i) { nfrag.appendChild(card(i, { showTab: false })); });
       feedEl.appendChild(nfrag);
       translateNode(feedEl);
@@ -2412,7 +2415,7 @@
     if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip');
     if (st) seq.push(st);
-    ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
+    ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn && e !== dg) seq.push(e);
     });
@@ -2427,6 +2430,8 @@
     try { orderMain(); } catch (e) {}
   }
   function renderBody() {
+    var oldW = document.getElementById('wboxes');
+    if (oldW && oldW.parentNode) oldW.parentNode.removeChild(oldW);
     if (activeTab !== 'stocks') {
       var oix = document.querySelector('#main > .idx-row');
       if (oix && oix.parentNode) oix.parentNode.removeChild(oix);
@@ -2435,7 +2440,7 @@
     }
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
-    if (activeTab === 'global') { renderWorld(); return; }
+    if (activeTab === 'global') { renderWorld(); }
     if (view === 'saved') { renderSaved(); return; }
     var oldStrip = document.querySelector('#main > .lstrip');
     if (oldStrip && oldStrip.parentNode) oldStrip.parentNode.removeChild(oldStrip);
@@ -2480,16 +2485,11 @@
     }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
+    if (view === 'feed') frag.appendChild(feedSub('باقي الأخبار'));
     if (activeTab === 'sport' && view === 'feed') {
       var egS = items.filter(isEgSport), wS = items.filter(function (i) { return !isEgSport(i); });
-      if (egS.length) {
-        frag.appendChild(feedSub('مصري'));
-        egS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
-      }
-      if (wS.length) {
-        frag.appendChild(feedSub('عالمي'));
-        wS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
-      }
+      egS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
+      wS.forEach(function (i) { frag.appendChild(card(i, { showTab: false })); });
     } else {
       items.forEach(function (i) { frag.appendChild(card(i, { showTab: view !== 'feed' })); });
     }
@@ -2649,50 +2649,16 @@
     items.forEach(function (i) { if (i.source) feedSrc[i.source] = 1; });
     var srcVal = statLine(secC, 'مصادر', fmtNum(Object.keys(feedSrc).length));
     statLine(secC, 'آخر تحديث للفيد', dayTime(data && data.generated_at) || 'مش متاح');
+    var openStatsBtn = el('button', 'stats-link');
+    openStatsBtn.type = 'button';
+    openStatsBtn.appendChild(el('span', null, 'الأكتر فتحًا'));
+    openStatsBtn.appendChild(el('span', 'stats-link-go', 'افتح'));
+    openStatsBtn.addEventListener('click', function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      openInfoStats();
+    });
+    secC.appendChild(openStatsBtn);
     card.appendChild(secC);
-
-    /* الأرقام والأسعار */
-    var cur = [];
-    (numGroups || []).forEach(function (g) {
-      if ((g.title || '').indexOf('عملات') !== -1) cur = cur.concat(g.items || []);
-    });
-    var priced = cur.filter(function (it) { return it.buy != null && it.sell != null; });
-    var secN = statSec('الأرقام والأسعار', (fmtAt(NUMS_AT) ? 'تحديث ' + fmtAt(NUMS_AT) : '') + (priced.length ? ' · شراء / بيع بالجنيه' : ''));
-    if (priced.length) {
-      priced.slice(0, 5).forEach(function (it) { statLine(secN, it.label, it.buy + ' / ' + it.sell, null, true); });
-      if (priced.length > 5) secN.appendChild(el('p', 'stats-more', 'و' + fmtNum(priced.length - 5) + ' عملات تانية في تاب الأرقام والأسعار'));
-    } else {
-      secN.appendChild(el('p', 'stats-more', 'الأسعار مش محمّلة — افتح تاب الأرقام والأسعار مرة وهتظهر هنا.'));
-    }
-    card.appendChild(secN);
-
-    /* المؤشرات */
-    var secI = statSec('المؤشرات', fmtAt(NUMS_AT) ? 'تحديث ' + fmtAt(NUMS_AT) : '');
-    [['EGX30', 'EGX30'], ['EGX70', 'EGX70'], ['EGX100', 'EGX100'], ['EGX33 الشريعة', 'EGX33 الشريعة']].forEach(function (p) {
-      var hit = findNum(p[1]);
-      var at = hit && hit.it.at ? hit.it.at : '';
-      var stale = at && at !== fmtAt(NUMS_AT);
-      statLine(secI, p[0], hit ? hit.it.value : '—', hit ? (stale ? 'آخر تحديث ' + at : '') : 'مش محمّل', true);
-    });
-    card.appendChild(secI);
-
-    /* معلومات عامة */
-    var secF = statSec('معلومات عامة');
-    var fTopics = statLine(secF, 'مواضيع', '…');
-    var fNew = statLine(secF, 'الدفعة الجديدة', '…');
-    function paintInfoStats() {
-      if (!infoDoc) return;
-      var t = 0;
-      (infoDoc.sections || []).forEach(function (s) {
-        t += (s.topics || []).length;
-        (s.branches || []).forEach(function (b) { t += (b.topics || []).length; });
-      });
-      fTopics.textContent = fmtNum(t) + ' · ' + (infoDoc.sections || []).length + ' أقسام';
-      fNew.textContent = batchLine() || '—';
-    }
-    paintInfoStats();
-    if (!infoDoc) { try { loadInfo().then(paintInfoStats).catch(function () {}); } catch (e) {} }
-    card.appendChild(secF);
 
     /* الزوار */
     var secV = statSec('الزوار', 'أجهزة مختلفة');
@@ -2895,31 +2861,61 @@
     openInfoSheet('weathersheet', p.name, 'الطقس', rows, p.fact || null, null, 'هل تعلم');
   }
 
-  /* ===== تاب البورصة العالمية ===== */
-  function renderWorld() {
-    hideNewsBlocks();
-    if (!worldDoc) { feedEl.appendChild(el('div', 'tabnote', 'بنجيب البورصات العالمية دلوقتي…')); return; }
-    var head = el('div', 'tabhead');
-    head.appendChild(el('strong', null, 'البورصة العالمية'));
-    head.appendChild(el('span', 'tabhead-sub', 'مؤشرات وسلع · TradingView · تحديث ' + relTime(worldDoc.generated_at)));
-    feedEl.appendChild(head);
-    var gStrip = liveStrip('global');
-    if (gStrip) feedEl.appendChild(gStrip);
-
-    worldDoc.regions.forEach(function (r) {
-      var h = el('div', 'wsec');
-      h.appendChild(el('span', 'wsec-dot'));
-      h.appendChild(el('strong', null, r.name));
-      h.appendChild(el('span', 'wsec-n', String(r.items.length)));
-      feedEl.appendChild(h);
-      var box = el('div', 'mrow-wrap');
-      r.items.forEach(function (it) { box.appendChild(worldRow(it)); });
-      feedEl.appendChild(box);
+  /* ===== تاب البورصة العالمية: مربعات بلاد بسكرول جوه كل مربع ===== */
+  function countryBox(title, rows) {
+    var box = el('div', 'wbox');
+    box.appendChild(el('div', 'wbox-h', title));
+    var list = el('div', 'wbox-list');
+    rows.forEach(function (r) {
+      var row = el('div', 'wbox-row');
+      row.appendChild(el('span', 'wbox-n', r.name));
+      var right = el('span', 'wbox-r');
+      right.appendChild(el('b', 'wbox-v', r.val));
+      if (r.chg != null && !isNaN(r.chg)) {
+        var cEl = el('span', 'wbox-c' + (r.chg < 0 ? ' down' : ''), (r.chg >= 0 ? '+' : '') + Number(r.chg).toFixed(2) + '%');
+        cEl.setAttribute('dir', 'ltr');
+        right.appendChild(cEl);
+      }
+      row.appendChild(right);
+      if (r.tap) row.addEventListener('click', r.tap);
+      list.appendChild(row);
     });
-    if (worldDoc.missing && worldDoc.missing.length) {
-      feedEl.appendChild(el('div', 'tabnote', 'مفيش مصدر شغال لـ: ' + worldDoc.missing.join('، ')));
+    box.appendChild(list);
+    return box;
+  }
+
+  function egIndexBox() {
+    var rows = [];
+    [['EGX30', 'EGX30'], ['EGX70', 'EGX70'], ['EGX100', 'EGX100'], ['EGX33 الشريعة', 'EGX33 الشريعة']].forEach(function (p) {
+      var hit = findNum(p[1]);
+      if (!hit) return;
+      var v = String(hit.it.value || '');
+      var m = v.match(/^(.*?)\s*\(([+-]?[0-9.]+)%\)\s*$/);
+      rows.push({
+        name: p[0], val: m ? m[1] : v, chg: m ? parseFloat(m[2]) : null,
+        tap: (function (gi, ii) { return function () { openNumSheet(gi, ii); }; })(hit.gi, hit.ii)
+      });
+    });
+    return countryBox('مصر', rows);
+  }
+
+  function renderWorld() {
+    var mn = document.getElementById('main');
+    if (!mn) return;
+    var boxes = el('div', 'wboxes');
+    boxes.id = 'wboxes';
+    boxes.appendChild(egIndexBox());
+    if (worldDoc) {
+      worldDoc.regions.forEach(function (r) {
+        boxes.appendChild(countryBox(r.name, r.items.map(function (it) {
+          return {
+            name: it.name, val: idxVal(it.value), chg: it.change,
+            tap: (function (x) { return function () { openWorldSheet(x); }; })(it)
+          };
+        })));
+      });
     }
-    feedEl.appendChild(el('div', 'tabnote', 'كل مؤشر جنبه تأخيره ووقت آخر قراءة. دوس على الكتاب تشوف المصدر كامل.'));
+    mn.appendChild(boxes);
   }
 
   function idxVal(v) {
@@ -3051,10 +3047,6 @@
       ihMeta.appendChild(el('span', 'ih-dot', '·'));
       ihMeta.appendChild(el('span', 'info-batch', bl));
     }
-    var stBtn = el('button', 'info-stats-btn', 'الأكتر فتحًا');
-    stBtn.type = 'button';
-    stBtn.addEventListener('click', openInfoStats);
-    ihMeta.appendChild(stBtn);
     head.appendChild(ihMeta);
     feedEl.appendChild(head);
     feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه، ومترتّب من الأساسي للأعمق.'));
