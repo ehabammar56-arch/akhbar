@@ -799,9 +799,9 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .onesignal-slidedown-dialog, #onesignal-slidedown-dialog { display: none !important; }
 
 /* ===== six tabs ===== */
-.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 4px; padding: 0 8px 8px; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { font-size: .76rem; padding: 0 8px; flex: 0 0 auto; min-width: 54px; }
+.tab { font-size: .74rem; padding: 0 6px; flex: 0 0 auto; min-width: 0; }
 
 /* ===== markets rail card (أسواق وذهب) ===== */
 .mkt-card { margin: 8px 14px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
