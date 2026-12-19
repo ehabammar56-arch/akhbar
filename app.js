@@ -2331,7 +2331,7 @@
       var sTop = liveStrip('sport');
       var mn = document.getElementById('main');
       var dg = document.getElementById('digest-card');
-      if (sTop && mn) mn.insertBefore(sTop, (dg && dg.nextSibling) || mn.firstChild);
+      if (sTop && mn) mn.insertBefore(sTop, (dg && dg.parentNode === mn) ? dg : mn.firstChild);
     }
     renderTop3();
     renderBreaking();
