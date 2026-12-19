@@ -1368,6 +1368,50 @@
         card.appendChild(pr);
       }
 
+      /* أخبار السهم: من الأخبار والأرشيف، بالاسم أو الرمز */
+      var pool = [];
+      try { if (data && data.items) pool = pool.concat(data.items); } catch (e) {}
+      try { if (archive && archive.items) pool = pool.concat(archive.items); } catch (e) {}
+      var nm = (st.name_ar || '').replace(/\s+/g, ' ').trim();
+      var nmCore = nm.replace(/^(شركة|بنك|مجموعة)\s+/, '').split(' ').slice(0, 2).join(' ');
+      var mine = pool.filter(function (it) {
+        var t = (it.title || '') + ' ' + (it.summary || '');
+        if (t.indexOf(sym) !== -1) return true;
+        return nmCore.length > 3 && t.indexOf(nmCore) !== -1;
+      });
+      var seenU = {};
+      mine = mine.filter(function (it) { if (seenU[it.url]) return false; seenU[it.url] = 1; return true; }).slice(0, 5);
+      var nb = el('div', 'block explain');
+      nb.appendChild(el('span', 'lbl', 'أخبار السهم'));
+      if (mine.length) {
+        var nl = el('div', 'stock-news');
+        mine.forEach(function (it) {
+          var aa = el('a', 'stock-news-item');
+          aa.href = it.url; aa.target = '_blank'; aa.rel = 'noopener noreferrer';
+          aa.textContent = it.title;
+          nl.appendChild(aa);
+        });
+        nb.appendChild(nl);
+      } else {
+        nb.appendChild(el('p', null, 'مفيش خبر عن الشركة دي في آخر الأخبار. أي خبر جديد عنها هيظهر هنا أوتوماتيك.'));
+      }
+      card.appendChild(nb);
+
+      /* الإفصاحات والنتائج والقوائم: صفحات الشركة الرسمية على مباشر */
+      var b3 = el('div', 'block meaning');
+      b3.appendChild(el('span', 'lbl', 'إفصاحات الشركة ونتائج الأعمال والقوائم المالية'));
+      b3.appendChild(el('p', null, 'الصفحات الرسمية للشركة على مباشر — إفصاحات القوائم المالية، نتائج الأعمال، والقوائم المنشورة:'));
+      var links = el('div', 'stock-links');
+      [['الإفصاحات', 'disclosures'], ['نتائج الأعمال والقوائم المالية', 'financial-statements']].forEach(function (pair) {
+        var aa = el('a', 'stock-link');
+        aa.href = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym) + '/' + pair[1];
+        aa.target = '_blank'; aa.rel = 'noopener noreferrer';
+        aa.textContent = pair[0];
+        links.appendChild(aa);
+      });
+      b3.appendChild(links);
+      card.appendChild(b3);
+
       var b1 = el('div', 'block explain');
       b1.appendChild(el('span', 'lbl', 'البيانات الأساسية'));
       var tbl = el('div', 'fund-table');
