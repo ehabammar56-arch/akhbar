@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var FIX_URL = 'fixtures.json', fixtures = null;
+  var FIX_URL = 'fixtures.json', fixtures = null, numDoc = null;
   var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
       WEATHER_URL = 'weather.json', WORLD_URL = 'world.json', INFO_URL = 'info.json';
   var RAIL_MAX = 12;
@@ -1034,6 +1034,7 @@
   }
   function renderNumbers(n) {
     NUMS_AT = (n && n.generated_at) || NUMS_AT;
+    numDoc = n || numDoc;
     var box = document.getElementById('nums');
     if (!box) return;
     var items = (n && n.items) || [];
@@ -2112,6 +2113,83 @@
     try { enableMore(feedEl); } catch (e) {}
   }
 
+
+  /* ===== شريط الأرقام الحية تحت صف الأقسام (بندان 28 و29) ===== */
+  function liveBox(kind) {
+    var b = el('div', 'lbox' + (kind ? ' lbox-' + kind : ''));
+    return b;
+  }
+  function liveStrip(tab) {
+    var rail = el('div', 'lstrip');
+    rail.setAttribute('aria-label', 'أرقام حية');
+    if (tab === 'sport') {
+      var ms = (fixtures && fixtures.matches) ? fixtures.matches.slice() : [];
+      if (!ms.length) return null;
+      var scores = {};
+      ((numDoc && numDoc.items) || []).forEach(function (x) {
+        if (x.group === 'رياضة' && x.label) scores[x.label] = x;
+      });
+      ms.sort(function (a, b) {
+        if (!!b.eg !== !!a.eg) return a.eg ? -1 : 1;
+        return String(a.time || '').localeCompare(String(b.time || ''));
+      });
+      /* فوق: ماتشات النهاردة اللي لسه ما خلصتش. النتايج بتظهر في شريط الأرقام تحت. */
+      ms.filter(function (m) { return !scores[(m.home || '') + ' × ' + (m.away || '')]; })
+        .slice(0, 10).forEach(function (m) {
+        var c = liveBox('match');
+        c.appendChild(el('div', 'lb-top', m.league || ''));
+        c.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
+        c.appendChild(el('div', 'lb-val', m.time || ''));
+        c.appendChild(el('div', 'lb-sub', m.eg ? 'مصري · النهاردة' : 'النهاردة'));
+        rail.appendChild(c);
+      });
+      return rail.children.length ? rail : null;
+    }
+    if (tab === 'global') {
+      if (!worldDoc || !worldDoc.regions) return null;
+      var want = ['أمريكا', 'أوروبا', 'الخليج', 'آسيا'];
+      var picked = [];
+      want.forEach(function (rn) {
+        var reg = worldDoc.regions.filter(function (r) { return r.name === rn; })[0];
+        if (reg && reg.items && reg.items.length) picked.push(reg.items[0]);
+      });
+      if (!picked.length) return null;
+      picked.forEach(function (it) {
+        var c = liveBox('index');
+        c.appendChild(el('div', 'lb-top', it.name || ''));
+        var v = (it.value == null) ? 'غير منشور' : Number(it.value).toLocaleString('en-US', { maximumFractionDigits: 2 });
+        c.appendChild(el('div', 'lb-val', v));
+        if (it.change != null) {
+          var ch = Number(it.change);
+          c.appendChild(el('div', 'lb-chg' + (ch < 0 ? ' down' : ''), (ch > 0 ? '+' : '') + ch.toFixed(2) + '%'));
+        }
+        c.appendChild(el('div', 'lb-sub', 'مصدر: ' + (it.source || '') + ' · ' + (it.at || '')));
+        rail.appendChild(c);
+      });
+      return rail;
+    }
+    if (tab === 'weather') {
+      if (!weatherDoc || !weatherDoc.places) return null;
+      var names = ['كفر الشيخ', 'القاهرة'];
+      var list = [];
+      names.forEach(function (n) {
+        var pl = weatherDoc.places.filter(function (x) { return x.name === n; })[0];
+        if (pl) list.push(pl);
+      });
+      if (!list.length) return null;
+      list.forEach(function (pl) {
+        var c = liveBox('weather');
+        c.appendChild(el('div', 'lb-top', pl.name));
+        c.appendChild(el('div', 'lb-val', (pl.temp == null ? '—' : pl.temp + '°')));
+        c.appendChild(el('div', 'lb-sub', (pl.cond || '') + (pl.max == null ? '' : ' · ' + pl.min + '° / ' + pl.max + '°')));
+        c.appendChild(el('div', 'lb-src', 'مصدر: ' + (pl.source || 'open-meteo.com') + ' · ' + (pl.at || '')));
+        rail.appendChild(c);
+      });
+      return rail;
+    }
+    return null;
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
@@ -2156,6 +2234,8 @@
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
     if (activeTab === 'sport' && view === 'feed') {
+      var sStrip = liveStrip('sport');
+      if (sStrip) frag.appendChild(sStrip);
       var egS = items.filter(isEgSport), wS = items.filter(function (i) { return !isEgSport(i); });
       if (egS.length) {
         frag.appendChild(feedSub('مصري'));
@@ -2429,6 +2509,8 @@
     head.appendChild(el('strong', null, 'الطقس في مصر'));
     head.appendChild(el('span', 'tabhead-sub', '٢٧ محافظة · تحديث ' + relTime(weatherDoc.generated_at)));
     feedEl.appendChild(head);
+    var wStrip = liveStrip('weather');
+    if (wStrip) feedEl.appendChild(wStrip);
 
     var first = { 'القاهرة': 0, 'الجيزة': 1, 'الإسكندرية': 2 };
     var places = weatherDoc.places.slice().sort(function (a, b) {
@@ -2486,6 +2568,8 @@
     head.appendChild(el('strong', null, 'البورصة العالمية'));
     head.appendChild(el('span', 'tabhead-sub', 'مؤشرات وسلع · TradingView · تحديث ' + relTime(worldDoc.generated_at)));
     feedEl.appendChild(head);
+    var gStrip = liveStrip('global');
+    if (gStrip) feedEl.appendChild(gStrip);
 
     worldDoc.regions.forEach(function (r) {
       var h = el('div', 'wsec');
