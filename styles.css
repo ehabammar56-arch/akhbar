@@ -1609,7 +1609,7 @@ html.locked #intro3 { display: none !important; }
 /* ===== شريط الأرقام الحية تحت صف الأقسام (28 و29) ===== */
 .lstrip {
   display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
-  padding: 8px 12px 10px; margin: 0 -12px 4px;
+  padding: 8px 0 10px; margin: 0 0 4px;
   scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
