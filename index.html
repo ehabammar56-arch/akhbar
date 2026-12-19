@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v610">
+<meta name="site-version" content="v611">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -149,18 +149,7 @@ OneSignalDeferred.push(function (OneSignal) {
           }
         }
       }
-      var offs = [96, 34, -34, -96];
-      var dots0 = el.querySelectorAll('.sp2-dot');
-      for (var j = 0; j < dots0.length; j++) {
-        dots0[j].style.right = 'auto';
-        dots0[j].style.left = (cx + (offs[j] || 0) - 3.5) + 'px';
-        dots0[j].style.top = (cy - 3.5) + 'px';
-      }
-      var wr0 = word.getBoundingClientRect();
-      var absCx = wr0.left + wr0.width / 2, absCy = wr0.top + wr0.height / 2;
-      var dTargets = [];
-      for (var d2 = 0; d2 < dots0.length; d2++) dTargets.push([absCx + (offs[d2] || 0), absCy]);
-      nudge(dots0, dTargets);
+
       var list = el.querySelectorAll('.sp-c, .sp2-chip, .sp2-dot');
       for (var i = 0; i < list.length; i++) {
         var b = layoutBox(list[i], el);
@@ -212,14 +201,39 @@ OneSignalDeferred.push(function (OneSignal) {
         var p = parseFloat(m[2]), pct = m[2].replace('+', '');
         return { num: m[1], dir: p > 0 ? 1 : (p < 0 ? -1 : 0), text: (p > 0 ? '▲ +' : '▼ ') + pct + '%' };
       }
-      fetch('numbers.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-        var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), gold = pick(d, 'ذهب عيار 21'), oil = pick(d, 'برنت');
-        if (egx) { var dl = splitDelta(egx.value); setChip(1, dl ? dl.num : egx.value, 'TradingView · متأخر 15 د', dl ? { text: dl.text, dir: dl.dir } : null, 'EGX30'); }
-        if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy · ' + (usd.note || 'سعر البيع والشراء'), { text: 'بيع / شراء', dir: 0 }, 'الدولار');
-        if (gold) setChip(3, gold.buy, 'masrawy', { text: 'جنيه / جرام', dir: 0 }, 'الذهب عيار 21');
-        if (oil) { var do2 = splitDelta(oil.value); setChip(4, do2 ? do2.num : oil.value, 'TradingView · متأخر 15 د', do2 ? { text: do2.text, dir: do2.dir } : null, 'برنت'); }
+      var CHIP_ICONS = {
+        chart: '<path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 15l4-4 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+        cash: '<rect x="3" y="6.5" width="18" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+        coin: '<ellipse cx="12" cy="9" rx="7" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 9v6c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V9" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+        book: '<path d="M4 6h13v12H6a2 2 0 0 1-2-2V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9h3v7a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 9h7M7 12h7M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+      };
+      function setChipIcon(i, kind) {
+        var chip = el.querySelector('.sp2-chip.n' + i);
+        if (!chip) return;
+        var box = chip.querySelector('.sp2-ic');
+        if (box && CHIP_ICONS[kind]) box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CHIP_ICONS[kind] + '</svg>';
+      }
+      function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+      Promise.all([
+        fetch('numbers.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch('news.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]).then(function (res) {
+        var d = res[0] || {}, nd = res[1] || {};
+        var pool = [];
+        var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), g21 = pick(d, 'ذهب عيار 21'), g24 = pick(d, 'ذهب عيار 24'), oil = pick(d, 'برنت');
+        if (egx) { var e1 = splitDelta(egx.value); pool.push({ icon: 'chart', name: 'EGX30', value: e1 ? e1.num : egx.value, src: 'TradingView · متأخر 15 د', delta: e1 ? { text: e1.text, dir: e1.dir } : null }); }
+        if (usd) pool.push({ icon: 'cash', name: 'الدولار', value: (usd.buy || '') + ' / ' + (usd.sell || ''), src: 'masrawy · ' + (usd.note || 'سعر البيع والشراء'), delta: { text: 'بيع / شراء', dir: 0 } });
+        if (g21) pool.push({ icon: 'coin', name: 'الذهب عيار 21', value: g21.buy, src: 'masrawy', delta: { text: 'جنيه / جرام', dir: 0 } });
+        if (g24) pool.push({ icon: 'coin', name: 'الذهب عيار 24', value: g24.buy, src: 'masrawy', delta: { text: 'جنيه / جرام', dir: 0 } });
+        if (oil) { var o1 = splitDelta(oil.value); pool.push({ icon: 'chart', name: 'برنت', value: o1 ? o1.num : oil.value, src: 'TradingView · متأخر 15 د', delta: o1 ? { text: o1.text, dir: o1.dir } : null }); }
+        var it = (nd.items || [])[0];
+        if (it) { var tt = it.title || ''; if (tt.length > 60) tt = tt.slice(0, 59) + '…'; pool.push({ icon: 'book', name: 'أهم خبر', value: tt, src: it.source || '', delta: { text: 'من الأخبار', dir: 0 } }); }
+        var picks = pool.length > 4 ? shuffle(pool).slice(0, 4) : pool;
+        picks.forEach(function (c, idx) {
+          setChipIcon(idx + 1, c.icon);
+          setChip(idx + 1, c.value, c.src, c.delta, c.name);
+        });
       }).catch(function () {});
-
     }
     setTimeout(end, 7000);
   };
