@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v575">
+<meta name="site-version" content="v576">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.7edd60e6.css">
+<link rel="stylesheet" href="styles.d0249e43.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -125,13 +125,53 @@ OneSignalDeferred.push(function (OneSignal) {
 
   window.__bootSplash = function (el) {
     var v2 = /[?&]splash=2/.test(location.search);
+    var v3 = !v2;
     if (v2) el.classList.add('v2');
+    if (v3) el.classList.add('v3');
     var done = false;
     function end() {
       if (done || !el.parentNode) return;
       done = true;
       el.classList.add('out');
       setTimeout(function () { el.hidden = true; }, 240);
+    }
+    if (v3) {
+      setTimeout(function () {
+        var words = el.querySelectorAll('.sp3 .w3');
+        var brand = el.querySelector('.sp3-brand b');
+        var cx = 195, cy = 492;
+        if (brand) { var br = brand.getBoundingClientRect(); cx = br.left + br.width / 2; cy = br.top + br.height / 2; }
+        ['sp3-brand', 'sp3-sub', 'sp3-tags'].forEach(function (cls) {
+          var e2 = el.querySelector('.' + cls);
+          if (!e2) return;
+          var r2 = e2.getBoundingClientRect();
+          e2.style.setProperty('--dx', (cx - (r2.left + r2.width / 2)) + 'px');
+          e2.style.setProperty('--dy', (cy - (r2.top + r2.height / 2)) + 'px');
+        });
+        var pos = [[26, 205], [26, 252], [26, 299], [26, 346], [26, 393]];
+        var txt = ['أخبار مصر والعالم في مكان واحد', 'الدولار والذهب بأسعار البيع والشراء', 'البورصة المصرية والعالمية', 'الطقس في 27 محافظة', 'معلومات عامة بلغة سهلة'];
+        for (var i = 0; i < words.length; i++) {
+          if (i < 5) {
+            var wr = words[i].getBoundingClientRect();
+            var ex = wr.left + wr.width / 2, ey = wr.top + wr.height / 2;
+            words[i].style.transition = 'none';
+            words[i].style.transform = 'translate(' + (cx - ex) + 'px,' + (cy - ey) + 'px) scale(.18)';
+            words[i].style.opacity = '0';
+            void words[i].offsetWidth;
+            words[i].style.transition = 'all 1.05s cubic-bezier(.2,.8,.2,1)';
+            words[i].style.right = pos[i][0] + 'px';
+            words[i].style.top = pos[i][1] + 'px';
+            words[i].style.fontSize = '14.5px';
+            words[i].classList.add('on');
+            words[i].textContent = txt[i];
+            words[i].style.transform = 'none';
+            words[i].style.opacity = '1';
+          } else {
+            words[i].style.opacity = '0';
+            words[i].style.transform = 'scale(.8)';
+          }
+        }
+      }, 1800);
     }
     el.addEventListener('click', end);
     el.addEventListener('touchstart', end, { passive: true });
