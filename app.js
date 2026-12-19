@@ -112,6 +112,7 @@
     'ثبّت التطبيق': 'Install the app',
     'اتثبّت ✓': 'Installed ✓',
     'حظك اليوم لسه ما نزلش النهاردة. جرّب بعد شوية.': 'Today’s horoscope is not out yet. Try again in a bit.',
+
     'المحتوى ده ترفيهي وملوش أساس علمي — القرارات الحقيقية بتتاخد بالمعلومات والأرقام.': 'This is entertainment with no scientific basis. Real decisions are made with facts and numbers.',
   };
   function isEN() { return LANG === 'en'; }
@@ -851,7 +852,7 @@
       row('شراء', it.buy + ' ج');
       row('بيع', it.sell + ' ج');
     } else {
-      row('السعر', it.value || '—');
+      row(it.group === 'رياضة' ? 'النتيجة' : 'السعر', it.value || '—');
     }
     row('المصدر', it.source || '—');
     row('آخر قراءة', it.at || '—');
@@ -864,7 +865,27 @@
       note.appendChild(el('p', null, 'شراء = السعر اللي بتشتري بيه. بيع = السعر اللي بتبيع بيه. الرقمين منشورين من المصدر، مش محسوبين.'));
       card.appendChild(note);
     }
-    if (it.fact) {
+    var isSport = it.group === 'رياضة' || it.kickoff;
+    if (isSport) {
+      if (it.scorers && it.scorers.length) {
+        var gb = el('div', 'block meaning');
+        gb.appendChild(el('span', 'lbl', 'الأهداف'));
+        it.scorers.forEach(function (g) {
+          var line = (g.player || '') + (g.minute ? ' ' + g.minute : '') + (g.own ? ' (عكسي)' : '') +
+                     (g.team ? ' — ' + g.team : '');
+          gb.appendChild(el('p', null, line.trim()));
+        });
+        gb.appendChild(el('p', null, 'الأهداف منشورة من 365scores مع الماتش، مش محسوبة عندنا.'));
+        card.appendChild(gb);
+      } else if (it.scorers) {
+        card.appendChild(el('p', null, 'الماتش خلص من غير أهداف.'));
+      } else if (it.kickoff) {
+        var kb = el('div', 'block meaning');
+        kb.appendChild(el('span', 'lbl', 'الماتش لسه مابدأش'));
+        kb.appendChild(el('p', null, it.note || 'الموعد منشور من 365scores.'));
+        card.appendChild(kb);
+      }
+    } else if (it.fact) {
       var f = el('div', 'block fact');
       f.appendChild(el('span', 'lbl', 'هل تعلم'));
       f.appendChild(el('p', null, it.fact));
@@ -2530,6 +2551,7 @@
 
 
   var horoDoc = null, HORO_URL = 'horoscope.json';
+
   function openHoroscope() {
     var old = document.getElementById('horosheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
