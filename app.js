@@ -1342,6 +1342,22 @@
     render();
   }
 
+  var AR_MON = { jan: 'يناير', feb: 'فبراير', mar: 'مارس', apr: 'أبريل', may: 'مايو', jun: 'يونيو',
+                 jul: 'يوليو', aug: 'أغسطس', sep: 'سبتمبر', oct: 'أكتوبر', nov: 'نوفمبر', dec: 'ديسمبر' };
+  function arDiscDate(d) {
+    var m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec((d || '').trim());
+    if (!m) return d || '';
+    var mon = AR_MON[m[2].toLowerCase()] || m[2];
+    return m[1] + ' ' + mon + ' ' + m[3];
+  }
+  var companyDoc = null, COMPANY_URL = 'company.json';
+  function loadCompany() {
+    if (companyDoc) return Promise.resolve(companyDoc);
+    return fetch(COMPANY_URL + '?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { companyDoc = d; return d; })
+      .catch(function () { return null; });
+  }
   function loadFundamentals() {
     if (fundamentals) return Promise.resolve(fundamentals);
     return fetch(FUND_URL + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
@@ -1364,7 +1380,8 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    loadFundamentals().then(function (f) {
+    Promise.all([loadFundamentals(), loadCompany()]).then(function (rr) {
+      var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
       var wrap = el('div', 'ss-backdrop'); wrap.id = 'stocksheet';
@@ -1430,6 +1447,25 @@
       });
       b3.appendChild(links);
       card.appendChild(b3);
+
+      var comp = (companyDoc && companyDoc.companies && companyDoc.companies[sym]) || null;
+      if (comp && comp.disclosures && comp.disclosures.length) {
+        var bd = el('div', 'block explain');
+        bd.appendChild(el('span', 'lbl', 'إفصاحات الشركة الرسمية'));
+        var dl = el('div', 'stock-disc');
+        comp.disclosures.slice(0, 5).forEach(function (x) {
+          var a = el('a', 'stock-disc-item');
+          a.href = x.url || '#';
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.appendChild(el('span', 'sd-date', arDiscDate(x.date)));
+          a.appendChild(el('span', 'sd-title', x.title || ''));
+          if (x.cat) a.appendChild(el('span', 'sd-cat', x.cat));
+          dl.appendChild(a);
+        });
+        bd.appendChild(dl);
+        bd.appendChild(el('p', 'fund-src', 'ملفات الإفصاح الرسمية من مباشر (البورصة المصرية) — بتفتح ملف الشركة الأصلي.'));
+        card.appendChild(bd);
+      }
 
       var b1 = el('div', 'block explain');
       b1.appendChild(el('span', 'lbl', 'البيانات الأساسية'));
