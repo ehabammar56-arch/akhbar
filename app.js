@@ -177,7 +177,7 @@
 
   var data = null, view = 'feed', query = '',
       saved = readJSON(K_SAVED, []), enabled = readJSON(K_TABS, ALL_TABS), seen = readJSON(K_SEEN, {});
-  var weatherDoc = null, worldDoc = null, infoDoc = null, infoOpen = '';
+  var weatherDoc = null, worldDoc = null, infoDoc = null, infoOpen = '', infoBranchOpen = '';
   if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
     ['weather', 'global', 'info', 'sport'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
@@ -2328,7 +2328,10 @@
     var head = el('div', 'tabhead');
     head.appendChild(el('strong', null, 'معلومات عامة'));
     var total = 0;
-    infoDoc.sections.forEach(function (s) { total += s.topics.length; });
+    infoDoc.sections.forEach(function (s) {
+      total += s.topics.length;
+      (s.branches || []).forEach(function (b) { total += (b.topics || []).length; });
+    });
     head.appendChild(el('span', 'tabhead-sub', total + ' موضوع · ' + infoDoc.sections.length + ' أقسام'));
     var stBtn = el('button', 'info-stats-btn', 'الأكتر فتحًا');
     stBtn.type = 'button';
@@ -2348,12 +2351,13 @@
 
     infoDoc.sections.forEach(function (s) {
       var open = (s.id === infoOpen);
+      var secCount = s.topics.length + (s.branches || []).reduce(function (a, b) { return a + (b.topics || []).length; }, 0);
       var h = el('button', 'wsec wsec-btn' + (open ? ' on' : ''));
       h.type = 'button';
       h.setAttribute('data-sec', s.id);
       h.appendChild(el('span', 'wsec-dot'));
       h.appendChild(el('strong', null, s.name));
-      h.appendChild(el('span', 'wsec-n', String(s.topics.length)));
+      h.appendChild(el('span', 'wsec-n', String(secCount)));
       h.appendChild(el('span', 'wsec-chev', open ? '▲' : '▼'));
       h.addEventListener('click', function () {
         infoOpen = open ? '' : s.id;
@@ -2373,6 +2377,35 @@
       if (open) {
         var box = el('div', 'isec-body');
         s.topics.forEach(function (tp) { box.appendChild(infoCard(s.name, tp)); });
+        (s.branches || []).forEach(function (b) {
+          var bOpen = (infoBranchOpen === b.id);
+          var bh = el('button', 'wsec wsec-btn bsec-btn' + (bOpen ? ' on' : ''));
+          bh.type = 'button';
+          bh.setAttribute('data-branch', b.id);
+          bh.appendChild(el('span', 'wsec-dot'));
+          bh.appendChild(el('strong', null, b.name));
+          bh.appendChild(el('span', 'wsec-n', String((b.topics || []).length)));
+          bh.appendChild(el('span', 'wsec-chev', bOpen ? '▲' : '▼'));
+          bh.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            infoBranchOpen = (infoBranchOpen === b.id) ? '' : b.id;
+            render();
+            var nc = document.querySelector('.bsec-card.on');
+            if (nc) {
+              var off = 74;
+              var y = nc.getBoundingClientRect().top + window.pageYOffset - off;
+              try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+            }
+          });
+          var bw = el('div', 'isec-card bsec-card' + (bOpen ? ' on' : ''));
+          bw.appendChild(bh);
+          if (bOpen) {
+            var bb = el('div', 'isec-body');
+            (b.topics || []).forEach(function (tp) { bb.appendChild(infoCard(b.name, tp)); });
+            bw.appendChild(bb);
+          }
+          box.appendChild(bw);
+        });
         wrap.appendChild(box);
       }
       feedEl.appendChild(wrap);
