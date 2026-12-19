@@ -856,3 +856,8 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .ititle { margin: 0 0 4px; font-size: .9rem; font-weight: 800; line-height: 1.35; }
 .itext { margin: 0; font-size: .82rem; line-height: 1.65; color: color-mix(in srgb, var(--ink) 90%, var(--muted)); }
 .isrc { margin-top: 6px; font-size: .64rem; color: var(--muted); }
+
+/* «هل تعلم» — ملاحظة هادية تحت الأرقام */
+.block.fact { background: transparent; border: 1px dashed var(--line); }
+.block.fact .lbl { color: var(--muted); }
+.block.fact p { color: var(--muted); font-size: .84rem; }
