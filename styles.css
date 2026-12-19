@@ -1319,3 +1319,7 @@ html.locked body { overflow: hidden; }
 .splash.v2 .sp-c:nth-child(odd) { justify-self: end; text-align: right; }
 .splash.v2 .sp-c:nth-child(even) { justify-self: start; text-align: left; }
 .splash.v2 .c1, .splash.v2 .c2, .splash.v2 .c3, .splash.v2 .c4, .splash.v2 .c5, .splash.v2 .c6 { animation-delay: 2.6s; }
+
+/* سحابات العرض: شريط سفلي ثابت تحت الكروت، مفيش تراكب */
+.splash.v2 .splash-clouds { position: fixed; left: 16px; right: 16px; bottom: 16px; top: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.splash.v2 .sp-c { transform: none !important; }
