@@ -2160,6 +2160,27 @@
   }
 
 
+
+  function playSplash() {
+    var sp = document.getElementById('splash');
+    if (!sp) return;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { if (sessionStorage.getItem('akhbar.splash')) { sp.parentNode.removeChild(sp); return; } } catch (e) {}
+    try { sessionStorage.setItem('akhbar.splash', '1'); } catch (e) {}
+    var done = false;
+    function end() {
+      if (done) return; done = true;
+      sp.classList.add('out');
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 260);
+    }
+    sp.addEventListener('click', end);
+    sp.addEventListener('touchstart', end, { passive: true });
+    if (reduce) { setTimeout(end, 300); return; }
+    sp.classList.add('play');
+    setTimeout(end, 1900);
+  }
+
   function aboutPage() {
     var old = document.getElementById('aboutpage');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2295,6 +2316,7 @@
   if (digestBtn) digestBtn.addEventListener('click', openYesterday);
 
   bindVersionTaps();
+  playSplash();
   loadNumbers();
   loadInfo().then(function () { renderDaily(); renderTabBadge(); });
   setInterval(loadNumbers, 3 * 60 * 1000);
