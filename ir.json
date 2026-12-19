@@ -1992,6 +1992,37 @@
    "statements": null,
    "status": "no-links",
    "v": 2
+  },
+  "PRCL": {
+   "site": "https://www.sheeni-egypt.com",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
+  },
+  "AALR": {
+   "site": "https://www.gclr.com.eg",
+   "status": "ERR <urlopen error [Errno 111] Connection refused>",
+   "v": 2
+  },
+  "GTHE": {
+   "site": "https://www.gtelecom.com",
+   "status": "ERR <urlopen error timed out>",
+   "v": 2
+  },
+  "SNFI": {
+   "site": "https://www.sohagelwatania-snfi.com",
+   "status": "ERR <urlopen error [Errno -2] Name or service not know",
+   "v": 2
+  },
+  "FAITA": {
+   "site": "https://www.faisalbank.com.eg",
+   "disclosures": null,
+   "results": null,
+   "statements": null,
+   "status": "no-links",
+   "v": 2
   }
  }
 }
