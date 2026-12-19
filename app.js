@@ -233,9 +233,19 @@
     return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
   }
   // تنظيف أي بقايا من المصدر: فواصل زيادة، فراغات، إنجليزي ملزوق
+  var AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function fixDates(t) {
+    return String(t).replace(/(\d{1,4})[-\/.\u2011](\d{1,2})[-\/.\u2011](\d{2,4})/g, function (m, a, b, c) {
+      var y, mo, d;
+      if (a.length === 4) { y = +a; mo = +b; d = +c; }
+      else { d = +a; mo = +b; y = +c; if (y < 100) y += 2000; }
+      if (!(mo >= 1 && mo <= 12) || !(d >= 1 && d <= 31)) return m;
+      return d + ' ' + AR_MON[mo - 1] + ' ' + y;
+    });
+  }
   function tidy(t) {
     if (!t) return '';
-    var out = String(t)
+    var out = fixDates(String(t))
       .replace(/\s*[\u00b7\u2022|]\s*(?=[\u00b7\u2022|]|$)/g, ' ')
       .replace(/\s{2,}/g, ' ')
       .replace(/^[\s\u00b7\u2022|\-]+/, '')
