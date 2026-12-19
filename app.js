@@ -2178,7 +2178,7 @@
     sp.addEventListener('touchstart', end, { passive: true });
     if (reduce) { setTimeout(end, 300); return; }
     sp.classList.add('play');
-    setTimeout(end, 1900);
+    setTimeout(end, 1650);
   }
 
   function aboutPage() {
