@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v634">
+<meta name="site-version" content="v635">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.a4842428.css">
+<link rel="stylesheet" href="styles.998dfa5e.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -79,6 +79,8 @@ OneSignalDeferred.push(function (OneSignal) {
     <svg class="sp2-ecg" viewBox="0 0 390 844" preserveAspectRatio="none">
       <path class="sp2-path sp2-right" pathLength="100" d="M164 272 H300 L312 254 L326 292 L338 270 L348 272 H390" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       <path class="sp2-path sp2-left" pathLength="100" d="M164 272 H88 L76 254 L62 292 L50 270 L40 272 H0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sp2-glow sp2-glow-right" pathLength="100" d="M164 272 H300 L312 254 L326 292 L338 270 L348 272 H390" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sp2-glow sp2-glow-left" pathLength="100" d="M164 272 H88 L76 254 L62 292 L50 270 L40 272 H0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <span class="sp2-dot d1"></span>
     <span class="sp2-dot d2"></span>
@@ -133,8 +135,15 @@ OneSignalDeferred.push(function (OneSignal) {
         var inkR = eRect.left + Math.max(mb.x + mb.w, lb ? lb.x + lb.w : 0);
         var xL = Math.round(inkL - 13), xR = Math.round(inkR + 13);
         var pr = el.querySelector('.sp2-right'), pl = el.querySelector('.sp2-left');
-        if (pr && xR < 296) pr.setAttribute('d', 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390');
-        if (pl && xL > 92) pl.setAttribute('d', 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0');
+        var gr = el.querySelector('.sp2-glow-right'), gl = el.querySelector('.sp2-glow-left');
+        if (pr && xR < 296) {
+          var dr = 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390';
+          pr.setAttribute('d', dr); if (gr) gr.setAttribute('d', dr);
+        }
+        if (pl && xL > 92) {
+          var dl = 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0';
+          pl.setAttribute('d', dl); if (gl) gl.setAttribute('d', dl);
+        }
       }
       var burst = el.querySelector('.splash-burst');
       if (burst) {
@@ -166,7 +175,7 @@ OneSignalDeferred.push(function (OneSignal) {
       }
 
       var Wd = el.clientWidth || window.innerWidth || 390;
-      var fracs = [0.215, 0.367, 0.516, 0.667];
+      var fracs = [0.274, 0.426, 0.574, 0.726];
       var dots0 = el.querySelectorAll('.sp2-dot');
       for (var j = 0; j < dots0.length; j++) {
         dots0[j].style.right = 'auto';
@@ -306,6 +315,7 @@ OneSignalDeferred.push(function (OneSignal) {
   <nav class="tabs" aria-label="الأقسام">
     <button class="tab is-active" data-tab="egypt" type="button">مصر</button>
     <button class="tab" data-tab="world" type="button">عالم</button>
+    <button class="tab" data-tab="sport" type="button">رياضة</button>
     <button class="tab" data-tab="markets" type="button">أسواق وذهب</button>
     <button class="tab" data-tab="stocks" type="button">البورصة المصرية</button>
     <button class="tab" data-tab="global" type="button">البورصة العالمية</button>
@@ -413,6 +423,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.24b1b51b.js"></script>
+<script src="app.258b80ef.js"></script>
 </body>
 </html>
