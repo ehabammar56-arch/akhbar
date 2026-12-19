@@ -2009,6 +2009,13 @@
     return n;
   }
 
+  function dayWord(n) {
+    if (n === 1) return 'يوم';
+    if (n === 2) return 'يومين';
+    if (n <= 10) return n + ' أيام';
+    return n + ' يوم';
+  }
+
   function achieveCard() {
     var c = el('div', 'achv' + (didToday() ? ' done' : ''));
     var top = el('div', 'achv-top');
@@ -2017,8 +2024,8 @@
     c.appendChild(top);
     var row = el('div', 'achv-row');
     [['النهارده', (didToday() ? 1 : 0) + ' من 1'],
-     ['الأسبوع ده', weekDays() + ' أيام'],
-     ['السلسلة', streakDays() + ' يوم']].forEach(function (p) {
+     ['الأسبوع ده', dayWord(weekDays())],
+     ['السلسلة', dayWord(streakDays())]].forEach(function (p) {
       var b = el('div', 'achv-cell');
       b.appendChild(el('span', 'achv-v', p[1]));
       b.appendChild(el('span', 'achv-k', p[0]));
