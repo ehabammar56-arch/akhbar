@@ -3061,8 +3061,10 @@
     var btn = el('button', 'daily-btn');
     btn.type = 'button';
     btn.appendChild(el('span', 'daily-k', didToday() ? 'خلصت النهارده ✓' : 'دقيقة واحدة'));
-    btn.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
-    btn.appendChild(el('span', 'daily-src', dailyPick.tp.fact_source || dailyPick.tp.source_name));
+    var dailyBody = el('div', 'daily-body');
+    dailyBody.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
+    dailyBody.appendChild(el('span', 'daily-src', 'المصدر: ' + (dailyPick.tp.fact_source || dailyPick.tp.source_name || 'نبض')));
+    btn.appendChild(dailyBody);
     btn.addEventListener('click', function () { markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
     row.appendChild(btn);
     var dbk = el('button', 'wbook daily-book');
