@@ -607,7 +607,7 @@
     st.appendChild(t);
     numTitle = t;
     numPhase = 'title';
-    numHold = performance.now() + 1200;
+    numHold = performance.now() + 1800;   // 3 نبضات × 0.6 ثانية
   }
 
   function numNextGroup() {
