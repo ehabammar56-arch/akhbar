@@ -1529,24 +1529,6 @@
       b1.appendChild(el('span', 'lbl', 'نفهم إيه'));
       b1.appendChild(el('p', null, it.khulasa));
       card.appendChild(b1);
-
-      /* ثلاث بوكسات منفصلة: الإفصاحات / نتائج الأعمال / القوائم المالية — آخر حاجة في الكارت */
-      var site = (act0 && act0.site) || null;
-      var mub = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym);
-      var boxes = el('div', 'link-boxes');
-      [
-        ['الإفصاحات', (act0 && act0.disclosures) || (site || mub + '/disclosures')],
-        ['نتائج الأعمال', (act0 && act0.results) || (site || mub + '/financial-statements')],
-        ['القوائم المالية', (act0 && act0.statements) || (site || mub + '/financial-statements')]
-      ].forEach(function (bx) {
-        var a = el('a', 'link-box');
-        a.href = bx[1];
-        a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.appendChild(el('span', 'lbx-title', bx[0]));
-        a.appendChild(el('span', 'lbx-sub', (act0 && (act0.disclosures || act0.results || act0.statements)) ? 'الموقع الرسمي' : (site ? 'الموقع الرسمي' : 'صفحة مباشر')));
-        boxes.appendChild(a);
-      });
-      card.appendChild(boxes);
     }
     if (it.dalala) {
       var b2 = el('div', 'block meaning');
@@ -1886,6 +1868,24 @@
       var shareRow = el('div', 'stock-actions');
       shareRow.appendChild(sh);
       card.appendChild(shareRow);
+
+      /* ثلاث بوكسات منفصلة: الإفصاحات / نتائج الأعمال / القوائم المالية — آخر حاجة في الكارت */
+      var site = (act0 && act0.site) || null;
+      var mub = 'https://www.mubasher.info/markets/EGX/stocks/' + encodeURIComponent(sym);
+      var boxes = el('div', 'link-boxes');
+      [
+        ['الإفصاحات', (act0 && act0.disclosures) || (site || mub + '/disclosures')],
+        ['نتائج الأعمال', (act0 && act0.results) || (site || mub + '/financial-statements')],
+        ['القوائم المالية', (act0 && act0.statements) || (site || mub + '/financial-statements')]
+      ].forEach(function (bx) {
+        var a = el('a', 'link-box');
+        a.href = bx[1];
+        a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.appendChild(el('span', 'lbx-title', bx[0]));
+        a.appendChild(el('span', 'lbx-sub', (act0 && (act0.disclosures || act0.results || act0.statements)) ? 'الموقع الرسمي' : (site ? 'الموقع الرسمي' : 'صفحة مباشر')));
+        boxes.appendChild(a);
+      });
+      card.appendChild(boxes);
 
       wrap.appendChild(card);
       document.body.appendChild(wrap);
