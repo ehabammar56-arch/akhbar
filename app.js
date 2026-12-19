@@ -822,7 +822,9 @@
     numTick.last = now;
     if (!numDragging) {
       if (numPhase === 'items' && numRow) {
-        numX += numSpeedNow() * dt;
+        var _sp = numSpeedNow();
+        if (numRowW > numViewW()) _sp = Math.max(_sp, (numViewW() + numRowW) / 13);
+        numX += _sp * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
         if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
           numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
