@@ -575,7 +575,7 @@
   }
 
   /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
-  var numGroups = [], numGi = 0, numPhase = 'items', numX = 0, numRowW = 0,
+  var numGroups = [], numGi = 0, numPhase = 'items', numPhaseStart = 0, numX = 0, numRowW = 0,
       numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 35, numSpeedWeather = 55;
 
   function numSpeedNow() {
@@ -614,6 +614,7 @@
   }
 
   function numStartItems() {
+    numPhaseStart = performance.now();
     var st = numStage();
     if (!st || !numGroups.length) return;
     var oldTitle = st.querySelector('.nums-title');
@@ -666,7 +667,9 @@
       if (numPhase === 'items' && numRow) {
         numX += numSpeedNow() * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
-        if (numX >= numViewW()) { numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle(); }
+        if (numX >= numViewW() || (numPhaseStart && now - numPhaseStart > 14000)) {
+          numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
+        }
       } else if (numPhase === 'gap') {
         if (now >= numHold) numStartTitle();
       } else if (numPhase === 'title') {
