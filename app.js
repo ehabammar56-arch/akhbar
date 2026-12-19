@@ -112,6 +112,7 @@
     'ثبّت التطبيق': 'Install the app',
     'اتثبّت ✓': 'Installed ✓',
     'حظك اليوم لسه ما نزلش النهاردة. جرّب بعد شوية.': 'Today’s horoscope is not out yet. Try again in a bit.',
+    'حظ النهاردة': 'Today', 'معناه إيه': 'What it means', 'دلالته': 'Why it matters',
 
     'المحتوى ده ترفيهي وملوش أساس علمي — القرارات الحقيقية بتتاخد بالمعلومات والأرقام.': 'This is entertainment with no scientific basis. Real decisions are made with facts and numbers.',
   };
@@ -2552,6 +2553,94 @@
 
   var horoDoc = null, HORO_URL = 'horoscope.json';
 
+
+  var SIGNS = {
+    'الحمل': {from: '21 مارس', to: '19 أبريل', element: 'نار',
+      meaning: 'أول برج في دايرة الأبراج، واسمه من خراف الربيع. بيرمز للبداية والاندفاع والجرأة.',
+      significance: 'بيتقال إن الحمل بيبدأ الحاجة بسرعة وبيسأل بعدين، وده بيخليه كويس في اللي محتاج قرار سريع، وأقل صبر في اللي محتاج استنى.',
+      fact: 'الشمس بتدخل برج الحمل يوم الاعتدال الربيعي (حوالي 21 مارس)، وهو اليوم اللي بيتساوى فيه الليل والنهار في أغلب الكوكب.'},
+    'الثور': {from: '20 أبريل', to: '20 مايو', element: 'أرض',
+      meaning: 'برج أرضي بيرمز للثبات والاستقرار والحواس — الأكل واللمس والراحة.',
+      significance: 'الثور بيتحرك ببطء بس مابيرجعش في قراره بسهولة. بيفضّل اللي يعرفه، وده بيخليه مستقر في الشغل والفلوس وأقل مرونة في التغيير المفاجئ.',
+      fact: 'في برج الثور عنقود الثريا، وهو عنقود نجوم بيتشاف بالعين المجردة من مكان مظلم، والبابليون رسموه من آلاف السنين.'},
+    'الجوزاء': {from: '21 مايو', to: '20 يونيو', element: 'هواء',
+      meaning: 'برج هوائي بيرمز للتواصل والكلام والفضول وتغيير الرأي.',
+      significance: 'الجوزاء سريع في التعلم وبيعرف حاجات كتير عن مواضيع مختلفة، بس ممكن يتشتت. بيفيده إنه يختار موضوع ويخلصه.',
+      fact: 'ألمع نجمين في الجوزاء هما «كاستور» و«بولوكس»، ودول نجمين بيلفوا حوالين بعض في نظام نجمي مزدوج.'},
+    'السرطان': {from: '21 يونيو', to: '22 يوليو', element: 'ماء',
+      meaning: 'برج مائي بيرمز للبيت والعيلة والمشاعر والذكريات.',
+      significance: 'السرطان بيربط الأمان باللي حواليه من ناس ومكان. بيهتم بالتفاصيل اللي بتريّح، وممكن يتضايق من التغيير اللي بيهدد استقراره.',
+      fact: 'السرطان هو أبهت برج في دايرة الأبراج؛ ألمع نجم فيه مش ساطع كفاية إنه يتشاف من وسط مدينة مليانة إضاءة.'},
+    'الأسد': {from: '23 يوليو', to: '22 أغسطس', element: 'نار',
+      meaning: 'برج ناري بيرمز للظهور والقيادة والكرم والثقة.',
+      significance: 'الأسد بيحب اللي يشوف شغله، وبيتحرك أحسن لما يبقى في مكانه الصحيح. نقطه الضعف إنه ممكن يزعل من النقد قدام الناس.',
+      fact: 'ألمع نجم في الأسد هو «قلب الأسد» (Regulus)، وكان من النجوم اللي استخدمها البحّارة قديمًا في تحديد الاتجاهات.'},
+    'العذراء': {from: '23 أغسطس', to: '22 سبتمبر', element: 'أرض',
+      meaning: 'برج أرضي بيرمز للتفاصيل والتنظيم والخدمة والعمل اليدوي المتقن.',
+      significance: 'العذراء بتشوف الغلط اللي حد ما شافهوش، وده بيخليها ممتازة في المراجعة والتنظيم، وممكن يخليها قاسية على نفسها.',
+      fact: 'في اتجاه برج العذراء عنقود مجرات ضخم فيه أكتر من ألف مجرة، وده من أكبر التجمعات المعروفة في الكون.'},
+    'الميزان': {from: '23 سبتمبر', to: '22 أكتوبر', element: 'هواء',
+      meaning: 'برج هوائي بيرمز للتوازن والعلاقات والعدل والجمال.',
+      significance: 'الميزان بيوزن قبل ما يقرر، وده بيخليه منصف في الخلافات، بس ممكن يطول في الاختيار لأنه شايف كل ناحية صح.',
+      fact: 'الميزان هو البرج الوحيد في الدايرة اللي رمزه أداة مش كائن حي، ونجومه كانت زمان جزء من برج العقرب.'},
+    'العقرب': {from: '23 أكتوبر', to: '21 نوفمبر', element: 'ماء',
+      meaning: 'برج مائي بيرمز للعمق والتحول والسرية والتركيز.',
+      significance: 'العقرب بيدخل للموضوع من جواه ومابيحبش السطحية. بيعرف يسيب اللي مابقاش ينفعه، وده اللي بيتقال عنه «تحوّل».',
+      fact: 'ألمع نجم في العقرب هو «قلب العقرب» (Antares)، وقطره أكبر من قطر الشمس بمئات المرات — لو حط مكانها هيغطي مدار المريخ.'},
+    'القوس': {from: '22 نوفمبر', to: '21 ديسمبر', element: 'نار',
+      meaning: 'برج ناري بيرمز للسفر والمعنى والتوسع والأسئلة الكبيرة.',
+      significance: 'القوس بيسأل «ليه» و«فين»، وده بيخليه فضولي ومتفائل، بس ممكن ينسى التفاصيل العملية اللي بتخلص الشغل.',
+      fact: 'اتجاه برج القوس بيشاور على مركز مجرة درب التبانة، وفيه «القوس A*» اللي هو ثقب أسود ضخم في قلب المجرة.'},
+    'الجدي': {from: '22 ديسمبر', to: '19 يناير', element: 'أرض',
+      meaning: 'برج أرضي بيرمز للطموح والانضباط والصبر على المدى الطويل.',
+      significance: 'الجدي بيشتغل على خطة طويلة بدل النتيجة السريعة، وده اللي بيخليه يوصل لحاجات بتاخد سنين. التكلفة إنه ممكن ينسى يستمتع.',
+      fact: 'مدار الجدي اللي على الخرايط اسمه من برج الجدي، وهو أقصى خط عرض بتوصل له الشمس في نص الكورة الجنوبي.'},
+    'الدلو': {from: '20 يناير', to: '18 فبراير', element: 'هواء',
+      meaning: 'برج هوائي بيرمز للجماعة والأفكار الجديدة والاختلاف عن السائد.',
+      significance: 'الدلو بيفكر في «إحنا» أكتر من «أنا»، وده بيخليه كويس في العمل الجماعي، وممكن يبان بعيد عاطفيًا في العلاقات القريبة.',
+      fact: 'في برج الدلو «سديم الحلزون» (Helix Nebula)، وهو من أقرب السدم الكوكبية للأرض، وشكله بيشبه دايرة ملوّنة.'},
+    'الحوت': {from: '19 فبراير', to: '20 مارس', element: 'ماء',
+      meaning: 'آخر برج في الدايرة، بيرمز للخيال والتعاطف والحدس.',
+      significance: 'الحوت بيحس باللي حواليه قبل ما حد يتكلم، وده بيخليه داعم ومتفهم، وممكن يخليه يتحمل أكتر من طاقته.',
+      fact: 'في اتجاه برج الحوت مجرة «M74» اللي شغلها الحلزوني واضح جدًا، وبتشبه دايرة كاملة لما تتشاف بتلسكوب.'}
+  };
+
+  function openSignSheet(name, todayText, source) {
+    var old = document.getElementById('signsheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var sd = SIGNS[name];
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'signsheet';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', 'برج ' + name));
+    if (sd) card.appendChild(el('div', 'ss-meta', 'من ' + sd.from + ' لـ ' + sd.to + ' · عنصره ' + sd.element));
+    if (todayText) {
+      card.appendChild(el('p', 'sheet-sub', 'حظ النهاردة'));
+      card.appendChild(el('div', 'sign-today', todayText));
+    }
+    if (sd) {
+      card.appendChild(el('p', 'sheet-sub', 'معناه إيه'));
+      card.appendChild(el('p', 'sign-p', sd.meaning));
+      card.appendChild(el('p', 'sheet-sub', 'دلالته'));
+      card.appendChild(el('p', 'sign-p', sd.significance));
+      card.appendChild(el('div', 'ifact', 'هل تعلم: ' + sd.fact + '\u200F'));
+    }
+    if (source) card.appendChild(el('p', 'sign-src', 'حظ اليوم من: ' + source));
+    card.appendChild(el('p', 'horo-note', 'حظ اليوم ترفيه، ملوش أساس علمي. تواريخ الأبراج والمعلومات الفلكية معلومات عامة.'));
+    var done = el('button', 'primary', 'تمام'); done.type = 'button';
+    card.appendChild(done);
+    wrap.appendChild(card);
+    function close() { wrap.classList.remove('in'); setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 200); }
+    done.addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+  }
+
   function openHoroscope() {
     var old = document.getElementById('horosheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2582,9 +2671,22 @@
       if (!items.length) { list.appendChild(el('p', 'horo-hint', 'حظك اليوم لسه ما نزلش النهاردة. جرّب بعد شوية.')); return; }
       items.forEach(function (x) {
         var row = el('div', 'horo-row');
-        row.appendChild(el('span', 'horo-sign', 'برج ' + (x.sign || '')));
-        row.appendChild(el('span', 'horo-text', x.text || ''));
-        if (x.source) row.appendChild(el('span', 'horo-src', x.source));
+        row.setAttribute('role', 'button'); row.tabIndex = 0;
+        var body = el('div', 'horo-body');
+        var head = el('div', 'horo-head');
+        head.appendChild(el('span', 'horo-sign', 'برج ' + (x.sign || '')));
+        var sd = SIGNS[x.sign];
+        if (sd) head.appendChild(el('span', 'horo-range', sd.from + ' – ' + sd.to));
+        body.appendChild(head);
+        body.appendChild(el('span', 'horo-text', x.text || ''));
+        if (x.source) body.appendChild(el('span', 'horo-src', x.source));
+        row.appendChild(body);
+        var bk = el('button', 'wbook');
+        bk.type = 'button'; bk.setAttribute('aria-label', 'تفاصيل البرج');
+        bk.innerHTML = BOOK_SVG;
+        bk.addEventListener('click', function (ev) { ev.stopPropagation(); openSignSheet(x.sign, x.text, x.source); });
+        row.appendChild(bk);
+        row.addEventListener('click', function () { openSignSheet(x.sign, x.text, x.source); });
         list.appendChild(row);
       });
       list.appendChild(el('p', 'horo-note', 'المحتوى ده ترفيهي وملوش أساس علمي — القرارات الحقيقية بتتاخد بالمعلومات والأرقام.'));
