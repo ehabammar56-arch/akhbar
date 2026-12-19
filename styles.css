@@ -1554,3 +1554,24 @@ html.locked #intro3 { display: none !important; }
   stroke-dasharray: 800; stroke-dashoffset: 800; animation: i3draw 1.5s ease-out .25s forwards;
 }
 #intro3 .i3-ecg .e1b { animation-delay: .45s; }
+
+/* «المزيد» زر صغير في سطر النص، مش بلوك */
+.more-btn { display: inline-block; margin: 2px 0 4px; padding: 2px 0; border: 0; background: none;
+  color: var(--accent-ink, var(--accent)); font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer; }
+.more-btn:active { opacity: .7; }
+
+/* ضبط الحلقة: السحابات أعلى الكلمة، والخط البارز يعدي من غيرها */
+#intro3 .i3-c { height: 62px; }
+#intro3 .c1 { right: 8px;  top: 9%;  }
+#intro3 .c2 { left: 8px;   top: 13%; }
+#intro3 .c3 { right: 10px; top: 18%; }
+#intro3 .c4 { left: 10px;  top: 24%; }
+#intro3 .c5 { right: 12px; top: 60%; }
+#intro3 .c6 { left: 12px;  top: 54%; }
+#intro3 .i3-ecg .e1a { }
+
+/* رفع الربع العلوي من الحلقة فوق مسار الخط */
+#intro3 .c1 { top: 8%; }
+#intro3 .c2 { top: 12%; }
+#intro3 .c3 { top: 16%; }
+#intro3 .c4 { top: 20%; }
