@@ -997,3 +997,9 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 }
 @keyframes spTags { 0% { opacity: 0; transform: translateY(7px); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .splash-mark, .sp-i, .splash-tags { animation: none !important; } }
+
+/* about page: fixed back bar sitting above the numbers strip */
+#aboutpage .ypage-body { padding-bottom: calc(96px + var(--sab)); }
+.ypage-bar { position: fixed; inset-inline: 0; bottom: calc(58px + var(--sab)); z-index: 85; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
+.ypage-cta { pointer-events: auto; width: 100%; max-width: 692px; background: var(--accent); color: #fff; border: 0; border-radius: 13px; padding: 13px 16px; font-family: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 6px 18px rgba(8, 20, 24, .18); cursor: pointer; }
+.ypage-cta:active { transform: scale(.99); }
