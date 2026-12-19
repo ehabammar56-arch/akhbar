@@ -183,11 +183,12 @@ body {
 }
 .bi-main small { display: block; font-weight: 500; color: var(--muted); font-size: .68rem; margin-top: 2px; }
 .bi-btn {
-  flex: 0 0 auto; width: 44px; min-height: 44px;
+  flex: 0 0 auto; width: 44px; min-height: 44px; align-self: stretch;
   display: grid; place-items: center;
-  border: 0; background: transparent; color: var(--accent);
+  border: 0; background: transparent; color: var(--accent); position: relative;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
+.bi-btn::before { content: ''; position: absolute; inset-inline-start: 0; top: 12%; bottom: 12%; width: 1px; background: var(--rule); }
 .bi-btn svg { width: 18px; height: 18px; }
 .bi-btn:active { background: var(--accent-soft); color: var(--accent-ink); }
 
@@ -854,9 +855,11 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .wcond { font-size: .72rem; color: var(--ink); margin-top: 1px; }
 .wmeta { font-size: .66rem; color: var(--muted); margin-top: 2px; }
 .wsrc { font-size: .6rem; color: var(--muted); opacity: .8; margin-top: 4px; }
-.wbook { flex: 0 0 auto; width: 26px; align-self: center; display: grid; place-items: center; border: 0; background: transparent; color: var(--accent); padding: 0; cursor: pointer; position: relative; }
-.wbook svg { width: 17px; height: 17px; }
-.wbook::before { content: ''; position: absolute; inset-inline-start: -3px; top: 24%; bottom: 24%; width: 1px; background: var(--rule); }
+.wbook { flex: 0 0 auto; width: 44px; min-height: 44px; align-self: stretch; display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--accent); padding: 0; cursor: pointer; position: relative;
+  -webkit-tap-highlight-color: transparent; }
+.wbook svg { width: 18px; height: 18px; }
+.wbook::before { content: ''; position: absolute; inset-inline-start: 0; top: 12%; bottom: 12%; width: 1px; background: var(--rule); }
 
 /* ===== world markets tab ===== */
 .wsec { display: flex; align-items: center; gap: 7px; padding: 12px 16px 5px; }
@@ -1234,6 +1237,7 @@ html { --fsx: 1; }
 .horo-head { display: flex; align-items: baseline; gap: 6px; flex: 1 1 100%; }
 .horo-range { font-size: .6rem; color: var(--muted); font-weight: 600; }
 .horo-row .wbook::before { top: 18%; bottom: 18%; }
+.horo-row .wbook { margin-inline-start: -11px; }
 .sign-today { font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.6; background: var(--soft); border-radius: 10px; padding: 8px 10px; margin: 8px 0 2px; }
 .sign-p { font-size: .78rem; color: var(--ink); line-height: 1.7; margin: 2px 0 0; }
 .sign-src { font-size: .6rem; color: var(--muted); margin: 8px 0 0; }
@@ -1246,7 +1250,7 @@ html { --fsx: 1; }
 .icard.is-closed { padding: 11px 12px; }
 .icard.is-closed .ibody { flex: 1 1 auto; min-width: 0; }
 .icard.is-closed .ititle { margin: 0; font-size: .84rem; line-height: 1.45; }
-.icard.is-closed .wbook { width: 30px; }
+.icard.is-closed .wbook { width: 44px; }
 .info-stats-btn { margin-inline-start: auto; border: 1px solid var(--line); background: var(--card); color: var(--accent-ink); font: inherit; font-size: .68rem; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
 .hitlist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .hitrow { display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; }
@@ -1456,3 +1460,18 @@ html.locked #intro3 { display: none !important; }
   background: linear-gradient(90deg, #19f0dc, #7ffbe9); box-shadow: 0 0 14px rgba(25,240,220,.75); transition: width .45s ease; }
 #intro3 .i3-load { color: #bfe9e6; font-size: .8rem; }
 #intro3 .i3-ticks { display: flex; gap: 14px; color: rgba(191,233,230,.45); font-size: .6rem; }
+
+/* every card that carries the edge book uses this row shell */
+.edge-row { display: flex; align-items: stretch; }
+.edge-row > .dcard-btn, .edge-row > .daily-btn { flex: 1 1 auto; min-width: 0; }
+.digest-book, .daily-book { border-inline-start: 0; }
+
+/* «أخبار أمس»: زر الكتاب على الحرف زي الكارت العادي */
+.dg-list li { position: relative; padding-inline-end: 52px; }
+.dg-list li > .dg-body { min-width: 0; }
+.dg-list li > .book-tool { position: absolute; inset-inline-end: 0; top: 0; bottom: 0; width: 44px; height: auto;
+  display: grid; place-items: center; border: 0; border-radius: 0; background: transparent;
+  color: var(--accent); padding: 0; }
+.dg-list li > .book-tool::before { content: ''; position: absolute; inset-inline-start: 0; top: 12%; bottom: 12%; width: 1px; background: var(--rule); }
+.dg-list li > .book-tool::after { display: none; }
+.dg-list li > .book-tool svg { width: 18px; height: 18px; }
