@@ -2159,6 +2159,64 @@
     return bar;
   }
 
+
+  function aboutPage() {
+    var old = document.getElementById('aboutpage');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ypage'); wrap.id = 'aboutpage';
+    var head = el('div', 'ypage-head');
+    var back = el('button', 'ypage-back', '→');
+    back.type = 'button'; back.setAttribute('aria-label', 'رجوع');
+    back.addEventListener('click', function () {
+      wrap.style.opacity = '0';
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 180);
+    });
+    head.appendChild(back);
+    head.appendChild(el('h2', 'ypage-title', 'عن التطبيق'));
+    wrap.appendChild(head);
+
+    var body = el('div', 'ypage-body ab-body');
+
+    body.appendChild(el('p', 'ab-lead', 'نبض تطبيق أخبار عربي بسيط، بيعرض لك اللي بيحصل في مصر والعالم، والأرقام اللي بتتحرك، وحاجات تفهم منها الدنيا — في شاشة واحدة سريعة، من غير حساب ولا تسجيل.'));
+
+    body.appendChild(el('h3', 'ypage-sub', 'لمين؟'));
+    body.appendChild(el('p', 'ab-p', 'لأي حد عايز يعرف الدنيا حواليه، وخصوصًا الشباب: تفتحه في المواصلات أو قبل النوم، تقرا خبر، تشوف سعر، تتعلم حاجة، وتقفل. من غير ما تغرق في مواقع ومصادر.'));
+
+    body.appendChild(el('h3', 'ypage-sub', 'بيهدف لإيه؟'));
+    body.appendChild(el('p', 'ab-p', 'إنك تلاقي في مكان واحد: خبر محلي وعالمي، وأرقام لحظية بمصدرها، وبورصة، ومعلومات عامة مكتوبة بلغة سهلة. وكل خبر وراه مصدره، وكل رقم مكتوب جنبه مصدره ووقت قراءته — مفيش رقم بنخترعه.'));
+
+    body.appendChild(el('h3', 'ypage-sub', 'اللي جواه'));
+    var list = el('div', 'ab-tabs');
+    [['مصر', 'أخبار البلد من مصادر مصرية.'],
+     ['عالم', 'أخبار العالم اللي بتأثر علينا.'],
+     ['أسواق وذهب', 'الدولار والذهب والفضة بأسعار البيع والشراء.'],
+     ['البورصة المصرية', 'مؤشرات البورصة وأسعار الأسهم.'],
+     ['البورصة العالمية', 'أسواق أمريكا وأوروبا وآسيا والسلع.'],
+     ['الطقس', 'حرارة كل محافظة، العليا والدنيا.'],
+     ['معلومات', 'مواضيع بسيطة تشرح الدنيا، ومعاها «معلومة اليوم» وإنجاز يومي.']].forEach(function (x) {
+      var row = el('div', 'ab-row');
+      row.appendChild(el('strong', 'ab-k', x[0]));
+      row.appendChild(el('span', 'ab-v', x[1]));
+      list.appendChild(row);
+    });
+    body.appendChild(list);
+
+    body.appendChild(el('h3', 'ypage-sub', 'بياخد منين؟'));
+    body.appendChild(el('p', 'ab-p', 'من وكالات وصحف ومصادر رسمية وموسوعات: مواقع الأخبار المصرية والعالمية، وبيانات البنك المركزي والبنوك، ومنصات أسعار السوق، وهيئة الأرصاد والطقس، وويكيبيديا وناسا وموسوعة بريتانيكا للتبسيط العلمي. وكل حاجة معروض في التطبيق مكتوب جنبها مصدرها.'));
+
+    body.appendChild(el('h3', 'ypage-sub', 'خصوصيتك'));
+    body.appendChild(el('p', 'ab-p', 'مفيش حساب ومفيش تسجيل. المحفوظات وعلامة «قريت» وإنجاز اليوم بيتحفظوا على جهازك انت بس، ومش بيتبعتوا لأي مكان.'));
+
+    body.appendChild(el('h3', 'ypage-sub', 'وبيكبر'));
+    body.appendChild(el('p', 'ab-p', 'المحتوى بيتوسّع كل أسبوع: دفعة مواضيع جديدة بمصادرها في تاب المعلومات، والأخبار والأرقام بتتحدث على مدار اليوم.'));
+
+    body.appendChild(el('p', 'ab-note', 'الإصدار ' + (document.querySelector('meta[name=site-version]') ? document.querySelector('meta[name=site-version]').content : '')));
+
+    wrap.appendChild(body);
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.style.opacity = '1'; wrap.style.transform = 'none'; });
+  }
+
   function loadInfo() {
     return fetch(INFO_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -2230,6 +2288,9 @@
   }
 
   /* ===== events ===== */
+  var aboutBtn = document.getElementById('btn-about');
+  if (aboutBtn) aboutBtn.addEventListener('click', aboutPage);
+
   var digestBtn = document.getElementById('btn-digest');
   if (digestBtn) digestBtn.addEventListener('click', openYesterday);
 
