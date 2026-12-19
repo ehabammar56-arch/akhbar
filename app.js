@@ -2539,6 +2539,9 @@
   document.getElementById('sheet-done').addEventListener('click', function () {
     var picked = [];
     sheet.querySelectorAll('input[type=checkbox]').forEach(function (cb) { if (cb.checked) picked.push(cb.value); });
+  var sheetX = document.getElementById('sheet-x');
+  if (sheetX) sheetX.addEventListener('click', function () { document.getElementById('sheet').hidden = true; });
+
     if (!picked.length) picked = [activeTab];
     enabled = picked; writeJSON(K_TABS, enabled); applyTabs();
     if (enabled.indexOf(activeTab) === -1) activeTab = enabled[0];
