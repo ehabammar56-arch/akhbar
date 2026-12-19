@@ -2120,8 +2120,18 @@
       var wl = wantedList().slice(0, 5).map(function (x) { return x.q; });
       var msg = 'ضفناه لقايمة «مطلوب» وهنجهزه وننزله في التاب المناسب.';
       if (wl.length) msg += ' أكتر اللي مطلوب دلوقتي: ' + wl.join(' · ');
-      msg += ' ملاحظة: القايمة دي بتشوف بحث الجهاز ده بس، مش بحث كل الزوار.';
-      showState('مفيش نتايج للبحث ده', msg, 'امسح البحث', function () { qEl.value = ''; query = ''; searchBar.hidden = true; view = 'feed'; render(); });
+      msg += ' دوس «انسخ المطلوب» وابعتلي القايمة، وأنا ببحثها وأضيفها.';
+      showState('مفيش نتايج للبحث ده', msg, 'انسخ المطلوب', function () {
+        var all = wantedList();
+        var txt = all.map(function (x) { return x.q + ' (' + x.c + ')'; }).join('\n');
+        var done = function (title) {
+          showState(title, txt || 'مفيش قايمة لسه.', 'رجوع', function () { view = 'feed'; render(); });
+        };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done('اتنسخت القايمة'); }).catch(function () { done('قايمة المطلوب'); });
+          else done('قايمة المطلوب');
+        } catch (e) { done('قايمة المطلوب'); }
+      });
       return;
     }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
