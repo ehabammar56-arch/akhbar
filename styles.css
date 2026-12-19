@@ -967,7 +967,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .splash { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: opacity .22s ease; }
 .splash.out { opacity: 0; pointer-events: none; }
 .splash-stage { position: relative; width: 240px; height: 200px; display: flex; align-items: center; justify-content: center; }
-.splash-mark { display: flex; align-items: center; gap: 9px; color: var(--accent); animation: spPulse 2.4s ease-in-out 1 both; }
+.splash-mark { display: flex; align-items: center; gap: 9px; color: var(--accent); animation: spPulse 3.0s ease-in-out 1 both; }
 .splash-mark svg { width: 54px; height: 54px; }
 .splash-mark b { font-size: 50px; font-weight: 800; letter-spacing: -1.5px; color: var(--ink); }
 .splash-burst { position: absolute; inset: 0; pointer-events: none; }
@@ -976,18 +976,18 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .sp-3 { color: #6f8fa8; font-size: 24px; }
 .sp-4 { color: #c9a227; font-size: 19px; }
 .sp-5 { color: #4a7c59; }
-.splash .sp-1 { animation: spFly 3.0s cubic-bezier(.2,.7,.3,1) 1.0s 1 both; }
-.splash .sp-2 { animation: spFly 3.0s cubic-bezier(.2,.7,.3,1) 1.15s 1 both; }
-.splash .sp-3 { animation: spFly 3.0s cubic-bezier(.2,.7,.3,1) 1.3s 1 both; }
-.splash .sp-4 { animation: spFly 3.0s cubic-bezier(.2,.7,.3,1) 1.45s 1 both; }
-.splash .sp-5 { animation: spFly 3.0s cubic-bezier(.2,.7,.3,1) 1.6s 1 both; }
+.splash .sp-1 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.3s 1 both; }
+.splash .sp-2 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.5s 1 both; }
+.splash .sp-3 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.7s 1 both; }
+.splash .sp-4 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 1.9s 1 both; }
+.splash .sp-5 { animation: spFly 3.6s cubic-bezier(.2,.7,.3,1) 2.1s 1 both; }
 .splash .sp-1 { --tx: -118px; --ty: -74px; --rot: -10deg; }
 .splash .sp-2 { --tx: 116px; --ty: -70px; --rot: 9deg; }
 .splash .sp-3 { --tx: -96px; --ty: 62px; --rot: -4deg; }
 .splash .sp-4 { --tx: 104px; --ty: 58px; --rot: 12deg; }
 .splash .sp-5 { --tx: 4px; --ty: -92px; --rot: 6deg; }
 .splash-tags { display: flex; gap: 16px; font-size: 13px; color: var(--muted); opacity: 0; }
-.splash .splash-tags { animation: spTags 1.4s ease-out 2.2s 1 both; }
+.splash .splash-tags { animation: spTags 1.4s ease-out 3.6s 1 both; }
 @keyframes spPulse { 0%,100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.09); } 48% { transform: scale(1); } 60% { transform: scale(1.06); } 72% { transform: scale(1); } }
 @keyframes spFly {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
@@ -1016,19 +1016,19 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .c4 { left: 20px; top: 44%; }
 .c5 { right: 14px; top: 60%; }
 .c6 { left: 14px; top: 65%; }
-.splash .c1 { animation: spCloud .55s ease-out 2.35s 1 both; }
-.splash .c2 { animation: spCloud .55s ease-out 2.6s 1 both; }
-.splash .c3 { animation: spCloud .55s ease-out 2.85s 1 both; }
-.splash .c4 { animation: spCloud .55s ease-out 3.1s 1 both; }
-.splash .c5 { animation: spCloud .55s ease-out 3.35s 1 both; }
-.splash .c6 { animation: spCloud .55s ease-out 3.6s 1 both; }
+.splash .c1 { animation: spCloud .55s ease-out 2.6s 1 both; }
+.splash .c2 { animation: spCloud .55s ease-out 2.95s 1 both; }
+.splash .c3 { animation: spCloud .55s ease-out 3.3s 1 both; }
+.splash .c4 { animation: spCloud .55s ease-out 3.65s 1 both; }
+.splash .c5 { animation: spCloud .55s ease-out 4.0s 1 both; }
+.splash .c6 { animation: spCloud .55s ease-out 4.35s 1 both; }
 @keyframes spCloud { 0% { opacity: 0; transform: translateY(7px) scale(.94); } 100% { opacity: 1; transform: none; } }
 
 
 /* ===== splash v2: ECG line + live numbers ===== */
 .sp2 { position: absolute; inset: 0; display: none; pointer-events: none; }
 .splash.v2 .sp2 { display: block; }
-.splash.v2 .splash-burst, .splash.v2 .splash-tags, .splash.v2 .splash-clouds { display: none; }
+
 .splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; animation: sp2Logo 1s ease-out 1.45s 1 both; }
 .sp2-ecg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
 .splash.v2 .sp2-path { animation: sp2Draw 1.5s linear .15s 1 both; }
@@ -1093,3 +1093,21 @@ html[data-theme="dark"] .sp-c::before, html[data-theme="dark"] .sp-c::after { ba
 html[data-theme="dark"] .sp-c { color: #12262b; }
 html[data-theme="dark"] .sp2-v { color: #12262b; }
 html[data-theme="dark"] .sp2-s { color: #5c7278; }
+
+/* v2 keeps the clouds, the small shapes and the tagline, on its own timeline */
+.splash.v2 .c1 { animation: spCloud .5s ease-out 3.1s 1 both; top: 17%; right: 12px; }
+.splash.v2 .c2 { animation: spCloud .5s ease-out 3.35s 1 both; top: 24%; left: 12px; }
+.splash.v2 .c3 { animation: spCloud .5s ease-out 3.6s 1 both; top: 33%; right: 16px; }
+.splash.v2 .c4 { animation: spCloud .5s ease-out 3.85s 1 both; top: 40%; left: 16px; }
+.splash.v2 .c5 { animation: spCloud .5s ease-out 4.1s 1 both; top: 72%; right: 14px; }
+.splash.v2 .c6 { animation: spCloud .5s ease-out 4.35s 1 both; top: 78%; left: 14px; }
+.splash.v2 .sp-i { animation-name: spFly; animation-duration: 1.6s; }
+.splash.v2 .sp-1 { animation-delay: 4.0s; }
+.splash.v2 .sp-2 { animation-delay: 4.2s; }
+.splash.v2 .sp-3 { animation-delay: 4.4s; }
+.splash.v2 .sp-4 { animation-delay: 4.6s; }
+.splash.v2 .sp-5 { animation-delay: 4.8s; }
+.splash.v2 .splash-tags { animation: spTags .8s ease-out 4.4s 1 both; }
+.splash.v2 .sp2-nums { top: 50%; }
+.splash.v2 .splash-mark { margin-bottom: 210px; }
+.splash.v2 .splash-tags { position: relative; z-index: 2; }
