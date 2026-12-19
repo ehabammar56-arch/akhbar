@@ -1928,7 +1928,9 @@
     infoDoc.sections.forEach(function (s) { total += s.topics.length; });
     head.appendChild(el('span', 'tabhead-sub', total + ' موضوع · ' + infoDoc.sections.length + ' أقسام'));
     feedEl.appendChild(head);
-    feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه. المحتوى بيتوسّع بالتدريج.'));
+    feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه، ومترتّب من الأساسي للأعمق.'));
+    var rb = recentBar();
+    if (rb) feedEl.appendChild(rb);
 
     infoDoc.sections.forEach(function (s) {
       var open = (s.id === infoOpen);
@@ -1963,6 +1965,13 @@
     });
   }
 
+  function openTopic(sectionName, tp) {
+    var rows = [['المصدر', tp.source_name]];
+    if (tp.fact_source) rows.push(['مصدر المعلومة', tp.fact_source]);
+    openInfoSheet('infosheet', tp.title, sectionName, rows, tp.body,
+      { label: 'افتح المصدر', url: tp.url }, 'الموضوع', tp.fact);
+  }
+
   function infoCard(sectionName, tp) {
     var c = el('div', 'icard');
     var body = el('div', 'ibody');
@@ -1974,15 +1983,32 @@
     var b = el('button', 'wbook');
     b.type = 'button'; b.setAttribute('aria-label', 'المصدر والتفاصيل');
     b.innerHTML = BOOK_SVG;
-    b.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      var rows = [['المصدر', tp.source_name]];
-      if (tp.fact_source) rows.push(['مصدر المعلومة', tp.fact_source]);
-      openInfoSheet('infosheet', tp.title, sectionName, rows, tp.body,
-        { label: 'افتح المصدر', url: tp.url }, 'الموضوع', tp.fact);
-    });
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); openTopic(sectionName, tp); });
     c.appendChild(b);
     return c;
+  }
+
+  function recentBar() {
+    if (!infoDoc.recent || !infoDoc.recent.length) return null;
+    var bar = el('div', 'inew');
+    bar.appendChild(el('span', 'inew-t', 'أضيف حديثًا'));
+    var list = el('div', 'inew-list');
+    infoDoc.recent.forEach(function (r) {
+      var sec = null, tp = null;
+      infoDoc.sections.forEach(function (s) {
+        if (s.name !== r.section) return;
+        s.topics.forEach(function (x) { if (x.id === r.id) { sec = s; tp = x; } });
+      });
+      if (!tp) return;
+      var chip = el('button', 'inew-chip');
+      chip.type = 'button';
+      chip.appendChild(el('span', 'inew-sec', r.section));
+      chip.appendChild(el('span', 'inew-name', r.title));
+      chip.addEventListener('click', function () { openTopic(sec.name, tp); });
+      list.appendChild(chip);
+    });
+    bar.appendChild(list);
+    return bar;
   }
 
   function loadInfo() {
