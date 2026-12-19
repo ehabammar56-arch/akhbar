@@ -1027,14 +1027,14 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 .splash .c4 { animation: spCloud .55s ease-out 3.65s 1 both; }
 .splash .c5 { animation: spCloud .55s ease-out 4.0s 1 both; }
 .splash .c6 { animation: spCloud .55s ease-out 4.35s 1 both; }
-@keyframes spCloud { 0% { opacity: 0; transform: translateY(7px) scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes spCloud { 0% { opacity: 0; transform: translate(var(--dx,0),var(--dy,0)) scale(.18); } 70% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 
 
 /* ===== splash v2: ECG line + live numbers ===== */
-.sp2 { position: absolute; inset: 0; display: none; pointer-events: none; }
+.sp2 { position: absolute; inset: 0; display: none; pointer-events: none; z-index: 1; }
 .splash.v2 .sp2 { display: block; }
 
-.splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; animation: sp2Logo 1s ease-out 1.45s 1 both; }
+.splash.v2 .splash-mark { opacity: 0; margin-bottom: 300px; position: relative; z-index: 5; animation: sp2Logo 1s ease-out 1.45s 1 both; }
 .sp2-ecg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
 .splash.v2 .sp2-path { stroke-dasharray: 100; animation: sp2Draw 1.15s cubic-bezier(.25,.8,.35,1) 1.25s 1 both; }
 .sp2-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
@@ -1057,7 +1057,7 @@ html[data-theme="dark"] .sp-i { filter: brightness(1.45) saturate(1.1); }
 @keyframes sp2Draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes sp2Dot { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.6); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes sp2DotOut { to { opacity: 0; transform: scale(.2); } }
-@keyframes sp2Chip { 0% { opacity: 0; transform: translateY(-218px) scale(.32); } 70% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes sp2Chip { 0% { opacity: 0; transform: translate(var(--dx,0),var(--dy,0)) scale(.18); } 70% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes sp2Gather { to { opacity: 0; transform: translateY(-190px) scale(.12); } }
 @keyframes sp2Logo { 0% { opacity: 0; transform: scale(.9); } 70% { opacity: 1; transform: scale(1.07); } 100% { opacity: 1; transform: scale(1); } }
 
