@@ -2672,51 +2672,85 @@
   }
   function notifyCtx() {
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
+                             window.matchMedia('(display-mode: fullscreen)').matches ||
+                             window.matchMedia('(display-mode: minimal-ui)').matches)) ||
+      /standalone/i.test(location.search);
     return { ios: ios, standalone: standalone };
   }
   var IOS_STEPS = 'خطوات التثبيت: ١) اضغط زرار المشاركة في سفاري (المربع اللي فيه سهم لفوق). ٢) اختار «إضافة إلى الشاشة الرئيسية». ٣) افتح «نبض» من الأيقونة اللي على الشاشة، وبعدين ارجع هنا ودوس الزرار تاني.';
-  function refreshNotifyState() {
+  // the one source of truth for where we stand: the browser's own permission
+  function notifyState() {
     var ctx = notifyCtx();
+    if (typeof window.Notification === 'undefined') return 'unsupported';
+    if (ctx.ios && !ctx.standalone) return 'ios-not-installed';
+    var p = window.Notification.permission;
+    if (p === 'granted') return 'granted';
+    if (p === 'denied') return 'denied';
+    return 'ask';
+  }
+  function paintNotify() {
+    var st = notifyState();
+    if (st === 'unsupported') {
+      notifyBtnLabel('المتصفح ده مش بيدعم الإشعارات');
+      notifyHint('المتصفح اللي فاتح بيه «نبض» مش بيدعم الإشعارات. افتح التطبيق من سفاري أو كروم (آيفون iOS 16.4 أو أحدث) وسيبك من المتصفحات جوه التطبيقات.');
+      return;
+    }
+    if (st === 'ios-not-installed') { notifyBtnLabel('ثبّت التطبيق الأول'); notifyHint(IOS_STEPS); return; }
+    if (st === 'granted') { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('الإشعارات مفعّلة ✓ هيوصلك تنبيه على الموبايل أول ما ينزل خبر مهم.'); return; }
+    if (st === 'denied') {
+      notifyBtnLabel('الإشعارات مقفولة من إعدادات الجهاز');
+      notifyHint('الجهاز رافض الإشعارات لـ«نبض». افتح إعدادات الآيفون ← الإشعارات ← نبض ← «اسمح بالإشعارات»، وبعدين ارجع افتح التطبيق ودوس الزرار.');
+      return;
+    }
+    notifyBtnLabel('فعّل تنبيه الأخبار المهمة');
+    notifyHint('دوس الزرار، وهتلاقي رسالة من الجهاز تسألك تسمح بالإشعارات — دوس «سماح».');
+  }
+  function refreshNotifyState() { paintNotify(); }
+  function osOptIn() {
     osReady(function (OneSignal) {
-      var perm = false, supported = true;
-      try { perm = OneSignal.Notifications.permission; } catch (e) {}
-      try { if (OneSignal.Notifications.isPushSupported) supported = OneSignal.Notifications.isPushSupported(); } catch (e) {}
-      if (ctx.ios && !ctx.standalone) { notifyBtnLabel('ثبّت التطبيق الأول'); notifyHint(IOS_STEPS); return; }
-      if (!supported) { notifyBtnLabel('الإشعارات مش مدعومة هنا'); notifyHint('المتصفح ده مش بيدعم الإشعارات. على الآيفون ثبّت التطبيق على الشاشة الرئيسية (iOS 16.4 أو أحدث) وبعدين فعّلها.'); return; }
-      if (perm) { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('الإشعارات مفعّلة ✓ هيوصلك تنبيه على الموبايل أول ما ينزل خبر مهم.'); }
-      else { notifyBtnLabel('فعّل تنبيه الأخبار المهمة'); notifyHint('دوس الزرار ووافق على الإشعارات. على الآيفون لازم التطبيق يكون مثبّت على الشاشة الرئيسية.'); }
+      try { if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) OneSignal.User.PushSubscription.optIn(); } catch (e) {}
     });
   }
   function askNotify() {
-    var ctx = notifyCtx();
-    if (ctx.ios && !ctx.standalone) { notifyBtnLabel('ثبّت التطبيق الأول'); notifyHint(IOS_STEPS); return; }
-    // visible feedback on the tap itself, before anything async happens
+    var st = notifyState();
+    if (st === 'unsupported' || st === 'ios-not-installed' || st === 'denied') { paintNotify(); return; }
+    if (st === 'granted') { paintNotify(); osOptIn(); return; }
     notifyBtnLabel('بفتح إذن الإشعارات…');
-    notifyHint('استنى ثانية… بنجهّز الإشعارات على الجهاز.');
+    notifyHint('استنى ثانية… لازم توافق على الرسالة اللي هتطلع من الجهاز.');
     var settled = false;
     var done = function (granted) {
+      if (settled) return;
       settled = true;
-      if (granted) { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('تم ✓ الإشعارات اتفعّلت. هيوصلك تنبيه أول ما ينزل خبر مهم.'); }
-      else { notifyBtnLabel('الإشعارات مرفوضة'); notifyHint('الإشعارات مرفوضة. لو غيّرت رأيك: إعدادات المتصفح أو الآيفون ← الإشعارات ← نبض ← اسمح، وبعدين ارجع دوس الزرار.'); }
-      setTimeout(refreshNotifyState, 1800);
+      if (granted) { osOptIn(); notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('تم ✓ الإشعارات اتفعّلت. هيوصلك تنبيه أول ما ينزل خبر مهم.'); }
+      else { notifyBtnLabel('الإشعارات مرفوضة'); notifyHint('رفضت الإشعارات. لو غيّرت رأيك: إعدادات الآيفون ← الإشعارات ← نبض ← «اسمح بالإشعارات»، وبعدين ارجع دوس الزرار.'); }
+      setTimeout(paintNotify, 2500);
     };
-    setTimeout(function () {
-      if (!settled) { notifyBtnLabel('الإشعارات مش متاحة دلوقتي'); notifyHint('مش قادر أوصل لخدمة الإشعارات من المتصفح ده. جرّب تفتح «نبض» من الأيقونة على الشاشة الرئيسية، أو من كروم/سفاري.'); setTimeout(refreshNotifyState, 2500); }
-    }, 6000);
-    osReady(function (OneSignal) {
+    // the native prompt is the reliable path on iOS standalone; OneSignal is only the helper
+    var nativeAsk = function () {
+      if (settled) return;
       try {
-        var p = OneSignal.Notifications.requestPermission();
-        if (p && p.then) p.then(done).catch(function () { done(false); });
-        else done(!!p);
+        var r = window.Notification.requestPermission(function (res) { done(res === 'granted'); });
+        if (r && r.then) r.then(function (res) { done(res === 'granted'); }).catch(function () { done(false); });
       } catch (e) { done(false); }
+    };
+    osReady(function (OneSignal) {
+      var p;
+      try { p = OneSignal.Notifications.requestPermission(); } catch (e) { nativeAsk(); return; }
+      if (p && p.then) {
+        p.then(function (g) { done(!!g); }).catch(function () { nativeAsk(); });
+        setTimeout(function () { if (!settled) nativeAsk(); }, 2200);
+      } else { done(!!p); }
     });
+    setTimeout(function () { if (!settled) { settled = true; notifyBtnLabel('مفيش رد من الجهاز'); notifyHint('الجهاز ما ردّش على طلب الإشعارات. اقفل التطبيق وافتحه تاني من الأيقونة، وبعدين دوس الزرار.'); setTimeout(paintNotify, 3000); } }, 15000);
   }
   ['btn-notify', 'btn-notify-2'].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', askNotify);
   });
-  refreshNotifyState();
+  paintNotify();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) paintNotify(); });
 
 
   document.getElementById('story-close').addEventListener('click', function () { document.getElementById('story').hidden = true; });
