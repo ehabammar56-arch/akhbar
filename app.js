@@ -2331,16 +2331,23 @@
     if (!mn) return;
     var seq = [];
     var ix = mn.querySelector(':scope > .idx-row');
-    if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip');
-    if (st) seq.push(st);
-    var ids = (activeTab === 'stocks')
-      ? ['stocks-top', 'top3', 'digest-card', 'markets', 'updated', 'feed', 'more-wrap', 'state']
-      : ['markets', 'digest-card', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'];
-    ids.forEach(function (id) {
-      var e = document.getElementById(id);
-      if (e && e.parentNode === mn) seq.push(e);
-    });
+    var dg = document.getElementById('digest-card');
+    if (dg && dg.parentNode === mn && activeTab === 'info') { dg.hidden = true; }
+    if (activeTab === 'stocks') {
+      if (ix) seq.push(ix);
+      ['top3', 'digest-card', 'stocks-top', 'markets', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
+        var e = document.getElementById(id);
+        if (e && e.parentNode === mn) seq.push(e);
+      });
+    } else {
+      if (dg && dg.parentNode === mn) seq.push(dg);
+      if (st) seq.push(st);
+      ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
+        var e = document.getElementById(id);
+        if (e && e.parentNode === mn && e !== dg) seq.push(e);
+      });
+    }
     seq.forEach(function (e) { mn.appendChild(e); });
   }
 
