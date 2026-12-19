@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v517">
+<meta name="site-version" content="v518">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -80,6 +80,7 @@ OneSignalDeferred.push(function (OneSignal) {
       </button>
     </div>
   </header>
+  <section id="breaking" class="breaking" hidden aria-label="عاجل"></section>
   <nav class="tabs" aria-label="الأقسام">
     <button class="tab is-active" data-tab="egypt" type="button">مصر</button>
     <button class="tab" data-tab="world" type="button">عالم</button>
@@ -89,8 +90,6 @@ OneSignalDeferred.push(function (OneSignal) {
     <button class="tab" data-tab="weather" type="button">الطقس</button>
     <button class="tab" data-tab="info" type="button">معلومات</button>
   </nav>
-  <section id="breaking" class="breaking" hidden aria-label="عاجل"></section>
-  <div id="stocks-top" class="stocks-top" hidden></div>
   </div>
 
   <div id="pull" class="pull" hidden><span class="pull-spin"></span><span class="pull-txt">اسحب للتحديث</span></div>
@@ -101,6 +100,7 @@ OneSignalDeferred.push(function (OneSignal) {
   </div>
 
   <main id="main">
+    <div id="stocks-top" class="stocks-top" hidden></div>
     <section id="markets" class="markets" hidden></section>
     <section id="top3" class="top3" hidden aria-label="أهم 3 في القسم"></section>
     <div id="updated" class="updated" hidden></div>
