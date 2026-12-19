@@ -1032,6 +1032,36 @@
   }
 
   var NUMS_AT = '', NEWS_AT = '';
+
+  /* ===== نقطة «حي» — بتنفض مع تحديث السعر، وبتقف لو الرقم قديم أو الجهاز بيقلل الحركة ===== */
+  var LIVE_FRESH_MS = 30 * 60000;
+  function isFresh(iso) {
+    if (!iso) return true;
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return true;
+    return (Date.now() - t) < LIVE_FRESH_MS;
+  }
+  function priceDot(iso) {
+    var d = el('span', 'live-dot' + (isFresh(iso) ? '' : ' dim'));
+    d.setAttribute('aria-hidden', 'true');
+    return d;
+  }
+  function matchDot(state) {
+    var d = el('span', 'live-dot ' + (state === 'live' ? 'green' : 'dim'));
+    d.setAttribute('aria-hidden', 'true');
+    return d;
+  }
+  function matchState(m) {
+    var day = (fixtures && fixtures.date) ? fixtures.date : '';
+    var hm = String((m && m.time) || '').match(/(\d{1,2}):(\d{2})/);
+    if (!day || !hm) return 'upcoming';
+    var k = new Date(day + 'T' + (hm[1].length < 2 ? '0' + hm[1] : hm[1]) + ':' + hm[2] + ':00');
+    if (isNaN(k.getTime())) return 'upcoming';
+    var now = Date.now(), start = k.getTime(), end = start + 130 * 60000;
+    if (now < start) return 'upcoming';
+    if (now < end) return 'live';
+    return 'finished';
+  }
   function fmtAt(iso) {
     if (!iso) return '';
     try {
@@ -1135,7 +1165,7 @@
       var mm = v.match(/^(.*?)\s*\(([+-]?[0-9.]+)%\)\s*$/);
       var t = el('div', 'idx-box');
       t.appendChild(el('span', 'idx-lbl', nm));
-      t.appendChild(el('span', 'idx-val', mm ? mm[1] : v));
+      var iv = el('span', 'idx-val', mm ? mm[1] : v); iv.appendChild(priceDot(NUMS_AT)); t.appendChild(iv);
       if (mm) {
         var ch = parseFloat(mm[2]);
         var mag = mm[2].replace(/^\+/, '');
@@ -1435,10 +1465,10 @@
       var t = el('div', 'tile');
       t.appendChild(el('span', 'lbl', p.name));
       if (it.buy != null && it.sell != null) {
-        t.appendChild(el('span', 'val', it.buy + ' ج'));
+        var v1 = el('span', 'val', it.buy + ' ج'); v1.appendChild(priceDot(NUMS_AT)); t.appendChild(v1);
         t.appendChild(el('span', 'sub', 'شراء ' + it.buy + ' · بيع ' + it.sell));
       } else {
-        t.appendChild(el('span', 'val', it.value));
+        var v2 = el('span', 'val', it.value); v2.appendChild(priceDot(NUMS_AT)); t.appendChild(v2);
         t.appendChild(el('span', 'sub', 'الأونصة العالمية · ' + it.at));
       }
       t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
@@ -2320,7 +2350,8 @@
       });
       var up = ms.filter(function (m) {
         var sc0 = scores[(m.home || '') + ' × ' + (m.away || '')];
-        return !(sc0 && /انتهت/.test(sc0.note || ''));
+        if (sc0 && /انتهت/.test(sc0.note || '')) return false;
+        return matchState(m) !== 'finished';
       });
       if (!up.length) return null;
       /* بند 31: بوكس لكل بطولة، والماتشات جوه البوكس الواحد */
@@ -2346,7 +2377,9 @@
           row.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
           var sc = scores[(m.home || '') + ' × ' + (m.away || '')];
           var meta = el('div', 'lb-mrow');
-          meta.appendChild(el('span', 'lb-val', sc && sc.value ? sc.value : (m.time || '')));
+          var mv = el('span', 'lb-val', sc && sc.value ? sc.value : (m.time || ''));
+          mv.appendChild(matchDot(matchState(m)));
+          meta.appendChild(mv);
           meta.appendChild(el('span', 'lb-sub', sc && sc.note ? sc.note : 'النهاردة'));
           row.appendChild(meta);
           list.appendChild(row);
@@ -2870,7 +2903,9 @@
       var row = el('div', 'wbox-row');
       row.appendChild(el('span', 'wbox-n', r.name));
       var right = el('span', 'wbox-r');
-      right.appendChild(el('b', 'wbox-v', r.val));
+      var wv = el('b', 'wbox-v', r.val);
+      if (r.live !== false) wv.appendChild(priceDot(r.atIso));
+      right.appendChild(wv);
       if (r.chg != null && !isNaN(r.chg)) {
         var cEl = el('span', 'wbox-c' + (r.chg < 0 ? ' down' : ''), (r.chg >= 0 ? '+' : '') + Number(r.chg).toFixed(2) + '%');
         cEl.setAttribute('dir', 'ltr');
@@ -2892,7 +2927,7 @@
       var v = String(hit.it.value || '');
       var m = v.match(/^(.*?)\s*\(([+-]?[0-9.]+)%\)\s*$/);
       rows.push({
-        name: p[0], val: m ? m[1] : v, chg: m ? parseFloat(m[2]) : null,
+        name: p[0], val: m ? m[1] : v, chg: m ? parseFloat(m[2]) : null, atIso: NUMS_AT,
         tap: (function (gi, ii) { return function () { openNumSheet(gi, ii); }; })(hit.gi, hit.ii)
       });
     });
@@ -2909,7 +2944,7 @@
       worldDoc.regions.forEach(function (r) {
         boxes.appendChild(countryBox(r.name, r.items.map(function (it) {
           return {
-            name: it.name, val: idxVal(it.value), chg: it.change,
+            name: it.name, val: idxVal(it.value), chg: it.change, atIso: worldDoc.generated_at,
             tap: (function (x) { return function () { openWorldSheet(x); }; })(it)
           };
         })));
