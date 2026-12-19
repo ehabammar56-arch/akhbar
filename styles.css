@@ -862,9 +862,11 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 .onesignal-slidedown-dialog, #onesignal-slidedown-dialog { display: none !important; }
 
 /* ===== tab row: مساحة لمس أوسع وفاصل واضح بين كل تاب ===== */
-.tabs { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; gap: 4px 2px; padding: 0 8px 6px; }
-.tab { font-size: .7rem; padding: 0 8px; flex: 0 0 auto; min-width: 0; letter-spacing: 0; white-space: nowrap; display: inline-flex; align-items: center; min-height: 38px; }
-.tab + .tab::before { display: none; }
+.tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 10px; padding: 0 10px 8px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { font-size: .74rem; padding: 0 10px; flex: 0 0 auto; min-width: 0; letter-spacing: 0; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.tab + .tab::before { content: ''; position: absolute; inset-inline-start: -6px; top: 26%; bottom: 26%; width: 1px; background: color-mix(in srgb, var(--muted) 40%, transparent); }
+.tab.is-active::before, .tab.is-active + .tab::before { opacity: 0; }
 .tab.is-active::before, .tab.is-active + .tab::before { opacity: 0; }
 
 /* ===== markets rail card (أسواق وذهب) ===== */
