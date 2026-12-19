@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v499">
+<meta name="site-version" content="v500">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -48,12 +48,13 @@ OneSignalDeferred.push(function (OneSignal) {
     serviceWorkerUpdaterPath: "/OneSignalSDKUpdaterWorker.js",
     serviceWorkerParam: { scope: "/" },
     notifyButton: { enable: false },
-    promptOptions: { slidedown: { enabled: false } },
+    promptOptions: { slidedown: { enabled: false, autoPrompt: false } },
+    autoResubscribe: false,
     allowLocalhostAsSecureOrigin: false
   });
 });
 </script>
-<link rel="stylesheet" href="styles.0fad65eb.css">
+<link rel="stylesheet" href="styles.aea1ec91.css">
 </head>
 <body>
 <div class="app">
@@ -85,6 +86,8 @@ OneSignalDeferred.push(function (OneSignal) {
     <button class="tab" data-tab="world" type="button">عالم</button>
     <button class="tab" data-tab="markets" type="button">أسواق وذهب</button>
     <button class="tab" data-tab="stocks" type="button">البورصة</button>
+    <button class="tab" data-tab="weather" type="button">الطقس</button>
+    <button class="tab" data-tab="global" type="button">عالمية</button>
   </nav>
   </div>
 
@@ -116,6 +119,8 @@ OneSignalDeferred.push(function (OneSignal) {
     <label class="check"><input type="checkbox" value="world"> عالم</label>
     <label class="check"><input type="checkbox" value="markets"> أسواق وذهب</label>
     <label class="check"><input type="checkbox" value="stocks"> البورصة</label>
+    <label class="check"><input type="checkbox" value="weather"> الطقس</label>
+    <label class="check"><input type="checkbox" value="global"> البورصة العالمية</label>
 
     <p class="sheet-sub">الإشعارات</p>
     <button id="btn-notify" class="wide-btn" type="button">شغّل إشعارات الأخبار</button>
@@ -182,6 +187,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <span class="nums-tag">أرقام</span>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.eac71f21.js"></script>
+<script src="app.9f57344f.js"></script>
 </body>
 </html>
