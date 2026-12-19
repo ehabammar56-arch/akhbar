@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v590">
+<meta name="site-version" content="v591">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -74,7 +74,7 @@ OneSignalDeferred.push(function (OneSignal) {
       <b>نبض</b>
     </div>
   </div>
-  <div class="splash-tags"><span>أقرأ</span><span class="sep">·</span><span>أفهم</span><span class="sep">·</span><span>أتعلم</span></div>
+  <div class="splash-tags"><span>أقرأ</span><span class="sep">←</span><span>أفهم</span><span class="sep">←</span><span>أتعلم</span></div>
   <div class="sp2" aria-hidden="true">
     <svg class="sp2-ecg" viewBox="0 0 390 844" preserveAspectRatio="none">
       <path class="sp2-path sp2-right" pathLength="100" d="M164 272 H300 L312 254 L326 292 L338 270 L348 272 H390" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -127,22 +127,24 @@ OneSignalDeferred.push(function (OneSignal) {
     var v3 = /[?&]splash=3/.test(location.search);
     var v2 = !v3;
     if (v2) el.classList.add('v2');
+    function layoutBox(node, root) {
+      var x = 0, y = 0, n = node;
+      while (n && n !== root) { x += n.offsetLeft || 0; y += n.offsetTop || 0; n = n.offsetParent; }
+      return { x: x, y: y, w: node.offsetWidth || 0, h: node.offsetHeight || 0 };
+    }
     function originFromWord() {
       if (!v2) return;
       var word = el.querySelector('.splash-mark b');
       if (!word) return;
-      var wr = word.getBoundingClientRect();
-      var cx = wr.left + wr.width / 2, cy = wr.top + wr.height / 2;
-      var H = el.clientHeight || window.innerHeight || 844;
-      var ecg = el.querySelector('.sp2-ecg');
-      if (ecg) ecg.style.top = (cy - 272 * H / 844) + 'px';
+      var wb = layoutBox(word, el);
+      var cx = wb.x + wb.w / 2, cy = wb.y + wb.h / 2;
       var burst = el.querySelector('.splash-burst');
       if (burst) {
-        var br = burst.getBoundingClientRect();
+        var bb = layoutBox(burst, el);
         var sis = burst.querySelectorAll('.sp-i');
         for (var k = 0; k < sis.length; k++) {
-          sis[k].style.left = (cx - br.left) + 'px';
-          sis[k].style.top = (cy - br.top) + 'px';
+          sis[k].style.left = (cx - bb.x) + 'px';
+          sis[k].style.top = (cy - bb.y) + 'px';
         }
       }
       var offs = [96, 34, -34, -96];
@@ -154,15 +156,15 @@ OneSignalDeferred.push(function (OneSignal) {
       }
       var list = el.querySelectorAll('.sp-c, .sp2-chip, .sp2-dot');
       for (var i = 0; i < list.length; i++) {
-        var r = list[i].getBoundingClientRect();
-        list[i].style.setProperty('--dx', (cx - (r.left + r.width / 2)) + 'px');
-        list[i].style.setProperty('--dy', (cy - (r.top + r.height / 2)) + 'px');
+        var b = layoutBox(list[i], el);
+        list[i].style.setProperty('--dx', (cx - (b.x + b.w / 2)) + 'px');
+        list[i].style.setProperty('--dy', (cy - (b.y + b.h / 2)) + 'px');
       }
       var tg = el.querySelector('.splash-tags');
       if (tg) {
-        var tr = tg.getBoundingClientRect();
+        var tb = layoutBox(tg, el);
         tg.style.setProperty('--dx', '0px');
-        tg.style.setProperty('--dy', (cy - (tr.top + tr.height / 2)) + 'px');
+        tg.style.setProperty('--dy', (cy - (tb.y + tb.h / 2)) + 'px');
       }
     }
     if (v2) { originFromWord(); setTimeout(originFromWord, 200); setTimeout(originFromWord, 700); setTimeout(originFromWord, 1300); setTimeout(originFromWord, 1900); }
