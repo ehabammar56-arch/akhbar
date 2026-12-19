@@ -1658,3 +1658,5 @@ html[data-theme="dark"] .link-box { box-shadow: 0 1px 2px rgba(0,0,0,.35); }
 .lbx-title { font-size: .8rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
 .lbx-sub { font-size: .6rem; color: var(--muted); }
 .link-box:active { background: var(--accent-soft); }
+
+.nw { white-space: nowrap; }
