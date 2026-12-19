@@ -1475,3 +1475,19 @@ html.locked #intro3 { display: none !important; }
 .dg-list li > .book-tool::before { content: ''; position: absolute; inset-inline-start: 0; top: 12%; bottom: 12%; width: 1px; background: var(--rule); }
 .dg-list li > .book-tool::after { display: none; }
 .dg-list li > .book-tool svg { width: 18px; height: 18px; }
+
+/* ===== لون لكل قسم: بيتشال على المصدر في الكارت وعلى هيدر المصادر ===== */
+[data-sec="egypt"]   { --sec: #0f6f68; }
+[data-sec="world"]   { --sec: #2f6fb5; }
+[data-sec="sport"]   { --sec: #2e8b57; }
+[data-sec="markets"] { --sec: #a9761b; }
+[data-sec="stocks"]  { --sec: #6b4fa0; }
+[data-sec="global"]  { --sec: #0f7b8a; }
+[data-sec="weather"] { --sec: #3a7ca5; }
+[data-sec="info"]    { --sec: #8a5a2b; }
+
+.card[data-sec] .meta .src { color: var(--sec); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.card[data-sec] .meta .src::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sec); flex: 0 0 auto; }
+.card[data-sec] { border-inline-start: 3px solid color-mix(in srgb, var(--sec) 55%, transparent); }
+.sheet-sub[data-sec] { color: var(--sec); }
+.sheet-sub[data-sec]::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sec); margin-inline-end: 6px; vertical-align: middle; }
