@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v577">
+<meta name="site-version" content="v578">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.647ddb2b.css">
+<link rel="stylesheet" href="styles.ebc029e5.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -127,6 +127,26 @@ OneSignalDeferred.push(function (OneSignal) {
     var v2 = /[?&]splash=2/.test(location.search);
     var v3 = !v2;
     if (v2) el.classList.add('v2');
+    function originFromWord() {
+      if (!v2) return;
+      var word = el.querySelector('.splash-mark b');
+      if (!word) return;
+      var wr = word.getBoundingClientRect();
+      var cx = wr.left + wr.width / 2, cy = wr.top + wr.height / 2;
+      var list = el.querySelectorAll('.sp-c, .sp2-chip');
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        list[i].style.setProperty('--dx', (cx - (r.left + r.width / 2)) + 'px');
+        list[i].style.setProperty('--dy', (cy - (r.top + r.height / 2)) + 'px');
+      }
+      var tg = el.querySelector('.splash-tags');
+      if (tg) {
+        var tr = tg.getBoundingClientRect();
+        tg.style.setProperty('--dx', '0px');
+        tg.style.setProperty('--dy', (cy - (tr.top + tr.height / 2)) + 'px');
+      }
+    }
+    if (v2) { originFromWord(); setTimeout(originFromWord, 200); setTimeout(originFromWord, 700); setTimeout(originFromWord, 1300); setTimeout(originFromWord, 1900); }
     if (v3) el.classList.add('v3');
     var done = false;
     function end() {
