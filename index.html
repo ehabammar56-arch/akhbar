@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v584">
+<meta name="site-version" content="v585">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.06cd81cb.css">
+<link rel="stylesheet" href="styles.c45559d0.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -124,8 +124,8 @@ OneSignalDeferred.push(function (OneSignal) {
   window.__splashHTML = s.outerHTML;
 
   window.__bootSplash = function (el) {
-    var v2 = /[?&]splash=2/.test(location.search);
-    var v3 = !v2;
+    var v3 = /[?&]splash=3/.test(location.search);
+    var v2 = !v3;
     if (v2) el.classList.add('v2');
     function originFromWord() {
       if (!v2) return;
@@ -136,6 +136,15 @@ OneSignalDeferred.push(function (OneSignal) {
       var H = el.clientHeight || window.innerHeight || 844;
       var ecg = el.querySelector('.sp2-ecg');
       if (ecg) ecg.style.top = (cy - 272 * H / 844) + 'px';
+      var burst = el.querySelector('.splash-burst');
+      if (burst) {
+        var br = burst.getBoundingClientRect();
+        var sis = burst.querySelectorAll('.sp-i');
+        for (var k = 0; k < sis.length; k++) {
+          sis[k].style.left = (cx - br.left) + 'px';
+          sis[k].style.top = (cy - br.top) + 'px';
+        }
+      }
       var offs = [96, 34, -34, -96];
       var dots0 = el.querySelectorAll('.sp2-dot');
       for (var j = 0; j < dots0.length; j++) {
