@@ -1152,15 +1152,43 @@
     return row;
   }
 
+  function stocksListBox() {
+    var b = document.getElementById('stocks-list');
+    if (!b) {
+      b = el('section', 'stocks-list');
+      b.id = 'stocks-list';
+      var mn = document.getElementById('main');
+      if (mn) mn.appendChild(b);
+    }
+    return b;
+  }
+
   function renderStocksTab() {
     hideNewsBlocks();
     top3El.hidden = false;
     renderTop3();
     feedEl.innerHTML = '';
+    /* كروت أخبار البورصة — زي باقي التابات */
+    var newsItems = currentItems();
+    if (view === 'feed') {
+      var skipTop = {};
+      top3Items().forEach(function (i) { skipTop[i.url] = 1; });
+      newsItems = newsItems.filter(function (i) { return !skipTop[i.url]; });
+    }
+    if (newsItems.length) {
+      var nfrag = document.createDocumentFragment();
+      newsItems.forEach(function (i) { nfrag.appendChild(card(i, { showTab: false })); });
+      feedEl.appendChild(nfrag);
+      translateNode(feedEl);
+    }
+    /* قايمة الشركات — بلوك لوحده تحت الأخبار */
+    var lb = stocksListBox();
+    lb.hidden = false;
+    lb.innerHTML = '';
     var head = el('div', 'tabhead');
     head.appendChild(el('strong', null, 'البورصة المصرية'));
     head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + ' شركة مدرجة'));
-    feedEl.appendChild(head);
+    lb.appendChild(head);
     var oldIdx = document.querySelector('#main > .idx-row');
     if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
     var irow = indexRow(function () { openStockSearch(); });
@@ -1169,7 +1197,7 @@
       var dg0 = document.getElementById('digest-card');
       if (mn0) mn0.insertBefore(irow, dg0 || mn0.firstChild);
     }
-    feedEl.appendChild(el('p', 'tabnote', 'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.'));
+    lb.appendChild(el('p', 'tabnote', 'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.'));
 
     var box = el('div', 'co-search');
     var inp = document.createElement('input');
@@ -1177,12 +1205,12 @@
     inp.placeholder = 'دوّر بالاسم أو بالرمز…';
     inp.value = coQuery;
     box.appendChild(inp);
-    feedEl.appendChild(box);
+    lb.appendChild(box);
 
     var list = el('div', 'co-list');
-    feedEl.appendChild(list);
+    lb.appendChild(list);
     var moreBox = el('div', 'co-more');
-    feedEl.appendChild(moreBox);
+    lb.appendChild(moreBox);
 
     function paint() {
       list.innerHTML = ''; moreBox.innerHTML = '';
@@ -1222,6 +1250,19 @@
     inp.addEventListener('input', function () { coQuery = inp.value; coLimit = 60; paint(); });
     paint();
     loadStocksList().then(paint);
+    /* زرار «أخبار أقدم» للتاب */
+    var mw = document.getElementById('more-wrap');
+    var mbtn = document.getElementById('more');
+    if (mw && mbtn) {
+      mw.hidden = false;
+      mbtn.textContent = 'أخبار أقدم';
+      if (archive) {
+        var nOld = archive.filter(function (i) { return i.tab === 'stocks'; }).length;
+        mw.hidden = nOld === 0;
+        if (nOld) mbtn.textContent = 'أخبار أقدم (' + nOld + ')';
+      }
+    }
+    markSeen();
   }
 
   function openStockSearch() {
@@ -2366,16 +2407,12 @@
     if (dg && dg.parentNode === mn && activeTab === 'info') dg.hidden = true;
     var seq = [];
     var ix = mn.querySelector(':scope > .idx-row');
-    if (activeTab === 'stocks') {
-      if (ix) seq.push(ix);
-      if (dg && dg.parentNode === mn) seq.push(dg);
-    } else {
-      if (dg && dg.parentNode === mn) seq.push(dg);
-      if (ix) seq.push(ix);
-    }
+    /* «ملخص أمس» الأول، وبعده المربعات — في كل التابات */
+    if (dg && dg.parentNode === mn) seq.push(dg);
+    if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip');
     if (st) seq.push(st);
-    ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'state'].forEach(function (id) {
+    ['markets', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn && e !== dg) seq.push(e);
     });
@@ -2393,6 +2430,8 @@
     if (activeTab !== 'stocks') {
       var oix = document.querySelector('#main > .idx-row');
       if (oix && oix.parentNode) oix.parentNode.removeChild(oix);
+      var slb = document.getElementById('stocks-list');
+      if (slb) { slb.innerHTML = ''; slb.hidden = true; }
     }
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
