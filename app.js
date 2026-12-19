@@ -723,7 +723,7 @@
   }
 
   /* ===== numbers ticker: staged sequence (items scroll out → title pulses in the middle → next group) ===== */
-  var numGroups = [], numGi = 0, numPhase = 'items', numPhaseStart = 0, numX = 0, numRowW = 0,
+  var numGroups = [], numGi = 0, numPhase = 'items', numPhaseStart = 0, numPhaseLimit = 0, numX = 0, numRowW = 0,
       numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 35, numSpeedWeather = 55;
 
   function numSpeedNow() {
@@ -779,9 +779,17 @@
     st.appendChild(row);
     numRow = row;
     numRowW = row.getBoundingClientRect().width || 1;
-    // start with the row already on screen so no group ever begins as an empty strip
-    numX = Math.min(0, numViewW() - numRowW);
+    // النص بيدخل من برّه الشاشة ويتكتب كلمة كلمة — مش بيظهر جاهز مرة واحدة
+    numX = -numRowW;
     row.style.transform = 'translateX(' + numX + 'px)';
+    var _its = row.querySelectorAll('.num-item');
+    for (var _k = 0; _k < _its.length; _k++) {
+      (function (node, k) {
+        node.classList.add('nin');
+        setTimeout(function () { node.classList.add('on'); }, 110 * k);
+      })(_its[_k], _k);
+    }
+    numPhaseLimit = performance.now() + ((numViewW() + numRowW) / numSpeedNow() + 1.2) * 1000;
     numPhase = 'items';
   }
 
@@ -816,7 +824,7 @@
       if (numPhase === 'items' && numRow) {
         numX += numSpeedNow() * dt;
         numRow.style.transform = 'translateX(' + numX + 'px)';
-        if (numX >= numViewW() || (numPhaseStart && now - numPhaseStart > 14000)) {
+        if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
           numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
         }
       } else if (numPhase === 'gap') {
