@@ -1387,3 +1387,4 @@ html:not(.locked) .splash.v2 .splash-stage { opacity: 1 !important; }
 .splash.v2 .c4 { left: 20px;  top: 36%; }
 .splash.v2 .c5 { right: 14px; top: 40.5%; }
 .splash.v2 .c6 { left: 14px;  top: 45%; }
+.splash.v2 .splash-clouds { top: 0; height: 100%; left: 0; right: 0; }
