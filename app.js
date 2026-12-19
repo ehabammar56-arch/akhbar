@@ -787,13 +787,15 @@
       if (Math.abs(dx) > moved) moved = Math.abs(dx);
       rail.scrollLeft = startLeft - dx;
     });
-    function up() { down = false; }
+    function up() { down = false; moved = moved || 0; }
     rail.addEventListener('pointerup', up);
     rail.addEventListener('pointercancel', up);
     rail.addEventListener('pointerleave', up);
     rail.addEventListener('click', function (ev) {
       if (moved > 8) { ev.preventDefault(); return; }
-      var t = ev.target.closest ? ev.target.closest('.num-item') : null;
+      // pointer capture makes ev.target the rail itself, so look up the item under the finger
+      var under = document.elementFromPoint(ev.clientX, ev.clientY);
+      var t = under && under.closest ? under.closest('.num-item') : null;
       if (!t) return;
       openNumSheet(parseInt(t.getAttribute('data-gi'), 10), parseInt(t.getAttribute('data-ii'), 10));
     });
