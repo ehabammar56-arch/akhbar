@@ -793,3 +793,59 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
   content: ''; position: absolute; inset-inline-start: 0; top: 22%; bottom: 22%; width: 1px;
   background: var(--rule, #d4d4d4);
 }
+
+/* ===== no OneSignal slide-down prompt over the app ===== */
+.onesignal-slidedown-container, #onesignal-slidedown-container,
+.onesignal-slidedown-dialog, #onesignal-slidedown-dialog { display: none !important; }
+
+/* ===== six tabs ===== */
+.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { font-size: .76rem; padding: 0 3px; }
+
+/* ===== markets rail card (أسواق وذهب) ===== */
+.mkt-card { margin: 8px 14px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.mkt-head { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 12px 0; }
+.mkt-head strong { font-size: .9rem; }
+.mkt-hint { font-size: .68rem; color: var(--muted); }
+.mkt-rail { display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; padding: 9px 10px 11px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
+.mkt-rail::-webkit-scrollbar { display: none; }
+.mkt-rail .num-item { padding: 0 2px; }
+
+/* ===== tab header + notes ===== */
+.tabhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px 6px; }
+.tabhead strong { font-size: 1rem; font-weight: 800; }
+.tabhead-sub { font-size: .7rem; color: var(--muted); }
+.tabnote { padding: 4px 16px 12px; font-size: .68rem; color: var(--muted); line-height: 1.6; }
+
+/* ===== weather tab ===== */
+.wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px 6px; }
+.wcard { display: flex; align-items: stretch; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 9px 8px 8px 10px; }
+.wbody { flex: 1 1 auto; min-width: 0; }
+.wtop { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.wname { font-size: .82rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wtemp { font-size: 1.02rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.wcond { font-size: .72rem; color: var(--ink); margin-top: 1px; }
+.wmeta { font-size: .66rem; color: var(--muted); margin-top: 2px; }
+.wsrc { font-size: .6rem; color: var(--muted); opacity: .8; margin-top: 4px; }
+.wbook { flex: 0 0 auto; width: 26px; align-self: center; display: grid; place-items: center; border: 0; background: transparent; color: var(--accent); padding: 0; cursor: pointer; position: relative; }
+.wbook svg { width: 17px; height: 17px; }
+.wbook::before { content: ''; position: absolute; inset-inline-start: -3px; top: 24%; bottom: 24%; width: 1px; background: var(--rule); }
+
+/* ===== world markets tab ===== */
+.wsec { display: flex; align-items: center; gap: 7px; padding: 12px 16px 5px; }
+.wsec strong { font-size: .92rem; font-weight: 800; }
+.wsec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.wsec-n { font-size: .66rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
+.mrow-wrap { display: grid; gap: 7px; padding: 2px 14px 4px; }
+.mrow { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 9px 8px 9px 10px; }
+.mbody { flex: 1 1 auto; min-width: 0; }
+.mtop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.mname { font-size: .84rem; font-weight: 800; }
+.mval { font-size: .92rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mmeta { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.mchg { font-size: .7rem; font-weight: 800; color: #0f7b3f; }
+.mchg.down { color: #b3261e; }
+[data-theme="dark"] .mchg { color: #4ade80; }
+[data-theme="dark"] .mchg.down { color: #f87171; }
+.mdelay { font-size: .64rem; color: var(--muted); }
