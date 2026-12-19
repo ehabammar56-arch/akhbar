@@ -1607,6 +1607,43 @@
         card.appendChild(pr);
       }
 
+      /* نبذة الشركة: الاسم والنشاط والرمز والمؤشرات — اللي مش منشور بنقوله مش منشور */
+      var comp0 = (companyDoc && companyDoc.companies && companyDoc.companies[sym]) || null;
+      var about = el('div', 'block explain');
+      about.appendChild(el('span', 'lbl', 'نبذة عن الشركة'));
+      var facts0 = el('div', 'co-facts');
+      var addFact = function (host, k, v) {
+        var row = el('div', 'co-fact');
+        row.appendChild(el('span', 'co-k', k));
+        row.appendChild(el('span', 'co-v', v == null || v === '' ? 'غير منشور' : String(v)));
+        host.appendChild(row);
+      };
+      addFact(facts0, 'الاسم', st.name_ar || st.name_en || sym);
+      addFact(facts0, 'الاسم بالإنجليزي', st.name_en || '');
+      addFact(facts0, 'الرمز', sym);
+      addFact(facts0, 'النشاط', (comp0 && comp0.activity) || '');
+      addFact(facts0, 'المؤشرات', (comp0 && comp0.indices) || '');
+      about.appendChild(facts0);
+      card.appendChild(about);
+
+      /* أرقام الشركة المنشورة */
+      var numsB = el('div', 'block meaning');
+      numsB.appendChild(el('span', 'lbl', 'أرقام الشركة'));
+      var facts1 = el('div', 'co-facts');
+      var dd = (f && f.items && f.items[sym]) || {};
+      addFact(facts1, 'الإغلاق', dd.close != null ? fmtNum(dd.close, 2) + ' ج' : '');
+      addFact(facts1, 'التغير', dd.change != null ? (dd.change > 0 ? '+' : '') + dd.change.toFixed(2) + '%' : '');
+      addFact(facts1, 'القيمة السوقية', dd.market_cap_basic != null ? fmtNum(dd.market_cap_basic, 0) + ' ج' : '');
+      addFact(facts1, 'عدد الأسهم', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
+      addFact(facts1, 'مكرر الربحية', dd.price_earnings_ttm != null ? dd.price_earnings_ttm.toFixed(2) : '');
+      addFact(facts1, 'ربحية السهم', dd.earnings_per_share_basic_ttm != null ? dd.earnings_per_share_basic_ttm.toFixed(2) : '');
+      addFact(facts1, 'أعلى ٥٢ أسبوع', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
+      addFact(facts1, 'أدنى ٥٢ أسبوع', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
+      addFact(facts1, 'حجم التداول', dd.volume != null ? fmtNum(dd.volume, 0) : '');
+      numsB.appendChild(facts1);
+      numsB.appendChild(el('p', 'src-note', 'المصدر: TradingView — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. اللي مش منشور مكتوب جنبه «غير منشور» ومفيش تخمين.'));
+      card.appendChild(numsB);
+
       /* أخبار السهم: من الأخبار والأرشيف، بالاسم أو الرمز */
       var pool = [];
       try { if (data && data.items) pool = pool.concat(data.items); } catch (e) {}
