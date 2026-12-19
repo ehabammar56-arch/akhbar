@@ -1486,8 +1486,8 @@ html.locked #intro3 { display: none !important; }
 [data-sec="weather"] { --sec: #3a7ca5; }
 [data-sec="info"]    { --sec: #8a5a2b; }
 
-.card[data-sec] .meta .src { color: var(--sec); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
-.card[data-sec] .meta .src::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sec); flex: 0 0 auto; }
+.card[data-sec] .meta .src { color: var(--src, var(--sec)); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.card[data-sec] .meta .src::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--src, var(--sec)); flex: 0 0 auto; }
 .card[data-sec] { border-inline-start: 3px solid color-mix(in srgb, var(--sec) 55%, transparent); }
 .sheet-sub[data-sec] { color: var(--sec); }
 .sheet-sub[data-sec]::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sec); margin-inline-end: 6px; vertical-align: middle; }
