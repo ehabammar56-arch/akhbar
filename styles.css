@@ -1111,3 +1111,15 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .sp2-nums { top: 50%; }
 .splash.v2 .splash-mark { margin-bottom: 210px; }
 .splash.v2 .splash-tags { position: relative; z-index: 2; }
+
+/* v2 cards: filled, not empty */
+.sp2-chip { padding: 8px 9px 9px; text-align: right; display: block; }
+.sp2-ic { position: absolute; top: 7px; inset-inline-start: 8px; font-size: 13px; line-height: 1; opacity: .95; }
+.sp2-name { display: block; font-size: 10px; color: #5c7278; font-weight: 700; margin-bottom: 1px; }
+.sp2-chip .sp2-v { font-size: 14px; line-height: 1.25; }
+.sp2-d { display: block; font-size: 10px; font-weight: 700; margin-top: 2px; }
+.sp2-d.up { color: #12805c; }
+.sp2-d.down { color: #c62828; }
+.sp2-d.flat { color: #5c7278; font-weight: 600; }
+.sp2-chip .sp2-s { font-size: 9px; margin-top: 1px; }
+html[data-theme="dark"] .sp2-name, html[data-theme="dark"] .sp2-d.flat { color: #5c7278; }
