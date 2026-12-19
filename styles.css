@@ -1683,3 +1683,41 @@ html[data-theme="dark"] .link-box { box-shadow: 0 1px 2px rgba(0,0,0,.35); }
 .digest-empty .dcard-k { color: var(--muted); }
 .digest-empty .dcard-v { color: var(--muted); font-weight: 600; }
 #digest-card { order: -1; }
+
+/* ===== إصلاحات المراجعة البصرية 19 ديسمبر ===== */
+/* صف مؤشرات البورصة: 4 بوكسات + أيقونة الشارت في صف واحد بدون قص */
+.markets-row.idx-row {
+  display: flex; align-items: stretch; gap: 6px;
+  padding: 10px 12px 2px; overflow: visible;
+}
+.markets-row.idx-row .idx-box {
+  flex: 1 1 0; min-width: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 9px 6px; display: grid; gap: 1px; text-align: center; cursor: pointer;
+}
+.markets-row.idx-row .idx-lbl { font-size: .62rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.markets-row.idx-row .idx-val { font-size: .84rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.markets-row.idx-row .idx-chg { font-size: .6rem; font-weight: 800; color: var(--up, #1a7f4b); }
+.markets-row.idx-row .idx-chg.down { color: var(--down, #b42318); }
+.markets-row.idx-row .idx-chart { flex: 0 0 38px; }
+/* شريط الأرقام: زر «أرقام» ميقعدش فوق النص */
+.nums { direction: rtl; }
+.nums-tag { order: 0; z-index: 2; flex: 0 0 auto; }
+.nums-view { order: 1; }
+/* شريط التابات: مساحة قص منظمة + تدرّج خفيف على الحرفين */
+.tabs { scroll-padding-inline: 14px; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+
+/* شريط الأرقام: مساحة للزر مهما كان اتجاه الحاوية */
+.nums-view { padding-left: 62px; padding-right: 62px; }
+.nums-tag { position: absolute; inset-inline-start: 8px; top: 5px; bottom: calc(var(--sab) + 5px); }
+.nums { position: fixed; }
+/* عاجل: كارت واحد بعرض الشريط بدل ما يبان سلایس الكارت اللي جنبه */
+.breaking-row .breaking-item, .breaking-item { flex: 0 0 100%; }
+/* ستارة صلبة تحت زر «أرقام» عشان مفيش رقم يعدي تحته */
+.nums::before { content: ''; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 62px; background: var(--card); z-index: 1; }
+.nums::after { content: ''; position: absolute; inset-inline-end: 0; top: 0; bottom: 0; width: 62px; background: var(--card); z-index: 1; }
+.nums-tag { z-index: 3; }
+/* التابات: تصغير بسيط يخلي كل الأسماء تبان كاملة عند 390 و414 */
+.tabs { gap: 3px; padding: 0 5px 8px; }
+.tab { font-size: .74rem; padding: 6px 7px; }
+.nums-view { position: relative; z-index: 0; }
