@@ -1206,3 +1206,12 @@ html[data-theme="dark"] .splash.v2 .splash-tags { color: #dcebe8; }
 /* font size actually scales the text surfaces */
 html { --fsx: 1; }
 #feed, .tabs, .nums-view, .sheet-card, .ypage-body, .stocks-top-in, .digest-card, .top3, .breaking, .markets { zoom: var(--fsx); }
+
+/* ===== إفصاحات الشركة داخل شيت السهم ===== */
+.stock-disc { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.stock-disc-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; text-decoration: none;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.stock-disc-item:active { background: var(--accent-soft); }
+.sd-date { font-size: .66rem; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.sd-title { font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.5; flex: 1 1 100%; }
+.sd-cat { font-size: .6rem; color: var(--muted); }
