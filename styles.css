@@ -1260,3 +1260,19 @@ html { --fsx: 1; }
 .bsec-card { margin: 6px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .bsec-card .bsec-btn { border: 0; background: transparent; width: 100%; }
 .bsec-card .wsec-n { margin-inline-start: auto; }
+
+/* «نفهم إيه» و«الدلالة ليك» على الكارت نفسه (طلب إهاب 19 ديسمبر) */
+.card .cblock { margin-top: 7px; padding: 7px 9px 8px; border-radius: 11px; }
+.card .cblock .lbl { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .2px; margin-bottom: 2px; }
+.card .cblock p { margin: 0; font-size: .78rem; line-height: 1.6; color: var(--ink); }
+.card .cblock.explain { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.card .cblock.explain .lbl { color: var(--accent-ink); }
+.card .cblock.meaning { background: color-mix(in srgb, var(--card) 60%, var(--bg)); border: 1px dashed var(--line); }
+.card .cblock.meaning .lbl { color: var(--muted); }
+.t3card .cblock { margin-top: 5px; padding: 6px 8px; border-radius: 10px; }
+.t3card .cblock .lbl { display: block; font-size: .58rem; font-weight: 800; margin-bottom: 1px; }
+.t3card .cblock p { margin: 0; font-size: .72rem; line-height: 1.55; }
+.t3card .cblock.explain { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.t3card .cblock.explain .lbl { color: var(--accent-ink); }
+.t3card .cblock.meaning { background: transparent; border: 1px dashed var(--line); }
+.t3card .cblock.meaning .lbl { color: var(--muted); }
