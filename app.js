@@ -2256,9 +2256,12 @@
     if (activeTab === 'weather') { renderWeather(); return; }
     if (activeTab === 'global') { renderWorld(); return; }
     if (view === 'saved') { renderSaved(); return; }
+    var oldStrip = document.querySelector('#main > .lstrip');
+    if (oldStrip && oldStrip.parentNode) oldStrip.parentNode.removeChild(oldStrip);
     if (activeTab === 'sport' && view === 'feed') {
       var sTop = liveStrip('sport');
-      if (sTop) feedEl.appendChild(sTop);
+      var mn = document.getElementById('main');
+      if (sTop && mn) mn.insertBefore(sTop, mn.firstChild);
     }
     renderTop3();
     renderBreaking();
