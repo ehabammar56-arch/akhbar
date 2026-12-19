@@ -858,7 +858,7 @@
       row(it.home, (sc[0] || '—').trim());
       row(it.away, (sc[1] || '—').trim());
     } else if (matchItem) {
-      row('الموعد', it.value || '—');
+      /* kickoff time already shown in the التوقيت row below */
     } else {
       row('السعر', it.value || '—');
     }
@@ -895,11 +895,6 @@
         card.appendChild(gb);
       } else if (it.scorers) {
         card.appendChild(el('p', null, 'الماتش خلص من غير أهداف.'));
-      } else if (it.kickoff) {
-        var kb = el('div', 'block meaning');
-        kb.appendChild(el('span', 'lbl', 'الماتش لسه مابدأش'));
-        kb.appendChild(el('p', null, it.note || 'الموعد منشور من 365scores.'));
-        card.appendChild(kb);
       }
     } else if (it.fact) {
       var f = el('div', 'block fact');
