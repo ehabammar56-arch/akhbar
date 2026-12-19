@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v632">
+<meta name="site-version" content="v633">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -57,7 +57,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.50ca04fc.css">
+<link rel="stylesheet" href="styles.a4842428.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -131,7 +131,7 @@ OneSignalDeferred.push(function (OneSignal) {
         var lg = mark.querySelector('svg'), lb = lg ? layoutBox(lg, el) : null;
         var inkL = eRect.left + Math.min(mb.x, wbx.x);
         var inkR = eRect.left + Math.max(mb.x + mb.w, lb ? lb.x + lb.w : 0);
-        var xL = Math.round(inkL - 13), xR = Math.round(inkR + 8);
+        var xL = Math.round(inkL - 13), xR = Math.round(inkR + 13);
         var pr = el.querySelector('.sp2-right'), pl = el.querySelector('.sp2-left');
         if (pr && xR < 296) pr.setAttribute('d', 'M' + xR + ' 272 H300 L312 254 L326 292 L338 270 L348 272 H390');
         if (pl && xL > 92) pl.setAttribute('d', 'M' + xL + ' 272 H88 L76 254 L62 292 L50 270 L40 272 H0');
@@ -166,7 +166,7 @@ OneSignalDeferred.push(function (OneSignal) {
       }
 
       var Wd = el.clientWidth || window.innerWidth || 390;
-      var fracs = [0.159, 0.310, 0.459, 0.610];
+      var fracs = [0.215, 0.367, 0.516, 0.667];
       var dots0 = el.querySelectorAll('.sp2-dot');
       for (var j = 0; j < dots0.length; j++) {
         dots0[j].style.right = 'auto';
