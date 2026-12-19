@@ -15,6 +15,12 @@ QUERIES = [
     ("توزيعات الأرباح الشركات المصرية", "stocks"), ("البورصة المصرية اليوم", "stocks"),
     ("النفط", "markets"), ("الشرق الأوسط", "world"), ("عالم", "world"),
     ("غزة", "world"), ("أوكرانيا", "world"),
+    ("طقس مصر", "weather"), ("الأحوال الجوية في مصر", "weather"), ("موجة حارة", "weather"),
+    ("البورصة العالمية", "global"), ("وول ستريت", "global"), ("الأسواق العالمية", "global"),
+    ("الفيدرالي الأمريكي", "global"), ("وول ستريت اليوم", "global"),
+    ("الأسهم الأمريكية اليوم", "global"), ("البورصات الأوروبية اليوم", "global"),
+    ("الدوري المصري", "sport"), ("الأهلي والزمالك", "sport"), ("منتخب مصر كرة القدم", "sport"),
+    ("الدوري الإنجليزي", "sport"), ("دوري أبطال أوروبا", "sport"),
 ]
 DIRECT = [
     ("https://www.alborsaanews.com/feed", "جريدة البورصة", "markets", 0),
@@ -37,9 +43,14 @@ DIRECT = [
     ("https://www.masrawy.com/rss", "مصراوي", "egypt", 0),
     ("https://www.vetogate.com/rss", "فيتو", "egypt", -2),
     ("https://madamasr.com/ar/feed/", "مدى مصر", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=298", "اليوم السابع رياضة", "sport", 0),
+    ("https://arabic.rt.com/rss/sport/", "RT عربية رياضة", "sport", 0),
+    ("https://www.france24.com/ar/sport/rss", "فرانس 24 رياضة", "sport", 0),
+    ("https://aawsat.com/feed/sport", "الشرق الأوسط رياضة", "sport", 0),
 ]
 SKIP = re.compile(r"رياضة|الأهلي|الزمالك|مباراة|الدوري|لاعب|مصارعة|فيلم|مسلسل|مهرجان|مطرب|أغنية|تلاوة|مشاهير|خطوبة|أولمبية|منتخب|كأس|بيراميدز|الأبطال|الهلال السوداني|لاتسيو|روما|الدوري الإيطالي|جاسبريني|سباق|ماراثون|الأولمبياد|ميدالية|أولمبياد|رونالدو|ميسي")
 
+SPORT_KW = re.compile(r"رياضة|رياضي|الأهلي|الزمالك|بيراميدز|المصري|إنبي|سموحة|المقاولون|الاتحاد|الإسماعيلي|الجونة|سيراميكا|فاركو|طلائع|غزل المحلة|البنك الأهلي|زد|مودرن|بتروجت|مباراة|مباريات|الدوري|لاعب|لاعبين|منتخب|كأس|هدف|أهداف|ملعب|الحكم|تدريب|انتقال|صفقة|أولمبياد|الأولمبية|دوري أبطال|كأس العالم|ميسي|رونالدو|صلاح|كرة القدم|كرة السلة|كرة اليد|تنس|سباحة|ملاكمة|مصارعة|فيفا|كاف|يويفا|تشيلسي|ريال مدريد|برشلونة|ليفربول|مانشستر|يوفنتوس|إنتر|ميلان|بايرن|باريس سان جيرمان|الهلال|النصر|الاتحاد السعودي|الأهلي السعودي|الترجي|الوداد|الرجاء|السوبر|الترتيب|هدافين|إصابة|بطولة|فريق|منتخبات")
 MAX_PER_SOURCE = 3          # أقصى عدد أخبار من نفس المصدر في التاب الواحد
 MAJOR = {"اليوم السابع": 3, "الشروق": 3, "الأهرام": 3, "المصري اليوم": 3, "سكاي نيوز عربية": 3,
          "BBC عربي": 3, "الجزيرة نت": 3, "فرانس 24": 3, "جريدة البورصة": 3, "جريدة المال": 3,
@@ -351,6 +362,31 @@ def explain_matches(title, khulasa, dalala, summary=""):
     return len(sw & ew) >= 2
 
 
+
+def dejunk_summary(s, title):
+    """Strip scraped site chrome (nav menus, reading-time, repeated headline) from a summary."""
+    if not s:
+        return s
+    t = re.sub(r"\s+", " ", s).strip()
+    if title:
+        key = re.sub(r"[^\u0600-\u06FFA-Za-z0-9 ]", "", title)[:28].strip()
+        if key:
+            i = t.find(key)
+            if i > 0:
+                t = t[i + len(key):].lstrip(" :،.-–—")
+    for pat in [r"^(متابعة متابع متابعة|متابعة|تابع)\s+",
+                r"^\d+\s*دقيقة قراءة.*?(?=\S{20,})",
+                r"^تاريخ النشر[^0-9]*[\d:,\s年月]+(?:ص|م|AM|PM)?\s*",
+                r"^(GST|EET|CET)\s+",
+                r"^ابحث آخر الأخبار.*?الرئيسية\s+",
+                r"^حفظ شارِكْ.*?وقت القراءة[^ ]*\s*"]:
+        t = re.sub(pat, "", t).strip()
+    if re.match(r"^(الرئيسية|أخبار|أسواق المال|منوعات)\s", t) and len(t) > 80:
+        m = re.search(r"[.؟!]\s", t)
+        if m:
+            t = t[m.end():].strip()
+    return t.strip()
+
 def build_item(c, curated):
     url = fix_url(c["url"])
     if not url:
@@ -388,7 +424,7 @@ def build_item(c, curated):
     fresh_hours = (NOW - dt).total_seconds() / 3600.0
     breaking = is_breaking(c["title"], summ or c.get("desc") or "", fresh_hours)
     title = clean(title)
-    summ = clean(summ)
+    summ = clean(dejunk_summary(summ, title))
     if is_dirty(title) or is_dirty(summ) or not title:
         return None          # نص مكسور ما ينشرش
     kh = clean(cur.get("khulasa") or "")
@@ -724,6 +760,54 @@ def build_digest():
         print("digest write fail", e, file=sys.stderr)
     return len(out)
 
+
+# ---- تصنيف موضوعي: كل تاب أخبار محصور في موضوعه ----
+WEATHER_KW = ["طقس", "أمطار", "مطر", "حرارة", "موجة حار", "موجة برد", "سيول", "عاصفة", "رياح",
+              "ثلوج", "شبورة", "رطوبة", "أرصاد", "الأحوال الجوية", "برد", "درجات الحرارة"]
+GLOBAL_KW = ["وول ستريت", "ناسداك", "داو جونز", "ستاندرد آند بورز", "s&p", "فوتسي", "داكس", "كاك 40",
+             "نيكاي", "هانج سونج", "شنغهاي", "البورصة العالمية", "البورصات العالمية", "الأسواق العالمية",
+             "الفيدرالي", "الاحتياطي الفيدرالي", "بورصة نيويورك", "الأسهم الأمريكية", "الأسهم الأوروبية",
+             "الأسهم الآسيوية", "أسواق المال العالمية", "مؤشرات الأسواق العالمية"]
+EGYPT_KW = ["مصر", "الجنيه المصري", "البورصة المصرية", "egx", "عيار", "مصرواي", "القاهرة", "المصري",
+            "الحكومة المصرية", "البنك المركزي المصري", "جنيهًا", "جنيه مصري"]
+STOCKS_EG_KW = ["البورصة المصرية", "egx", "مؤشر", "الشركات المقيدة", "نتائج أعمال", "توزيعات",
+                "أسهم مصرية", "السوق المصري", "جلسة البورصة", "رأس المال السوقي", "المساهمين", "الطرح"]
+
+
+STRONG_GLOBAL = ["وول ستريت", "ناسداك", "داو جونز", "ستاندرد آند بورز", "s&p", "فوتسي", "داكس",
+                 "كاك 40", "نيكاي", "هانج سونج", "شنغهاي", "الفيدرالي", "الاحتياطي الفيدرالي",
+                 "بورصة نيويورك", "بورصة لندن", "بورصة طوكيو"]
+LOCAL_PRICE = ["في مصر", "عيار", "جنيهًا", "جنيه مصري", "الجنيه المصري", "مصرواي",
+               "البورصة المصرية", "سعر الذهب في", "أسعار الذهب فى", "سعر الذهب اليوم",
+               "سعر جرام", "سعر الدولار في", "أسعار العملات في مصر"]
+
+
+def _has(text, kws):
+    t = (text or "").lower()
+    return any(k.lower() in t for k in kws)
+
+
+def tab_ok(c, tab):
+    """يرجّع True لو الخبر يخص موضوع التاب فعلًا."""
+    text = (c.get("title") or "") + " " + (c.get("summary") or "")
+    if tab == "weather":
+        return _has(text, WEATHER_KW)
+    if tab == "global":
+        # مضمون عالمي صريح = يظهر، حتى لو بيذكر مصر (قرار الفيدرالي أو البترول بيأثر هنا وهناك)
+        if _has(text, STRONG_GLOBAL):
+            return True
+        # عبارة عامة زي «البورصة العالمية» مسموحة بس لو مش خبر أسعار محلية
+        return _has(text, GLOBAL_KW) and not _has(text, LOCAL_PRICE)
+    if tab == "sport":
+        return True
+    if tab == "stocks":
+        if _has(text, STOCKS_EG_KW):
+            return True
+        # خبر عالمي بيأثر على مصر بيظهر في التابين
+        return _has(text, GLOBAL_KW) and _has(text, EGYPT_KW)
+    return True
+
+
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -752,7 +836,11 @@ def main():
     cands.sort(key=lambda x: x["pub"].timestamp() if x["pub"] else 0, reverse=True)
     for c in cands:
         if not c["pub"]: continue
-        if SKIP.search(c["title"]): continue
+        if SKIP.search(c["title"]):
+            if c.get("tab") != "sport" and SPORT_KW.search(c["title"] + " " + (c.get("summary") or "")):
+                c["tab"] = "sport"
+            else:
+                continue
         if bad_url(c.get("url")): continue
         key = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", c["title"])[:45]
         if key in seen: continue
@@ -761,10 +849,12 @@ def main():
 
     # اختيار متوازن: دورة بين المصادر، الأهم أولًا، وبحد أقصى لكل مصدر
     items = []
-    for tab, quota in (("egypt", 14), ("world", 14), ("markets", 14), ("stocks", 12)):
+    for tab, quota in (("egypt", 14), ("world", 14), ("sport", 12), ("markets", 14), ("stocks", 12),
+                       ("weather", 8), ("global", 10)):
         by_src = {}
         for c in pool:
             if c["tab"] != tab: continue
+            if not tab_ok(c, tab): continue
             by_src.setdefault(norm_src(c["src"]) or "مصادر أخرى", []).append(c)
         for k in by_src:
             by_src[k].sort(key=score_of, reverse=True)
@@ -831,7 +921,7 @@ def main():
     arch_n = update_archive(items)
     hl_n = update_highlights()
     dg_n = build_digest()
-    print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "markets", "stocks")},
+    print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "sport", "markets", "stocks")},
           "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n, "| digest", dg_n)
 
 
