@@ -1120,9 +1120,6 @@
     b.type = 'button';
     b.setAttribute('aria-label', 'نفهم إيه — الشرح');
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
-    var dot = el('span', 'opdot', '!');
-    dot.setAttribute('aria-hidden', 'true');
-    b.appendChild(dot);
     b.addEventListener('click', function (ev) { ev.stopPropagation(); openStorySheet(it); });
     return b;
   }
@@ -1150,9 +1147,7 @@
     }
     if (it.dalala) {
       var b2 = el('div', 'block meaning');
-      var lbl2 = el('span', 'lbl lbl-op', 'الدلالة ليك');
-      lbl2.appendChild(el('span', 'opdot inline', '!'));
-      b2.appendChild(lbl2);
+      b2.appendChild(el('span', 'lbl', 'الدلالة ليك'));
       b2.appendChild(el('p', null, it.dalala));
       card.appendChild(b2);
     }
