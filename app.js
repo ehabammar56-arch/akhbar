@@ -580,8 +580,8 @@
       numRow = null, numTitle = null, numHold = 0, numDragging = false, numRAF = 0, numSpeed = 35, numSpeedWeather = 55;
 
   function numSpeedNow() {
-    var g = numGroups[numGi];
-    return (g && g.title === 'طقس') ? numSpeedWeather : numSpeed;
+    // one speed for every group: the ticker must not change shape or pace between sections
+    return numSpeed;
   }
   function numStage() { return document.getElementById('nums-track'); }
   function numViewW() {
@@ -632,7 +632,8 @@
     st.appendChild(row);
     numRow = row;
     numRowW = row.getBoundingClientRect().width || 1;
-    numX = -numRowW;
+    // start with the row already on screen so no group ever begins as an empty strip
+    numX = Math.min(0, numViewW() - numRowW);
     row.style.transform = 'translateX(' + numX + 'px)';
     numPhase = 'items';
   }
