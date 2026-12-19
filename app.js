@@ -1228,6 +1228,9 @@
         pool.forEach(function (i) { have[i.url] = 1; });
         archive.forEach(function (i) { if (!have[i.url]) pool.push(i); });
       }
+      var have = {};
+      pool.forEach(function (i) { have[i.url] = 1; });
+      saved.forEach(function (i) { if (!have[i.url]) pool.push(i); });
       var hits = pool.filter(function (i) {
         return (i.title + ' ' + (i.summary || '') + ' ' + (i.khulasa || '') + ' ' + (i.dalala || '') + ' ' + i.source).toLowerCase().indexOf(q) !== -1;
       });
@@ -1902,10 +1905,87 @@
   } catch (e) {}
   window.addEventListener('load', scheduleMore);
 
+  /* ===== المحفوظات: تقسيم بالتاريخ + فلتر تاب + البحث فوقها ===== */
+  var K_SAVED_TAB = 'nabd.savedtab.v1';
+  var K_SEARCHLOG = 'nabd.searches.v1';
+  var K_WANTED = 'nabd.wanted.v1';
+  var savedTabFilter = readJSON(K_SAVED_TAB, 'all');
+  var SAVED_GROUPS = [['today', 'النهاردة'], ['yesterday', 'أمس'], ['week', 'آخر أسبوع'], ['older', 'أقدم']];
+
+  function savedDayGroup(iso) {
+    var d = new Date(iso || 0), now = new Date();
+    var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var t = d.getTime();
+    if (t >= t0) return 'today';
+    if (t >= t0 - 86400000) return 'yesterday';
+    if (t >= t0 - 6 * 86400000) return 'week';
+    return 'older';
+  }
+
+  function logSearch(q, n) {
+    q = (q || '').trim();
+    if (q.length < 2) return;
+    var log = readJSON(K_SEARCHLOG, []);
+    var last = log[log.length - 1];
+    if (last && last.q === q && (Date.now() - last.t) < 10000) { last.n = n; last.t = Date.now(); }
+    else log.push({ q: q, n: n, t: Date.now() });
+    if (log.length > 200) log = log.slice(-200);
+    writeJSON(K_SEARCHLOG, log);
+    if (n === 0) {
+      var w = readJSON(K_WANTED, {});
+      var k = q.toLowerCase();
+      if (!w[k]) w[k] = { q: q, c: 0, t: 0 };
+      w[k].c++; w[k].t = Date.now();
+      writeJSON(K_WANTED, w);
+    }
+  }
+
+  function wantedList() {
+    var w = readJSON(K_WANTED, {}), out = [];
+    Object.keys(w).forEach(function (k) { out.push(w[k]); });
+    out.sort(function (a, b) { return (b.c - a.c) || (b.t - a.t); });
+    return out;
+  }
+
+  function renderSaved() {
+    feedEl.innerHTML = '';
+    stateEl.hidden = true;
+    var all = saved.slice();
+    var counts = {};
+    all.forEach(function (s) { if (s.tab) counts[s.tab] = (counts[s.tab] || 0) + 1; });
+    var bar = el('div', 'sv-filters');
+    var chips = [['all', 'الكل', all.length]];
+    Object.keys(counts).forEach(function (t) { chips.push([t, TAB_NAME[t] || t, counts[t]]); });
+    chips.forEach(function (c) {
+      var b = el('button', 'sv-chip' + (savedTabFilter === c[0] ? ' on' : ''), c[1] + ' · ' + c[2]);
+      b.type = 'button';
+      b.addEventListener('click', function () { savedTabFilter = c[0]; writeJSON(K_SAVED_TAB, savedTabFilter); render(); });
+      bar.appendChild(b);
+    });
+    feedEl.appendChild(bar);
+    var list = savedTabFilter === 'all' ? all : all.filter(function (s) { return s.tab === savedTabFilter; });
+    if (!list.length) {
+      showState('مفيش محفوظات في القسم ده', 'دوس على أيقونة الحفظ في أي خبر، وهتلاقيه هنا — والمحفوظ بيفضل على جهازك حتى بعد ما يخرج من الفيد.', 'كل المحفوظات', function () { savedTabFilter = 'all'; writeJSON(K_SAVED_TAB, 'all'); render(); });
+      return;
+    }
+    SAVED_GROUPS.forEach(function (g) {
+      var items = list.filter(function (s) { return savedDayGroup(s.published) === g[0]; })
+        .sort(function (a, b) { return (b.published || '').localeCompare(a.published || ''); });
+      if (!items.length) return;
+      var h = el('div', 'sv-head');
+      h.appendChild(el('strong', null, g[1]));
+      h.appendChild(el('span', 'sv-n', String(items.length)));
+      feedEl.appendChild(h);
+      items.forEach(function (i) { feedEl.appendChild(card(i, { showTab: true })); });
+    });
+    try { enableMore(feedEl); } catch (e) {}
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
     if (activeTab === 'info') { renderInfo(); return; }
+    if (view === 'saved') { renderSaved(); return; }
     renderTop3();
     renderBreaking();
     renderMarkets();
@@ -1922,7 +2002,11 @@
       return;
     }
     if (view === 'search' && !items.length) {
-      showState('مفيش نتايج للبحث ده', 'جرّب كلمة تانية أو امسح البحث.', 'امسح البحث', function () { qEl.value = ''; query = ''; searchBar.hidden = true; view = 'feed'; render(); });
+      var wl = wantedList().slice(0, 5).map(function (x) { return x.q; });
+      var msg = 'ضفناه لقايمة «مطلوب» وهنجهزه وننزله في التاب المناسب.';
+      if (wl.length) msg += ' أكتر اللي مطلوب دلوقتي: ' + wl.join(' · ');
+      msg += ' ملاحظة: القايمة دي بتشوف بحث الجهاز ده بس، مش بحث كل الزوار.';
+      showState('مفيش نتايج للبحث ده', msg, 'امسح البحث', function () { qEl.value = ''; query = ''; searchBar.hidden = true; view = 'feed'; render(); });
       return;
     }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
@@ -3197,8 +3281,11 @@
     if (!searchBar.hidden) { searchBar.hidden = true; qEl.value = ''; query = ''; view = 'feed'; render(); return; }
     searchBar.hidden = false; view = 'search'; query = ''; qEl.focus(); render();
   });
+  var _logTimer = 0;
   qEl.addEventListener('input', function () {
     query = qEl.value; view = 'search'; render();
+    if (_logTimer) clearTimeout(_logTimer);
+    _logTimer = setTimeout(function () { try { logSearch(query, currentItems().length); } catch (e) {} }, 700);
     if (!archive && query.trim().length >= 2) loadArchive().then(function () { if (view === 'search') render(); });
   });
   document.getElementById('q-clear').addEventListener('click', function () {
