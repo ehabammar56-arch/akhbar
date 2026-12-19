@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v560">
+<meta name="site-version" content="v561">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://akhbar-news.surge.sh/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -56,7 +56,7 @@ OneSignalDeferred.push(function (OneSignal) {
   });
 });
 </script>
-<link rel="stylesheet" href="styles.44595fd6.css">
+<link rel="stylesheet" href="styles.db58a651.css">
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true">
@@ -103,54 +103,50 @@ OneSignalDeferred.push(function (OneSignal) {
   var s = document.getElementById('splash');
   if (!s) return;
   if (/[?&]splash=0/.test(location.search)) { s.parentNode.removeChild(s); return; }
-  var v2 = /[?&]splash=2/.test(location.search);
-  if (v2) s.classList.add('v2');
-  var done = false;
-  function end() {
-    if (done || !s.parentNode) return;
-    done = true;
-    s.classList.add('out');
-    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 240);
-  }
-  s.addEventListener('click', end);
-  s.addEventListener('touchstart', end, { passive: true });
-  if (v2) {
-    var path = s.querySelector('.sp2-path');
-    if (path && path.getTotalLength) {
-      var L = path.getTotalLength();
-      path.style.strokeDasharray = L;
-      path.style.strokeDashoffset = L;
-      path.style.setProperty('--len', L);
+  window.__splashHTML = s.outerHTML;
+
+  window.__bootSplash = function (el) {
+    var v2 = /[?&]splash=2/.test(location.search);
+    if (v2) el.classList.add('v2');
+    var done = false;
+    function end() {
+      if (done || !el.parentNode) return;
+      done = true;
+      el.classList.add('out');
+      setTimeout(function () { el.hidden = true; }, 240);
     }
-    function pick(doc, label) {
-      var out = null;
-      (doc.items || []).forEach(function (it) { if (!out && it.label === label) out = it; });
-      return out;
-    }
-    function setChip(i, value, src, delta) {
-      var chip = s.querySelector('.sp2-chip.n' + i);
-      if (!chip || !value) return;
-      chip.querySelector('.sp2-v').textContent = value;
-      chip.querySelector('.sp2-s').textContent = src || '';
-      var d = chip.querySelector('.sp2-d');
-      if (delta) {
-        d.textContent = delta.text;
-        d.className = 'sp2-d ' + (delta.dir > 0 ? 'up' : (delta.dir < 0 ? 'down' : 'flat'));
+    el.addEventListener('click', end);
+    el.addEventListener('touchstart', end, { passive: true });
+    if (v2) {
+      var path = el.querySelector('.sp2-path');
+      if (path && path.getTotalLength) {
+        var L = path.getTotalLength();
+        path.style.strokeDasharray = L;
+        path.style.strokeDashoffset = L;
+        path.style.setProperty('--len', L);
       }
-    }
-    function splitDelta(v) {
-      var m = /^([\d,\.]+)\s*\(([+-]?[\d\.]+)%\)$/.exec(v || '');
-      if (!m) return null;
-      var p = parseFloat(m[2]);
-      var pct = m[2].replace('+', ''); return { num: m[1], dir: p > 0 ? 1 : (p < 0 ? -1 : 0), text: (p > 0 ? '▲ +' : '▼ ') + pct + '%' };
-    }
-    function fill() {
+      function pick(doc, label) {
+        var out = null;
+        (doc.items || []).forEach(function (it) { if (!out && it.label === label) out = it; });
+        return out;
+      }
+      function setChip(i, value, src, delta) {
+        var chip = el.querySelector('.sp2-chip.n' + i);
+        if (!chip || !value) return;
+        chip.querySelector('.sp2-v').textContent = value;
+        chip.querySelector('.sp2-s').textContent = src || '';
+        var d = chip.querySelector('.sp2-d');
+        if (delta) { d.textContent = delta.text; d.className = 'sp2-d ' + (delta.dir > 0 ? 'up' : (delta.dir < 0 ? 'down' : 'flat')); }
+      }
+      function splitDelta(v) {
+        var m = /^([\d,\.]+)\s*\(([+-]?[\d\.]+)%\)$/.exec(v || '');
+        if (!m) return null;
+        var p = parseFloat(m[2]), pct = m[2].replace('+', '');
+        return { num: m[1], dir: p > 0 ? 1 : (p < 0 ? -1 : 0), text: (p > 0 ? '▲ +' : '▼ ') + pct + '%' };
+      }
       fetch('numbers.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         var egx = pick(d, 'EGX30'), usd = pick(d, 'الدولار'), gold = pick(d, 'ذهب عيار 21');
-        if (egx) {
-          var dl = splitDelta(egx.value);
-          setChip(1, dl ? dl.num : egx.value, 'TradingView · متأخر 15 د', dl ? { text: dl.text, dir: dl.dir } : null);
-        }
+        if (egx) { var dl = splitDelta(egx.value); setChip(1, dl ? dl.num : egx.value, 'TradingView · متأخر 15 د', dl ? { text: dl.text, dir: dl.dir } : null); }
         if (usd) setChip(2, (usd.buy || '') + ' / ' + (usd.sell || ''), 'masrawy · ' + (usd.note || 'سعر البيع والشراء'), { text: 'بيع / شراء', dir: 0 });
         if (gold) setChip(3, gold.buy, 'masrawy', { text: 'جنيه / جرام', dir: 0 });
       }).catch(function () {});
@@ -162,9 +158,22 @@ OneSignalDeferred.push(function (OneSignal) {
         setChip(4, t, it.source || '', { text: 'من الأخبار', dir: 0 });
       }).catch(function () {});
     }
-    fill();
-  }
-  setTimeout(end, 7000);
+    setTimeout(end, 7000);
+  };
+
+  window.__replaySplash = function () {
+    if (!window.__splashHTML) return;
+    var old = document.getElementById('splash');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var tmp = document.createElement('div');
+    tmp.innerHTML = window.__splashHTML;
+    var el = tmp.firstElementChild;
+    el.hidden = false;
+    document.body.insertBefore(el, document.body.firstChild);
+    window.__bootSplash(el);
+  };
+
+  window.__bootSplash(s);
 })();
 </script>
 <div class="app">
@@ -304,6 +313,6 @@ OneSignalDeferred.push(function (OneSignal) {
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.d6c1f2fe.js"></script>
+<script src="app.f21a05a8.js"></script>
 </body>
 </html>
