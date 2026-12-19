@@ -108,6 +108,7 @@ body {
 }
 .icon-btn svg { width: 21px; height: 21px; }
 .icon-btn:active { background: var(--accent-soft); }
+.icon-btn.on { background: var(--accent-soft); color: var(--accent-ink); }
 .icon-btn.is-loading svg { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
