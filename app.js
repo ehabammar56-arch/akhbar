@@ -2319,6 +2319,7 @@
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
+    try { paintDigestCard(); } catch (e) {}
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
     if (activeTab === 'weather') { renderWeather(); return; }
@@ -3563,7 +3564,17 @@
     if (!el0) return;
     if (!digest || !digest.items || !digest.items.length) { el0.hidden = true; el0.innerHTML = ''; return; }
     var mine = digest.items.filter(function (i) { return i.tab === activeTab; });
-    if (!mine.length) { el0.hidden = true; el0.innerHTML = ''; return; }
+    if (!mine.length) {
+      el0.innerHTML = '';
+      var erow = document.createElement('div');
+      erow.className = 'edge-row digest-empty';
+      var ek = document.createElement('span'); ek.className = 'dcard-k'; ek.textContent = 'ملخص أمس';
+      var ev = document.createElement('span'); ev.className = 'dcard-v'; ev.textContent = 'مفيش ملخص لسه للقسم ده امبارح';
+      erow.appendChild(ek); erow.appendChild(ev);
+      el0.appendChild(erow);
+      el0.hidden = false;
+      return;
+    }
     var top = mine[0];
     el0.innerHTML = '';
     var row = document.createElement('div');
