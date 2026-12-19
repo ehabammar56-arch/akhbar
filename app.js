@@ -2598,7 +2598,7 @@
     if (p.max != null && p.min != null) body.appendChild(el('div', 'wmeta', 'عليا ' + p.max + '° · دنيا ' + p.min + '°'));
     var m2 = [];
     if (p.humidity != null) m2.push('رطوبة ' + p.humidity + '%');
-    if (p.wind != null) m2.push('رياح ' + p.wind + ' كم/\u00A0س');
+    if (p.wind != null) m2.push('رياح ' + p.wind + ' كم/\u2060س');
     if (m2.length) body.appendChild(el('div', 'wmeta', m2.join(' · ')));
     body.appendChild(el('div', 'wsrc', p.source + ' · ' + p.at));
     c.appendChild(body);
