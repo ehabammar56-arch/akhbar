@@ -2339,6 +2339,14 @@
   }
 
   /* ===== events ===== */
+  var brandEl = document.querySelector('.topbar .brand');
+  if (brandEl) {
+    brandEl.style.cursor = 'pointer';
+    brandEl.addEventListener('click', function () {
+      if (typeof window.__replaySplash === 'function') window.__replaySplash();
+    });
+  }
+
   var aboutBtn = document.getElementById('btn-about2');
   if (aboutBtn) aboutBtn.addEventListener('click', aboutPage);
   var aboutBtn2 = document.getElementById('btn-about');
