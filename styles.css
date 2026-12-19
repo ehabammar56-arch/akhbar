@@ -1296,3 +1296,19 @@ html { --fsx: 1; }
 .num-item.nin { opacity: 0; }
 .num-item.nin.on { opacity: 1; transition: opacity .16s ease; }
 .nums-view { min-height: 34px; }
+
+/* ===== بوابة كلمة المرور ===== */
+html.locked .app, html.locked #splash { display: none !important; }
+html.locked body { overflow: hidden; }
+#lockgate { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg); padding: 24px; }
+#lockgate .lg-card { width: 100%; max-width: 340px; text-align: center; }
+#lockgate .lg-mark { width: 54px; height: 54px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); }
+#lockgate .lg-mark svg { width: 30px; height: 30px; }
+#lockgate h1 { margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+#lockgate .lg-sub { margin: 4px 0 20px; font-size: .78rem; color: var(--muted); }
+#lockgate .lg-form { display: flex; gap: 8px; }
+#lockgate input { flex: 1 1 auto; min-width: 0; height: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-family: inherit; font-size: .92rem; padding: 0 12px; text-align: right; }
+#lockgate input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+#lockgate button { flex: 0 0 auto; height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-family: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
+#lockgate .lg-err { min-height: 18px; margin: 10px 0 0; font-size: .76rem; font-weight: 700; color: #b3261e; }
+#lockgate .lg-note { margin: 14px 0 0; font-size: .68rem; color: var(--muted); line-height: 1.6; }
