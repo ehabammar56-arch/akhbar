@@ -1943,8 +1943,13 @@
         infoOpen = open ? '' : s.id;
         render();
         if (infoOpen) {
-          var btn = document.querySelector('.isec-card.on');
-          if (btn && btn.scrollIntoView) { try { btn.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
+          var card = document.querySelector('.isec-card.on');
+          var tw = document.querySelector('.topwrap');
+          if (card) {
+            var off = (tw ? tw.getBoundingClientRect().height : 0) + 8;
+            var y = card.getBoundingClientRect().top + window.pageYOffset - off;
+            try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+          }
         }
       });
       var wrap = el('div', 'isec-card' + (open ? ' on' : ''));
