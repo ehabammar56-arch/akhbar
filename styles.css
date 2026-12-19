@@ -1112,7 +1112,7 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .sp-3 { animation-delay: 1.7s; }
 .splash.v2 .sp-4 { animation-delay: 1.9s; }
 .splash.v2 .sp-5 { animation-delay: 2.1s; }
-.splash.v2 .splash-tags { animation: spTagsFromWord .8s ease-out 3.9s 1 both; transform-origin: 50% 0; }
+.splash.v2 .splash-tags { animation: spTagsFromWord .8s ease-out 2.55s 1 both; transform-origin: 50% 0; }
 .splash.v2 .sp2-nums { top: 58%; }
 .splash.v2 .splash-mark { margin-bottom: 300px; }
 .splash.v2 .splash-tags { position: absolute; top: 38.5%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); gap: 12px; font-size: 12.5px; }
