@@ -83,6 +83,9 @@ body {
 }
 
 .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand#brand-replay { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: start;
+  cursor: pointer; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+.brand#brand-replay:active { opacity: .75; }
 
 .mark {
   width: 34px; height: 34px; flex: 0 0 34px;
@@ -352,6 +355,9 @@ html, body { overflow-x: clip; max-width: 100%; }
   box-shadow: var(--shadow);
   overflow: hidden;
 }
+.daily-title { display: flex; align-items: baseline; gap: 8px; padding: 2px 2px 8px; }
+.daily-title-txt { font-size: .82rem; font-weight: 800; color: var(--brand, #0f6f68); letter-spacing: -.2px; }
+.daily-title-sub { font-size: .68rem; color: var(--muted); }
 .daily-h { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .88rem; color: var(--accent-ink); margin: 0 2px 8px; }
 .daily-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
 .daily-count {
