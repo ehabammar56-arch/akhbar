@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-version" content="v601">
+<meta name="site-version" content="v602">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -108,7 +108,7 @@ OneSignalDeferred.push(function (OneSignal) {
   window.__splashHTML = s.outerHTML;
 
   window.__bootSplash = function (el) {
-    var v2 = /[?&]splash=2/.test(location.search);
+    var v2 = !/[?&]splash=1/.test(location.search);
     if (v2) el.classList.add('v2');
     function layoutBox(node, root) {
       var x = 0, y = 0, n = node;
@@ -129,6 +129,25 @@ OneSignalDeferred.push(function (OneSignal) {
           sis[k].style.left = (cx - bb.x) + 'px';
           sis[k].style.top = (cy - bb.y) + 'px';
         }
+        var wr1 = word.getBoundingClientRect();
+        var bx0 = wr1.left + wr1.width / 2, by0 = wr1.top + wr1.height / 2;
+        var sTargets = [];
+        for (var s2 = 0; s2 < sis.length; s2++) sTargets.push([bx0, by0]);
+        nudge(sis, sTargets);
+      }
+      function nudge(list, targets) {
+        for (var p = 0; p < 2; p++) {
+          for (var q = 0; q < list.length; q++) {
+            var r0 = list[q].getBoundingClientRect();
+            var tx = targets[q][0], ty = targets[q][1];
+            var ax = r0.left + r0.width / 2, ay = r0.top + r0.height / 2;
+            var dx = tx - ax, dy = ty - ay;
+            if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+            var l = parseFloat(list[q].style.left) || 0, t = parseFloat(list[q].style.top) || 0;
+            list[q].style.left = (l + dx) + 'px';
+            list[q].style.top = (t + dy) + 'px';
+          }
+        }
       }
       var offs = [96, 34, -34, -96];
       var dots0 = el.querySelectorAll('.sp2-dot');
@@ -137,6 +156,11 @@ OneSignalDeferred.push(function (OneSignal) {
         dots0[j].style.left = (cx + (offs[j] || 0) - 3.5) + 'px';
         dots0[j].style.top = (cy - 3.5) + 'px';
       }
+      var wr0 = word.getBoundingClientRect();
+      var absCx = wr0.left + wr0.width / 2, absCy = wr0.top + wr0.height / 2;
+      var dTargets = [];
+      for (var d2 = 0; d2 < dots0.length; d2++) dTargets.push([absCx + (offs[d2] || 0), absCy]);
+      nudge(dots0, dTargets);
       var list = el.querySelectorAll('.sp-c, .sp2-chip, .sp2-dot');
       for (var i = 0; i < list.length; i++) {
         var b = layoutBox(list[i], el);
