@@ -527,6 +527,10 @@
     if (!cards.length) { box.hidden = true; return; }
 
     box.innerHTML = '';
+    var title = el('div', 'daily-title');
+    title.appendChild(el('span', 'daily-title-txt', 'معلومة اليوم'));
+    title.appendChild(el('span', 'daily-title-sub', '٣ حاجات تفهم بيهم اللي حصل'));
+    box.appendChild(title);
     var h = el('div', 'daily-h');
     h.appendChild(el('span', 'daily-dot'));
     h.appendChild(el('span', null, cards.length > 3 ? 'أهم الأخبار' : 'أهم 3 حاجات حصلت النهاردة'));
