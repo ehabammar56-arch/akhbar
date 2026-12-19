@@ -1108,7 +1108,7 @@ html[data-theme="dark"] .sp2-s { color: #5c7278; }
 .splash.v2 .sp-4 { animation-delay: 4.6s; }
 .splash.v2 .sp-5 { animation-delay: 4.8s; }
 .splash.v2 .splash-tags { animation: spTags .8s ease-out 4.4s 1 both; }
-.splash.v2 .sp2-nums { top: 50%; }
+.splash.v2 .sp2-nums { top: 58%; }
 .splash.v2 .splash-mark { margin-bottom: 300px; }
 .splash.v2 .splash-tags { position: absolute; top: 38.5%; left: 0; right: 0; justify-content: center; z-index: 3; color: var(--muted); gap: 12px; font-size: 12.5px; }
 
