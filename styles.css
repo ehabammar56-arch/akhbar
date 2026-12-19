@@ -886,7 +886,7 @@ html[data-theme="dark"] .t3card { display: flex; align-items: stretch; overflow:
 
 /* تايلز البورصة فوق خالص + أيقونة البحث */
 .stocks-top { padding: 6px 10px 0; }
-.stocks-top-in { display: flex; align-items: stretch; gap: 6px; overflow: hidden; }
+.stocks-top-in { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: stretch; gap: 6px; }
 .stocks-top-in .markets-row.four { flex: 1 1 0; min-width: 0; padding: 0; margin: 0; gap: 5px; }
 .stocks-top-in .markets-row.four .tile { min-width: 0; padding: 8px 4px; }
 .chart-btn { flex: 0 0 auto; width: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--accent); cursor: pointer; }
