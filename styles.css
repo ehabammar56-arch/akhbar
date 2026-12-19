@@ -1234,3 +1234,16 @@ html { --fsx: 1; }
 .horo-src { font-size: .6rem; color: var(--muted); }
 .horo-note { font-size: .64rem; color: var(--muted); line-height: 1.6; padding: 6px 2px 0; }
 .horo-hint { font-size: .78rem; color: var(--muted); padding: 10px 2px; }
+
+.icard.is-closed { padding: 11px 12px; }
+.icard.is-closed .ibody { flex: 1 1 auto; min-width: 0; }
+.icard.is-closed .ititle { margin: 0; font-size: .84rem; line-height: 1.45; }
+.icard.is-closed .wbook { width: 30px; }
+.info-stats-btn { margin-inline-start: auto; border: 1px solid var(--line); background: var(--card); color: var(--accent-ink); font: inherit; font-size: .68rem; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
+.hitlist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.hitrow { display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; }
+.hitrank { font-size: .7rem; font-weight: 800; color: var(--muted); min-width: 16px; }
+.hitbody { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.hittitle { font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.hitsub { font-size: .6rem; color: var(--muted); }
+.hitn { font-size: .8rem; font-weight: 800; color: var(--accent-ink); }
