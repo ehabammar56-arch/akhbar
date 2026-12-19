@@ -2421,8 +2421,10 @@
       });
   }
 
+  function paintDigestCardSafe() { try { paintDigestCard(); } catch (e) {} }
   function setTab(tab) {
     activeTab = tab; view = 'feed'; resetArchive();
+    paintDigestCardSafe();
     if (tab === 'stocks') loadStocksList().then(function () { if (activeTab === 'stocks') render(); });
     if (tab === 'weather') loadWeather();
     if (tab === 'global') loadWorld();
@@ -2446,7 +2448,9 @@
     var el0 = document.getElementById('digest-card');
     if (!el0) return;
     if (!digest || !digest.items || !digest.items.length) { el0.hidden = true; el0.innerHTML = ''; return; }
-    var top = digest.items[0];
+    var mine = digest.items.filter(function (i) { return i.tab === activeTab; });
+    if (!mine.length) { el0.hidden = true; el0.innerHTML = ''; return; }
+    var top = mine[0];
     el0.innerHTML = '';
     var b = document.createElement('button');
     b.type = 'button';
