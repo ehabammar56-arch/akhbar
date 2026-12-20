@@ -4278,6 +4278,9 @@
   window.__nabdCheckFresh = checkFresh;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
+      // زائر جديد: مفيش controller قبل التسجيل. أي NABD_UPDATED/controllerchange بعد كده
+      // مش لازم يعمل reload تاني — ده كان بيخلي أول فتح يحمّل الصفحة مرتين.
+      var hadCtl = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         window.__nabdSW = reg;
         var chk = function () { if (!document.hidden) { try { reg.update(); } catch (e) {} checkFresh(); } };
@@ -4291,11 +4294,13 @@
       navigator.serviceWorker.addEventListener('message', function (e) {
         if (e.data && e.data.type === 'NABD_UPDATED') {
           try { window.__nabdSW && window.__nabdSW.update(); } catch (err) {}
+          if (!hadCtl) return;
           reloadOnce('sw:' + (e.data.shell || ''));
         }
       });
       var reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadCtl) return;
         if (reloaded) return;
         reloaded = true;
         reloadOnce('ctl:' + RUN_VERSION);
