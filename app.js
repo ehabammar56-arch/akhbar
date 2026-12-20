@@ -2436,11 +2436,15 @@
         if (x.group === 'رياضة' && x.label) scores[x.label] = x;
       });
       // كل ماتشات النهاردة تظهر: اللي خلص بنتيجته وهدافينه، واللي جاي بموعده
+      var seenPair = {};
       var up = ms.filter(function (m) {
         if (!m.home || !m.away) return false;
         var sc0 = scores[(m.home || '') + ' × ' + (m.away || '')];
         // ماتش ناقص بياناته مايتعرضش ناقص
         if (!sc0 && !m.time) return false;
+        var pair = m.home + '×' + m.away;
+        if (seenPair[pair]) return false;   // كل ماتش مرة واحدة في الشريط
+        seenPair[pair] = 1;
         return true;
       });
       if (!up.length) return null;
@@ -2486,7 +2490,8 @@
             sub = (sc.state || (/انتهت/.test(sc.note || '') ? 'انتهت' : 'جارية')) || 'النتيجة';
             if (sc.note && /·/.test(sc.note)) sub += ' · ' + sc.note.split('·')[1].trim();
           } else {
-            sub = 'انطلاق ' + (m.time || (sc && sc.kickoff_time) || '') + ' بتوقيت القاهرة';
+            // الوقت مكتوب جنب النتيجة فوق، فمش بنكرره هنا
+            sub = 'بتوقيت القاهرة';
           }
           meta.appendChild(el('span', 'lb-sub', sub));
           row.appendChild(meta);
@@ -2570,7 +2575,7 @@
     /* «ملخص أمس» الأول، وبعده المربعات — في كل التابات */
     if (dg && dg.parentNode === mn) seq.push(dg);
     if (ix) seq.push(ix);
-    var st = mn.querySelector(':scope > .lstrip');
+    var st = mn.querySelector(':scope > .lstrip') || mn.querySelector(':scope > .lstrip-wrap');
     if (st) seq.push(st);
     ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
@@ -2578,6 +2583,33 @@
     });
     seq.forEach(function (e) { mn.appendChild(e); });
   }
+
+  /* منع تكرار نفس الخبر في نفس التاب (حتى لو جاي من مصدرين بعنوانين قريبين) */
+  function _dupWords(t) {
+    return (t || '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^\w\s\u0600-\u06FF]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; });
+  }
+  function dedupeList(list) {
+    var out = [], seen = [];
+    (list || []).forEach(function (it) {
+      var k = _dupWords(it && it.title);
+      if (!k.length) { out.push(it); return; }
+      var mine = {};
+      k.forEach(function (w) { mine[w] = 1; });
+      for (var i = 0; i < seen.length; i++) {
+        var inter = 0;
+        for (var w in mine) if (seen[i][w]) inter++;
+        var denom = Math.max(1, Math.min(k.length, seen[i].__n || k.length));
+        if (inter / denom >= 0.7) return;
+      }
+      mine.__n = k.length;
+      seen.push(mine);
+      out.push(it);
+    });
+    return out;
+  }
+  var _curRaw = currentItems;
+  currentItems = function () { return dedupeList(_curRaw()); };
 
   function render() {
     feedEl.innerHTML = '';
@@ -2601,6 +2633,9 @@
     if (view === 'saved') { renderSaved(); return; }
     var oldStrip = document.querySelector('#main > .lstrip');
     if (oldStrip && oldStrip.parentNode) oldStrip.parentNode.removeChild(oldStrip);
+    // حاوية شريط الماتشات: لازم تتشال لما نغيّر التاب، وإلا تفضل فوق كل التابات
+    var oldWrap = document.querySelector('#main > .lstrip-wrap');
+    if (oldWrap && oldWrap.parentNode) oldWrap.parentNode.removeChild(oldWrap);
     if (activeTab === 'sport' && view === 'feed') {
       var sTop = liveStrip('sport');
       var mn = document.getElementById('main');
