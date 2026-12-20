@@ -388,6 +388,35 @@
       .trim();
     return out;
   }
+
+  /* ===== شيل لواحق المصدر/القسم من العنوان ===== */
+  var T_SEC = {'africa':1,'sports':1,'sport':1,'world':1,'business':1,'politics':1,'middle east':1,'middle-east':1,
+    'opinion':1,'egypt':1,'economy':1,'news':1,'health':1,'technology':1,'culture':1,'football':1,'life':1,
+    'travel':1,'science':1,'markets':1,'features':1,'analysis':1,'sport news':1,'world news':1,'top news':1,
+    'tourism':1,'arts':1,'books':1,'media':1,'energy':1,'ramadan':1,'real estate':1,'health news':1,
+    'عربي':1,'عالم':1,'رياضة':1,'اقتصاد':1,'سياسة':1,'مصر':1,'ثقافة':1,'حوادث':1,'تحقيقات':1,'مقالات':1,
+    'الشرق الأوسط':1,'أخبار':1,'اخبار':1,'تكنولوجيا':1,'صحة':1,'علوم':1,'فن':1,'رياضه':1,'العالم':1};
+  function stripTitleSuffix(title, source) {
+    if (!title) return title;
+    var t = String(title).trim();
+    var src = String(source || '').trim().toLowerCase();
+    for (var g = 0; g < 6; g++) {
+      var m = /^(.*\S)\s+[-–—|]\s+([^-–—|]+)$/.exec(t);
+      if (!m) break;
+      var head = m[1].trim(), tail = m[2].trim(), tl = tail.toLowerCase();
+      if (!head) break;
+      var hit = T_SEC[tl] === 1;
+      if (!hit && src && (tl === src || (tl.length > 3 && src.indexOf(tl) === 0) || (src.length > 3 && tl.indexOf(src) === 0))) hit = true;
+      if (!hit) break;
+      t = head;
+    }
+    return t;
+  }
+  function fixTitles(d) {
+    if (!d || !d.items) return d;
+    d.items.forEach(function (i) { if (i && i.title) i.title = stripTitleSuffix(i.title, i.source); });
+    return d;
+  }
   function srcTime(source, iso) {
     var t = clock(iso);
     return (source || '') + (t ? ' · ' + t : '');
@@ -1698,7 +1727,7 @@
     archiveLoading = true; paintMoreState();
     archiveP = fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { archive = (d && d.items) || []; archiveOffline = false; return archive; })
+      .then(function (d) { fixTitles(d); archive = (d && d.items) || []; archiveOffline = false; return archive; })
       .catch(function () { archive = null; archiveOffline = true; archiveFailAt = Date.now(); return []; })
       .then(function (x) {
         archiveLoading = false; archiveP = null;
@@ -4193,7 +4222,7 @@
     if (refreshBtn) refreshBtn.classList.add('is-loading');
     var dgPromise = fetch(DIGEST_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.items && d.items.length) digest = d; paintDigestCard(); })
+      .then(function (d) { fixTitles(d); if (d && d.items && d.items.length) digest = d; paintDigestCard(); })
       .catch(function () {});
     var egPromise = loadEg() || Promise.resolve();
     var fxPromise = fetch(FIX_URL + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
@@ -4207,12 +4236,12 @@
     return Promise.all([dgPromise, hlPromise, fxPromise, egPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
       .then(function (res) { var r = res[4]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
-        data = d; NEWS_AT = d.generated_at || ''; writeJSON(K_DATA, d);
+        fixTitles(d); data = d; NEWS_AT = d.generated_at || ''; writeJSON(K_DATA, d);
         showUpdated(d.generated_at); render(); paintBadges(); paintSources(); paintDigestCard();
       })
       .catch(function () {
         var c = readJSON(K_DATA, null);
-        if (c) { data = c; showUpdated(c.generated_at); render(); }
+        if (c) { fixTitles(c); data = c; showUpdated(c.generated_at); render(); }
         else { feedEl.innerHTML = ''; showState('مش قادر يجيب الأخبار', 'اتأكد من الاتصال وجرّب تاني.'); }
       })
       .then(function () {
