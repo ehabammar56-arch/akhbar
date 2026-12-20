@@ -1859,3 +1859,14 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .bk-tabs::-webkit-scrollbar { display: none; }
 .bk-tab { flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
 .bk-tab.is-active { background: var(--accent-soft); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* books: accordion sections */
+.bk-sec { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.bk-sec-h { width: 100%; display: flex; align-items: center; gap: 8px; padding: 13px 14px; background: var(--accent-soft); color: var(--accent-ink); border: 0; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; text-align: start; }
+.bk-sec-h .bk-sec-t { flex: 1 1 auto; }
+.bk-sec-n { font-size: .72rem; font-weight: 700; opacity: .75; }
+.bk-chev { display: inline-flex; transition: transform .18s ease; }
+.bk-chev svg { width: 18px; height: 18px; }
+.bk-sec.is-open .bk-chev { transform: rotate(180deg); }
+.bk-sec .bk-lang { padding: 10px 12px 12px; }
+.bk-sec .bk-lang[hidden] { display: none; }
