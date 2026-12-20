@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:59:29+02:00",
+ "generated_at": "2026-12-20T18:34:16+02:00",
  "lang": "en",
  "categories": [
   "Self-development",
@@ -9,6 +9,8 @@
   "History",
   "Philosophy",
   "Psychology",
+  "Thinking and decisions",
+  "Health and sleep",
   "Technology",
   "Literature",
   "Practical skills"
@@ -326,6 +328,78 @@
    "author": "Bessel van der Kolk",
    "year": 2014,
    "why": "How trauma is stored in the body, and what treatment evidence supports.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Thinking and decisions",
+   "title": "Think Again",
+   "author": "Adam Grant",
+   "year": 2021,
+   "why": "Shows how to rethink your own views without treating a changed mind as a loss.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Thinking and decisions",
+   "title": "The Scout Mindset",
+   "author": "Julia Galef",
+   "year": 2021,
+   "why": "Separates wanting to be right from wanting to see clearly, with habits for telling the two apart.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Thinking and decisions",
+   "title": "Decisive",
+   "author": "Chip Heath and Dan Heath",
+   "year": 2013,
+   "why": "Four practical moves that stop a big decision from being rushed or frozen.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Thinking and decisions",
+   "title": "Noise",
+   "author": "Daniel Kahneman, Olivier Sibony and Cass R. Sunstein",
+   "year": 2021,
+   "why": "Why the same case gets different judgments inside one organisation, and how to cut that variability.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Health and sleep",
+   "title": "Why We Sleep",
+   "author": "Matthew Walker",
+   "year": 2017,
+   "why": "What sleep actually does for memory, immunity and mood, and what short nights cost.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Health and sleep",
+   "title": "Eat Move Sleep",
+   "author": "Tom Rath",
+   "year": 2013,
+   "why": "Small daily choices in food, movement and sleep, built on research rather than promises.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Health and sleep",
+   "title": "Breath",
+   "author": "James Nestor",
+   "year": 2020,
+   "why": "How breathing changes sleep and focus, mixing self-experiments with the physiology behind them.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Health and sleep",
+   "title": "Outlive",
+   "author": "Peter Attia",
+   "year": 2023,
+   "why": "A long-horizon look at health: which checks and habits matter, and which are overhyped.",
    "level": "Advanced",
    "start": false
   },
