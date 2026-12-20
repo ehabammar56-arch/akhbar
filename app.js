@@ -242,6 +242,8 @@
     });
     translateNode(document.body);
     paintLangBtn();
+    try { renderDaily(); } catch (e) {}
+    try { paintDigestCard(); } catch (e) {}
     try { render(); } catch (e) {}
   }
   function paintLangBtn() {
