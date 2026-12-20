@@ -2619,6 +2619,11 @@
     try { orderMain(); } catch (e) {}
   }
   function renderBody() {
+    // شريط الماتشات يخص تاب الرياضة بس: بنشيله الأول قبل أي تاب (حتى اللي بيرجع بدري زي البورصة)
+    var _os = document.querySelector('#main > .lstrip');
+    if (_os && _os.parentNode) _os.parentNode.removeChild(_os);
+    var _ow = document.querySelector('#main > .lstrip-wrap');
+    if (_ow && _ow.parentNode) _ow.parentNode.removeChild(_ow);
     var oldW = document.getElementById('wboxes');
     if (oldW && oldW.parentNode) oldW.parentNode.removeChild(oldW);
     if (activeTab !== 'stocks') {
