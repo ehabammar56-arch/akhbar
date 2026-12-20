@@ -237,6 +237,23 @@ def _ar_digits(t):
     return (t or '').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
 
 
+def _event_count(t):
+    """رقم الحدث: أول رقم قريب (خلال 20 حرف) من كلمة نوع حدث، في أول 120 حرف.
+
+    الأرقام الكبيرة (≥1000) بتتجاهل لأنها غالبًا حصيلة تراكمية في آخر الخبر، مش رقم الواقعة.
+    """
+    t = _nz(_ar_digits(t or ''))[:120]
+    for name, words in EVENT_TYPES.items():
+        for w in words:
+            for m in re.finditer(re.escape(_nz(w)), t):
+                seg = t[max(0, m.start() - 18): m.end() + 18]
+                for d in re.findall(r'\d+', seg):
+                    v = int(d)
+                    if v < 1000:
+                        return v
+    return None
+
+
 def _event_sig(text):
     """بصمة الواقعة: (المكان، نوع الحدث، الأرقام)."""
     t = _nz(_ar_digits(text or ''))
@@ -253,32 +270,58 @@ def _event_sig(text):
                 break
         if etype:
             break
-    nums = set(re.findall(r'\d+', t))
-    return place, etype, nums
+    return place, etype, _event_count(t)
 
 
-def _same_event(a, b):
+def _event_cmp(a, b):
+    """(نفس الحدث؟, رقم الحدث في أ, رقم الحدث في ب)"""
     pa, ta, na = _event_sig(a)
     pb, tb, nb = _event_sig(b)
-    if not (pa and pb and ta and tb):
-        return False
-    if pa != pb or ta != tb:
-        return False
-    # نفس المكان ونفس نوع الحدث: تكرار لو الأرقام مشتركة أو مفيش أرقام في الاتنين
-    if not na and not nb:
-        return True
-    return bool(na & nb)
+    same = bool(pa and pb and ta and tb and pa == pb and ta == tb)
+    return same, na, nb
 
 
-def _is_dup(text, refs):
-    """هل النص ده نفس واقعة أي نص في refs؟ (تشابه 60% أو بصمة حدث واحدة)"""
-    for ref in refs:
-        sim = _similar(text, ref)
+def _is_dup(title, body, refs):
+    """يرجّع (action, reason) — action: '' يعدّي · 'dup' يتلغي · 'update' يعدّي كتحديث.
+
+    refs: [(عنوان مرجعي, نص مرجعي, وقت الإرسال أو None)]
+    التشابه بيتقاس على العنوانين بس، وبصمة الحدث على العنوان + النص.
+    نفس الحدث ونفس الرقم = تكرار · الرقم زاد = تحديث (بس إشعار واحد كل 30 دقيقة) ·
+    الرقم قل أو فضل زي ما هو = تكرار · حدث مختلف = يعدّي.
+    أي مرجع بيقول «تكرار» بيغلب أي مرجع بيقول «تحديث».
+    """
+    tfull = title + ' ' + (body or '')
+    acts = {}
+    for rt, rb, ts in refs:
+        rfull = (rt or '') + ' ' + (rb or '')
+        same, ma, mb = _event_cmp(tfull, rfull)
+        sim = _similar(title, rt or '')
+        if same and sim < 0.45:
+            same = False
+        if same:
+            if ma is not None and (mb is None or ma > mb):
+                if ts is None:
+                    acts.setdefault('update', 'نفس الحدث بعدد أكبر داخل نفس الدفعة')
+                    continue
+                try:
+                    gap = (datetime.datetime.now().astimezone() - ts).total_seconds() / 60.0
+                except Exception:
+                    gap = 999
+                if gap < 30:
+                    acts.setdefault('dup', 'نفس الحدث — اتكلمنا عنه قبل %d دقيقة' % int(gap))
+                else:
+                    acts.setdefault('update', ('تحديث بعدد أكبر (كان %d وبقى %d)' % (mb, ma))
+                                    if mb is not None else ('تحديث بعدد جديد (%d)' % ma))
+            else:
+                acts.setdefault('dup', 'نفس الحدث بنفس الرقم')
+            continue
         if sim >= 0.6:
-            return 'تشابه %d%%' % int(sim * 100)
-        if _same_event(text, ref):
-            return 'نفس الحدث (مكان + نوع + رقم)'
-    return ''
+            acts.setdefault('dup', 'تشابه %d%%' % int(sim * 100))
+    if 'dup' in acts:
+        return 'dup', acts['dup']
+    if 'update' in acts:
+        return 'update', acts['update']
+    return '', ''
 
 
 def _recent_notices(hours=6):
@@ -513,23 +556,40 @@ def main():
             title, body = build_notice(head, it, url=url)
             text = title + ' ' + body
             # 1) نفس الواقعة اتبعتت في آخر 6 ساعات؟ (تشابه 60% أو نفس بصمة الحدث)
-            why = _is_dup(text, [rec.get('title', '') + ' ' + rec.get('body', '') for rec in recent])
-            if why:
+            _refs = []
+            for rec in recent:
+                try:
+                    _ts = datetime.datetime.fromisoformat(rec.get('ts', ''))
+                except Exception:
+                    _ts = None
+                _refs.append((rec.get('title', ''), rec.get('body', ''), _ts))
+            action, why = _is_dup(title, body, _refs)
+            if action == 'dup':
                 deduped += 1
                 if not DRY:
-                    log_push('(مكرر) ' + head[:80], 'اتمنع: ' + why + ' — نفس الواقعة اتبعتت قبل كده',
-                             url, deduped='نفس الواقعة — ' + why)
+                    log_push('(مكرر) ' + head[:80], 'اتمنع: ' + why, url, deduped='نفس الواقعة — ' + why)
                 if DRY:
                     print('  DEDUP |', it.get('source'), '|', head[:60], '|', why)
                 sent.append(url)
                 continue
+            if action == 'update':
+                _w = why[8:] if why.startswith('تحديث ') else why
+                body = 'تحديث — ' + _w + '\n' + body
+                text = title + ' ' + body
             # 2) نفس الواقعة من أكتر من مصدر في نفس الدورة: واحد بس، الأعلى ترتيب
             twin = None
+            _tact = ''
             for c in chosen:
-                if _is_dup(text, [c[1] + ' ' + c[2]]):
+                _tact, _tw = _is_dup(title, body, [(c[1], c[2], None)])
+                if _tact:
                     twin = c
                     break
             rank = _src_rank(it.get('source'))
+            if twin and _tact == 'update':
+                # نفس الحدث بعدد أكبر داخل نفس الدفعة: التحديث الجديد بياخد مكان القديم
+                chosen.remove(twin)
+                if DRY: print('  UPDATE |', it.get('source'), '|', head[:60], '| استبدل رقم أقدم')
+                twin = None
             if twin:
                 deduped += 1
                 if rank < twin[0]:
