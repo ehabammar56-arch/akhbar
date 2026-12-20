@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-built" content="2026-12-20T14:17:50+02:00">
-<meta name="site-version" content="v831">
+<meta name="site-built" content="2026-12-20T16:15:11+02:00">
+<meta name="site-version" content="v834">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -61,9 +61,12 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
 
 <script>
 (function(){
-  var NAMES={'news.json':1,'archive.json':1,'highlights.json':1,'digest.json':1,'curated.json':1,'numbers.json':1,
-    'weather.json':1,'world.json':1,'fixtures.json':1,'info.json':1,'horoscope.json':1,'company.json':1,
-    'stocks_list.json':1,'fundamentals.json':1,'breaking.json':1,'extra_batch.json':1,'sources.json':1};
+  // الباندل الأول (أول شاشة): الأخبار والأرقام اللي الشاشة محتاجاها فورًا
+  var NAMES={'news.json':1,'highlights.json':1,'digest.json':1,'numbers.json':1,
+    'weather.json':1,'world.json':1,'fixtures.json':1,'horoscope.json':1,'company.json':1,
+    'stocks_list.json':1,'fundamentals.json':1,'breaking.json':1,'sources.json':1};
+  // باندلات بتتحمّل عند الطلب: الأرشيف (تاب «أخبار أقدم»/البحث) والمعلومات (تاب المعلومات) — وبتتخزن في الكاش
+  var LAZY={'archive.json':{u:'data2.enc.json',k:'env2'},'info.json':{u:'data3.enc.json',k:'env3'}};
   var K='nabd.key.v1', DAYS=30;
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   var READY = new Promise(function(res){ window.__nabdReady = res; });
@@ -76,7 +79,15 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   if (origFetch) {
     window.fetch = function(u, o){
       var n = norm(u);
-      if (!n || !NAMES[n]) return origFetch(u, o);
+      if (!n) return origFetch(u, o);
+      if (LAZY[n]) {
+        return lazyReady(n).then(function(d){
+          if (!d) return new Response(JSON.stringify({__offline:1}), { status: 503, headers: { 'Content-Type': 'application/json' } });
+          var payload = (d[n] !== undefined) ? d[n] : {};
+          return new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        });
+      }
+      if (!NAMES[n]) return origFetch(u, o);
       return READY.then(function(data){
         var payload = (data && data[n] !== undefined) ? data[n] : {};
         return new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
@@ -241,6 +252,65 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   }
   function envSig(e) { return e ? (e.iv || '') + '|' + (e.tag || '') + '|' + (e.ct ? e.ct.length : 0) : ''; }
 
+  // ---- باندلات عند الطلب: الأرشيف + المعلومات، كل واحد ملف مشفّر لوحده وبيتخزن في IDB ----
+  var lazyState = {};
+  function idbGetK(k) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res) {
+        if (!db) return res(null);
+        try {
+          var g = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(k);
+          g.onsuccess = function () { res(g.result || null); };
+          g.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    });
+  }
+  function idbPutK(k, env) {
+    return idbOpen().then(function (db) {
+      if (!db) return;
+      try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(env, k); } catch (e) {}
+    });
+  }
+  function lazySlot(c) {
+    var st = lazyState[c.u];
+    if (!st) { st = lazyState[c.u] = { data: null, p: null }; }
+    return st;
+  }
+  function fetchLazy(c, st) {
+    return origFetch(c.u + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (env) {
+        if (env && env.mode === 'public') { st.data = env.data || {}; return st.data; }
+        var raw = storedKey();
+        if (!raw) throw new Error('locked');
+        return decrypt(raw, env).then(function (d) { st.data = d; env.savedAt = Date.now(); idbPutK(c.k, env); return d; });
+      });
+  }
+  function refreshLazy(c, cached, st) {
+    origFetch(c.u + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (env) {
+        if (!env || !env.ct || envSig(env) === envSig(cached)) return;
+        var raw = storedKey();
+        if (!raw) return;
+        return decrypt(raw, env).then(function (d) { st.data = d; env.savedAt = Date.now(); idbPutK(c.k, env); });
+      }).catch(function () {});
+  }
+  function lazyReady(n) {
+    var c = LAZY[n], st = lazySlot(c);
+    if (st.data) return Promise.resolve(st.data);
+    if (st.p) return st.p;
+    st.p = idbGetK(c.k).then(function (cached) {
+      var raw = storedKey();
+      if (cached && cached.ct && raw) {
+        return decrypt(raw, cached).then(function (d) { st.data = d; refreshLazy(c, cached, st); return d; })
+          .catch(function () { return fetchLazy(c, st); });
+      }
+      return fetchLazy(c, st);
+    }).catch(function () { st.p = null; return null; });
+    return st.p;
+  }
   function fetchEnv() {
     return origFetch('data.enc.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); });
@@ -498,6 +568,6 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.0bf500ce.js"></script>
+<script src="app.eed515ec.js"></script>
 </body>
 </html>
