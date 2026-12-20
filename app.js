@@ -51,7 +51,7 @@
     'الجولة الجاية': 'Next round', 'الدوري المصري': 'Egyptian Premier League', 'مصري': 'Egyptian',
     'الهدافين —': 'Scorers —', 'انتهت': 'FT', 'جارية': 'Live', 'النتيجة': 'Result', 'النهاردة': 'Today',
     'بيع': 'Sell', 'شراء': 'Buy',
-    'EGX33 الشريعة': 'EGX33 Sharia', 'البورصة المصرية': 'Egyptian Exchange',
+    'EGX33 الشريعة': 'EGX33 Sharia',
     'متابعة': 'Follow', 'متابع ✓': 'Following ✓',
     'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.': 'Tap any company to open its card; Follow pins it for you.',
     'بنجيب قايمة الأسهم…': 'Loading the stock list…', 'مفيش شركة بالاسم ده.': 'No company with that name.',
