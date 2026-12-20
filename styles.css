@@ -1279,6 +1279,7 @@ html { --fsx: 1; }
 .sd-date { font-size: .66rem; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 .sd-title { font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.5; flex: 1 1 100%; }
 .sd-cat { font-size: .6rem; color: var(--muted); }
+.stock-nodisc { font-size: .78rem; line-height: 1.7; color: var(--muted); margin: 4px 0 0; }
 
 /* ===== حظك اليوم (تسلية) ===== */
 .horo-btn { position: relative; }
@@ -1867,6 +1868,51 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .bk-sec-n { font-size: .72rem; font-weight: 700; opacity: .75; }
 .bk-chev { display: inline-flex; transition: transform .18s ease; }
 .bk-chev svg { width: 18px; height: 18px; }
-.bk-sec.is-open .bk-chev { transform: rotate(180deg); }
+.bk-sec.is-open > .bk-sec-h .bk-chev { transform: rotate(180deg); }
 .bk-sec .bk-lang { padding: 10px 12px 12px; }
 .bk-sec .bk-lang[hidden] { display: none; }
+
+/* books: category accordion */
+.bk-cat { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; background: var(--card); }
+.bk-cat-h { width: 100%; display: flex; align-items: center; gap: 8px; padding: 11px 12px; background: transparent; border: 0; font: inherit; font-size: .86rem; font-weight: 800; color: var(--ink); cursor: pointer; text-align: start; }
+.bk-cat-h .bk-cat-t { flex: 1 1 auto; }
+.bk-cat-h.is-open { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.bk-cat-h .bk-chev svg { width: 16px; height: 16px; }
+.bk-cat-h.is-open .bk-chev { transform: rotate(180deg); }
+.bk-cat .bk-item { margin: 0 10px 8px; }
+.bk-cat .bk-item:first-of-type { margin-top: 8px; }
+
+/* ===== كتب: أزرار الكتاب والملخص ===== */
+.bk-acts { display: flex; gap: 8px; margin-top: 9px; }
+.bk-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  font: inherit; font-size: .78rem; font-weight: 800; color: var(--ink); text-decoration: none; cursor: pointer; }
+.bk-btn-main { background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line)); color: var(--accent-ink); }
+.bk-btn:active { transform: scale(.985); }
+.bks-card { max-height: 86vh; overflow-y: auto; }
+.bks-body { margin-top: 6px; }
+.bks-who { margin: 2px 0 10px; font-size: .82rem; font-weight: 700; color: var(--accent-ink); line-height: 1.6; }
+.bks-para { margin: 0 0 10px; font-size: .88rem; line-height: 1.75; }
+.bks-take { margin: 4px 0 10px; padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--card)); font-size: .86rem; font-weight: 700; line-height: 1.65; }
+.bks-src { margin: 2px 0 0; font-size: .68rem; color: var(--muted); }
+.bks-empty { margin: 6px 0 2px; font-size: .9rem; font-weight: 800; color: var(--muted); }
+.bks-note { margin: 0 0 6px; font-size: .76rem; color: var(--muted); }
+.bks-foot { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.bks-foot .bk-btn { flex: 0 0 auto; padding: 0 16px; }
+.bks-foot .primary { flex: 1 1 auto; }
+.bks-one { margin: 2px 0 8px; font-size: .92rem; font-weight: 800; line-height: 1.65; color: var(--accent-ink); }
+.bks-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.bks-chip { font-size: .66rem; font-weight: 800; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.bks-h { margin: 14px 0 5px; font-size: .84rem; font-weight: 800; color: var(--ink); }
+.bks-ideas { margin: 4px 0 0; padding-inline-start: 18px; }
+.bks-ideas li { font-size: .86rem; line-height: 1.7; margin-bottom: 6px; }
+.bks-ideas { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 0; }
+.bks-idea { display: flex; gap: 8px; align-items: flex-start; }
+.bks-num { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 15%, var(--card)); color: var(--accent-ink);
+  font-size: .66rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.bks-idea-t { flex: 1 1 auto; font-size: .86rem; line-height: 1.7; }
+.bk-free { display: inline-block; margin-top: 8px; font-size: .72rem; font-weight: 800; color: var(--accent-ink); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); padding-bottom: 1px; }
+.bks-body[dir="auto"], .bks-body[dir="auto"] * { unicode-bidi: plaintext; }
