@@ -3426,7 +3426,7 @@
 
   /* ===== تاب معلومات عامة ===== */
   /* ===== tab: books - accordion sections (arabic open by default, english closed) ===== */
-  var booksDocs = {}, booksOpen = { ar: true, en: false };
+  var booksDocs = {}, booksOpen = { ar: false, en: false };
   var BK_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function loadBooks(lang) {
     if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
@@ -3459,6 +3459,7 @@
     page.appendChild(head);
     feedEl.appendChild(page);
 
+    var countEls = {};
     ['ar', 'en'].forEach(function (lang) {
       var en = lang === 'en';
       var open = !!booksOpen[lang];
@@ -3468,6 +3469,7 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.appendChild(el('span', 'bk-sec-t', en ? 'English' : 'عربي'));
       var n = el('span', 'bk-sec-n', booksDocs[lang] ? booksDocs[lang].books.length + (en ? ' books' : ' كتاب') : '');
+      countEls[lang] = n;
       btn.appendChild(n);
       var chev = el('span', 'bk-chev');
       chev.innerHTML = BK_CHEV;
@@ -3540,6 +3542,12 @@
       } else {
         body.appendChild(el('p', 'bk-note', en ? 'Loading the list…' : 'بنجيب قايمة الكتب…'));
       }
+    });
+    ['ar', 'en'].forEach(function (l) {
+      loadBooks(l).then(function () {
+        var cx = countEls[l];
+        if (cx && booksDocs[l]) cx.textContent = booksDocs[l].books.length + (l === 'en' ? ' books' : ' كتاب');
+      });
     });
   }
 
