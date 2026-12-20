@@ -26,6 +26,49 @@
     'حفظ': 'Save', 'استمع': 'Listen', 'شارك': 'Share', 'القصة من الأول': 'The story', 'نفهم إيه': "What it means",
     'الدلالة ليك': 'For you', 'الخبر باختصار': 'In short', 'المصدر': 'Source',
     'أخبار أقدم': 'Older stories', 'حدّث دلوقتي': 'Refresh now', 'رجوع للأخبار': 'Back to news',
+    'الذهب عالميًا': 'Gold (global)', 'الأونصة العالمية': 'Global ounce', 'الذهب (مصر)': 'Gold (Egypt)',
+    'الدوري الاسباني': 'La Liga', 'الدوري الايطالي': 'Serie A', 'الدوري الالماني': 'Bundesliga',
+    'الدوري الانجليزي': 'Premier League', 'الدوري الاوروبي': 'Europa League', 'دوري ابطال اوروبا': 'Champions League',
+    'الدوري السعودي': 'Saudi Pro League', 'الدوري الفرنسي': 'Ligue 1', 'كأس الامم الافريقية': 'AFCON',
+    'كأس السوبر المصري': 'Egyptian Super Cup',
+    'حاجة تتعلمها في دقيقة': 'Learn something in a minute', 'دقيقة واحدة': 'One minute', 'خلصت النهارده ✓': 'Done today ✓',
+    'معلومة اليوم': 'Fact of the day', 'اسحب للتحديث': 'Pull to refresh', 'جاري التحميل…': 'Loading…',
+    'المزيد': 'More', 'أهم الأخبار': 'Top stories', 'باقي الأخبار': 'More stories', 'ملخص أمس': "Yesterday's digest",
+    'آخر تحديث': 'Last update', 'بتوقيت القاهرة': 'Cairo time', 'الأندية المصرية': 'Egyptian clubs',
+    'الجولة الجاية': 'Next round', 'الدوري المصري': 'Egyptian Premier League', 'مصري': 'Egyptian',
+    'الهدافين —': 'Scorers —', 'انتهت': 'FT', 'جارية': 'Live', 'النتيجة': 'Result', 'النهاردة': 'Today',
+    'لا أخبار في القسم ده دلوقتي': 'No stories in this section yet', 'جرّب تحديث بعد شوية.': 'Try refreshing in a moment.',
+    'محتاج نت للبحث في الأرشيف': 'Connection needed to search the archive',
+    'محتاج نت عشان نحمّل المعلومات': 'Connection needed to load facts',
+    'محتاج نت عشان نحمّل الأخبار الأقدم. اتأكد من الاتصال وجرب تاني.': 'Connection needed to load older stories. Check your connection and try again.',
+    'أخبار أقدم': 'Older stories', 'بيتحمّل…': 'Loading…', 'جرب تاني': 'Try again',
+    'حدّث دلوقتي': 'Refresh now', 'مفيش محفوظات لسه': 'Nothing saved yet', 'مفيش نتايج للبحث ده': 'No results for this search',
+    'بحث': 'Search', 'احفظ': 'Save', 'حفظ': 'Save', 'شارك': 'Share', 'استمع': 'Listen', 'اقرأ من المصدر': 'Read at source',
+    'نفهم إيه': 'What it means', 'الدلالة ليك': 'For you', 'الخبر باختصار': 'In short', 'المصدر': 'Source',
+    'القصة من الأول': 'The story', 'رجوع للأخبار': 'Back to news', 'امسح البحث': 'Clear search', 'رجوع': 'Back',
+    'عملات': 'Currencies', 'ذهب وفضة': 'Gold & silver', 'بورصة ونفط': 'Markets & oil', 'رياضة': 'Sport', 'طقس': 'Weather',
+    'أرقام': 'Numbers', 'شراء': 'Buy', 'بيع': 'Sell', 'عيار': 'K', 'الجنيه الذهب': 'Gold pound',
+    'الذهب عيار': 'Gold', 'الأونصة (مصر)': 'Ounce (Egypt)', 'الأونصة (عالمي)': 'Ounce (global)',
+    'الدولار': 'US dollar', 'اليورو': 'Euro', 'الإسترليني': 'Sterling', 'الريال السعودي': 'Saudi riyal',
+    'الدرهم الإماراتي': 'UAE dirham', 'الدينار الكويتي': 'Kuwaiti dinar', 'الدينار البحريني': 'Bahraini dinar',
+    'الريال العماني': 'Omani riyal', 'الريال القطري': 'Qatari riyal', 'الدينار الأردني': 'Jordanian dinar',
+    'الين الياباني': 'Japanese yen', 'الفرنك السويسري': 'Swiss franc', 'الليرة التركية': 'Turkish lira',
+    'الجنيه السوداني': 'Sudanese pound', 'اليوان الصيني': 'Chinese yuan',
+    'الإسكندرية': 'Alexandria', 'البحيرة': 'Beheira', 'كفر الشيخ': 'Kafr El-Sheikh', 'الدقهلية': 'Dakahlia',
+    'دمياط': 'Damietta', 'بورسعيد': 'Port Said', 'الغربية': 'Gharbia', 'المنوفية': 'Menoufia', 'الشرقية': 'Sharqia',
+    'الإسماعيلية': 'Ismailia', 'السويس': 'Suez', 'شمال سيناء': 'North Sinai', 'جنوب سيناء': 'South Sinai',
+    'القاهرة': 'Cairo', 'الجيزة': 'Giza', 'القليوبية': 'Qalyubia', 'الفيوم': 'Fayoum', 'بني سويف': 'Beni Suef',
+    'المنيا': 'Minya', 'أسيوط': 'Asyut', 'سوهاج': 'Sohag', 'قنا': 'Qena', 'الأقصر': 'Luxor', 'أسوان': 'Aswan',
+    'البحر الأحمر': 'Red Sea', 'الوادي الجديد': 'New Valley', 'مطروح': 'Matrouh',
+    'الدوري الإسباني': 'La Liga', 'الدوري الإنجليزي': 'Premier League', 'الدوري الإيطالي': 'Serie A',
+    'الدوري الالماني': 'Bundesliga', 'الدوري الألماني': 'Bundesliga', 'كأس فرنسا': 'Coupe de France',
+    'الدوري البرتغالي': 'Primeira Liga', 'الدوري الهولندي': 'Eredivisie', 'دوري أبطال أفريقيا': 'CAF Champions League',
+    'كأس الكونفيدرالية': 'CAF Confederation Cup', 'الدوري المغربي': 'Botola Pro', 'الدوري التركي': 'Süper Lig',
+    'كأس السوبر السعودي': 'Saudi Super Cup', 'الدوري المصري الممتاز': 'Egyptian Premier League',
+    'معلومات عامة': 'Facts', 'موضوع': 'topics', 'أقسام': 'sections', 'بنجيب المعلومات…': 'Loading facts…',
+    'أسواق': 'Markets', 'ذهب': 'Gold', 'بورصة': 'EGX', 'تكنولوجيا': 'Tech', 'أخبار محلية وعالمية': 'Local & world news',
+    'أعرف . أفهم . أتعلم': 'Know. Understand. Learn.',
+
     'امسح البحث': 'Clear search', 'مفيش محفوظات لسه': 'Nothing saved yet',
     'مفيش نتايج للبحث ده': 'No results for this search', 'لا أخبار في القسم ده دلوقتي': 'No stories in this section right now',
     'جرّب تحديث بعد شوية.': 'Try refreshing in a moment.',
@@ -118,6 +161,49 @@
   };
   function isEN() { return LANG === 'en'; }
   function tr(s) { return isEN() && EN[s] ? EN[s] : s; }
+  var TR_DAYS = { 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue', 'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri', 'السبت': 'Sat' };
+  var TR_MONTHS = { 'يناير': 'Jan', 'فبراير': 'Feb', 'مارس': 'Mar', 'أبريل': 'Apr', 'مايو': 'May', 'يونيو': 'Jun',
+                    'يوليو': 'Jul', 'أغسطس': 'Aug', 'سبتمبر': 'Sep', 'أكتوبر': 'Oct', 'نوفمبر': 'Nov', 'ديسمبر': 'Dec' };
+  function trText(key) {
+    if (!key) return key;
+    if (EN[key]) return EN[key];
+    var m;
+    if ((m = /^قبل\s+(\d+)?\s*(دقيقة|دقائق|ساعة|ساعات|يوم|أيام)$/.exec(key))) {
+      var n2 = m[1] || '1';
+      var u = /دقيق/.test(m[2]) ? (n2 === '1' ? 'min' : 'mins') : /ساع/.test(m[2]) ? (n2 === '1' ? 'hour' : 'hours') : (n2 === '1' ? 'day' : 'days');
+      return n2 + ' ' + u + ' ago';
+    }
+    if (key === 'قبل ساعتين') return '2 hours ago';
+    if (key === 'قبل دقيقتين') return '2 mins ago';
+    if (key === 'قبل يومين') return '2 days ago';
+    if (key === 'قبل ساعة') return '1 hour ago';
+    if (key === 'قبل دقيقة') return '1 min ago';
+    if (key === 'قبل يوم') return '1 day ago';
+    if (key === 'الآن') return 'now';
+    if (key === 'أمس') return 'Yesterday';
+    if ((m = /^شراء\s+(.+)$/.exec(key))) return 'Buy ' + m[1];
+    if ((m = /^بيع\s+(.+)$/.exec(key))) return 'Sell ' + m[1];
+    if ((m = /^([\d.,]+)\s*ج$/.exec(key))) return m[1] + ' EGP';
+    if ((m = /^الذهب عيار\s*(\d+)$/.exec(key))) return 'Gold ' + m[1] + 'K';
+    if ((m = /^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s+(\d{1,2})\s+(\S+)$/.exec(key)))
+      return TR_DAYS[m[1]] + ' ' + m[2] + ' ' + (TR_MONTHS[m[3]] || m[3]);
+    if ((m = /^(\d+)\s*ماتش$/.exec(key))) return m[1] + ' games';
+    if ((m = /^ماتشات\s+(.+?)\s*·\s*(\d+)\s*ماتش\s*·\s*بتوقيت القاهرة$/.exec(key))) {
+      var d2 = /^(\d{1,2})\s+(\S+)\s+(\d{4})$/.exec(m[1]);
+      var ds = d2 ? d2[1] + ' ' + (TR_MONTHS[d2[2]] || d2[2]) + ' ' + d2[3] : m[1];
+      return 'Matches ' + ds + ' · ' + m[2] + ' games · Cairo time';
+    }
+    if ((m = /^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s+(\d{1,2})\s+(\S+)\s*•\s*آخر تحديث\s*([\d:]+)(.*)$/.exec(key)))
+      return TR_DAYS[m[1]] + ' ' + m[2] + ' ' + (TR_MONTHS[m[3]] || m[3]) + ' · updated ' + m[4] + m[5];
+    var mm = /^(أهم أخبار في|معلومات|أخبار)\s+(.+)$/.exec(key);
+    if (mm && EN[mm[1]] && EN[mm[2]]) return EN[mm[1]] + ' ' + EN[mm[2]];
+    if (/[·•]/.test(key)) {
+      var parts = key.split(/\s*[·•]\s*/);
+      var out2 = parts.map(function (pp) { return trText(pp); });
+      if (out2.join('|') !== parts.join('|')) return out2.join(' · ');
+    }
+    return null;
+  }
   function translateNode(root) {
     if (!isEN() || !root) return;
     var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -126,22 +212,11 @@
       var raw = n.nodeValue;
       var key = raw.trim();
       if (!key) continue;
-      if (EN[key]) { n.nodeValue = raw.replace(key, EN[key]); continue; }
-      // relative times
-      var tm = /^قبل\s+(\d+)?\s*(دقيقة|دقائق|ساعة|ساعات|يوم|أيام)$/.exec(key);
-      if (tm) {
-        var n2 = tm[1] || '1', unit = tm[2];
-        var u = /دقيق/.test(unit) ? (n2 === '1' ? 'min' : 'mins') : /ساع/.test(unit) ? (n2 === '1' ? 'hour' : 'hours') : (n2 === '1' ? 'day' : 'days');
-        n.nodeValue = raw.replace(key, n2 + ' ' + u + ' ago');
-        continue;
-      }
-      if (key === 'الآن') { n.nodeValue = raw.replace(key, 'now'); continue; }
-      if (key === 'أمس') { n.nodeValue = raw.replace(key, 'Yesterday'); continue; }
-      // prefixes like "أهم أخبار في مصر"
-      var m = /^(أهم أخبار في|معلومات|أخبار)\s+(.+)$/.exec(key);
-      if (m && EN[m[1]] && EN[m[2]]) { n.nodeValue = raw.replace(key, EN[m[1]] + ' ' + EN[m[2]]); }
+      var done = trText(key);
+      if (done && done !== key) n.nodeValue = raw.replace(key, done);
     }
   }
+
   function applyLang(l) {
     LANG = l === 'en' ? 'en' : 'ar';
     try { writeJSON(K_LANG, LANG); } catch (e) {}
@@ -153,9 +228,17 @@
       b.classList.toggle('on', b.getAttribute('data-lang-opt') === LANG);
     });
     translateNode(document.body);
+    paintLangBtn();
     try { render(); } catch (e) {}
   }
+  function paintLangBtn() {
+    var t = document.getElementById('btn-lang-txt');
+    if (t) t.textContent = isEN() ? 'ع' : 'EN';
+  }
   function bindLang() {
+    var lb = document.getElementById('btn-lang');
+    if (lb) lb.addEventListener('click', function () { applyLang(isEN() ? 'ar' : 'en'); paintLangBtn(); });
+    paintLangBtn();
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang-opt]'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang-opt') === LANG);
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang-opt')); });
@@ -1111,6 +1194,7 @@
     numBind();
     bindNumTag();
     if (!numRAF) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); }
+      try { if (isEN()) translateNode(document.body); } catch (e) {}
   }
 
   function bindNumTag() {
@@ -1605,6 +1689,11 @@
   function arDate(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
+    if (isEN()) {
+      try {
+        return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      } catch (e) {}
+    }
     return AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()];
   }
 
@@ -2623,6 +2712,7 @@
     try { paintDigestCard(); } catch (e) {}
     renderBody();
     try { orderMain(); } catch (e) {}
+    try { if (isEN()) translateNode(document.body); } catch (e) {}
   }
   function renderBody() {
     // شريط الماتشات يخص تاب الرياضة بس: بنشيله الأول قبل أي تاب (حتى اللي بيرجع بدري زي البورصة)
