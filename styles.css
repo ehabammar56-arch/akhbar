@@ -1853,3 +1853,9 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .bk-cat-h { font-size: .84rem; margin: 0 0 7px; }
 .bk-step { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-size: .66rem; font-weight: 800; display: grid; place-items: center; }
 .bk-top { align-items: center; }
+
+/* books: ar/en strip */
+.bk-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px; scrollbar-width: none; }
+.bk-tabs::-webkit-scrollbar { display: none; }
+.bk-tab { flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.bk-tab.is-active { background: var(--accent-soft); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
