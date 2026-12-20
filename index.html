@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-built" content="2026-12-20T13:00:37+02:00">
-<meta name="site-version" content="v827">
+<meta name="site-built" content="2026-12-20T13:12:32+02:00">
+<meta name="site-version" content="v828">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -208,25 +208,87 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
     setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
   }
   document.documentElement.classList.add('locked');
+
+  // ---- كاش الباندل المشفّر في IndexedDB: الفتح المتكرر يعرض فورًا من غير نت ----
+  var IDB_NAME = 'nabd-bundle', IDB_STORE = 'b';
+  function idbOpen() {
+    return new Promise(function (res) {
+      try {
+        var r = indexedDB.open(IDB_NAME, 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore(IDB_STORE); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  }
+  function idbGet() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res) {
+        if (!db) return res(null);
+        try {
+          var g = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get('env');
+          g.onsuccess = function () { res(g.result || null); };
+          g.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    });
+  }
+  function idbPut(env) {
+    return idbOpen().then(function (db) {
+      if (!db) return;
+      try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(env, 'env'); } catch (e) {}
+    });
+  }
+  function envSig(e) { return e ? (e.iv || '') + '|' + (e.tag || '') + '|' + (e.ct ? e.ct.length : 0) : ''; }
+
+  function fetchEnv() {
+    return origFetch('data.enc.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); });
+  }
+  function renderWith(env) {
+    if (!env || env.mode === 'public') { i3set(70); finish(env ? env.data : {}); return Promise.resolve(true); }
+    var raw = storedKey();
+    if (!raw) { showLock(env); return Promise.resolve(false); }
+    return decrypt(raw, env).then(function (d) { i3set(70); finish(d); return true; })
+      .catch(function () {
+        try { localStorage.removeItem(K); } catch (e) {}
+        showLock(env);
+        return false;
+      });
+  }
   function boot(){
     i3show();
     i3set(18);
-    origFetch('data.enc.json?t='+Date.now(), {cache:'no-store'})
-      .then(function(r){ i3set(40); return r.json(); })
-      .then(function(env){
-        i3set(52);
-        if (!env || env.mode === 'public') { i3set(70); finish(env ? env.data : {}); return; }
-        var raw = storedKey();
-        if (raw) {
-          decrypt(raw, env).then(function(d){ i3set(70); finish(d); }).catch(function(){
-            try{ localStorage.removeItem(K); }catch(e){}
-            showLock(env);
-          });
-        } else {
-          showLock(env);
+    var shownFromCache = false;
+    idbGet().then(function (cached) {
+      if (cached && cached.ct && storedKey()) {
+        i3set(45);
+        return renderWith(cached).then(function (ok) {
+          shownFromCache = !!ok;
+          if (ok) i3set(70);
+          return refreshBundle(cached, shownFromCache);
+        });
+      }
+      return refreshBundle(null, false);
+    }).catch(function () { showLock(null); });
+  }
+  function refreshBundle(cached, alreadyShown) {
+    return fetchEnv().then(function (env) {
+      i3set(52);
+      var changed = !cached || envSig(env) !== envSig(cached);
+      if (changed) idbPut(env);
+      if (alreadyShown) {
+        // الشاشة اتعرضت من الكاش: لو الباندل اتغير والكاش قديم، نعمل reload واحد هادي
+        if (changed && cached && cached.savedAt && (Date.now() - cached.savedAt) > 10 * 60 * 1000) {
+          try { localStorage.setItem('nabd.bundle.t', String(Date.now())); } catch (e) {}
+          try { location.reload(); } catch (e) {}
         }
-      })
-      .catch(function(){ showLock(null); });
+        return;
+      }
+      return renderWith(env).then(function (ok) {
+        if (ok) { env.savedAt = Date.now(); idbPut(env); }
+      });
+    }).catch(function () { if (!alreadyShown) showLock(null); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
@@ -436,6 +498,6 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.0c8d1837.js"></script>
+<script src="app.8fcf8a7a.js"></script>
 </body>
 </html>

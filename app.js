@@ -2023,8 +2023,11 @@
       b1.appendChild(tbl);
       if (d && d.ts) {
         var dt = new Date(d.ts);
-        b1.appendChild(el('p', 'fund-src', 'المصدر: TradingView (بيانات البورصة المصرية، متأخرة 15 دقيقة) — آخر تحديث ' +
-          dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })));
+        var today = new Date();
+        var sameDay = dt.getFullYear() === today.getFullYear() && dt.getMonth() === today.getMonth() && dt.getDate() === today.getDate();
+        var when = dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        if (!sameDay) when = dt.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) + ' — ' + when;
+        b1.appendChild(el('p', 'fund-src', 'المصدر: TradingView (بيانات البورصة المصرية، متأخرة 15 دقيقة) — آخر تحديث ' + when));
       } else {
         b1.appendChild(el('p', 'fund-src', 'مصدر البيانات الأساسية مش متاح دلوقتي — الأرقام هتظهر أول ما المصدر يرجع.'));
       }
