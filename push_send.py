@@ -273,6 +273,18 @@ def _event_sig(text):
     return place, etype, _event_count(t)
 
 
+GENERIC_TOKENS = set('عاجل أعلن أعلنت إقالة قال قالت أكد أكدت مصادر مصدر اليوم أمس غدا بعد قبل خلال حول ضمن بشأن الذي التي منهم فيه فيها عليه عليها بين لدى لكن حيث كما منذ حتى هذا هذه ذلك تلك نحو دون ضد مع شهد يشهد'.split())
+
+
+def _name_tokens(t):
+    return set(w for w in re.findall(r'[\u0621-\u064A]{4,}', _nz(t or '')) if w not in GENERIC_TOKENS)
+
+
+def _shared_names(a, b, min_shared=3):
+    """أسماء/كلمات مميزة مشتركة بين النصين — دليل إنهم بيتكلموا عن نفس الواقعة."""
+    return len(_name_tokens(a) & _name_tokens(b)) >= min_shared
+
+
 def _event_cmp(a, b):
     """(نفس الحدث؟, رقم الحدث في أ, رقم الحدث في ب)"""
     pa, ta, na = _event_sig(a)
@@ -298,6 +310,9 @@ def _is_dup(title, body, refs):
         sim = _similar(title, rt or '')
         if same and sim < 0.45:
             same = False
+        if not same and sim < 0.6 and _shared_names(tfull, rfull):
+            # نفس الواقعة بصياغتين مختلفتين (مصدرين مختلفين): أسماء/كلمات مميزة مشتركة
+            same = True
         if same:
             if ma is not None and (mb is None or ma > mb):
                 if ts is None:
