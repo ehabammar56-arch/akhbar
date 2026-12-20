@@ -2435,10 +2435,13 @@
       ((numDoc && numDoc.items) || []).forEach(function (x) {
         if (x.group === 'رياضة' && x.label) scores[x.label] = x;
       });
+      // كل ماتشات النهاردة تظهر: اللي خلص بنتيجته وهدافينه، واللي جاي بموعده
       var up = ms.filter(function (m) {
+        if (!m.home || !m.away) return false;
         var sc0 = scores[(m.home || '') + ' × ' + (m.away || '')];
-        if (sc0 && /انتهت/.test(sc0.note || '')) return false;
-        return matchState(m) !== 'finished';
+        // ماتش ناقص بياناته مايتعرضش ناقص
+        if (!sc0 && !m.time) return false;
+        return true;
       });
       if (!up.length) return null;
       /* بند 31: بوكس لكل بطولة، والماتشات جوه البوكس الواحد */
@@ -2453,6 +2456,16 @@
         if (a.eg !== b.eg) return a.eg ? -1 : 1;
         return String(a.items[0].time || '').localeCompare(String(b.items[0].time || ''));
       });
+      var head0 = el('div', 'lstrip-head');
+      var dstr = '';
+      if (fixtures && fixtures.date) {
+        var dd = new Date(fixtures.date + 'T00:00:00');
+        if (!isNaN(dd.getTime())) {
+          var MM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+          dstr = dd.getDate() + ' ' + MM[dd.getMonth()] + ' ' + dd.getFullYear();
+        }
+      }
+      head0.textContent = 'ماتشات ' + (dstr || 'النهاردة') + ' · بتوقيت القاهرة';
       groups.forEach(function (g) {
         var c = el('div', 'lbox lbox-match');
         var head = el('div', 'lb-top lb-comp', g.league);
@@ -2464,17 +2477,41 @@
           row.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
           var sc = scores[(m.home || '') + ' × ' + (m.away || '')];
           var meta = el('div', 'lb-mrow');
-          var mv = el('span', 'lb-val', sc && sc.value ? sc.value : (m.time || ''));
+          var started = !!(sc && sc.value && !sc.kickoff && !/مابدأش/.test(sc.state || '') && !/مابدأش/.test(sc.note || ''));
+          var mv = el('span', 'lb-val', started ? sc.value : (m.time || ''));
           mv.appendChild(matchDot(matchState(m)));
           meta.appendChild(mv);
-          meta.appendChild(el('span', 'lb-sub', sc && sc.note ? sc.note : 'النهاردة'));
+          var sub = '';
+          if (started) {
+            sub = (sc.state || (/انتهت/.test(sc.note || '') ? 'انتهت' : 'جارية')) || 'النتيجة';
+            if (sc.note && /·/.test(sc.note)) sub += ' · ' + sc.note.split('·')[1].trim();
+          } else {
+            sub = 'انطلاق ' + (m.time || (sc && sc.kickoff_time) || '') + ' بتوقيت القاهرة';
+          }
+          meta.appendChild(el('span', 'lb-sub', sub));
           row.appendChild(meta);
+          if (started && sc && sc.scorers && sc.scorers.length) {
+            var byTeam = {};
+            sc.scorers.forEach(function (g0) {
+              var k = g0.team || '';
+              byTeam[k] = (byTeam[k] || []);
+              byTeam[k].push((g0.player || '') + ' ' + (g0.minute || ''));
+            });
+            var line = Object.keys(byTeam).map(function (k) {
+              return k + ': ' + byTeam[k].join('، ');
+            }).join(' · ');
+            row.appendChild(el('div', 'lb-scorers', 'الهدافين — ' + line));
+          }
           list.appendChild(row);
         });
         c.appendChild(list);
         rail.appendChild(c);
       });
-      return rail.children.length ? rail : null;
+      if (!rail.children.length) return null;
+      var wrapS = el('div', 'lstrip-wrap');
+      wrapS.appendChild(head0);
+      wrapS.appendChild(rail);
+      return wrapS;
     }
     if (tab === 'global') {
       if (!worldDoc || !worldDoc.regions) return null;
