@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-built" content="2026-12-20T12:36:48+02:00">
-<meta name="site-version" content="v826">
+<meta name="site-built" content="2026-12-20T13:00:37+02:00">
+<meta name="site-version" content="v827">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -46,7 +46,18 @@
 }catch(e){}})();
 </script>
 
-<link rel="stylesheet" href="styles.0e9924ee.css">
+<style>
+/* سبلاش أولي: يترسم من غير أي ملف خارجي — عشان أول فتح ميبقاش شاشة بيضا */
+html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
+#boot{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f6f4ee}
+#boot svg{width:62px;height:62px;color:#0f6f68;animation:bpulse 1.6s ease-in-out infinite}
+#boot b{font:800 34px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-1px}
+#boot i{font-style:normal;font-size:13px;opacity:.6}
+@keyframes bpulse{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-color-scheme:dark){html,body,#boot{background:#0c1a1d;color:#f2efe7}#boot svg{color:#19f0dc}}
+</style>
+<link rel="preload" as="style" href="styles.20cc1981.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="styles.20cc1981.css"></noscript>
 
 <script>
 (function(){
@@ -153,6 +164,7 @@
     if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); replayIntro(); });
   });
   function finish(data){
+    dropBoot();
     document.documentElement.classList.remove('locked');
     i3show();   // التايملاين يبدأ من لحظة فتح البوابة، مش من تحميل الصفحة
     // الشعار لازم يبان فورًا: مفيش فريم فاضي بعد الباسورد
@@ -165,7 +177,9 @@
     window.__nabdReady(data || {});
     setTimeout(function () { i3done(); }, 260);
   }
+  function dropBoot(){ var b=document.getElementById('boot'); if (b && b.parentNode) b.parentNode.removeChild(b); }
   function showLock(env, msg){
+    dropBoot();
     var d=document.createElement('div'); d.id='lockgate';
     d.innerHTML='<div class="lg-card">'+
       '<div class="lg-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
@@ -219,6 +233,10 @@
 </script>
 </head>
 <body>
+<div id="boot" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h3.2l1.6-3.4 2.4 7 1.7-4.2 1.2 2.6H19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<b>نبض</b><i>أخبار مصر والعالم</i>
+</div>
 <div id="intro3" aria-hidden="true">
   <svg class="i3-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>

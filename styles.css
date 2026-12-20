@@ -1361,7 +1361,7 @@ html { --fsx: 1; }
 .nums-view { min-height: 34px; }
 
 /* ===== بوابة كلمة المرور ===== */
-html.locked .app, html.locked #splash { display: none !important; }
+html.locked .app { display: none !important; }
 html.locked body { overflow: hidden; }
 #lockgate { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg); padding: 24px; }
 #lockgate .lg-card { width: 100%; max-width: 340px; text-align: center; }
