@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var FIX_URL = 'fixtures.json', fixtures = null, numDoc = null;
+  var FIX_URL = 'fixtures.json', fixtures = null, numDoc = null, egFix = null;
   var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
       WEATHER_URL = 'weather.json', WORLD_URL = 'world.json', INFO_URL = 'info.json';
   var RAIL_MAX = 12;
@@ -2429,89 +2429,95 @@
     var rail = el('div', 'lstrip');
     rail.setAttribute('aria-label', 'أرقام حية');
     if (tab === 'sport') {
-      var ms = (fixtures && fixtures.matches) ? fixtures.matches.slice() : [];
-      if (!ms.length) return null;
       var scores = {};
       ((numDoc && numDoc.items) || []).forEach(function (x) {
         if (x.group === 'رياضة' && x.label) scores[x.label] = x;
       });
-      // كل ماتشات النهاردة تظهر: اللي خلص بنتيجته وهدافينه، واللي جاي بموعده
       var seenPair = {};
-      var up = ms.filter(function (m) {
-        if (!m.home || !m.away) return false;
-        var sc0 = scores[(m.home || '') + ' × ' + (m.away || '')];
-        // ماتش ناقص بياناته مايتعرضش ناقص
-        if (!sc0 && !m.time) return false;
-        var pair = m.home + '×' + m.away;
-        if (seenPair[pair]) return false;   // كل ماتش مرة واحدة في الشريط
-        seenPair[pair] = 1;
-        return true;
-      });
-      if (!up.length) return null;
-      /* بند 31: بوكس لكل بطولة، والماتشات جوه البوكس الواحد */
+      function pairKey(h, a) { return (h || '') + '×' + (a || ''); }
+      function mRow(m, showLeague) {
+        var sc = scores[pairKey(m.home, m.away)];
+        var started = !!(sc && sc.value && !sc.kickoff && !/مابدأش/.test(sc.state || '') && !/مابدأش/.test(sc.note || ''));
+        var row = el('div', 'lb-match');
+        row.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
+        var meta = el('div', 'lb-mrow');
+        var mv = el('span', 'lb-val', started ? sc.value : (m.time || ''));
+        mv.appendChild(matchDot(matchState(m)));
+        meta.appendChild(mv);
+        var sub;
+        if (started) {
+          sub = (sc.state || (/انتهت/.test(sc.note || '') ? 'انتهت' : 'جارية')) || 'النتيجة';
+          if (sc.note && /·/.test(sc.note)) sub += ' · ' + sc.note.split('·')[1].trim();
+        } else if (m.date && m.date !== (egFix && egFix.date)) {
+          var dd = new Date(m.date + 'T00:00:00');
+          var MM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+          sub = 'بتوقيت القاهرة · ' + (isNaN(dd.getTime()) ? m.date : dd.getDate() + ' ' + MM[dd.getMonth()]);
+        } else {
+          sub = (showLeague && m.league ? m.league + ' · ' : '') + 'بتوقيت القاهرة';
+        }
+        meta.appendChild(el('span', 'lb-sub', sub));
+        row.appendChild(meta);
+        if (started && sc && sc.scorers && sc.scorers.length) {
+          var byTeam = {};
+          sc.scorers.forEach(function (g0) {
+            var k = g0.team || '';
+            byTeam[k] = byTeam[k] || [];
+            byTeam[k].push((g0.player || '') + ' ' + (g0.minute || ''));
+          });
+          var line = Object.keys(byTeam).map(function (k) { return k + ': ' + byTeam[k].join('، '); }).join(' · ');
+          row.appendChild(el('div', 'lb-scorers', 'الهدافين — ' + line));
+        }
+        return row;
+      }
+      function mBox(title, badge, items, subtitle) {
+        var c = el('div', 'lbox lbox-match');
+        var head = el('div', 'lb-top lb-comp', title);
+        if (badge) head.appendChild(el('span', 'lb-badge', badge));
+        c.appendChild(head);
+        if (subtitle) c.appendChild(el('div', 'lb-sub lb-comp-sub', subtitle));
+        var list = el('div', 'lb-matches');
+        items.forEach(function (m) { list.appendChild(mRow(m, !!badge)); });
+        c.appendChild(list);
+        return c;
+      }
+      var egToday = (egFix && egFix.today) ? egFix.today.slice() : [];
+      var egNext = (egFix && egFix.matches) ? egFix.matches.slice() : [];
+      var allToday = (egFix && egFix.all && egFix.all.length) ? egFix.all.slice() : ((fixtures && fixtures.matches) || []).slice();
       var groups = [], gmap = {};
-      up.forEach(function (m) {
-        var k = m.league || 'ماتشات';
-        if (!gmap[k]) { gmap[k] = { league: k, eg: !!m.eg, items: [] }; groups.push(gmap[k]); }
-        if (m.eg) gmap[k].eg = true;
-        gmap[k].items.push(m);
+      var egKeys = {};
+      egToday.forEach(function (m) { egKeys[pairKey(m.home, m.away)] = 1; seenPair[pairKey(m.home, m.away)] = 1; });
+      allToday.forEach(function (m) {
+        if (!m.home || !m.away) return;
+        var k = pairKey(m.home, m.away);
+        if (egKeys[k] || seenPair[k]) return;
+        seenPair[k] = 1;
+        var lg = m.league || 'ماتشات';
+        if (!gmap[lg]) { gmap[lg] = { league: lg, items: [] }; groups.push(gmap[lg]); }
+        gmap[lg].items.push(m);
       });
-      groups.sort(function (a, b) {
-        if (a.eg !== b.eg) return a.eg ? -1 : 1;
-        return String(a.items[0].time || '').localeCompare(String(b.items[0].time || ''));
-      });
+      groups.forEach(function (g) { g.items.sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); }); });
+      groups.sort(function (a, b) { return String(a.items[0].time || '').localeCompare(String(b.items[0].time || '')); });
+      if (!egToday.length && !egNext.length && !groups.length) return null;
       var head0 = el('div', 'lstrip-head');
       var dstr = '';
-      if (fixtures && fixtures.date) {
-        var dd = new Date(fixtures.date + 'T00:00:00');
-        if (!isNaN(dd.getTime())) {
-          var MM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-          dstr = dd.getDate() + ' ' + MM[dd.getMonth()] + ' ' + dd.getFullYear();
+      var dref = (egFix && egFix.date) || (fixtures && fixtures.date) || '';
+      if (dref) {
+        var d0 = new Date(dref + 'T00:00:00');
+        if (!isNaN(d0.getTime())) {
+          var M0 = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+          dstr = d0.getDate() + ' ' + M0[d0.getMonth()] + ' ' + d0.getFullYear();
         }
       }
-      head0.textContent = 'ماتشات ' + (dstr || 'النهاردة') + ' · بتوقيت القاهرة';
-      groups.forEach(function (g) {
-        var c = el('div', 'lbox lbox-match');
-        var head = el('div', 'lb-top lb-comp', g.league);
-        if (g.eg) head.appendChild(el('span', 'lb-badge', 'مصري'));
-        c.appendChild(head);
-        var list = el('div', 'lb-matches');
-        g.items.forEach(function (m) {
-          var row = el('div', 'lb-match');
-          row.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
-          var sc = scores[(m.home || '') + ' × ' + (m.away || '')];
-          var meta = el('div', 'lb-mrow');
-          var started = !!(sc && sc.value && !sc.kickoff && !/مابدأش/.test(sc.state || '') && !/مابدأش/.test(sc.note || ''));
-          var mv = el('span', 'lb-val', started ? sc.value : (m.time || ''));
-          mv.appendChild(matchDot(matchState(m)));
-          meta.appendChild(mv);
-          var sub = '';
-          if (started) {
-            sub = (sc.state || (/انتهت/.test(sc.note || '') ? 'انتهت' : 'جارية')) || 'النتيجة';
-            if (sc.note && /·/.test(sc.note)) sub += ' · ' + sc.note.split('·')[1].trim();
-          } else {
-            // الوقت مكتوب جنب النتيجة فوق، فمش بنكرره هنا
-            sub = 'بتوقيت القاهرة';
-          }
-          meta.appendChild(el('span', 'lb-sub', sub));
-          row.appendChild(meta);
-          if (started && sc && sc.scorers && sc.scorers.length) {
-            var byTeam = {};
-            sc.scorers.forEach(function (g0) {
-              var k = g0.team || '';
-              byTeam[k] = (byTeam[k] || []);
-              byTeam[k].push((g0.player || '') + ' ' + (g0.minute || ''));
-            });
-            var line = Object.keys(byTeam).map(function (k) {
-              return k + ': ' + byTeam[k].join('، ');
-            }).join(' · ');
-            row.appendChild(el('div', 'lb-scorers', 'الهدافين — ' + line));
-          }
-          list.appendChild(row);
-        });
-        c.appendChild(list);
-        rail.appendChild(c);
-      });
+      var nToday = egToday.length + groups.reduce(function (a, g) { return a + g.items.length; }, 0);
+      head0.textContent = 'ماتشات ' + (dstr || 'النهاردة') + ' · ' + nToday + ' ماتش · بتوقيت القاهرة';
+      if (egToday.length) {
+        rail.appendChild(mBox('الأندية المصرية', 'مصري', egToday));
+      } else if (egNext.length) {
+        var near = egNext.slice(0, 3);
+        rail.appendChild(mBox('الدوري المصري', 'الجولة الجاية', near,
+          (egNext[0].round || '') + ' — أقرب ' + near.length + ' ماتشات'));
+      }
+      groups.forEach(function (g) { rail.appendChild(mBox(g.league, '', g.items)); });
       if (!rail.children.length) return null;
       var wrapS = el('div', 'lstrip-wrap');
       wrapS.appendChild(head0);
@@ -3942,6 +3948,7 @@
     activeTab = tab; view = 'feed'; resetArchive();
     paintDigestCardSafe();
     if (tab === 'stocks') loadStocksList().then(function () { if (activeTab === 'stocks') render(); });
+    if (tab === 'sport') loadEg();
     if (tab === 'weather') loadWeather();
     if (tab === 'global') loadWorld();
     if (tab === 'info') loadInfo();
@@ -4017,6 +4024,14 @@
     el0.hidden = false;
   }
 
+  function loadEg() {
+    if (egFix) return Promise.resolve(egFix);
+    return fetch('egfixtures.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP'); return r.json(); })
+      .then(function (d) { egFix = d; if (activeTab === 'sport' && view === 'feed') render(); })
+      .catch(function () {});
+  }
+
   function load(force) {
     if (!feedEl.children.length) skeletons();
     if (refreshBtn) refreshBtn.classList.add('is-loading');
@@ -4024,6 +4039,7 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.items && d.items.length) digest = d; paintDigestCard(); })
       .catch(function () {});
+    var egPromise = loadEg() || Promise.resolve();
     var fxPromise = fetch(FIX_URL + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.matches && d.matches.length) { fixtures = d; if (activeTab === 'sport' && view === 'feed') render(); } })
@@ -4032,8 +4048,8 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (h) { if (h && h.items && h.items.length) highlights = h; })
       .catch(function () {});
-    return Promise.all([dgPromise, hlPromise, fxPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
-      .then(function (res) { var r = res[3]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    return Promise.all([dgPromise, hlPromise, fxPromise, egPromise, fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })])
+      .then(function (res) { var r = res[4]; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         data = d; NEWS_AT = d.generated_at || ''; writeJSON(K_DATA, d);
         showUpdated(d.generated_at); render(); paintBadges(); paintSources(); paintDigestCard();
