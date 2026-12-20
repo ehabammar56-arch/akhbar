@@ -26,6 +26,19 @@
     'حفظ': 'Save', 'استمع': 'Listen', 'شارك': 'Share', 'القصة من الأول': 'The story', 'نفهم إيه': "What it means",
     'الدلالة ليك': 'For you', 'الخبر باختصار': 'In short', 'المصدر': 'Source',
     'أخبار أقدم': 'Older stories', 'حدّث دلوقتي': 'Refresh now', 'رجوع للأخبار': 'Back to news',
+    'الجزيرة نت': 'Al Jazeera', 'الجزيرة': 'Al Jazeera', 'عربية': 'Al Arabiya', 'العربية': 'Al Arabiya',
+    'اليوم السابع': 'Youm7', 'الأهرام': 'Al-Ahram', 'الشروق': 'Al-Shorouk', 'المصري اليوم': 'Al-Masry Al-Youm',
+    'صدى البلد': 'Sada El-Balad', 'فيتو': 'Vetogate', 'مصراوي': 'Masrawy', 'الوطن': 'Al-Watan',
+    'بوابة أخبار اليوم': 'Akhbar Al-Youm', 'أموال الغد': 'Amwal Al-Ghad', 'جريدة البورصة': 'Al-Borsa',
+    'جريدة المال': 'Al-Mal', 'مباشر': 'Mubasher', 'سكاي نيوز عربية': 'Sky News Arabia', 'فرانس 24': 'France 24',
+    'بي بي سي عربي': 'BBC Arabic', 'سي إن إن عربية': 'CNN Arabic', 'آر تي عربية': 'RT Arabic',
+    'الشرق الأوسط': 'Asharq Al-Awsat', 'عربي 21': 'Arabi21', 'الشرق': 'Asharq', 'الخليج': 'Al-Khaleej',
+    'مونت كارلو الدولية': 'Monte Carlo Doualiya', 'الحرة': 'Alhurra', 'مدى مصر': 'Mada Masr',
+    'يلا كورة': 'Yallakora', 'كورة': 'Kooora', 'فيل جول': 'FilGoal', 'يلا بيزنس': 'Yalla Business',
+    'الشرق بلومبرغ': 'Asharq Bloomberg', 'آراب فاينانس': 'Arab Finance', 'إرم بزنس': 'Erem Business',
+    'الهيئة الوطنية للإعلام': 'National Media Authority', 'مجلة البوصلة الاقتصادية': 'Al-Bousla',
+    'جريدة حابي': 'Hapi Journal', 'بنكي': 'Banky', 'الأناضول': 'Anadolu', 'البوابة نيوز': 'Al-Bawaba News',
+    'المصدر': 'Al-Masdar', 'العربي الجديد': 'Al-Araby Al-Jadeed',
     'الذهب عالميًا': 'Gold (global)', 'الأونصة العالمية': 'Global ounce', 'الذهب (مصر)': 'Gold (Egypt)',
     'الدوري الاسباني': 'La Liga', 'الدوري الايطالي': 'Serie A', 'الدوري الالماني': 'Bundesliga',
     'الدوري الانجليزي': 'Premier League', 'الدوري الاوروبي': 'Europa League', 'دوري ابطال اوروبا': 'Champions League',
@@ -3530,6 +3543,7 @@
 
   function renderDaily() {
     if (!dailyEl || !infoDoc) return;
+    if (isEN()) { dailyEl.hidden = true; return; }
     var pool = [];
     infoDoc.sections.forEach(function (s) {
       s.topics.forEach(function (x) { if (x.fact) pool.push({ sec: s.name, tp: x }); });
@@ -4083,6 +4097,23 @@
   }
 
   function paintDigestCard() {
+    if (isEN()) {
+      var el0e = document.getElementById('digest-card');
+      if (!el0e) return;
+      var mine = ((data && data.items) || []).filter(function (i) { return i.lang === 'en' && i.tab === activeTab; });
+      mine.sort(function (a, b) { return String(b.published || '').localeCompare(String(a.published || '')); });
+      var it0 = mine[0];
+      if (!it0) { el0e.hidden = true; return; }
+      el0e.hidden = false;
+      el0e.innerHTML = '';
+      el0e.appendChild(el('span', 'dchip', 'Latest'));
+      var t = el('h3', 'dtitle');
+      if (it0.url) { var a = el('a'); a.href = it0.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = it0.title; t.appendChild(a); }
+      else t.textContent = it0.title;
+      el0e.appendChild(t);
+      el0e.appendChild(el('span', 'dsrc', (it0.source || '') + (it0.published ? ' · ' + arDate(it0.published) : '')));
+      return;
+    }
     var el0 = document.getElementById('digest-card');
     if (!el0) return;
     var mine = [];
