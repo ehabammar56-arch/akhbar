@@ -289,9 +289,10 @@
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang-opt')); });
     });
   }
-  var ALL_TABS = ['egypt', 'world', 'sport', 'markets', 'stocks', 'weather', 'global', 'info'];
+  var ALL_TABS = ['egypt', 'world', 'sport', 'markets', 'stocks', 'weather', 'global', 'info', 'books'];
   var TAB_NAME = { egypt: 'مصر', world: 'عالم', sport: 'رياضة', markets: 'أسواق وذهب', stocks: 'البورصة المصرية',
-                   weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة' };
+                   weather: 'الطقس', global: 'البورصة العالمية', info: 'معلومات عامة',
+                   books: 'كتب' };
   var K_TABS_V2 = 'akhbar.tabs.v4';
   var BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5.5 4.4c-.6 0-1 .4-1 1v11.2c0 .6.4 1 1 1 3 0 5 .6 6.5 2.1 1.5-1.5 3.5-2.1 6.5-2.1.6 0 1-.4 1-1V5.4c0-.6-.4-1-1-1-3 0-5 .6-6.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
@@ -309,6 +310,11 @@
   if (!readJSON(K_TABS_V2, false)) {          // one-time: show the new tabs to existing users
     ['weather', 'global', 'info', 'sport'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
+  }
+  var K_TABS_V3 = 'akhbar.tabs.v5';
+  if (!readJSON(K_TABS_V3, false)) {
+    ['books'].forEach(function (t) { if (enabled.indexOf(t) === -1) enabled.push(t); });
+    writeJSON(K_TABS, enabled); writeJSON(K_TABS_V3, true);
   }
   var activeTab = (location.hash || '').replace('#', '') || 'egypt';
   // لينك الإشعار لازم يتقرا قبل أي replaceState بيمسح الـquery
@@ -2816,6 +2822,7 @@
       var slb = document.getElementById('stocks-list');
       if (slb) { slb.innerHTML = ''; slb.hidden = true; }
     }
+    if (activeTab === 'books') { renderBooks(); return; }
     if (activeTab === 'info') { renderInfo(); return; }
     if (activeTab === 'stocks') { renderStocksTab(); return; }
     if (activeTab === 'global') { renderWorld(); }
@@ -3418,6 +3425,108 @@
   }
 
   /* ===== تاب معلومات عامة ===== */
+  /* ===== tab: books guide (ar / en inside one tab) ===== */
+  var booksDocs = {}, booksLang = 'ar';
+  function loadBooks(lang) {
+    if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
+    return fetch('books-' + lang + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.books && d.books.length) booksDocs[lang] = d; return booksDocs[lang]; })
+      .catch(function () { return null; });
+  }
+  function bookLevelKey(l) {
+    var v = String(l || '');
+    if (/مبتدئ|Beginner/i.test(v)) return 'beg';
+    if (/متقدم|Advanced/i.test(v)) return 'adv';
+    return 'mid';
+  }
+  function renderBooks() {
+    hideNewsBlocks();
+    try {
+      if (breakingEl) breakingEl.hidden = true;
+      var _d = document.getElementById('daily'); if (_d) _d.hidden = true;
+      var _dg = document.getElementById('digest-card'); if (_dg) _dg.hidden = true;
+    } catch (e) {}
+    var lang = booksLang === 'en' ? 'en' : 'ar';
+    var en = lang === 'en';
+    feedEl.innerHTML = '';
+    feedEl.hidden = false;
+
+    var page = el('section', 'books-page');
+    page.id = 'books-page';
+
+    var head = el('div', 'bk-head');
+    head.appendChild(el('h2', 'bk-h', 'كتب'));
+    head.appendChild(el('p', 'bk-sub', 'دليل قراءة بالتصنيف: تقرا إيه، وليه، وتبدأ منين.'));
+    page.appendChild(head);
+
+    var seg = el('div', 'bk-seg');
+    [['ar', 'عربي'], ['en', 'English']].forEach(function (pr) {
+      var b = el('button', 'bk-seg-btn' + (booksLang === pr[0] ? ' on' : ''), pr[1]);
+      b.type = 'button';
+      b.addEventListener('click', function () { booksLang = pr[0]; renderBooks(); });
+      seg.appendChild(b);
+    });
+    page.appendChild(seg);
+
+    var holder = el('div', 'bk-lang');
+    if (en) holder.setAttribute('dir', 'ltr');
+    page.appendChild(holder);
+
+    var search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'bk-search';
+    search.dir = en ? 'ltr' : 'rtl';
+    search.placeholder = en ? 'Search by title or author…' : 'دوّر بالعنوان أو المؤلف…';
+    holder.appendChild(search);
+
+    var body = el('div', 'bk-body');
+    holder.appendChild(body);
+    feedEl.appendChild(page);
+
+    function paint(q) {
+      body.innerHTML = '';
+      var doc = booksDocs[lang];
+      if (!doc) { body.appendChild(el('p', 'bk-note', en ? 'Loading the list…' : 'بنجيب قايمة الكتب…')); return; }
+      var cats = doc.categories || [];
+      var books = doc.books || [];
+      var qq = String(q || '').trim().toLowerCase();
+      var shown = 0;
+      cats.forEach(function (cat) {
+        var list = books.filter(function (b) {
+          if (b.cat !== cat) return false;
+          if (!qq) return true;
+          return (((b.title || '') + ' ' + (b.author || ''))).toLowerCase().indexOf(qq) !== -1;
+        });
+        if (!list.length) return;
+        var sec = el('div', 'bk-cat');
+        var ch = el('h3', 'bk-cat-h');
+        ch.appendChild(el('span', 'bk-cat-t', cat));
+        ch.appendChild(el('span', 'bk-cat-n', list.length + (en ? '' : ' كتب')));
+        sec.appendChild(ch);
+        list.forEach(function (b) {
+          shown++;
+          var card = el('article', 'bk-item');
+          var top = el('div', 'bk-top');
+          top.appendChild(el('h4', 'bk-title', b.title || ''));
+          if (b.start) top.appendChild(el('span', 'bk-start', en ? 'Start here' : 'ابدأ من هنا'));
+          card.appendChild(top);
+          var meta = (b.author || '') + (b.year ? ' · ' + b.year : '');
+          if (meta) card.appendChild(el('p', 'bk-meta', meta));
+          if (b.why) card.appendChild(el('p', 'bk-why', b.why));
+          if (b.level) card.appendChild(el('span', 'bk-lvl lvl-' + bookLevelKey(b.level), b.level));
+          sec.appendChild(card);
+        });
+        body.appendChild(sec);
+      });
+      if (!shown) body.appendChild(el('p', 'bk-note', en ? 'No book matches that search.' : 'مفيش كتاب بالاسم ده.'));
+    }
+
+    paint('');
+    loadBooks(lang).then(function () { paint(search.value); });
+    search.addEventListener('input', function () { paint(search.value); });
+  }
+
   function renderInfo() {
     hideNewsBlocks();
     if (!infoDoc) { feedEl.appendChild(el('div', 'tabnote', 'بنجيب المعلومات…')); return; }
