@@ -2059,8 +2059,7 @@
       var boxes = el('div', 'link-boxes');
       [
         ['الإفصاحات', (act0 && act0.disclosures) || (ir0 && ir0.disclosures), 'disclosures'],
-        ['نتائج الأعمال', (act0 && act0.results) || (ir0 && ir0.results), 'results'],
-        ['القوائم المالية', (act0 && act0.statements) || (ir0 && ir0.statements), 'statements']
+        ['نتائج الأعمال', (act0 && act0.results) || (ir0 && ir0.results), 'results']
       ].forEach(function (bx) {
         var own = bx[1] || null;
         var a = el('a', 'link-box');
@@ -2071,6 +2070,31 @@
         boxes.appendChild(a);
       });
       card.appendChild(boxes);
+
+      // القوائم المالية: ملفات البورصة الرسمية (PDF) جوه التطبيق
+      var stm = (ir0 && ir0.stm) || [];
+      var stBox = el('div', 'stm-box');
+      stBox.appendChild(el('div', 'stm-head', 'القوائم المالية'));
+      if (stm.length) {
+        stm.slice(0, 6).forEach(function (x) {
+          var row = el('a', 'stm-row');
+          row.href = x.url; row.target = '_blank'; row.rel = 'noopener noreferrer';
+          var t = String(x.title || '');
+          var yr = (t.match(/20\d{2}/) || [''])[0];
+          var kind = /quarter/i.test(t) ? 'ربع سنوية' : (/annual/i.test(t) ? 'سنوية' : 'قوائم مالية');
+          var basis = /non-\s*consolidated/i.test(t) ? 'منفصلة' : (/consolidated/i.test(t) ? 'مجمّعة' : '');
+          row.appendChild(el('span', 'stm-t', 'قوائم مالية ' + kind + (yr ? ' ' + yr : '') + (basis ? ' — ' + basis : '')));
+          var dd = String(x.date || '');
+          var dm = dd.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/);
+          var when = dm ? (dm[1] + ' ' + ({ Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' }[dm[2]] || dm[2]) + ' ' + dm[3]) : '';
+          row.appendChild(el('span', 'stm-d', when ? 'نُشرت ' + when : 'ملف PDF'));
+          stBox.appendChild(row);
+        });
+        stBox.appendChild(el('p', 'fund-src', 'ملفات البورصة الرسمية — بتفتح المستند الأصلي'));
+      } else {
+        stBox.appendChild(el('p', 'fund-src', 'ملفات القوائم المالية للشركة دي مش متاحة دلوقتي — بتظهر أول ما تنشر البورصة تقرير جديد.'));
+      }
+      card.appendChild(stBox);
 
       wrap.appendChild(card);
       document.body.appendChild(wrap);
@@ -4361,6 +4385,7 @@
       }
     });
   }
+  window.__nabdStock = function(sym){ try { openStockSheet(sym); return 'ok'; } catch(e){ return String(e.message||e); } };
   window.__nabdDeep = { open: openDeep, find: findItemByUrl, q: function(){ return location.search; }, sample: function(){ try { return (data && data.items || []).slice(0,3).map(function(i){ return i.url; }); } catch(e){ return []; } } };
   window.addEventListener('nabd:unlocked', deepFromQuery);
   deepFromQuery();
