@@ -16,7 +16,7 @@
   var dailyDays = readJSON(K_DAILY, []);
   var dailyEl = document.getElementById('daily'), dailyPick = null;
   var K_LANG = 'akhbar.lang.v1';
-  var LANG = (function () { try { return readJSON(K_LANG, 'ar') || 'ar'; } catch (e) { return 'ar'; } })();
+  var LANG = 'ar';  /* English version removed - Arabic only */
   var EN = {
     'نبض': 'Nabd', 'أخبار مصر والعالم': 'Egypt & world news',
     'مصر': 'Egypt', 'عالم': 'World', 'رياضة': 'Sport', 'أسواق وذهب': 'Markets & gold',
@@ -2790,7 +2790,7 @@
     });
     return out;
   }
-  function langOK(it) { return (it && it.lang === 'en') === isEN(); }
+  function langOK(it) { return !(it && it.lang === 'en'); }
   var _curRaw = currentItems;
   currentItems = function () { return dedupeList(_curRaw().filter(langOK)); };
 
