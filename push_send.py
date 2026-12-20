@@ -211,6 +211,76 @@ def _src_rank(name):
     return len(SRC_RANK) + 5
 
 
+PLACES = ['غزة', 'رفح', 'خان يونس', 'دير البلح', 'إيران', 'طهران', 'إسرائيل', 'تل أبيب', 'لبنان', 'بيروت',
+          'سوريا', 'دمشق', 'العراق', 'بغداد', 'اليمن', 'صنعاء', 'السعودية', 'جدة', 'الرياض', 'الإمارات',
+          'الكويت', 'قطر', 'البحرين', 'عمان', 'الأردن', 'مصر', 'القاهرة', 'الجيزة', 'الإسكندرية', 'المنوفية',
+          'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'السويس', 'بورسعيد', 'دمياط', 'الدقهلية',
+          'الشرقية', 'الغربية', 'البحيرة', 'كفر الشيخ', 'الفيوم', 'بني سويف', 'سيناء', 'شمال سيناء',
+          'جنوب سيناء', 'البحر الأحمر', 'مطروح', 'الوادي الجديد', 'القليوبية', 'الإسماعيلية', 'ليبيا',
+          'تونس', 'الجزائر', 'المغرب', 'السودان', 'تركيا', 'روسيا', 'أوكرانيا', 'أمريكا', 'واشنطن',
+          'الصين', 'اليابان', 'فرنسا', 'ألمانيا', 'بريطانيا', 'إيطاليا', 'إسبانيا', 'فنزويلا']
+
+EVENT_TYPES = {
+    'وفاة': ['وفاة', 'وفيات', 'توفي', 'توفيت', 'مصرع', 'لقي مصرعه', 'قتل', 'مقتل', 'شهيد', 'شهداء', 'قتلى', 'جثة'],
+    'إصابة': ['إصابة', 'إصابات', 'أصيب', 'جرح', 'جرحى', 'مصاب', 'مصابين'],
+    'انفجار': ['انفجار', 'تفجير', 'اغتيال', 'استهداف', 'عملية'],
+    'قصف': ['قصف', 'غارة', 'غارات', 'ضربة', 'ضربات', 'مسيّرة', 'مسيرة'],
+    'حريق': ['حريق', 'حرائق', 'اشتعال'],
+    'اتفاق': ['اتفاق', 'اتفاقية', 'توقيع', 'بروتوكول', 'مذكرة تفاهم'],
+    'تصريح': ['قال', 'أكد', 'أعلن', 'صرح', 'تصريح', 'حذر', 'دعا'],
+    'نتيجة': ['فوز', 'يفوز', 'كسب', 'خسارة', 'خسر', 'تعادل', 'هدف', 'أهداف', 'مباراة'],
+    'أسعار': ['سعر', 'أسعار', 'استقر', 'ارتفع', 'تراجع', 'انخفض', 'جنيه', 'دولار'],
+    'قرار': ['قرار', 'قرارات', 'حكم', 'حبس', 'اعتقال', 'توقيف', 'إخلاء'],
+}
+
+def _ar_digits(t):
+    return (t or '').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+
+
+def _event_sig(text):
+    """بصمة الواقعة: (المكان، نوع الحدث، الأرقام)."""
+    t = _nz(_ar_digits(text or ''))
+    place = ''
+    for p in PLACES:
+        if _nz(p) in t:
+            place = _nz(p)
+            break
+    etype = ''
+    for name, words in EVENT_TYPES.items():
+        for w in words:
+            if _nz(w) in t:
+                etype = name
+                break
+        if etype:
+            break
+    nums = set(re.findall(r'\d+', t))
+    return place, etype, nums
+
+
+def _same_event(a, b):
+    pa, ta, na = _event_sig(a)
+    pb, tb, nb = _event_sig(b)
+    if not (pa and pb and ta and tb):
+        return False
+    if pa != pb or ta != tb:
+        return False
+    # نفس المكان ونفس نوع الحدث: تكرار لو الأرقام مشتركة أو مفيش أرقام في الاتنين
+    if not na and not nb:
+        return True
+    return bool(na & nb)
+
+
+def _is_dup(text, refs):
+    """هل النص ده نفس واقعة أي نص في refs؟ (تشابه 60% أو بصمة حدث واحدة)"""
+    for ref in refs:
+        sim = _similar(text, ref)
+        if sim >= 0.6:
+            return 'تشابه %d%%' % int(sim * 100)
+        if _same_event(text, ref):
+            return 'نفس الحدث (مكان + نوع + رقم)'
+    return ''
+
+
 def _recent_notices(hours=6):
     out = []
     now = datetime.datetime.now().astimezone()
@@ -442,30 +512,21 @@ def main():
                 continue
             title, body = build_notice(head, it, url=url)
             text = title + ' ' + body
-            # 1) نفس الواقعة اتبعتت في آخر 6 ساعات؟
-            dup = None
-            for rec in recent:
-                sim = _similar(text, rec.get('title', '') + ' ' + rec.get('body', ''))
-                if sim >= 0.6:
-                    dup = (rec, sim)
-                    break
-            if dup:
-                rec, sim = dup
-                # تحديث جوهري = رقم جديد مش موجود قبل كده
-                substantive = bool(_nums(text) - _nums(rec.get('title', '') + ' ' + rec.get('body', '')))
-                if not substantive:
-                    deduped += 1
-                    if not DRY:
-                        log_push('(مكرر) ' + head[:80], 'اتمنع: نفس الواقعة اتبعتت قبل كده (تشابه %d%%)' % int(sim * 100),
-                                 url, deduped='نفس الواقعة — تشابه %d%% مع إشعار الساعة %s' % (int(sim * 100), rec.get('ts', '')[11:16]))
-                    if DRY:
-                        print('  DEDUP |', it.get('source'), '|', head[:60], '| تشابه %d%%' % int(sim * 100))
-                    sent.append(url)
-                    continue
+            # 1) نفس الواقعة اتبعتت في آخر 6 ساعات؟ (تشابه 60% أو نفس بصمة الحدث)
+            why = _is_dup(text, [rec.get('title', '') + ' ' + rec.get('body', '') for rec in recent])
+            if why:
+                deduped += 1
+                if not DRY:
+                    log_push('(مكرر) ' + head[:80], 'اتمنع: ' + why + ' — نفس الواقعة اتبعتت قبل كده',
+                             url, deduped='نفس الواقعة — ' + why)
+                if DRY:
+                    print('  DEDUP |', it.get('source'), '|', head[:60], '|', why)
+                sent.append(url)
+                continue
             # 2) نفس الواقعة من أكتر من مصدر في نفس الدورة: واحد بس، الأعلى ترتيب
             twin = None
             for c in chosen:
-                if _similar(text, c[1] + ' ' + c[2]) >= 0.6:
+                if _is_dup(text, [c[1] + ' ' + c[2]]):
                     twin = c
                     break
             rank = _src_rank(it.get('source'))
