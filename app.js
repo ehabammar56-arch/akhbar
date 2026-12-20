@@ -183,6 +183,14 @@
     writeJSON(K_TABS, enabled); writeJSON(K_TABS_V2, true);
   }
   var activeTab = (location.hash || '').replace('#', '') || 'egypt';
+  // لينك الإشعار لازم يتقرا قبل أي replaceState بيمسح الـquery
+  var DEEP_URL = (function () {
+    try {
+      var m = /[?&]a=([^&]*)/.exec(location.search || '');
+      if (m && m[1]) { var v = decodeURIComponent(m[1]); sessionStorage.setItem('nabd.deep', v); return v; }
+      return sessionStorage.getItem('nabd.deep') || null;
+    } catch (e) { return null; }
+  })();
   if (ALL_TABS.indexOf(activeTab) === -1) activeTab = 'egypt';
 
 
@@ -4259,7 +4267,7 @@
   }
   function checkFresh() {
     if (document.hidden) return;
-    fetch('./index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+    fetch('./index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).catch(function () { return ''; }).then(function (t) {
       var m = /<meta name="site-version" content="([^"]+)"/.exec(t || '');
       if (!m || !RUN_VERSION || m[1] === RUN_VERSION) return;
       var ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
@@ -4303,4 +4311,49 @@
     if (mq.addEventListener) mq.addEventListener('change', function () { if (readJSON(K_THEME, 'light') === 'auto') applyTheme('auto'); });
   }
   setToday(); applyTabs(); setTab(activeTab); load(false);
+
+  // ---- فتح خبر من إشعار: deep link ----
+  function normUrl(u) { return String(u || '').split('#')[0].replace(/\?.*$/, '').replace(/\/+$/, ''); }
+  function findItemByUrl(u) {
+    var want = normUrl(u);
+    if (!want) return null;
+    var pools = [];
+    try { if (data && data.items) pools.push(data.items); } catch (e) {}
+    try { if (archive && archive.length) pools.push(archive); } catch (e) {}
+    try { if (saved && saved.length) pools.push(saved); } catch (e) {}
+    for (var p = 0; p < pools.length; p++) {
+      for (var i = 0; i < pools[p].length; i++) {
+        if (normUrl(pools[p][i].url) === want) return pools[p][i];
+      }
+    }
+    return null;
+  }
+  var pendingDeep = null, deepTries = 0;
+  function retryDeep() {
+    if (!pendingDeep) return;
+    var it = findItemByUrl(pendingDeep);
+    if (it) { pendingDeep = null; try { sessionStorage.removeItem('nabd.deep'); } catch (e) {} try { openStorySheet(it); } catch (e) {} return; }
+    if (++deepTries > 25) { var u = pendingDeep; pendingDeep = null; try { location.href = u; } catch (e) {} return; }
+    setTimeout(retryDeep, 400);
+  }
+  function openDeep(url) {
+    if (!url) return;
+    var it = findItemByUrl(url);
+    if (it) { try { sessionStorage.removeItem('nabd.deep'); } catch (e) {} try { openStorySheet(it); } catch (e) {} return; }
+    pendingDeep = url; deepTries = 0; retryDeep();
+  }
+  function deepFromQuery() {
+    if (DEEP_URL) { try { openDeep(DEEP_URL); } catch (e) {} }
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'nabd-open' && e.data.url) {
+        openDeep(e.data.url);
+        try { if (e.ports && e.ports[0]) e.ports[0].postMessage('ok'); } catch (err) {}
+      }
+    });
+  }
+  window.__nabdDeep = { open: openDeep, find: findItemByUrl, q: function(){ return location.search; }, sample: function(){ try { return (data && data.items || []).slice(0,3).map(function(i){ return i.url; }); } catch(e){ return []; } } };
+  window.addEventListener('nabd:unlocked', deepFromQuery);
+  deepFromQuery();
 })();

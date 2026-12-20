@@ -5,9 +5,11 @@ self.addEventListener('push', function (event) {
   var title = d.title || 'نبض — خبر مهم';
   var body = d.body || '';
   var url = d.url || './';
+  var tag = d.tag || ('nabd-' + Date.now());
   event.waitUntil(self.registration.showNotification(title, {
     body: body, icon: './icon-192.png', badge: './icon-192.png',
-    dir: 'rtl', lang: 'ar', tag: d.tag || 'nabd', renotify: true, data: { url: url }
+    dir: 'rtl', lang: 'ar', tag: tag, renotify: true,
+    data: { url: url, at: Date.now() }
   }));
 });
 self.addEventListener('notificationclick', function (event) {
@@ -16,14 +18,26 @@ self.addEventListener('notificationclick', function (event) {
   event.waitUntil((async function () {
     var all = await clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (var i = 0; i < all.length; i++) {
-      if (all[i].url.indexOf(location.origin) === 0) { try { await all[i].focus(); } catch (e) {} return; }
+      var c = all[i];
+      if (c.url.indexOf(location.origin) !== 0) continue;
+      try { await c.focus(); } catch (e) {}
+      // نبلّغ الصفحة تفتح الخبر من غير reload، ولو ماردّتش نوجّهها للينك
+      var acked = false;
+      try {
+        var ch = new MessageChannel();
+        ch.port1.onmessage = function () { acked = true; };
+        c.postMessage({ type: 'nabd-open', url: url }, [ch.port2]);
+      } catch (e) {}
+      await new Promise(function (r) { setTimeout(r, 400); });
+      if (!acked) { try { await c.navigate(url); } catch (e) {} }
+      return;
     }
     if (clients.openWindow) return clients.openWindow(url);
   })());
 });
-var SHELL = 'nabd-shell-580a6307';
-var DATA = 'nabd-data-580a6307';
-var ASSETS = ['./', './index.html', './styles.0e9924ee.css', './app.580a6307.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-92e2e75d';
+var DATA = 'nabd-data-92e2e75d';
+var ASSETS = ['./', './index.html', './styles.0e9924ee.css', './app.92e2e75d.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

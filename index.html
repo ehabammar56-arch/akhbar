@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-built" content="2026-12-20T03:27:17+02:00">
-<meta name="site-version" content="v822">
+<meta name="site-built" content="2026-12-20T12:10:45+02:00">
+<meta name="site-version" content="v825">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -96,7 +96,14 @@
       .then(function(k){
         return crypto.subtle.decrypt({name:'AES-GCM', iv:hexToBytes(env.iv), tagLength:128}, k, cat(b64ToBytes(env.ct), hexToBytes(env.tag)));
       })
-      .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+      .then(function(buf){
+        if (env.z === 'gzip') {
+          if (typeof DecompressionStream === 'undefined') throw new Error('no gunzip');
+          var st = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+          return new Response(st).text().then(function(t){ return JSON.parse(t); });
+        }
+        return JSON.parse(new TextDecoder().decode(buf));
+      });
   }
   var I3 = { pct: 8 };
   function i3set(v) {
@@ -411,6 +418,6 @@
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.580a6307.js"></script>
+<script src="app.92e2e75d.js"></script>
 </body>
 </html>
