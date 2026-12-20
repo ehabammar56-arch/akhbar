@@ -1844,3 +1844,12 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .bk-seg { display: flex; gap: 6px; margin: 2px 0 10px; }
 .bk-seg-btn { flex: 1 1 0; padding: 9px 10px; font: inherit; font-size: .86rem; font-weight: 700; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
 .bk-seg-btn.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent-ink); }
+
+/* books: two-level headings + reading order */
+.bk-sections { display: grid; gap: 4px; }
+.bk-sec { margin-top: 10px; }
+.bk-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 1rem; font-weight: 800; }
+.bk-sec-n { font-size: .7rem; font-weight: 700; opacity: .8; }
+.bk-cat-h { font-size: .84rem; margin: 0 0 7px; }
+.bk-step { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-size: .66rem; font-weight: 800; display: grid; place-items: center; }
+.bk-top { align-items: center; }
