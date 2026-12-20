@@ -414,7 +414,11 @@
   }
   function fixTitles(d) {
     if (!d || !d.items) return d;
-    d.items.forEach(function (i) { if (i && i.title) i.title = stripTitleSuffix(i.title, i.source); });
+    d.items.forEach(function (i) {
+      if (!i) return;
+      if (i.title) i.title = stripTitleSuffix(i.title, i.source);
+      if (i.summary) i.summary = stripTitleSuffix(i.summary, i.source);
+    });
     return d;
   }
   function srcTime(source, iso) {
