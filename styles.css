@@ -1546,10 +1546,11 @@ html.locked #intro3 { display: none !important; }
 .sheet-sub[data-sec]::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sec); margin-inline-end: 6px; vertical-align: middle; }
 
 /* «تمام» في لوحة الإعدادات: ثابت في الآخر، ظاهر دايمًا فوق شريط الأرقام */
-.sheet-card { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.sheet-card { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+.sheet-card > #btn-about { margin-top: 6px; }
 .sheet-card > #sheet-done {
-  position: sticky; bottom: calc(46px + env(safe-area-inset-bottom)); z-index: 4; margin-top: 6px;
-  box-shadow: 0 -8px 14px color-mix(in srgb, var(--card) 88%, transparent);
+  position: static; z-index: auto; margin-top: 14px; margin-bottom: 4px;
+  box-shadow: none;
 }
 
 /* ===== الافتتاحية: سحابات حقيقية، تاجلاين في باند لوحده، وخروج من الكلمة ===== */
@@ -1813,3 +1814,33 @@ html.lang-en #daily{display:none!important}
 html.lang-en .nums-run, html.lang-en .nums-title, html.lang-en .num-item { direction: ltr; }
 html.lang-en .lb-mrow { align-items: flex-start; }
 html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 5px; }
+
+/* ===== books tabs ===== */
+.books-page { padding: 10px 14px 18px; }
+.bk-head { padding: 2px 2px 8px; }
+.bk-h { margin: 0; font-size: 1.12rem; font-weight: 800; }
+.bk-sub { margin: 4px 0 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.bk-search { width: 100%; box-sizing: border-box; margin: 6px 0 12px; padding: 10px 12px; font: inherit; font-size: .88rem;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.bk-search:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 1px; }
+.bk-cat { margin-bottom: 16px; }
+.bk-cat-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px;
+  font-size: .9rem; font-weight: 800; color: var(--accent-ink); border-inline-start: 3px solid var(--accent); padding-inline-start: 8px; }
+.bk-cat-n { font-size: .68rem; font-weight: 700; color: var(--muted); }
+.bk-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; box-shadow: var(--shadow); }
+.bk-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.bk-title { margin: 0; font-size: .95rem; font-weight: 800; line-height: 1.35; }
+.bk-start { flex: 0 0 auto; font-size: .62rem; font-weight: 800; color: var(--accent-ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.bk-meta { margin: 3px 0 0; font-size: .74rem; color: var(--muted); font-weight: 600; }
+.bk-why { margin: 6px 0 0; font-size: .84rem; line-height: 1.6; }
+.bk-lvl { display: inline-block; margin-top: 7px; font-size: .64rem; font-weight: 800; border-radius: 999px; padding: 3px 9px; }
+.bk-lvl.lvl-beg { background: color-mix(in srgb, #2e7d32 14%, var(--card)); color: #2e7d32; }
+.bk-lvl.lvl-mid { background: color-mix(in srgb, #b26a00 16%, var(--card)); color: #8a5300; }
+.bk-lvl.lvl-adv { background: color-mix(in srgb, #b3261e 13%, var(--card)); color: #a3231c; }
+.bk-note { font-size: .82rem; color: var(--muted); padding: 10px 2px; }
+
+/* books language switch */
+.bk-seg { display: flex; gap: 6px; margin: 2px 0 10px; }
+.bk-seg-btn { flex: 1 1 0; padding: 9px 10px; font: inherit; font-size: .86rem; font-weight: 700; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+.bk-seg-btn.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent-ink); }
