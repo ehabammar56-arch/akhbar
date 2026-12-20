@@ -410,6 +410,13 @@
       if (!hit) break;
       t = head;
     }
+    if (src && t.length > src.length + 3) {
+      var low = t.toLowerCase();
+      if (low.lastIndexOf(src) === low.length - src.length) {
+        var cut = t.slice(0, t.length - src.length).replace(/[\s\-–—|,]+$/, '').trim();
+        if (cut) t = cut;
+      }
+    }
     return t;
   }
   function fixTitles(d) {
