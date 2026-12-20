@@ -4015,11 +4015,6 @@
   aboutEl.addEventListener('click', function (e) { if (e.target === aboutEl) aboutEl.hidden = true; });
 
   function notifyHint(msg) { var h = document.getElementById('notify-hint'); if (h && msg) h.textContent = msg; }
-  function osReady(cb) {
-    if (window.OneSignal) { try { cb(window.OneSignal); } catch (e) {} return; }
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(function (OneSignal) { try { cb(OneSignal); } catch (e) {} });
-  }
   function notifyBtnLabel(txt) {
     ['btn-notify', 'btn-notify-2'].forEach(function (id) {
       var b = document.getElementById(id); if (b) b.textContent = txt;
@@ -4062,47 +4057,82 @@
     notifyHint('دوس الزرار، وهتلاقي رسالة من الجهاز بتسألك تسمح بالإشعارات — دوس «سماح».');
   }
   function refreshNotifyState() { paintNotify(); }
-  function osOptIn() {
-    osReady(function (OneSignal) {
-      try { if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) OneSignal.User.PushSubscription.optIn(); } catch (e) {}
+  /* ===== Web Push قياسي بـVAPID ===== */
+  var VAPID_PUBLIC = 'BCb_mP2VvWAMRHZTVAX2Z_ZjQk1KDTGU541jhHIVDuSJ4Dfph-DEYhqSZfUCnCmhFWyA135lyk-8d7sDA509SCk';
+  function b64ToU8(b64) {
+    var pad = '='.repeat((4 - b64.length % 4) % 4);
+    var raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function swReady() {
+    if (!('serviceWorker' in navigator)) return Promise.reject(new Error('no sw'));
+    return navigator.serviceWorker.ready;
+  }
+  function doSubscribe() {
+    return swReady().then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (sub) return sub;
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+      });
     });
+  }
+  function showSubSheet(sub) {
+    var old = document.getElementById('subsheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var json = JSON.stringify(sub.toJSON());
+    var wrap = el('div', 'stats-overlay'); wrap.id = 'subsheet';
+    var card = el('div', 'stats-card');
+    card.appendChild(el('h3', null, 'الإشعارات اتفعّلت'));
+    card.appendChild(el('p', 'stats-note', 'آخر خطوة: ابعت كود التفعيل ده لـ«نبض» عشان يبدأ يوصلك تنبيه الأخبار المهمة. دوس الزرار وهيتفتح واتساب بالكود جاهز.'));
+    var btn = el('button', 'stats-close', 'ابعت كود التفعيل');
+    btn.type = 'button';
+    btn.addEventListener('click', function () {
+      var msg = 'كود تفعيل إشعارات نبض:' + String.fromCharCode(10) + json;
+      try {
+        if (navigator.share) { navigator.share({ text: msg }).catch(function () {}); return; }
+      } catch (e) {}
+      try { navigator.clipboard.writeText(msg); btn.textContent = 'اتنسخ ✓'; } catch (e) {}
+    });
+    card.appendChild(btn);
+    var done = el('button', 'code-cancel', 'تمام');
+    done.type = 'button';
+    done.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+    card.appendChild(done);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
   }
   function askNotify() {
     var st = notifyState();
     if (st === 'unsupported' || st === 'ios-not-installed' || st === 'denied') { paintNotify(); return; }
-    if (st === 'granted') { paintNotify(); osOptIn(); return; }
     notifyBtnLabel('بفتح إذن الإشعارات…');
     notifyHint('استنى ثانية… لازم توافق على الرسالة اللي هتطلع من الجهاز.');
-    var settled = false;
-    var done = function (granted) {
-      if (settled) return;
-      settled = true;
-      if (granted) { osOptIn(); notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('تم ✓ الإشعارات اتفعّلت. هيوصلك تنبيه أول ما ينزل خبر مهم.'); }
-      else { notifyBtnLabel('الإشعارات مرفوضة'); notifyHint('رفضت الإشعارات. لو غيّرت رأيك: إعدادات الآيفون ← الإشعارات ← نبض ← «اسمح بالإشعارات»، وبعدين ارجع دوس الزرار.'); }
-      setTimeout(paintNotify, 2500);
+    var settle = function (granted) {
+      if (!granted) {
+        notifyBtnLabel('الإشعارات مرفوضة');
+        notifyHint('رفضت الإشعارات. لو غيّرت رأيك: إعدادات الجهاز ← الإشعارات ← نبض ← «اسمح بالإشعارات».');
+        setTimeout(paintNotify, 2500);
+        return;
+      }
+      doSubscribe().then(function (sub) {
+        notifyBtnLabel('الإشعارات مفعّلة ✓');
+        notifyHint('الإشعارات مفعّلة ✓ — ابعت كود التفعيل مرة واحدة وهتلاقي التنبيهات شغالة.');
+        showSubSheet(sub);
+        setTimeout(paintNotify, 3000);
+      }).catch(function () {
+        notifyBtnLabel('الإشعارات محتاجة تثبيت التطبيق');
+        notifyHint('الإشعارات على الآيفون بتشتغل بس بعد ما تضيف «نبض» للشاشة الرئيسية وتفتحه من الأيقونة. ' + IOS_STEPS);
+      });
     };
-    var nativeAsk = function () {
-      if (settled) return;
+    var ask = function () {
       try {
-        var r = window.Notification.requestPermission(function (res) { done(res === 'granted'); });
-        if (r && r.then) r.then(function (res) { done(res === 'granted'); }).catch(function () { done(false); });
-      } catch (e) { done(false); }
+        var r = window.Notification.requestPermission(function (res) { settle(res === 'granted'); });
+        if (r && r.then) r.then(function (res) { settle(res === 'granted'); }).catch(function () { settle(false); });
+      } catch (e) { settle(false); }
     };
-    osReady(function (OneSignal) {
-      var pr;
-      try { pr = OneSignal.Notifications.requestPermission(); } catch (e) { nativeAsk(); return; }
-      if (pr && pr.then) {
-        pr.then(function (g) { done(!!g); }).catch(function () { nativeAsk(); });
-        setTimeout(function () { if (!settled) nativeAsk(); }, 2200);
-      } else { done(!!pr); }
-    });
-    setTimeout(function () {
-      if (settled) return;
-      settled = true;
-      notifyBtnLabel('مفيش رد من الجهاز');
-      notifyHint('الجهاز ما ردّش على طلب الإشعارات. اقفل التطبيق وافتحه تاني من الأيقونة اللي على الشاشة، وبعدين دوس الزرار.');
-      setTimeout(paintNotify, 3000);
-    }, 15000);
+    if (st === 'granted') { doSubscribe().then(function (sub) { showSubSheet(sub); paintNotify(); }).catch(function () { ask(); }); return; }
+    ask();
   }
   ['btn-notify', 'btn-notify-2'].forEach(function (id) {
     var b = document.getElementById(id);
