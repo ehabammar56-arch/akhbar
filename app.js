@@ -447,15 +447,10 @@
   }
 
   function fitCardStart() {
-    var main = document.querySelector('main'), t3 = document.querySelector('.top3');
-    if (!main || !t3) return;
+    // شيل أي فراغ كان بيتحط تحت شريط التابات قبل أول محتوى
+    var main = document.querySelector('main');
+    if (!main) return;
     main.style.paddingTop = '';
-    if (window.pageYOffset > 5) return;
-    var cur = t3.getBoundingClientRect().top + window.pageYOffset;
-    if (cur < 80) { setTimeout(fitCardStart, 500); return; }
-    var target = Math.round((window.innerHeight || 844) * 0.49);
-    var d = target - cur;
-    if (d > 0) main.style.paddingTop = d + 'px';
   }
   window.addEventListener('load', function () { fitCardStart(); setTimeout(fitCardStart, 900); setTimeout(fitCardStart, 2400); });
   window.addEventListener('resize', function () { fitCardStart(); });
@@ -2213,21 +2208,25 @@
 
 
       var comp = (companyDoc && companyDoc.companies && companyDoc.companies[sym]) || null;
-      if (comp && comp.disclosures && comp.disclosures.length) {
+      if (comp) {
         var bd = el('div', 'block explain');
         bd.appendChild(el('span', 'lbl', 'إفصاحات الشركة الرسمية'));
-        var dl = el('div', 'stock-disc');
-        comp.disclosures.slice(0, 5).forEach(function (x) {
-          var a = el('a', 'stock-disc-item');
-          a.href = x.url || '#';
-          a.target = '_blank'; a.rel = 'noopener noreferrer';
-          a.appendChild(el('span', 'sd-date', arDiscDate(x.date)));
-          a.appendChild(el('span', 'sd-title', x.title || ''));
-          if (x.cat) a.appendChild(el('span', 'sd-cat', x.cat));
-          dl.appendChild(a);
-        });
-        bd.appendChild(dl);
-        bd.appendChild(el('p', 'fund-src', 'ملفات الإفصاح الرسمية من مباشر (البورصة المصرية) — بتفتح ملف الشركة الأصلي.'));
+        if (comp.disclosures && comp.disclosures.length) {
+          var dl = el('div', 'stock-disc');
+          comp.disclosures.slice(0, 5).forEach(function (x) {
+            var a = el('a', 'stock-disc-item');
+            a.href = x.url || '#';
+            a.target = '_blank'; a.rel = 'noopener noreferrer';
+            a.appendChild(el('span', 'sd-date', arDiscDate(x.date)));
+            a.appendChild(el('span', 'sd-title', x.title || ''));
+            if (x.cat) a.appendChild(el('span', 'sd-cat', x.cat));
+            dl.appendChild(a);
+          });
+          bd.appendChild(dl);
+          bd.appendChild(el('p', 'fund-src', 'ملفات الإفصاح الرسمية من مباشر (البورصة المصرية) — بتفتح ملف الشركة الأصلي.'));
+        } else {
+          bd.appendChild(el('p', 'stock-nodisc', 'مفيش إفصاحات منشورة على مباشر للشركة دي لحد دلوقتي. أول ما تنزل إفصاحات هتظهر هنا أوتوماتيك.'));
+        }
         card.appendChild(bd);
       }
 
@@ -3426,7 +3425,7 @@
 
   /* ===== تاب معلومات عامة ===== */
   /* ===== tab: books - accordion sections (arabic open by default, english closed) ===== */
-  var booksDocs = {}, booksOpen = { ar: false, en: false };
+  var booksDocs = {}, booksOpen = { ar: false, en: false }, bookCats = { ar: {}, en: {} };
   var BK_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function loadBooks(lang) {
     if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
@@ -3434,6 +3433,104 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.books && d.books.length) booksDocs[lang] = d; return booksDocs[lang]; })
       .catch(function () { return null; });
+  }
+  var bookSums = {}, bookSumsLoad = {};
+  function loadBookSums(lang) {
+    var L = lang === 'en' ? 'en' : 'ar';
+    if (bookSums[L]) return Promise.resolve(bookSums[L]);
+    if (bookSumsLoad[L]) return bookSumsLoad[L];
+    bookSumsLoad[L] = fetch('books-summaries-' + L + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { bookSums[L] = (d && d.summaries) || {}; return bookSums[L]; })
+      .catch(function () { bookSums[L] = {}; return bookSums[L]; });
+    return bookSumsLoad[L];
+  }
+  function bookLink(b) {
+    if (!b) return '#';
+    if (b.url) return b.url;
+    if (b.pdf) return b.pdf;
+    var q = encodeURIComponent(String(b.title || '') + ' ' + String(b.author || ''));
+    return 'https://www.google.com/search?tbm=bks&q=' + q;
+  }
+  function openBookSheet(b, en) {
+    var old = document.getElementById('booksheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'booksheet';
+    var card = el('div', 'ss-card bks-card');
+    if (en) card.setAttribute('dir', 'ltr');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '\u00d7');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', en ? 'Close' : 'إغلاق');
+    card.appendChild(closeBtn);
+    card.appendChild(el('h3', 'ss-title', b.title || ''));
+    var meta = (b.author || '') + (b.year ? ' \u00b7 ' + b.year : '');
+    if (meta) card.appendChild(el('div', 'ss-meta', meta));
+    var body = el('div', 'bks-body');
+    if (en) body.setAttribute('dir', 'auto');
+    body.appendChild(el('p', 'bks-note', en ? 'Loading the summary…' : 'بنجيب الملخص…'));
+    card.appendChild(body);
+    var foot = el('div', 'bks-foot');
+    var bookA = document.createElement('a');
+    bookA.className = 'bk-btn bk-btn-main';
+    bookA.href = bookLink(b); bookA.target = '_blank'; bookA.rel = 'noopener noreferrer';
+    bookA.textContent = en ? 'The book' : 'الكتاب';
+    foot.appendChild(bookA);
+    var done = el('button', 'primary', en ? 'OK' : 'تمام'); done.type = 'button';
+    foot.appendChild(done);
+    card.appendChild(foot);
+    wrap.appendChild(card);
+    function close() { wrap.classList.remove('in'); setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 200); }
+    done.addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) close(); });
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
+    loadBookSums(en ? 'en' : 'ar').then(function (map) {
+      var sm = map && map[b.slug || b.title];
+      body.innerHTML = '';
+      if (sm) {
+        if (sm.oneLine) body.appendChild(el('p', 'bks-one', sm.oneLine));
+        var chips = el('div', 'bks-chips');
+        if (sm.readingTime) {
+          var _rt = String(sm.readingTime);
+          var _ar = /[\u0600-\u06FF]/.test(_rt);
+          chips.appendChild(el('span', 'bks-chip', en ? (_ar ? _rt : 'About ' + _rt) : ('حوالي ' + _rt)));
+        }
+        if (en) chips.querySelectorAll('span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
+        if (chips.childNodes.length) body.appendChild(chips);
+        if (sm.whoFor) body.appendChild(el('p', 'bks-who', sm.whoFor));
+        (sm.sections || []).forEach(function (sec) {
+          if (!sec) return;
+          if (sec.heading) body.appendChild(el('h4', 'bks-h', sec.heading));
+          if (sec.body) body.appendChild(el('p', 'bks-para', sec.body));
+        });
+        (sm.paras || []).forEach(function (t) { body.appendChild(el('p', 'bks-para', t)); });
+        var ideas = sm.keyIdeas || [];
+        if (ideas.length) {
+                    body.appendChild(el('h4', 'bks-h', en ? 'Key ideas' : 'أهم الأفكار'));
+          var ARN = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+          var list = el('div', 'bks-ideas');
+          ideas.forEach(function (t, i) {
+            var row = el('div', 'bks-idea');
+            row.appendChild(el('span', 'bks-num', en ? String(i + 1) : (ARN[i] || String(i + 1))));
+            row.appendChild(el('span', 'bks-idea-t', t));
+            list.appendChild(row);
+          });
+          body.appendChild(list);
+        }
+        if (sm.take) {
+          body.appendChild(el('h4', 'bks-h', en ? 'Bottom line' : 'الخلاصة'));
+          body.appendChild(el('div', 'bks-take', sm.take));
+        }
+        body.appendChild(el('p', 'bks-src', en ? 'Summary written for Nabd from the book\u2019s main ideas.' : 'الملخص مكتوب لنبض من أفكار الكتاب الأساسية.'));
+        if (en) {
+          body.querySelectorAll('h4,p,li,div,span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
+        }
+      } else {
+        body.appendChild(el('p', 'bks-empty', en ? 'Summary coming soon' : 'الملخص لسه'));
+        body.appendChild(el('p', 'bks-note', en ? 'We are writing it.' : 'بنكتبه، وهيظهر هنا أول ما يبقى جاهز.'));
+      }
+    });
   }
   function bookLevelKey(l) {
     var v = String(l || '');
@@ -3511,11 +3608,25 @@
           });
           if (!list.length) return;
           var box = el('div', 'bk-cat');
-          var ch = el('h4', 'bk-cat-h');
+          var openMap = bookCats[lang] || (bookCats[lang] = {});
+          var catOpen = qq ? true : !!openMap[cat];
+          var ch = el('button', 'bk-cat-h' + (catOpen ? ' is-open' : ''));
+          ch.type = 'button';
+          ch.setAttribute('aria-expanded', catOpen ? 'true' : 'false');
           ch.appendChild(el('span', 'bk-cat-t', cat));
           ch.appendChild(el('span', 'bk-cat-n', list.length + (en ? ' books' : ' كتب')));
+          var cchev = el('span', 'bk-chev');
+          cchev.innerHTML = BK_CHEV;
+          ch.appendChild(cchev);
+          (function (c) {
+            ch.addEventListener('click', function () {
+              var m = bookCats[lang] || (bookCats[lang] = {});
+              m[c] = !m[c];
+              paint(search.value);
+            });
+          })(cat);
           box.appendChild(ch);
-          list.forEach(function (b, i) {
+          if (catOpen) list.forEach(function (b, i) {
             shown++;
             var card = el('article', 'bk-item');
             var top = el('div', 'bk-top');
@@ -3527,6 +3638,29 @@
             if (meta) card.appendChild(el('p', 'bk-meta', meta));
             if (b.why) card.appendChild(el('p', 'bk-why', b.why));
             if (b.level) card.appendChild(el('span', 'bk-lvl lvl-' + bookLevelKey(b.level), b.level));
+            var acts = el('div', 'bk-acts');
+            var bA = document.createElement('a');
+            bA.className = 'bk-btn bk-btn-main';
+            bA.href = bookLink(b);
+            bA.target = '_blank';
+            bA.rel = 'noopener noreferrer';
+            bA.textContent = en ? 'The book' : 'الكتاب';
+            acts.appendChild(bA);
+            var bS = el('button', 'bk-btn', en ? 'Summary' : 'ملخص');
+            bS.type = 'button';
+            (function (bb) { bS.addEventListener('click', function () { openBookSheet(bb, en); }); })(b);
+            acts.appendChild(bS);
+            card.appendChild(acts);
+            var freeU = b.pdf || b.free;
+            if (freeU) {
+              var fA = document.createElement('a');
+              fA.className = 'bk-free';
+              fA.href = freeU;
+              fA.target = '_blank';
+              fA.rel = 'noopener noreferrer';
+              fA.textContent = b.pdf ? (en ? 'Free full PDF' : 'PDF كامل مجاني') : (en ? 'Free full copy' : 'نسخة كاملة مجانية');
+              card.appendChild(fA);
+            }
             box.appendChild(card);
           });
           body.appendChild(box);
