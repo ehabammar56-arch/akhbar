@@ -686,6 +686,7 @@ html[data-theme="dark"] .primary { color: #06211f; }
 .stats-more { margin: 4px 0 0; font-size: .64rem; color: var(--muted); line-height: 1.5; }
 .stats-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 0; border-bottom: 1px dashed var(--line); background: none; color: var(--accent-ink); font-family: inherit; font-size: .76rem; font-weight: 800; padding: 7px 0; cursor: pointer; text-align: start; }
 .stats-link-go { font-size: .64rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.sub-code { width: 100%; box-sizing: border-box; margin: 4px 0 8px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: ui-monospace, Menlo, monospace; font-size: .6rem; line-height: 1.5; resize: none; overflow-wrap: anywhere; }
 
 /* بلوك هيدر تاب معلومات عامة: العنوان سطر، والأرقام + الأكتر فتحًا سطر */
 .tabhead.tabhead-info { flex-direction: column; align-items: stretch; gap: 3px; }

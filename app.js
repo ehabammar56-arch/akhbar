@@ -4085,23 +4085,34 @@
     var wrap = el('div', 'stats-overlay'); wrap.id = 'subsheet';
     var card = el('div', 'stats-card');
     card.appendChild(el('h3', null, 'الإشعارات اتفعّلت'));
-    card.appendChild(el('p', 'stats-note', 'آخر خطوة: ابعت كود التفعيل ده لـ«نبض» عشان يبدأ يوصلك تنبيه الأخبار المهمة. دوس الزرار وهيتفتح واتساب بالكود جاهز.'));
-    var btn = el('button', 'stats-close', 'ابعت كود التفعيل');
+    card.appendChild(el('p', 'stats-note', 'آخر خطوة: انسخ الكود ده وابعته في الشات مع «نبض» مرة واحدة عشان التنبيهات تبدأ.'));
+
+    var code = el('textarea', 'sub-code');
+    code.readOnly = true;
+    code.rows = 5;
+    code.dir = 'ltr';
+    code.value = json;
+    card.appendChild(code);
+
+    var btn = el('button', 'stats-close', 'انسخ الكود');
     btn.type = 'button';
     btn.addEventListener('click', function () {
-      var msg = 'كود تفعيل إشعارات نبض:' + String.fromCharCode(10) + json;
+      var done = function () { btn.textContent = 'اتنسخ ✓'; };
       try {
-        if (navigator.share) { navigator.share({ text: msg }).catch(function () {}); return; }
-      } catch (e) {}
-      try { navigator.clipboard.writeText(msg); btn.textContent = 'اتنسخ ✓'; } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(json).then(done).catch(function () { try { code.select(); document.execCommand('copy'); done(); } catch (e) {} });
+        } else { code.select(); document.execCommand('copy'); done(); }
+      } catch (e) { try { code.select(); } catch (e2) {} }
     });
     card.appendChild(btn);
-    var done = el('button', 'code-cancel', 'تمام');
-    done.type = 'button';
-    done.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
-    card.appendChild(done);
+
+    var done2 = el('button', 'code-cancel', 'تمام');
+    done2.type = 'button';
+    done2.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+    card.appendChild(done2);
     wrap.appendChild(card);
     document.body.appendChild(wrap);
+    try { code.focus(); code.setSelectionRange(0, json.length); } catch (e) {}
   }
   function askNotify() {
     var st = notifyState();
