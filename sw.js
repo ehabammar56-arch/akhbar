@@ -37,7 +37,7 @@ self.addEventListener('notificationclick', function (event) {
 });
 var SHELL = 'nabd-shell-d3276a34';
 var DATA = 'nabd-data-d3276a34';
-var ASSETS = ['./', './index.html', './styles.28f7c0ef.css', './app.1bae489a.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var ASSETS = ['./', './index.html', './styles.28f7c0ef.css', './app.fcb6a816.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
