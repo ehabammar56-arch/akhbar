@@ -1,0 +1,468 @@
+{
+ "generated_at": "2026-12-20T17:59:29+02:00",
+ "lang": "en",
+ "categories": [
+  "Self-development",
+  "Money and economics",
+  "Investing",
+  "Science",
+  "History",
+  "Philosophy",
+  "Psychology",
+  "Technology",
+  "Literature",
+  "Practical skills"
+ ],
+ "books": [
+  {
+   "cat": "Self-development",
+   "title": "Atomic Habits",
+   "author": "James Clear",
+   "year": 2018,
+   "why": "The clearest practical system for building small habits that stick, without relying on motivation.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Self-development",
+   "title": "How to Win Friends and Influence People",
+   "author": "Dale Carnegie",
+   "year": 1936,
+   "why": "Old but still the simplest guide to listening, remembering names and handling people without friction.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Self-development",
+   "title": "The 7 Habits of Highly Effective People",
+   "author": "Stephen R. Covey",
+   "year": 1989,
+   "why": "A structure for priorities and long-term direction that still holds up decades later.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Self-development",
+   "title": "Mindset",
+   "author": "Carol S. Dweck",
+   "year": 2006,
+   "why": "Explains why some people improve after failure and others stop, and how to shift toward the first group.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Self-development",
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "year": 2016,
+   "why": "A case and a method for protecting focused hours in a day built around interruptions.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "year": 2020,
+   "why": "Short chapters on why smart people still make bad money decisions, and what behaviour matters more than math.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Millionaire Next Door",
+   "author": "Thomas J. Stanley and William D. Danko",
+   "year": 1996,
+   "why": "Research on how ordinary earners actually build wealth, and how much of it is spending discipline.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Ascent of Money",
+   "author": "Niall Ferguson",
+   "year": 2008,
+   "why": "A history of finance from bills of exchange to mortgages, useful for seeing why the system looks the way it does.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Money and economics",
+   "title": "Poor Economics",
+   "author": "Abhijit V. Banerjee and Esther Duflo",
+   "year": 2011,
+   "why": "Field evidence on what actually helps people escape poverty, and why good intentions often fail.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Richest Man in Babylon",
+   "author": "George S. Clason",
+   "year": 1926,
+   "why": "Parables that put saving and compounding into plain language; a light first read on money discipline.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Investing",
+   "title": "The Little Book of Common Sense Investing",
+   "author": "John C. Bogle",
+   "year": 2007,
+   "why": "The case for low-cost index funds, made by the person who built the first one.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Investing",
+   "title": "The Intelligent Investor",
+   "author": "Benjamin Graham",
+   "year": 1949,
+   "why": "The classic on margin of safety and Mr Market; dense, but the foundation of value investing.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Investing",
+   "title": "A Random Walk Down Wall Street",
+   "author": "Burton G. Malkiel",
+   "year": 1973,
+   "why": "Why most active picking loses to the index over time, with the evidence laid out plainly.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Investing",
+   "title": "Common Stocks and Uncommon Profits",
+   "author": "Philip A. Fisher",
+   "year": 1958,
+   "why": "How to research a business properly before owning it, including the 'scuttlebutt' method.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Investing",
+   "title": "One Up on Wall Street",
+   "author": "Peter Lynch",
+   "year": 1989,
+   "why": "A fund manager's argument that ordinary observation of products and shops is real research.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Science",
+   "title": "Cosmos",
+   "author": "Carl Sagan",
+   "year": 1980,
+   "why": "Science writing that treats curiosity as the point; the best entry into astronomy and the scientific habit.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Science",
+   "title": "A Brief History of Time",
+   "author": "Stephen Hawking",
+   "year": 1988,
+   "why": "Space, time and black holes for readers without the maths, written with unusual clarity.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Science",
+   "title": "The Selfish Gene",
+   "author": "Richard Dawkins",
+   "year": 1976,
+   "why": "The gene-centred view of evolution that reshaped how biology is taught.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Science",
+   "title": "The Gene: An Intimate History",
+   "author": "Siddhartha Mukherjee",
+   "year": 2016,
+   "why": "A history of heredity and genetics that explains the science through the people who found it.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Science",
+   "title": "The Sixth Extinction",
+   "author": "Elizabeth Kolbert",
+   "year": 2014,
+   "why": "Field reporting on species loss, and the clearest account of what the evidence actually shows.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "History",
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "year": 2011,
+   "why": "A fast, opinionated sweep of human history; good for orientation, then check the claims elsewhere.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "History",
+   "title": "Guns, Germs, and Steel",
+   "author": "Jared Diamond",
+   "year": 1997,
+   "why": "A big argument about why some societies expanded faster than others, and where that argument strains.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "History",
+   "title": "The Silk Roads",
+   "author": "Peter Frankopan",
+   "year": 2015,
+   "why": "A world history told from the middle, which rebalances the usual Europe-first framing.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "History",
+   "title": "Postwar",
+   "author": "Tony Judt",
+   "year": 2005,
+   "why": "Europe from 1945 to the 2000s, dense but the standard single-volume account.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "History",
+   "title": "1491",
+   "author": "Charles C. Mann",
+   "year": 2005,
+   "why": "The Americas before Columbus, and how much of what is taught about them is out of date.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Philosophy",
+   "title": "The Problems of Philosophy",
+   "author": "Bertrand Russell",
+   "year": 1912,
+   "why": "A short, readable start on what philosophy actually asks and how to think about it.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Philosophy",
+   "title": "Meditations",
+   "author": "Marcus Aurelius",
+   "year": 180,
+   "why": "A Roman emperor's notes to himself on control, duty and staying calm; read a few pages at a time.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Philosophy",
+   "title": "The Story of Philosophy",
+   "author": "Will Durant",
+   "year": 1926,
+   "why": "A tour of the major thinkers, useful as a map before reading any of them directly.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Philosophy",
+   "title": "Justice: What's the Right Thing to Do?",
+   "author": "Michael J. Sandel",
+   "year": 2009,
+   "why": "Real dilemmas used to explain the main theories of fairness and rights.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Philosophy",
+   "title": "The Myth of Sisyphus",
+   "author": "Albert Camus",
+   "year": 1942,
+   "why": "An essay on meaning when certainty is gone; hard, but it changes how the question is asked.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Psychology",
+   "title": "Thinking, Fast and Slow",
+   "author": "Daniel Kahneman",
+   "year": 2011,
+   "why": "The reference on how judgment goes wrong, from the researcher who mapped most of the biases.",
+   "level": "Intermediate",
+   "start": true
+  },
+  {
+   "cat": "Psychology",
+   "title": "Man's Search for Meaning",
+   "author": "Viktor E. Frankl",
+   "year": 1946,
+   "why": "A psychiatrist's account of survival in the camps and what gave life meaning afterwards.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Psychology",
+   "title": "Influence",
+   "author": "Robert B. Cialdini",
+   "year": 1984,
+   "why": "The six levers of persuasion, and how to notice them being used on you.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Psychology",
+   "title": "Flow",
+   "author": "Mihaly Csikszentmihalyi",
+   "year": 1990,
+   "why": "What absorbed, satisfying work feels like and what conditions produce it.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Psychology",
+   "title": "The Body Keeps the Score",
+   "author": "Bessel van der Kolk",
+   "year": 2014,
+   "why": "How trauma is stored in the body, and what treatment evidence supports.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Technology",
+   "title": "The Innovators",
+   "author": "Walter Isaacson",
+   "year": 2014,
+   "why": "How computing was built by teams, not lone geniuses, from Ada Lovelace onward.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Technology",
+   "title": "Code: The Hidden Language of Computer Hardware and Software",
+   "author": "Charles Petzold",
+   "year": 1999,
+   "why": "Explains how a computer works from telegraph relays up to a working machine, with no prior background.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Technology",
+   "title": "Algorithms to Live By",
+   "author": "Brian Christian and Tom Griffiths",
+   "year": 2016,
+   "why": "Computer science ideas applied to everyday decisions like stopping, sorting and scheduling.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Technology",
+   "title": "The Phoenix Project",
+   "author": "Gene Kim, Kevin Behr and George Spafford",
+   "year": 2013,
+   "why": "A novel about fixing a broken IT organisation; the clearest read on why delivery slows down.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Technology",
+   "title": "The Singularity Is Near",
+   "author": "Ray Kurzweil",
+   "year": 2005,
+   "why": "A strong prediction about machine intelligence; read it as an argument to test, not a forecast.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Literature",
+   "title": "1984",
+   "author": "George Orwell",
+   "year": 1949,
+   "why": "The novel that supplies most of the vocabulary used to talk about surveillance and language.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Literature",
+   "title": "One Hundred Years of Solitude",
+   "author": "Gabriel Garcia Marquez",
+   "year": 1967,
+   "why": "The landmark of magical realism, and a portrait of a family and a continent repeating itself.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Literature",
+   "title": "Things Fall Apart",
+   "author": "Chinua Achebe",
+   "year": 1958,
+   "why": "A short novel that answers the colonial narrative from the inside; the standard first African novel in English.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Literature",
+   "title": "The Old Man and the Sea",
+   "author": "Ernest Hemingway",
+   "year": 1952,
+   "why": "A hundred pages on endurance and dignity, and the plainest demonstration of Hemingway's style.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Literature",
+   "title": "Beloved",
+   "author": "Toni Morrison",
+   "year": 1987,
+   "why": "A hard, precise novel on slavery and memory that rewards slow reading.",
+   "level": "Advanced",
+   "start": false
+  },
+  {
+   "cat": "Practical skills",
+   "title": "Getting Things Done",
+   "author": "David Allen",
+   "year": 2001,
+   "why": "A capture-and-review system for people who carry too much in their heads.",
+   "level": "Beginner",
+   "start": true
+  },
+  {
+   "cat": "Practical skills",
+   "title": "Make It Stick",
+   "author": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel",
+   "year": 2014,
+   "why": "What learning research says actually works: retrieval, spacing, and why rereading fails.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Practical skills",
+   "title": "The Elements of Style",
+   "author": "William Strunk Jr. and E. B. White",
+   "year": 1959,
+   "why": "Short rules for writing clearly; dated in places, still the fastest fix for bloated sentences.",
+   "level": "Beginner",
+   "start": false
+  },
+  {
+   "cat": "Practical skills",
+   "title": "Crucial Conversations",
+   "author": "Kerry Patterson, Joseph Grenny, Ron McMillan and Al Switzler",
+   "year": 2002,
+   "why": "How to hold a high-stakes conversation without either side shutting down.",
+   "level": "Intermediate",
+   "start": false
+  },
+  {
+   "cat": "Practical skills",
+   "title": "So Good They Can't Ignore You",
+   "author": "Cal Newport",
+   "year": 2012,
+   "why": "An argument against following passion, and for building rare skills instead.",
+   "level": "Intermediate",
+   "start": false
+  }
+ ]
+}
