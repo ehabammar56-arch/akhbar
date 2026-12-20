@@ -3425,8 +3425,8 @@
   }
 
   /* ===== تاب معلومات عامة ===== */
-  /* ===== tab: books guide - two sections (ar / en), each by specialization, in reading order ===== */
-  var booksDocs = {};
+  /* ===== tab: books - arabic/english strip, each opens its own panel ===== */
+  var booksDocs = {}, booksLang = 'ar';
   function loadBooks(lang) {
     if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
     return fetch('books-' + lang + '.json?t=' + Date.now(), { cache: 'no-store' })
@@ -3447,6 +3447,8 @@
       var _d = document.getElementById('daily'); if (_d) _d.hidden = true;
       var _dg = document.getElementById('digest-card'); if (_dg) _dg.hidden = true;
     } catch (e) {}
+    var lang = booksLang === 'en' ? 'en' : 'ar';
+    var en = lang === 'en';
     feedEl.innerHTML = '';
     feedEl.hidden = false;
 
@@ -3455,40 +3457,42 @@
 
     var head = el('div', 'bk-head');
     head.appendChild(el('h2', 'bk-h', 'كتب'));
-    head.appendChild(el('p', 'bk-sub', 'دليل قراءة: قسم عربي وقسم إنجليزي، وكل قسم متقسم بتخصصاته بترتيب القراءة — ابدأ بإيه وبعده إيه.'));
+    head.appendChild(el('p', 'bk-sub', 'دليل قراءة: اختار عربي أو English، وكل قسم متقسم بتخصصاته بترتيب القراءة.'));
     page.appendChild(head);
+
+    var strip = el('div', 'bk-tabs');
+    strip.setAttribute('role', 'tablist');
+    [['ar', 'عربي'], ['en', 'English']].forEach(function (pr) {
+      var b = el('button', 'bk-tab' + (lang === pr[0] ? ' is-active' : ''), pr[1]);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', lang === pr[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (booksLang === pr[0]) return;
+        booksLang = pr[0];
+        renderBooks();
+        try { window.scrollTo(0, 0); } catch (e) {}
+      });
+      strip.appendChild(b);
+    });
+    page.appendChild(strip);
+
+    var holder = el('div', 'bk-lang');
+    if (en) holder.setAttribute('dir', 'ltr');
+    page.appendChild(holder);
 
     var search = document.createElement('input');
     search.type = 'search';
     search.className = 'bk-search';
-    search.dir = 'rtl';
-    search.placeholder = 'دوّر بالعنوان أو المؤلف…';
-    page.appendChild(search);
+    search.dir = en ? 'ltr' : 'rtl';
+    search.placeholder = en ? 'Search by title or author…' : 'دوّر بالعنوان أو المؤلف…';
+    holder.appendChild(search);
+
+    var body = el('div', 'bk-body');
+    holder.appendChild(body);
     feedEl.appendChild(page);
 
-    var sections = el('div', 'bk-sections');
-    page.appendChild(sections);
-
-    function section(lang) {
-      var en = lang === 'en';
-      var wrap = el('section', 'bk-sec');
-      var h = el('h3', 'bk-sec-h');
-      h.appendChild(el('span', 'bk-sec-t', en ? 'English' : 'عربي'));
-      var cnt = el('span', 'bk-sec-n', '');
-      h.appendChild(cnt);
-      wrap.appendChild(h);
-      var holder = el('div', 'bk-lang');
-      if (en) holder.setAttribute('dir', 'ltr');
-      wrap.appendChild(holder);
-      var body = el('div', 'bk-body');
-      holder.appendChild(body);
-      sections.appendChild(wrap);
-      return { body: body, count: cnt, en: en };
-    }
-    var S = { ar: section('ar'), en: section('en') };
-
-    function paintOne(lang, q) {
-      var sec = S[lang], en = sec.en, body = sec.body;
+    function paint(q) {
       body.innerHTML = '';
       var doc = booksDocs[lang];
       if (!doc) { body.appendChild(el('p', 'bk-note', en ? 'Loading the list…' : 'بنجيب قايمة الكتب…')); return; }
@@ -3525,12 +3529,10 @@
         body.appendChild(box);
       });
       if (!shown) body.appendChild(el('p', 'bk-note', en ? 'No book matches that search.' : 'مفيش كتاب بالاسم ده.'));
-      sec.count.textContent = shown ? shown + (en ? ' books' : ' كتاب') : '';
     }
 
-    function paint(q) { paintOne('ar', q); paintOne('en', q); }
     paint('');
-    Promise.all([loadBooks('ar'), loadBooks('en')]).then(function () { paint(search.value); });
+    loadBooks(lang).then(function () { paint(search.value); });
     search.addEventListener('input', function () { paint(search.value); });
   }
 
