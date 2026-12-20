@@ -746,13 +746,13 @@
     }
     urls.forEach(function (u) {
       var it = byUrl[u];
-      if (!it || have[it.url]) return;
+      if (!it || have[it.url] || !langOK(it)) return;
       var k = topicKey(it);
       if (usedTopic[k]) return;
       out.push(it); have[it.url] = 1; usedTopic[k] = 1;
     });
     if (out.length < 5) {
-      data.items.filter(function (i) { return i.tab === activeTab; }).forEach(function (i) {
+      data.items.filter(function (i) { return i.tab === activeTab && langOK(i); }).forEach(function (i) {
         if (out.length >= 5 || have[i.url]) return;
         var k = topicKey(i);
         if (usedTopic[k]) return;
@@ -813,7 +813,7 @@
 
   function renderBreaking() {
     var manual = (data && data.breaking_manual) || [];
-    var list = manual.length ? manual.slice(0, 5) : ((data && data.breaking) || []).slice(0, 5);
+    var list = manual.length ? manual.slice(0, 5) : ((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }).slice(0, 5);
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
     breakingEl.innerHTML = '';
     var h = el('div', 'breaking-h');
@@ -2703,8 +2703,9 @@
     });
     return out;
   }
+  function langOK(it) { return (it && it.lang === 'en') === isEN(); }
   var _curRaw = currentItems;
-  currentItems = function () { return dedupeList(_curRaw()); };
+  currentItems = function () { return dedupeList(_curRaw().filter(langOK)); };
 
   function render() {
     feedEl.innerHTML = '';
