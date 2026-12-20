@@ -50,6 +50,19 @@
     'آخر تحديث': 'Last update', 'بتوقيت القاهرة': 'Cairo time', 'الأندية المصرية': 'Egyptian clubs',
     'الجولة الجاية': 'Next round', 'الدوري المصري': 'Egyptian Premier League', 'مصري': 'Egyptian',
     'الهدافين —': 'Scorers —', 'انتهت': 'FT', 'جارية': 'Live', 'النتيجة': 'Result', 'النهاردة': 'Today',
+    'بيع': 'Sell', 'شراء': 'Buy',
+    'EGX33 الشريعة': 'EGX33 Sharia', 'البورصة المصرية': 'Egyptian Exchange',
+    'متابعة': 'Follow', 'متابع ✓': 'Following ✓',
+    'دوس على أي شركة تفتح كارت الشركة، و«متابعة» تثبّتها عندك.': 'Tap any company to open its card; Follow pins it for you.',
+    'بنجيب قايمة الأسهم…': 'Loading the stock list…', 'مفيش شركة بالاسم ده.': 'No company with that name.',
+    'أمريكا': 'US', 'أوروبا': 'Europe', 'آسيا': 'Asia', 'السلع': 'Commodities',
+    'ناسداك': 'Nasdaq', 'داو جونز': 'Dow Jones', 'راسل 2000': 'Russell 2000',
+    'فوتسي 100': 'FTSE 100', 'داكس': 'DAX', 'كاك 40': 'CAC 40', 'يورو ستوكس 50': 'Euro Stoxx 50',
+    'إيبكس 35': 'IBEX 35', 'فوتسي إم آي بي': 'FTSE MIB',
+    'تداول السعودية': 'Saudi Exchange', 'دبي': 'Dubai', 'أبوظبي': 'Abu Dhabi', 'قطر': 'Qatar',
+    'الكويت': 'Kuwait', 'مسقط': 'Muscat', 'البحرين': 'Bahrain',
+    'نيكاي': 'Nikkei', 'هانج سنج': 'Hang Seng', 'شنغهاي': 'Shanghai',
+    'برنت': 'Brent', 'غرب تكساس': 'WTI', 'الذهب': 'Gold', 'النحاس': 'Copper',
     'لا أخبار في القسم ده دلوقتي': 'No stories in this section yet', 'جرّب تحديث بعد شوية.': 'Try refreshing in a moment.',
     'محتاج نت للبحث في الأرشيف': 'Connection needed to search the archive',
     'محتاج نت عشان نحمّل المعلومات': 'Connection needed to load facts',
@@ -174,6 +187,8 @@
   };
   function isEN() { return LANG === 'en'; }
   function tr(s) { return isEN() && EN[s] ? EN[s] : s; }
+  var TEAM_EN = {"آرسنال": "Arsenal", "أبو قير للأسمدة": "Abu Qir Fertilizers", "أتالانتا": "Atalanta", "أتلتيكو مدريد": "Atletico Madrid", "أودينيزي": "Udinese", "أورلاندو بايرتس": "Orlando Pirates", "أياكس": "Ajax", "إستريلا": "Estrela", "إلتشي": "Elche", "اتحاد العاصمة": "USM Alger", "الأهلي": "Al Ahly", "الاتحاد السكندري": "Al Ittihad Alexandria", "البنك الاهلي": "National Bank of Egypt", "الجونة": "El Gouna", "الخلود": "Al Kholood", "الرجاء البيضاوي": "Raja Casablanca", "الزمالك": "Zamalek", "الشرقية إنبي": "Enppi", "الصفاقسي": "CS Sfaxien", "القناة": "El Qanah", "الكوكب المراكشي": "Kawkab Marrakech", "المصري": "Al Masry", "المقاولون العرب": "Arab Contractors", "النادي الرياضي المكناسي": "COD Meknes", "النصر السعودي": "Al Nassr", "ايندهوفن": "PSV Eindhoven", "بترول أسيوط": "Petrol Asyut", "بريسيور": "Bressuire", "بشكتاش": "Besiktas", "بلاك بولز": "Black Bulls", "بورغ بيرونا": "Bourg-Peronnas", "بوروسيا مونشنجلادباخ": "Borussia Monchengladbach", "بيراميدز": "Pyramids FC", "بيسانسون": "Besancon", "جنوى": "Genoa", "جو أهيد إيجلز": "Go Ahead Eagles", "حسنية أغادير": "Hassania Agadir", "خيتافي": "Getafe", "ديبورتيفو ألافيس": "Deportivo Alaves", "ديبورتيفو لاكورونيا": "Deportivo La Coruna", "رايبيرتسفيلر": "Reipertswiller", "ريال باماكو": "Real Bamako", "ريال مدريد": "Real Madrid", "ريزة سبور": "Rizespor", "زد": "Zed", "زفوله": "Zwolle", "سانت أومير": "Saint-Omer", "سانتا كلارا": "Santa Clara", "سموحة": "Smouha", "سيراميكا كليوباترا": "Ceramica Cleopatra", "سيلتا فيجو": "Celta Vigo", "شالكه 04": "Schalke 04", "طلائع الجيش": "Tala’ea El Gaish", "غزل المحلة": "Ghazl El Mahalla", "فلوري ميروجيس": "Fleury Merogis", "فيتوريا غيمارايش": "Vitoria Guimaraes", "كولومبي سبورتيف": "Colombe Sportive", "كونكارنو": "Concarneau", "لى جينيه أنغليه": "Le Genest Angle", "ليفانتي": "Levante", "لينس": "Lens", "ماريتيمو": "Maritimo", "مانشستر يونايتد": "Manchester United", "مرسيليا إندوم": "Marseille Endoume", "منتخب السويس بتروجيت": "Petrojet", "مودرن سبورت": "Modern Sport", "موريرنسي": "Moreirense", "موناكو": "Monaco", "نابولي": "Napoli", "ناسيونال": "Nacional", "نهضة الزمامرة": "Nahdat Zemamra", "نواديبو": "Nouadhibou", "هوفنهايم": "Hoffenheim", "وادي دجلة": "Wadi Degla", "ويليت إس سي": "Willett SC", "يونيون برلين": "Union Berlin", "الإسماعيلي": "Ismaily", "الاسماعيلي": "Ismaily", "فاركو": "Pharco", "الداخلية": "El Dakhleya", "أسوان": "Aswan", "اسوان": "Aswan", "بتروجت": "Petrojet", "إنبي": "Enppi", "انبي": "Enppi", "المحلة": "El Mahalla", "سيراميكا": "Ceramica Cleopatra", "فيتوريا": "Vitoria", "غولدن أروز": "Golden Arrows", "سيمبا": "Simba SC", "نهضة بركان": "RS Berkane", "الترجي": "Esperance", "الوداد": "Wydad Casablanca"};
+  function teamEN(n) { return isEN() && TEAM_EN[n] ? TEAM_EN[n] : (n || ''); }
   var TR_DAYS = { 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue', 'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri', 'السبت': 'Sat' };
   var TR_MONTHS = { 'يناير': 'Jan', 'فبراير': 'Feb', 'مارس': 'Mar', 'أبريل': 'Apr', 'مايو': 'May', 'يونيو': 'Jun',
                     'يوليو': 'Jul', 'أغسطس': 'Aug', 'سبتمبر': 'Sep', 'أكتوبر': 'Oct', 'نوفمبر': 'Nov', 'ديسمبر': 'Dec' };
@@ -181,7 +196,10 @@
     if (!key) return key;
     if (EN[key]) return EN[key];
     var m;
-    if ((m = /^قبل\s+(\d+)?\s*(دقيقة|دقائق|ساعة|ساعات|يوم|أيام)$/.exec(key))) {
+    if ((m = /^قبل\s+(\d+)?\s*(دقيقة|دقائق|ساعة|ساعات|يوم|أيام|ساعتين|دقيقتين|يومين)$/.exec(key))) {
+      if (m[2] === 'ساعتين') return '2 hours ago';
+      if (m[2] === 'دقيقتين') return '2 mins ago';
+      if (m[2] === 'يومين') return '2 days ago';
       var n2 = m[1] || '1';
       var u = /دقيق/.test(m[2]) ? (n2 === '1' ? 'min' : 'mins') : /ساع/.test(m[2]) ? (n2 === '1' ? 'hour' : 'hours') : (n2 === '1' ? 'day' : 'days');
       return n2 + ' ' + u + ' ago';
@@ -194,8 +212,8 @@
     if (key === 'قبل يوم') return '1 day ago';
     if (key === 'الآن') return 'now';
     if (key === 'أمس') return 'Yesterday';
-    if ((m = /^شراء\s+(.+)$/.exec(key))) return 'Buy ' + m[1];
-    if ((m = /^بيع\s+(.+)$/.exec(key))) return 'Sell ' + m[1];
+    if ((m = /^شراء\s+([^·•]+)$/.exec(key))) return 'Buy ' + m[1].trim();
+    if ((m = /^بيع\s+([^·•]+)$/.exec(key))) return 'Sell ' + m[1].trim();
     if ((m = /^([\d.,]+)\s*ج$/.exec(key))) return m[1] + ' EGP';
     if ((m = /^الذهب عيار\s*(\d+)$/.exec(key))) return 'Gold ' + m[1] + 'K';
     if ((m = /^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s+(\d{1,2})\s+(\S+)$/.exec(key)))
@@ -210,10 +228,20 @@
       return TR_DAYS[m[1]] + ' ' + m[2] + ' ' + (TR_MONTHS[m[3]] || m[3]) + ' · updated ' + m[4] + m[5];
     var mm = /^(أهم أخبار في|معلومات|أخبار)\s+(.+)$/.exec(key);
     if (mm && EN[mm[1]] && EN[mm[2]]) return EN[mm[1]] + ' ' + EN[mm[2]];
+    if ((m = /^آخر تحديث\s+([\d:]+)\s*[·•]?$/.exec(key))) return 'updated ' + m[1];
+    if ((m = /^(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)$/.exec(key)))
+      return m[1] + ' ' + TR_MONTHS[m[2]];
     if (/[·•]/.test(key)) {
       var parts = key.split(/\s*[·•]\s*/);
-      var out2 = parts.map(function (pp) { return trText(pp); });
-      if (out2.join('|') !== parts.join('|')) return out2.join(' · ');
+      var out2 = parts.map(function (pp) {
+        if (pp === '') return '';
+        var r0 = trText(pp);
+        if (r0 == null && !/[؀-ۿ]/.test(pp)) return pp;
+        return r0;
+      });
+      var allOk = true;
+      for (var pi = 0; pi < parts.length; pi++) { if (parts[pi] !== '' && out2[pi] == null) { allOk = false; break; } }
+      if (allOk && out2.join('|') !== parts.join('|')) return out2.join(' · ');
     }
     return null;
   }
@@ -240,11 +268,13 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang-opt]'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang-opt') === LANG);
     });
-    translateNode(document.body);
     paintLangBtn();
     try { renderDaily(); } catch (e) {}
     try { paintDigestCard(); } catch (e) {}
     try { render(); } catch (e) {}
+    translateNode(document.body);
+    setTimeout(function () { try { translateNode(document.body); } catch (e) {} }, 700);
+    setTimeout(function () { try { translateNode(document.body); } catch (e) {} }, 2000);
   }
   function paintLangBtn() {
     var t = document.getElementById('btn-lang-txt');
@@ -1327,7 +1357,7 @@
     lb.innerHTML = '';
     var head = el('div', 'tabhead');
     head.appendChild(el('strong', null, 'البورصة المصرية'));
-    head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + ' شركة مدرجة'));
+    head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + (isEN() ? ' listed companies' : ' شركة مدرجة')));
     lb.appendChild(head);
     var oldIdx = document.querySelector('#main > .idx-row');
     if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
@@ -1342,7 +1372,7 @@
     var box = el('div', 'co-search');
     var inp = document.createElement('input');
     inp.type = 'search'; inp.className = 'sp-input'; inp.dir = 'rtl';
-    inp.placeholder = 'دوّر بالاسم أو بالرمز…';
+    inp.placeholder = isEN() ? 'Search by name or ticker…' : 'دوّر بالاسم أو بالرمز…';
     inp.value = coQuery;
     box.appendChild(inp);
     lb.appendChild(box);
@@ -1366,13 +1396,13 @@
         var row = el('div', 'co-row');
         var info = el('button', 'co-open');
         info.type = 'button';
-        var nm = el('span', 'co-name', x.name_ar || x.name_en || x.sym);
+        var nm = el('span', 'co-name', isEN() ? (x.name_en || x.sym) : (x.name_ar || x.name_en || x.sym));
         info.appendChild(nm);
         info.appendChild(el('span', 'co-sym', x.sym));
         info.addEventListener('click', function () { openStockSheet(x.sym); });
         row.appendChild(info);
         var on = follow.indexOf(x.sym) !== -1;
-        var f = el('button', 'co-follow' + (on ? ' on' : ''), on ? 'متابع ✓' : 'متابعة');
+        var f = el('button', 'co-follow' + (on ? ' on' : ''), tr(on ? 'متابع ✓' : 'متابعة'));
         f.type = 'button';
         f.setAttribute('aria-label', (on ? 'إلغاء متابعة ' : 'متابعة ') + (x.name_ar || x.sym));
         f.addEventListener('click', function (ev) { ev.stopPropagation(); toggleFollow(x.sym); paint(); });
@@ -1381,7 +1411,7 @@
       });
       if (!rows.length) list.appendChild(el('p', 'tabnote', 'مفيش شركة بالاسم ده.'));
       if (rows.length > coLimit) {
-        var b = el('button', 'co-more-btn', 'شوف باقي الشركات (' + (rows.length - coLimit) + ')');
+        var b = el('button', 'co-more-btn', (isEN() ? 'Show remaining companies (' : 'شوف باقي الشركات (') + (rows.length - coLimit) + ')');
         b.type = 'button';
         b.addEventListener('click', function () { coLimit += 120; paint(); });
         moreBox.appendChild(b);
@@ -2543,7 +2573,7 @@
         var sc = scores[pairKey(m.home, m.away)];
         var started = !!(sc && sc.value && !sc.kickoff && !/مابدأش/.test(sc.state || '') && !/مابدأش/.test(sc.note || ''));
         var row = el('div', 'lb-match');
-        row.appendChild(el('div', 'lb-main', (m.home || '') + ' × ' + (m.away || '')));
+        row.appendChild(el('div', 'lb-main', teamEN(m.home) + ' × ' + teamEN(m.away)));
         var meta = el('div', 'lb-mrow');
         var mv = el('span', 'lb-val', started ? sc.value : (m.time || ''));
         mv.appendChild(matchDot(matchState(m)));
@@ -2568,8 +2598,10 @@
             byTeam[k] = byTeam[k] || [];
             byTeam[k].push((g0.player || '') + ' ' + (g0.minute || ''));
           });
-          var line = Object.keys(byTeam).map(function (k) { return k + ': ' + byTeam[k].join('، '); }).join(' · ');
-          row.appendChild(el('div', 'lb-scorers', 'الهدافين — ' + line));
+          var line = isEN()
+            ? Object.keys(byTeam).map(function (k) { return teamEN(k) + ' ' + byTeam[k].length; }).join(' · ')
+            : Object.keys(byTeam).map(function (k) { return k + ': ' + byTeam[k].join('، '); }).join(' · ');
+          row.appendChild(el('div', 'lb-scorers', (isEN() ? 'Scorers — ' : 'الهدافين — ') + line));
         }
         return row;
       }
