@@ -3425,8 +3425,9 @@
   }
 
   /* ===== تاب معلومات عامة ===== */
-  /* ===== tab: books - arabic/english strip, each opens its own panel ===== */
-  var booksDocs = {}, booksLang = 'ar';
+  /* ===== tab: books - accordion sections (arabic open by default, english closed) ===== */
+  var booksDocs = {}, booksOpen = { ar: true, en: false };
+  var BK_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function loadBooks(lang) {
     if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
     return fetch('books-' + lang + '.json?t=' + Date.now(), { cache: 'no-store' })
@@ -3447,93 +3448,99 @@
       var _d = document.getElementById('daily'); if (_d) _d.hidden = true;
       var _dg = document.getElementById('digest-card'); if (_dg) _dg.hidden = true;
     } catch (e) {}
-    var lang = booksLang === 'en' ? 'en' : 'ar';
-    var en = lang === 'en';
     feedEl.innerHTML = '';
     feedEl.hidden = false;
 
     var page = el('section', 'books-page');
     page.id = 'books-page';
-
     var head = el('div', 'bk-head');
     head.appendChild(el('h2', 'bk-h', 'كتب'));
-    head.appendChild(el('p', 'bk-sub', 'دليل قراءة: اختار عربي أو English، وكل قسم متقسم بتخصصاته بترتيب القراءة.'));
+    head.appendChild(el('p', 'bk-sub', 'دليل قراءة: افتح القسم اللي تحبه، وكل قسم متقسم بتخصصاته بترتيب القراءة.'));
     page.appendChild(head);
-
-    var strip = el('div', 'bk-tabs');
-    strip.setAttribute('role', 'tablist');
-    [['ar', 'عربي'], ['en', 'English']].forEach(function (pr) {
-      var b = el('button', 'bk-tab' + (lang === pr[0] ? ' is-active' : ''), pr[1]);
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', lang === pr[0] ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        if (booksLang === pr[0]) return;
-        booksLang = pr[0];
-        renderBooks();
-        try { window.scrollTo(0, 0); } catch (e) {}
-      });
-      strip.appendChild(b);
-    });
-    page.appendChild(strip);
-
-    var holder = el('div', 'bk-lang');
-    if (en) holder.setAttribute('dir', 'ltr');
-    page.appendChild(holder);
-
-    var search = document.createElement('input');
-    search.type = 'search';
-    search.className = 'bk-search';
-    search.dir = en ? 'ltr' : 'rtl';
-    search.placeholder = en ? 'Search by title or author…' : 'دوّر بالعنوان أو المؤلف…';
-    holder.appendChild(search);
-
-    var body = el('div', 'bk-body');
-    holder.appendChild(body);
     feedEl.appendChild(page);
 
-    function paint(q) {
-      body.innerHTML = '';
-      var doc = booksDocs[lang];
-      if (!doc) { body.appendChild(el('p', 'bk-note', en ? 'Loading the list…' : 'بنجيب قايمة الكتب…')); return; }
-      var cats = doc.categories || [];
-      var books = doc.books || [];
-      var qq = String(q || '').trim().toLowerCase();
-      var shown = 0;
-      cats.forEach(function (cat) {
-        var list = books.filter(function (b) {
-          if (b.cat !== cat) return false;
-          if (!qq) return true;
-          return (((b.title || '') + ' ' + (b.author || ''))).toLowerCase().indexOf(qq) !== -1;
-        });
-        if (!list.length) return;
-        var box = el('div', 'bk-cat');
-        var ch = el('h4', 'bk-cat-h');
-        ch.appendChild(el('span', 'bk-cat-t', cat));
-        ch.appendChild(el('span', 'bk-cat-n', list.length + (en ? ' books' : ' كتب')));
-        box.appendChild(ch);
-        list.forEach(function (b, i) {
-          shown++;
-          var card = el('article', 'bk-item');
-          var top = el('div', 'bk-top');
-          top.appendChild(el('span', 'bk-step', String(i + 1)));
-          top.appendChild(el('h5', 'bk-title', b.title || ''));
-          if (i === 0) top.appendChild(el('span', 'bk-start', en ? 'Start here' : 'ابدأ من هنا'));
-          card.appendChild(top);
-          var meta = (b.author || '') + (b.year ? ' · ' + b.year : '');
-          if (meta) card.appendChild(el('p', 'bk-meta', meta));
-          if (b.why) card.appendChild(el('p', 'bk-why', b.why));
-          if (b.level) card.appendChild(el('span', 'bk-lvl lvl-' + bookLevelKey(b.level), b.level));
-          box.appendChild(card);
-        });
-        body.appendChild(box);
+    ['ar', 'en'].forEach(function (lang) {
+      var en = lang === 'en';
+      var open = !!booksOpen[lang];
+      var sec = el('section', 'bk-sec' + (open ? ' is-open' : ''));
+      var btn = el('button', 'bk-sec-h');
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.appendChild(el('span', 'bk-sec-t', en ? 'English' : 'عربي'));
+      var n = el('span', 'bk-sec-n', booksDocs[lang] ? booksDocs[lang].books.length + (en ? ' books' : ' كتاب') : '');
+      btn.appendChild(n);
+      var chev = el('span', 'bk-chev');
+      chev.innerHTML = BK_CHEV;
+      btn.appendChild(chev);
+      btn.addEventListener('click', function () {
+        booksOpen[lang] = !booksOpen[lang];
+        renderBooks();
       });
-      if (!shown) body.appendChild(el('p', 'bk-note', en ? 'No book matches that search.' : 'مفيش كتاب بالاسم ده.'));
-    }
+      sec.appendChild(btn);
 
-    paint('');
-    loadBooks(lang).then(function () { paint(search.value); });
-    search.addEventListener('input', function () { paint(search.value); });
+      var holder = el('div', 'bk-lang');
+      if (en) holder.setAttribute('dir', 'ltr');
+      holder.hidden = !open;
+      sec.appendChild(holder);
+
+      var search = document.createElement('input');
+      search.type = 'search';
+      search.className = 'bk-search';
+      search.dir = en ? 'ltr' : 'rtl';
+      search.placeholder = en ? 'Search by title or author…' : 'دوّر بالعنوان أو المؤلف…';
+      holder.appendChild(search);
+      var body = el('div', 'bk-body');
+      holder.appendChild(body);
+      page.appendChild(sec);
+
+      function paint(q) {
+        body.innerHTML = '';
+        var doc = booksDocs[lang];
+        if (!doc) { body.appendChild(el('p', 'bk-note', en ? 'Loading the list…' : 'بنجيب قايمة الكتب…')); return; }
+        var cats = doc.categories || [];
+        var books = doc.books || [];
+        var qq = String(q || '').trim().toLowerCase();
+        var shown = 0;
+        cats.forEach(function (cat) {
+          var list = books.filter(function (b) {
+            if (b.cat !== cat) return false;
+            if (!qq) return true;
+            return (((b.title || '') + ' ' + (b.author || ''))).toLowerCase().indexOf(qq) !== -1;
+          });
+          if (!list.length) return;
+          var box = el('div', 'bk-cat');
+          var ch = el('h4', 'bk-cat-h');
+          ch.appendChild(el('span', 'bk-cat-t', cat));
+          ch.appendChild(el('span', 'bk-cat-n', list.length + (en ? ' books' : ' كتب')));
+          box.appendChild(ch);
+          list.forEach(function (b, i) {
+            shown++;
+            var card = el('article', 'bk-item');
+            var top = el('div', 'bk-top');
+            top.appendChild(el('span', 'bk-step', String(i + 1)));
+            top.appendChild(el('h5', 'bk-title', b.title || ''));
+            if (i === 0) top.appendChild(el('span', 'bk-start', en ? 'Start here' : 'ابدأ من هنا'));
+            card.appendChild(top);
+            var meta = (b.author || '') + (b.year ? ' · ' + b.year : '');
+            if (meta) card.appendChild(el('p', 'bk-meta', meta));
+            if (b.why) card.appendChild(el('p', 'bk-why', b.why));
+            if (b.level) card.appendChild(el('span', 'bk-lvl lvl-' + bookLevelKey(b.level), b.level));
+            box.appendChild(card);
+          });
+          body.appendChild(box);
+        });
+        if (!shown) body.appendChild(el('p', 'bk-note', en ? 'No book matches that search.' : 'مفيش كتاب بالاسم ده.'));
+        n.textContent = booksDocs[lang] ? booksDocs[lang].books.length + (en ? ' books' : ' كتاب') : '';
+      }
+
+      if (open) {
+        paint('');
+        loadBooks(lang).then(function () { paint(search.value); });
+        search.addEventListener('input', function () { paint(search.value); });
+      } else {
+        body.appendChild(el('p', 'bk-note', en ? 'Loading the list…' : 'بنجيب قايمة الكتب…'));
+      }
+    });
   }
 
   function renderInfo() {
