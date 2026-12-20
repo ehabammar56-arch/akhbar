@@ -1526,12 +1526,58 @@
     if (w) w.hidden = true;
   }
 
+  var archiveLoading = false, archiveP = null, archiveOffline = false, archiveFailAt = 0;
+
+  // حالة زرار «أخبار أقدم»: تحميل / محتاج نت
+  function paintMoreState() {
+    var wrap = document.getElementById('more-wrap');
+    var btn = document.getElementById('more');
+    if (!btn || !wrap) return;
+    var note = document.getElementById('more-note');
+    if (!note) {
+      note = el('p', 'tabnote', '');
+      note.id = 'more-note';
+      note.hidden = true;
+      wrap.appendChild(note);
+    }
+    if (archiveLoading) {
+      btn.disabled = true;
+      btn.textContent = 'بيتحمّل…';
+    } else {
+      btn.disabled = false;
+      if (archive) {
+        var n = archive.filter(function (i) { return i.tab === activeTab; }).length;
+        btn.textContent = n ? 'أخبار أقدم (' + Math.max(0, n - archShown) + ')' : 'أخبار أقدم';
+      } else if (btn.textContent === 'بيتحمّل…' || !btn.textContent) {
+        btn.textContent = 'أخبار أقدم';
+      }
+    }
+    if (archiveOffline && !archive) {
+      note.textContent = 'محتاج نت عشان نحمّل الأخبار الأقدم. اتأكد من الاتصال وجرب تاني.';
+      note.hidden = false;
+      wrap.hidden = false;
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+  }
+
   function loadArchive() {
     if (archive) return Promise.resolve(archive);
-    return fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP'); return r.json(); })
-      .then(function (d) { archive = (d && d.items) || []; return archive; })
-      .catch(function () { archive = []; return archive; });
+    if (archiveP) return archiveP;
+    if (archiveOffline && (Date.now() - archiveFailAt) < 15000) return Promise.resolve([]);
+    archiveLoading = true; paintMoreState();
+    archiveP = fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { archive = (d && d.items) || []; archiveOffline = false; return archive; })
+      .catch(function () { archive = null; archiveOffline = true; archiveFailAt = Date.now(); return []; })
+      .then(function (x) {
+        archiveLoading = false; archiveP = null;
+        paintMoreState();
+        if (view === 'feed' || view === 'search') render();
+        return x;
+      });
+    return archiveP;
   }
 
   function showMore() {
@@ -1541,7 +1587,10 @@
     loadArchive().then(function (list) {
       var mine = list.filter(function (i) { return i.tab === activeTab; });
       var slice = mine.slice(archShown, archShown + ARCH_PAGE);
-      if (!slice.length) { wrap.hidden = true; return; }
+      if (!slice.length) {
+        if (archiveOffline) { paintMoreState(); return; }
+        wrap.hidden = true; return;
+      }
       var frag = document.createDocumentFragment();
       slice.forEach(function (i) { frag.appendChild(card(i, { showTab: false, fromArchive: true })); });
       feedEl.appendChild(frag);
@@ -2537,6 +2586,10 @@
       return;
     }
     if (view === 'search' && !items.length) {
+      if (archiveOffline && !archive && query.trim().length >= 2) {
+        showState('محتاج نت للبحث في الأرشيف', 'البحث في أخبار النهاردة شغال، لكن أرشيف الأيام اللي فاتت محتاج نت عشان يتحمّل. اتأكد من الاتصال وجرب تاني.', 'جرب تاني', function () { archiveFailAt = 0; loadArchive(); });
+        return;
+      }
       var wl = wantedList().slice(0, 5).map(function (x) { return x.q; });
       var msg = 'ضفناه لقايمة «مطلوب» وهنجهزه وننزله في التاب المناسب.';
       if (wl.length) msg += ' أكتر اللي مطلوب دلوقتي: ' + wl.join(' · ');
@@ -2578,6 +2631,7 @@
         if (wrap) wrap.hidden = n0 === 0;
         if (n0) btn0.textContent = 'أخبار أقدم (' + n0 + ')';
       }
+      paintMoreState();
     } else {
       var w2 = document.getElementById('more-wrap');
       if (w2) w2.hidden = true;
@@ -3801,7 +3855,7 @@
       .catch(function () {
         if (activeTab === 'info' && !infoDoc) {
           feedEl.innerHTML = ''; hideNewsBlocks();
-          showState('مش قادر يجيب المعلومات', 'اتأكد من الاتصال وجرّب تحديث.');
+          showState('محتاج نت عشان نحمّل المعلومات', 'القسم ده بيتحمّل عند الطلب، فمحتاج اتصال أول مرة. اتأكد من النت وجرب تاني.');
         }
       });
   }
@@ -3960,7 +4014,9 @@
 
   bindVersionTaps();
   loadNumbers(); startNumCycle();
-  loadInfo().then(function () { renderDaily(); renderTabBadge(); });
+  // معلومات عامة في باندل منفصل: بنجيبها بعد أول رسم عشان ما تتأخرش أول شاشة
+  var _infoBoot = function () { loadInfo().then(function () { renderDaily(); renderTabBadge(); }); };
+  setTimeout(_infoBoot, 600);
   setInterval(loadNumbers, 3 * 60 * 1000);
   if ('requestIdleCallback' in window) {
     requestIdleCallback(function () { countUniqueVisit(); countPageView(); }, { timeout: 4000 });
