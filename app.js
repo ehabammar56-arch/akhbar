@@ -4078,41 +4078,73 @@
       });
     });
   }
+  /* مفتاح عام لتشفير كود التفعيل قبل ما يظهر للمستخدم — المفتاح الخاص في الخزنة بس */
+  var ENROLL_PUB_B64 = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk5Da4Ns9cw0tIIaOzdaG5ibeIn/DsGRAokmh9dmm6bCUOJplR52JTtjbe7p8B5M6Q4iWY/UcqQnX8WB1HkNtXjUg4ZAH00t7QnokEHdd5cau7OeHxKbqRDVM+1RyCjlUcuVWiZzdjJGFwKWRcBPjVVswatLq+g0E0AtCChmTpHtphtXtgR10wFVGzlHJCajjMCgxp5WYW1+rsTkq/FEXZcpXirhMFhOSlwn1fuosodxm/LAHpCxUd+kMZAPfVpjIi9DjK7VRXoudqQsFqINjsIlEzPX86fs973yNifIHx0rpBDpMaXTB4EDWudj2rcN3K5/TruknCumMXsZmotwySwIDAQAB';
+  function _b64(buf) {
+    var b = new Uint8Array(buf), o = '';
+    for (var i = 0; i < b.length; i++) o += String.fromCharCode(b[i]);
+    return btoa(o);
+  }
+  function enrollEncrypt(txt) {
+    var bin = atob(ENROLL_PUB_B64);
+    var buf = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    var rsaKey = crypto.subtle.importKey('spki', buf, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+    var aesKey = crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return Promise.all([rsaKey, aesKey]).then(function (keys) {
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, keys[1], new TextEncoder().encode(txt))
+        .then(function (ct) {
+          return crypto.subtle.exportKey('raw', keys[1]).then(function (raw) {
+            return crypto.subtle.encrypt({ name: 'RSA-OAEP' }, keys[0], raw);
+          }).then(function (ek) {
+            return btoa(JSON.stringify({ k: _b64(ek), iv: _b64(iv), d: _b64(ct) }));
+          });
+        });
+    });
+  }
   function showSubSheet(sub) {
     var old = document.getElementById('subsheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
-    var json = JSON.stringify(sub.toJSON());
     var wrap = el('div', 'stats-overlay'); wrap.id = 'subsheet';
     var card = el('div', 'stats-card');
     card.appendChild(el('h3', null, 'الإشعارات اتفعّلت'));
-    card.appendChild(el('p', 'stats-note', 'آخر خطوة: انسخ الكود ده وابعته في الشات مع «نبض» مرة واحدة عشان التنبيهات تبدأ.'));
-
+    card.appendChild(el('p', 'stats-note', 'آخر خطوة: انسخ الكود ده والصقه في مستند «نبض — مفتاح الإشعارات» على جوجل درايف. الكود مشفّر، ومحدش يقدر يستخدمه غير التطبيق.'));
     var code = el('textarea', 'sub-code');
     code.readOnly = true;
     code.rows = 5;
     code.dir = 'ltr';
-    code.value = json;
+    code.value = 'بنجهّز الكود…';
     card.appendChild(code);
-
     var btn = el('button', 'stats-close', 'انسخ الكود');
     btn.type = 'button';
+    btn.disabled = true;
+    var payload = JSON.stringify(sub.toJSON());
+    var encrypted = '';
+    enrollEncrypt(payload).then(function (c) {
+      encrypted = 'NABD1:' + c;
+      code.value = encrypted;
+      btn.disabled = false;
+      try { code.focus(); code.setSelectionRange(0, encrypted.length); } catch (e) {}
+    }).catch(function () {
+      code.value = 'مش قادرين نجهّز الكود دلوقتي. اقفل التطبيق وافتحه تاني وجرّب.';
+    });
     btn.addEventListener('click', function () {
+      if (!encrypted) return;
       var done = function () { btn.textContent = 'اتنسخ ✓'; };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(json).then(done).catch(function () { try { code.select(); document.execCommand('copy'); done(); } catch (e) {} });
+          navigator.clipboard.writeText(encrypted).then(done).catch(function () { try { code.select(); document.execCommand('copy'); done(); } catch (e) {} });
         } else { code.select(); document.execCommand('copy'); done(); }
       } catch (e) { try { code.select(); } catch (e2) {} }
     });
     card.appendChild(btn);
-
     var done2 = el('button', 'code-cancel', 'تمام');
     done2.type = 'button';
     done2.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     card.appendChild(done2);
     wrap.appendChild(card);
     document.body.appendChild(wrap);
-    try { code.focus(); code.setSelectionRange(0, json.length); } catch (e) {}
   }
   function askNotify() {
     var st = notifyState();
