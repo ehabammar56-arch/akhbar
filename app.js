@@ -897,9 +897,25 @@
     top3El.hidden = false;
   }
 
+  var BRK_TAB_AR = { egypt: 'مصر', world: 'عالم', sport: 'رياضة', markets: 'أسواق', stocks: 'البورصة المصرية', global: 'البورصة العالمية', weather: 'الطقس' };
+  function brkTabs(b) {
+    var t = (b && b.tabs) || [];
+    if (!t.length && b && b.tab) t = [b.tab];
+    return t;
+  }
+  function brkTabLabel(b) {
+    var names = brkTabs(b).map(function (t) { return BRK_TAB_AR[t] || ''; }).filter(function (x) { return !!x; });
+    return names.join(' و');
+  }
+  function brkPick(all) {
+    var mine = [], rest = [];
+    all.forEach(function (b) { (brkTabs(b).indexOf(activeTab) >= 0 ? mine : rest).push(b); });
+    return mine.concat(rest).slice(0, 5);
+  }
+
   function renderBreaking() {
     var manual = (data && data.breaking_manual) || [];
-    var list = manual.length ? manual.slice(0, 5) : ((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }).slice(0, 5);
+    var list = manual.length ? manual.slice(0, 5) : brkPick(((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }));
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
     breakingEl.innerHTML = '';
     var h = el('div', 'breaking-h');
@@ -920,7 +936,8 @@
       var a = el('a', 'bi-main');
       a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.appendChild(el('span', null, tidy(b.title)));
-      a.appendChild(el('small', null, srcTimeRel(b.source, b.published)));
+      var tl = brkTabLabel(src || b);
+      a.appendChild(el('small', null, (tl ? 'تاب ' + tl + ' · ' : '') + srcTimeRel(b.source, b.published)));
       card.appendChild(a);
       {
         var bb = el('button', 'bi-btn');
@@ -2823,6 +2840,7 @@
     }
     if (activeTab === 'books') { renderBooks(); return; }
     if (activeTab === 'info') { renderInfo(); return; }
+    renderBreaking();
     if (activeTab === 'stocks') { renderStocksTab(); return; }
     if (activeTab === 'global') { renderWorld(); }
     if (view === 'saved') { renderSaved(); return; }
@@ -2838,7 +2856,6 @@
       if (sTop && mn) mn.insertBefore(sTop, (dg && dg.parentNode === mn) ? dg : mn.firstChild);
     }
     renderTop3();
-    renderBreaking();
     renderMarkets();
     renderStocksTop();
 
