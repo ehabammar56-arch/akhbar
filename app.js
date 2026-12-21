@@ -1429,6 +1429,78 @@
     return b;
   }
 
+  var marketDoc = null;
+  function loadMarket() {
+    if (marketDoc) return Promise.resolve(marketDoc);
+    return fetch('market.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { marketDoc = d; return d; })
+      .catch(function () { return null; });
+  }
+  function fundOf(sym) {
+    var it = fundamentals && fundamentals.items && fundamentals.items[sym];
+    if (!it || it.close == null) return null;
+    return it;
+  }
+  function pxLine(sym, cls) {
+    var it = fundOf(sym);
+    if (!it) return null;
+    var w = el('span', cls || 'co-px');
+    w.appendChild(el('span', 'co-close', fmtNum(it.close, 2) + ' ج'));
+    var ch = it.change;
+    if (ch != null && !isNaN(ch)) {
+      w.appendChild(el('span', 'co-chg' + (ch < 0 ? ' down' : (ch > 0 ? ' up' : '')),
+        (ch > 0 ? '+' : '') + Number(ch).toFixed(2) + '%'));
+    }
+    return w;
+  }
+  function marketTodayBlock() {
+    if (!marketDoc || !marketDoc.counts) return null;
+    var c = marketDoc.counts;
+    var box = el('section', 'mt-box');
+    var h = el('div', 'mt-head');
+    h.appendChild(el('span', 'daily-dot'));
+    h.appendChild(el('strong', null, 'السوق النهاردة'));
+    h.appendChild(el('span', 'mt-sub', c.total + ' سهم'));
+    box.appendChild(h);
+    var row = el('div', 'mt-counts');
+    [['صاعد', c.up, 'up'], ['هابط', c.down, 'down'], ['ثابت', c.flat, '']].forEach(function (x) {
+      var b = el('div', 'mt-count');
+      b.appendChild(el('span', 'mt-n' + (x[2] ? ' ' + x[2] : ''), String(x[1])));
+      b.appendChild(el('span', 'mt-l', x[0]));
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    if (marketDoc.movers && marketDoc.movers.length) {
+      box.appendChild(el('div', 'mt-h', 'أكثر حركة'));
+      var mv = el('div', 'mt-movers');
+      marketDoc.movers.forEach(function (m) {
+        var b = el('button', 'mt-mv');
+        b.type = 'button';
+        b.appendChild(el('span', 'mt-mv-n', m.name || m.sym));
+        b.appendChild(el('span', 'mt-mv-p', fmtNum(m.close, 2) + ' ج'));
+        b.appendChild(el('span', 'mt-mv-c' + (m.change < 0 ? ' down' : ' up'), (m.change > 0 ? '+' : '') + m.change + '%'));
+        b.addEventListener('click', function () { openStockSheet(m.sym); });
+        mv.appendChild(b);
+      });
+      box.appendChild(mv);
+    }
+    if (marketDoc.sectors && marketDoc.sectors.length) {
+      box.appendChild(el('div', 'mt-h', 'القطاعات — متوسط تغير أسهم القطاع'));
+      var tb = el('div', 'mt-sec');
+      marketDoc.sectors.forEach(function (s) {
+        var r = el('div', 'mt-sec-r');
+        r.appendChild(el('span', 'mt-sec-n', s.name));
+        r.appendChild(el('span', 'mt-sec-c', s.count + ' سهم'));
+        r.appendChild(el('span', 'mt-sec-v' + (s.change < 0 ? ' down' : ' up'), (s.change > 0 ? '+' : '') + s.change + '%'));
+        tb.appendChild(r);
+      });
+      box.appendChild(tb);
+    }
+    if (marketDoc.generated_at) box.appendChild(el('div', 'mt-foot', 'تحديث ' + fmtAt(marketDoc.generated_at)));
+    return box;
+  }
+
   function renderStocksTab() {
     hideNewsBlocks();
     top3El.hidden = false;
@@ -1458,6 +1530,16 @@
     lb.appendChild(head);
     var oldIdx = document.querySelector('#main > .idx-row');
     if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
+    var oldMt = document.querySelector('#main > .mt-box');
+    if (oldMt && oldMt.parentNode) oldMt.parentNode.removeChild(oldMt);
+    var mtb = marketTodayBlock();
+    if (mtb) {
+      var mnM = document.getElementById('main');
+      var dgM = document.getElementById('digest-card');
+      if (mnM) mnM.insertBefore(mtb, dgM || mnM.firstChild);
+    }
+    if (!marketDoc) loadMarket().then(function () { if (activeTab === 'stocks') render(); });
+    if (!fundamentals) loadFundamentals().then(function () { if (activeTab === 'stocks') render(); });
     var irow = indexRow(function () { openStockSearch(); });
     if (irow) {
       var mn0 = document.getElementById('main');
@@ -1496,6 +1578,8 @@
         var nm = el('span', 'co-name', isEN() ? (x.name_en || x.sym) : (x.name_ar || x.name_en || x.sym));
         info.appendChild(nm);
         info.appendChild(el('span', 'co-sym', x.sym));
+        var pl = pxLine(x.sym);
+        if (pl) info.appendChild(pl);
         info.addEventListener('click', function () { openStockSheet(x.sym); });
         row.appendChild(info);
         var on = follow.indexOf(x.sym) !== -1;
@@ -1568,6 +1652,8 @@
         info.type = 'button';
         info.appendChild(el('span', 'sp-name', s.name_ar || s.name_en || s.sym));
         info.appendChild(el('span', 'sp-sym', s.sym));
+        var spl = pxLine(s.sym);
+        if (spl) info.appendChild(spl);
         info.addEventListener('click', function () { close(); openStockSheet(s.sym); });
         row.appendChild(info);
         var on = follow.indexOf(s.sym) !== -1;
@@ -2411,6 +2497,8 @@
         var ch = el('button', 'sp-chip' + (followFilter === sym ? ' on' : ''));
         ch.type = 'button';
         ch.appendChild(el('span', null, st.name_ar || st.name_en || sym));
+        var cp = pxLine(sym, 'sp-chip-px');
+        if (cp) ch.appendChild(cp);
         var x = el('span', 'sp-x', '×');
         ch.appendChild(x);
         ch.addEventListener('click', function (ev) {
