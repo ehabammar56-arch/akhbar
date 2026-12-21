@@ -1506,7 +1506,12 @@
         b.appendChild(el('span', 'lbl', 'أداء المؤشر (محسوب)'));
         var f = el('div', 'co-facts');
         var pf = it.perf || {};
-        function row(lbl, v) { addFact(f, lbl, v == null ? '' : '\u2066' + (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%\u2069'); }
+        var row = function (lbl, v) {
+          var rw = el('div', 'co-fact');
+          rw.appendChild(el('span', 'co-k', lbl));
+          rw.appendChild(el('span', 'co-v', v == null ? '—' : ('\u2066' + (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%\u2069')));
+          f.appendChild(rw);
+        };
         row('آخر شهر', pf.month);
         row('آخر ٣ شهور', pf.m3);
         row('من أول السنة', pf.ytd);
