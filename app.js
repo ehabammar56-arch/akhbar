@@ -1036,6 +1036,8 @@
     }
   }
 
+  function _numSpeedNow() { return (numPhaseWeather ? numSpeedWeather : numSpeed) || 35; }
+
   function numStartItems() {
     numPhaseStart = performance.now();
     var st = numStage();
@@ -1056,7 +1058,17 @@
     numRowW = row.getBoundingClientRect().width || 1;
     // النص بيدخل من برّه الشاشة ويتكتب كلمة كلمة — مش بيظهر جاهز مرة واحدة
     numX = -numRowW;
-    row.style.transform = 'translateX(' + numX + 'px)';
+    /* الحركة على الـcompositor بـCSS — مش كتابة transform كل إطار من الـJS */
+    var _vw = numViewW();
+    var _dist = _vw + numRowW;
+    var _nItems = row.children.length || 1;
+    var _speedPx = (_numSpeedNow() || 35);
+    var _dur = Math.max(6, _dist / _speedPx);
+    row.style.setProperty('--from', (-numRowW).toFixed(0) + 'px');
+    row.style.setProperty('--to', _vw.toFixed(0) + 'px');
+    row.style.setProperty('--dur', _dur.toFixed(2) + 's');
+    row.classList.add('css-anim');
+    row.style.transform = '';
     var _its = row.querySelectorAll('.num-item');
     for (var _k = 0; _k < _its.length; _k++) {
       (function (node, k) {
@@ -1097,12 +1109,8 @@
     numTick.last = now;
     if (!numDragging) {
       if (numPhase === 'items' && numRow) {
-        // كل خبر في الشريط بياخد NUM_SECONDS_PER_ITEM ثانية (البطء/السرعة من الرقم ده بس)
-        var _n = numRow.children.length || 1;
-        var _sp = (numRowW / _n) / NUM_SECONDS_PER_ITEM;
-        numX += _sp * dt;
-        numRow.style.transform = 'translateX(' + numX + 'px)';
-        if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
+        /* الحركة بقت CSS animation — هنا بس بنعدّي للمجموعة اللي بعدها في وقتها */
+        if (numPhaseLimit && now > numPhaseLimit) {
           numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
         }
       } else if (numPhase === 'gap') {
