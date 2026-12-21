@@ -1476,74 +1476,6 @@
   }
 
   var marketDoc = null;
-  /* محفظتي (البند ٨): أسهم إيهاب من ملفه — وقفه المعتمد هو الحاكم، والسعر حي */
-  function portfolioSyms() {
-    var out = [];
-    if (!supportsDoc || !supportsDoc.items) return out;
-    Object.keys(supportsDoc.items).forEach(function (k) {
-      if (supportsDoc.items[k] && supportsDoc.items[k].in_portfolio) out.push(k);
-    });
-    out.sort(function (a, b) {
-      var da = supportsDoc.items[a].dist_pct, db = supportsDoc.items[b].dist_pct;
-      if (da == null) da = 9; if (db == null) db = 9;
-      return da - db;
-    });
-    return out;
-  }
-  function openPortfolioSheet() {
-    Promise.all([loadSupports(), loadFundamentals(), loadMarket()]).then(function () {
-      var old = document.getElementById('pfsheet');
-      if (old && old.parentNode) old.parentNode.removeChild(old);
-      var wrap = el('div', 'ss-backdrop'); wrap.id = 'pfsheet';
-      var card = el('div', 'ss-card');
-      card.appendChild(el('div', 'ss-grab'));
-      var closeBtn = el('button', 'ss-close', '×');
-      closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
-      closeBtn.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
-      card.appendChild(closeBtn);
-      card.appendChild(el('h3', 'ss-title', 'محفظتي'));
-      var syms = portfolioSyms();
-      if (!syms.length) {
-        card.appendChild(el('p', 'tabnote', 'ملف المحفظة مش متحمّل دلوقتي — جرّب تاني بعد لحظة.'));
-      } else {
-        card.appendChild(el('p', 'tabnote', 'أسهمك ' + arDigits(syms.length) + ' مرتبة بالأقرب لوقفك الأول. الوقف من ملفك (تاب الدعوم) — إغلاق ٢١/١٢، والسعر حي.'));
-        var list = el('div', 'pf-list');
-        syms.forEach(function (sym) {
-          var it = supportsDoc.items[sym] || {};
-          var st = stockBySym(sym) || { sym: sym };
-          var mk = mkOf(sym), fu = fundOf(sym);
-          var price = (mk && mk.close != null) ? mk.close : ((fu && fu.close != null) ? fu.close : it.price);
-          var row = el('button', 'pf-row');
-          row.type = 'button';
-          var top = el('div', 'pf-top');
-          top.appendChild(el('span', 'pf-sym', sym));
-          top.appendChild(el('span', 'pf-name', st.name_ar || sym));
-          if (price != null) top.appendChild(el('span', 'pf-px', fmtNum(price, 2) + ' ج'));
-          row.appendChild(top);
-          var sub = el('div', 'pf-sub');
-          if (it.approved_stop != null) sub.appendChild(el('span', 'pf-stop', 'وقفك ' + fmtNum(it.approved_stop, 2)));
-          if (it.dist_pct != null) {
-            var d = Number(it.dist_pct) * 100;
-            sub.appendChild(el('span', 'pf-dist' + (d < 2 ? ' near' : ''), 'بعده ' + d.toFixed(2) + '%'));
-          }
-          if (it.status) sub.appendChild(el('span', 'pf-st' + (it.status.indexOf('تحت') !== -1 ? ' bad' : ''), it.status));
-          row.appendChild(sub);
-          row.addEventListener('click', function () {
-            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
-            openStockSheet(sym);
-          });
-          list.appendChild(row);
-        });
-        card.appendChild(list);
-        card.appendChild(el('p', 'src-note', 'الأوقاف والأدنى/الأعلى من ملفك (تاب الدعوم) بتاريخ ٢١/١٢ — هي الحاكم ومفيش رقم وقف تاني معروض. الأسعار من TradingView (متأخر ١٥ د) — قراءة ' + (fundamentals && fundamentals.generated_at ? fmtAt(fundamentals.generated_at) : '—') + '. مش توصية بيع أو شراء.'));
-      }
-      wrap.appendChild(card);
-      wrap.addEventListener('click', function (ev) { if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
-      document.body.appendChild(wrap);
-      requestAnimationFrame(function () { wrap.classList.add('in'); });
-    });
-  }
-
   /* إفصاحات النهاردة/بكرة في تاب البورصة المصرية — أسهم إيهاب الأول */
   function loadDayEvents() {
     if (dayEvents) return Promise.resolve(dayEvents);
@@ -1581,7 +1513,6 @@
         r.type = 'button';
         r.appendChild(el('span', 'ec-time', u.day_ar));
         r.appendChild(el('span', 'pf-sym', u.sym));
-        if (supOf(u.sym) && supOf(u.sym).in_portfolio) r.appendChild(el('span', 'ec-cc', 'محفظتك'));
         r.appendChild(el('span', 'ec-title', (u.label ? u.label + ' — ' : '') + (u.type || '') + (u.value ? ' (' + u.value + ')' : '')));
         r.addEventListener('click', function () { openStockSheet(u.sym); });
         box.appendChild(r);
@@ -1593,12 +1524,7 @@
     days.forEach(function (day) {
       box.appendChild(el('div', 'ec-day', day.label + ' · ' + (day.label_full || '')));
       var items = (day.items || []).slice();
-      items.sort(function (a, b) {
-        var pa = (supOf(a.sym) && supOf(a.sym).in_portfolio) ? 0 : 1;
-        var pb = (supOf(b.sym) && supOf(b.sym).in_portfolio) ? 0 : 1;
-        if (pa !== pb) return pa - pb;
-        return String(a.name || '').localeCompare(String(b.name || ''), 'ar');
-      });
+      items.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
       if (!items.length) {
         box.appendChild(el('p', 'ec-more', 'مفيش إفصاحات منشورة في اليوم ده.'));
         return;
@@ -1898,10 +1824,6 @@
     var head = el('div', 'tabhead');
     head.appendChild(el('strong', null, 'البورصة المصرية'));
     head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + (isEN() ? ' listed companies' : ' شركة مدرجة')));
-    var pfBtn = el('button', 'pf-open', 'محفظتي');
-    pfBtn.type = 'button';
-    pfBtn.addEventListener('click', openPortfolioSheet);
-    head.appendChild(pfBtn);
     lb.appendChild(head);
     var oldIdx = document.querySelector('#main > .idx-row');
     if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
@@ -3030,15 +2952,7 @@
       var sup = supOf(sym);
       var supBasis = sup ? String(sup.basis || '').replace(/[0-9]/g, function (dg) { return '٠١٢٣٤٥٦٧٨٩'[+dg]; }) : '';
       var supNote = '';
-      if (sup && sup.in_portfolio) {
-        addFact(facts1, 'دعم', sup.support != null ? fmtNum(sup.support, 2) : '');
-        addFact(facts1, 'مقاومة (محسوبة)', sup.resistance != null ? fmtNum(sup.resistance, 2) : '');
-        addFact(facts1, 'وقفك المعتمد', sup.approved_stop != null ? fmtNum(sup.approved_stop, 2) : '');
-        supNote = 'وقفك المعتمد من ملفك (تاب الدعوم) — إغلاق ٢١/١٢'
-          + (sup.status ? ' · الحالة: ' + sup.status : '')
-          + (sup.dist_pct != null ? ' · بعده عن السعر ' + (Number(sup.dist_pct) * 100).toFixed(2) + '%' : '')
-          + '. ده الحاكم ومفيش وقف تاني معروض جنبه. المقاومة محسوبة عندنا: أعلى قمة آخر ٢٠ جلسة.';
-      } else if (sup) {
+      if (sup) {
         addFact(facts1, 'دعم (محسوب)', sup.support != null ? fmtNum(sup.support, 2) : '');
         addFact(facts1, 'مقاومة (محسوبة)', sup.resistance != null ? fmtNum(sup.resistance, 2) : '');
         addFact(facts1, 'وقف محسوب (مش وقفك)', sup.computed_stop != null ? fmtNum(sup.computed_stop, 2) : '');
