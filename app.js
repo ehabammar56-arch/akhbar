@@ -12,7 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
-  var supportsDoc = null, indexPerf = null;
+  var supportsDoc = null, indexPerf = null, econCal = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1471,6 +1471,61 @@
   }
 
   var marketDoc = null;
+  /* المفكرة الاقتصادية (البند ٧) — أحداث الأسبوع الجاي من تقويم TradingView */
+  function loadEconCal() {
+    if (econCal) return Promise.resolve(econCal);
+    return fetch('econ_calendar.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { econCal = d; return d; })
+      .catch(function () { return null; });
+  }
+  var ECON_CC = { US: 'أمريكا', EU: 'أوروبا', GB: 'بريطانيا', CN: 'الصين', JP: 'اليابان', SA: 'السعودية', AE: 'الإمارات', EG: 'مصر' };
+  function renderEconCal() {
+    var box = document.getElementById('econ-cal');
+    if (!box) return;
+    box.innerHTML = '';
+    if (activeTab !== 'markets' || view !== 'feed') { box.hidden = true; return; }
+    if (!econCal) { loadEconCal().then(function () { if (activeTab === 'markets') render(); }); box.hidden = true; return; }
+    var items = (econCal.items || []).slice();
+    if (!items.length) {
+      box.appendChild(el('p', 'tabnote', 'مفيش أحداث اقتصادية منشورة في الأسبوع الجاي على المصدر.'));
+      box.hidden = false;
+      return;
+    }
+    var head = el('div', 'ec-head');
+    head.appendChild(el('strong', null, 'المفكرة الاقتصادية — الأسبوع الجاي'));
+    head.appendChild(el('span', 'ec-sub', 'بتوقيت القاهرة'));
+    box.appendChild(head);
+    var days = {}, order = [];
+    items.forEach(function (it) { if (!days[it.date]) { days[it.date] = []; order.push(it.date); } days[it.date].push(it); });
+    order.sort();
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    order.slice(0, 6).forEach(function (d) {
+      var list = days[d].slice().sort(function (a, b) { return (b.importance - a.importance) || a.time.localeCompare(b.time); });
+      var shown = list.slice(0, 3);
+      var dt = new Date(d + 'T00:00:00');
+      var diff = Math.round((dt - today) / 86400000);
+      var lbl = diff === 0 ? 'النهاردة' : (diff === 1 ? 'بكرة' : d.slice(8, 10) + '/' + d.slice(5, 7));
+      var dh = el('div', 'ec-day', lbl);
+      box.appendChild(dh);
+      shown.forEach(function (it) {
+        var r = el('div', 'ec-row');
+        r.appendChild(el('span', 'ec-time', it.time));
+        r.appendChild(el('span', 'ec-cc', ECON_CC[it.country] || it.country));
+        r.appendChild(el('span', 'ec-title', it.title));
+        var bits = [];
+        if (it.forecast != null && it.forecast !== '') bits.push('توقع ' + it.forecast);
+        if (it.previous != null && it.previous !== '') bits.push('سابق ' + it.previous);
+        if (it.actual != null && it.actual !== '') bits.push('فعلي ' + it.actual);
+        if (bits.length) r.appendChild(el('span', 'ec-nums', bits.join(' · ')));
+        box.appendChild(r);
+      });
+      if (list.length > shown.length) box.appendChild(el('p', 'ec-more', 'و' + (list.length - shown.length) + ' حدث تاني في اليوم ده'));
+    });
+    box.appendChild(el('p', 'src-note', 'الأحداث وأرقامها (توقع/سابق/فعلي) زي ما المصدر بينشرها: تقويم TradingView — قراءة ' + (econCal.generated_at ? fmtAt(econCal.generated_at) : '—') + '. أسماء الأحداث بالإنجليزي زي المصدر، ومفيش أحداث مصرية منشورة على المصدر ده — مش بنخترع مواعيد.'));
+    box.hidden = false;
+  }
+
   /* أداء المؤشرات لفترات (البند ٥) — محسوب من سلسلة المؤشر نفسه */
   function loadIndexPerf() {
     if (indexPerf) return Promise.resolve(indexPerf);
@@ -3327,7 +3382,7 @@
     if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip') || mn.querySelector(':scope > .lstrip-wrap');
     if (st) seq.push(st);
-    ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
+    ['markets', 'econ-cal', 'wboxes', 'stocks-top', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn && e !== dg) seq.push(e);
     });
@@ -3405,6 +3460,7 @@
     renderMarkets();
     renderStocksTop();
     renderSearchStocks();
+    renderEconCal();
 
     var items = currentItems();
     if (view === 'feed') {
