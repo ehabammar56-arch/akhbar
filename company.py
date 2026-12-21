@@ -65,9 +65,28 @@ def _load_prev():
 
 
 def _save(new):
-    """دمج مع الموجود على القرص وكتابة آمنة (tmp ثم replace)."""
+    """دمج مع الموجود على القرص وكتابة آمنة (tmp ثم replace).
+
+    قاعدة الحماية: ممنوع دورة تفشل فيها قائمة/إفصاحات تمسح اللي كان محفوظ.
+    لو الدورة مردّتش قوائم (فشل طلب أو خلص الوقت) بنسيب قوائم الشركة القديمة زي ما هي.
+    """
     merged = _load_prev()
-    merged.update(new)
+    for sym, v in new.items():
+        v = dict(v)
+        prev = merged.get(sym) or {}
+        st = v.get("statements")
+        prev_st = prev.get("statements") or []
+        if st is None or (not st and prev_st):
+            v["statements"] = prev_st
+            if prev.get("statements_at"):
+                v["statements_at"] = prev["statements_at"]
+            if not prev_st:
+                v.pop("statements_at", None)
+        else:
+            v["statements_at"] = datetime.datetime.now(CAIRO).isoformat()
+        if not (v.get("disclosures") or []) and (prev.get("disclosures") or []):
+            v["disclosures"] = prev["disclosures"]
+        merged[sym] = v
     doc = {"generated_at": datetime.datetime.now(CAIRO).isoformat(),
            "source": "mubasher.info (إفصاحات الشركات المقيدة — البورصة المصرية)",
            "companies": merged}
@@ -129,11 +148,13 @@ def main():
             items.append({"date": r.get("date") or "", "title": t,
                           "cat": (r.get("subCategory") or "").strip(),
                           "url": r.get("file") or ""})
-        stmts = []
+        # None = الدورة دي مردّتش قوائم (فشل أو خلص الوقت) → نحتفظ بالقديم في _save
+        stmts = None
         if time.time() < deadline:
             try:
                 d2 = call(BASE + "/companyProfiles/%d/disclosures?size=6&page=0&periodId=1&subCategoryId=2" % cid, tok)
                 rows2 = (d2.get("data") or {}).get("content") or []
+                stmts = []
                 for r in rows2:
                     t = (r.get("reportTitle") or "").strip()
                     u = (r.get("file") or "").strip()
@@ -143,7 +164,7 @@ def main():
                         continue
                     stmts.append({"date": r.get("date") or "", "title": t, "url": u})
             except Exception:
-                pass
+                stmts = None
         return s, {"name": p.get("companyName") or "", "id": cid,
                    "disclosures": items, "statements": stmts}, None
 
