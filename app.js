@@ -1523,6 +1523,7 @@
       wrap.appendChild(card);
       wrap.addEventListener('click', function (ev) { if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
       document.body.appendChild(wrap);
+      requestAnimationFrame(function () { wrap.classList.add('in'); });
     });
   }
 
