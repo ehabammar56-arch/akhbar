@@ -1564,7 +1564,7 @@
     }
     if (!marketDoc) loadMarket().then(function () { if (activeTab === 'stocks') render(); });
     if (!fundamentals) loadFundamentals().then(function () { if (activeTab === 'stocks') render(); });
-    var irow = indexRow(function () { openStockSearch(); });
+    var irow = indexRow(function () { openChartSheet(); });
     if (irow) {
       var mn0 = document.getElementById('main');
       var dg0 = document.getElementById('digest-card');
