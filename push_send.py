@@ -123,11 +123,14 @@ def build_notice(head, it, extra_src='', url=''):
     head = re.sub(r'^(?:عاجل|عااااجل|breaking)\s*[:|\-\u2013\u2014]+\s*', '', head, flags=re.I).strip()
     head = re.sub(r'^\W+', '', head).strip()
     src = _arabic_source(it.get('source') or extra_src, url or it.get('url') or '')
+    tabs = it.get('tabs') or ([it.get('tab')] if it.get('tab') else [])
+    tnames = [TAB_AR[t] for t in tabs if t in TAB_AR]
+    tail = (' · تاب ' + ' و'.join(tnames)) if tnames else ''
     sentence = _one_sentence(it)
     if sentence:
-        body = sentence + (' — ' + src if src else '')
+        body = sentence + (' — ' + src if src else '') + tail
     else:
-        body = head[:140] + ('…' if len(head) > 140 else '') + (' — ' + src if src else '')
+        body = head[:140] + ('…' if len(head) > 140 else '') + (' — ' + src if src else '') + tail
     return 'عاجل: ' + head, body
 
 
@@ -283,6 +286,19 @@ def _name_tokens(t):
 def _shared_names(a, b, min_shared=3):
     """أسماء/كلمات مميزة مشتركة بين النصين — دليل إنهم بيتكلموا عن نفس الواقعة."""
     return len(_name_tokens(a) & _name_tokens(b)) >= min_shared
+
+
+TAB_AR = {'egypt': 'مصر', 'world': 'عالم', 'sport': 'رياضة', 'markets': 'أسواق',
+          'stocks': 'البورصة المصرية', 'global': 'البورصة العالمية', 'weather': 'الطقس'}
+
+
+def _same_story(a, b):
+    """نفس الواقعة من تابين مختلفين؟ (نفس منطق فلتر التكرار)"""
+    if not a or not b:
+        return False
+    if _similar(a, b) >= 0.6:
+        return True
+    return bool(_shared_names(a, b))
 
 
 def _event_cmp(a, b):
@@ -538,6 +554,24 @@ def main():
                     cands.append(it)
 
         sent = load(SENT, [])
+
+        # بند واحد لكل واقعة عبر التابات: نفس الخبر في تابين يتبعت مرة واحدة ويذكر التابين
+        _merged = []
+        for _it in cands:
+            _hit = None
+            for _m in _merged:
+                if _same_story(_m.get('title') or '', _it.get('title') or ''):
+                    _hit = _m
+                    break
+            if _hit is None:
+                _it = dict(_it)
+                _it['tabs'] = [_it.get('tab')] if _it.get('tab') else []
+                _merged.append(_it)
+            else:
+                _tg = _it.get('tab')
+                if _tg and _tg not in _hit['tabs']:
+                    _hit['tabs'].append(_tg)
+        cands = _merged
         JUNK = re.compile(r'جدول ترتيب|مواعيد مباريات|تحديث يومي|تحديث لحظي|نتائج الجولة|ترتيب الهدافين')
         recent = _recent_notices(6)
         DRY = '--dry' in args
