@@ -2728,6 +2728,12 @@
       addFact(facts1, 'أعلى ٥٢ أسبوع (ج)', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
       addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
       addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
+      addFact(facts1, 'نطاق اليوم (ج)', (dd.low != null && dd.high != null) ? fmtNum(dd.low, 2) + ' — ' + fmtNum(dd.high, 2) : '');
+      addFact(facts1, 'قيمة التداول (ج)', dd['Value.Traded'] != null ? fmtNum(dd['Value.Traded'], 0) : '');
+      addFact(facts1, 'متوسط حجم ١٠ أيام', dd.average_volume_10d_calc != null ? fmtNum(dd.average_volume_10d_calc, 0) : '');
+      addFact(facts1, 'بيتا (سنة)', dd.beta_1_year != null ? Number(dd.beta_1_year).toFixed(2) : '');
+      addFact(facts1, 'عائد التوزيع', dd.dividend_yield_recent != null ? (Number(dd.dividend_yield_recent) * 100).toFixed(2) + '%' : '');
+      addFact(facts1, 'عدد الصفقات', '');
       /* الدعوم والوقف: سهم في محفظة إيهاب → وقفه المعتمد من ملفه هو الحاكم. غيره → وقف محسوب بقاعدة الملف */
       var sup = supOf(sym);
       var supBasis = sup ? String(sup.basis || '').replace(/[0-9]/g, function (dg) { return '٠١٢٣٤٥٦٧٨٩'[+dg]; }) : '';
@@ -2755,7 +2761,7 @@
       }
       numsB.appendChild(facts1);
       numsB.appendChild(el('p', 'src-note', supNote));
-      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
+      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين — وده حال عدد الصفقات وعائد التوزيع على أسهم EGX عند TradingView دلوقتي.'));
       card.appendChild(numsB);
       card.appendChild(eventsBlock(sym));
 
