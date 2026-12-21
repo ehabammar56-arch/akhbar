@@ -1,8 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /curated.json
-Disallow: /update.py
-Disallow: /push_repo.py
-Disallow: /build_site.py
-
-Sitemap: https://ehabammar56-arch.github.io/akhbar/sitemap.xml
+Disallow: /
