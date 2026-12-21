@@ -1103,8 +1103,11 @@
         var _n = numRow.children.length || 1;
         var _sp = (numRowW / _n) / NUM_SECONDS_PER_ITEM;
         numX += _sp * dt;
-        /* مش بنكتب transform لأقل من نص بكسل — نفس الشكل بدون إعادة حساب ستايل كل إطار */
-        if (Math.abs(numX - (numTick.wrote || -999)) >= 0.5) { numRow.style.transform = 'translateX(' + numX + 'px)'; numTick.wrote = numX; }
+        /* الكتابة على الشاشة ٢٠ مرة في الثانية بدل ٦٠ — الشريط بطيء أصلاً فالفرق مش مرئي، والتكلفة تنزل التلت */
+        if (!numTick.lastWrite || now - numTick.lastWrite >= 50) {
+          numRow.style.transform = 'translate3d(' + numX.toFixed(1) + 'px,0,0)';
+          numTick.lastWrite = now;
+        }
         if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
           numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
         }
