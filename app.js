@@ -2324,7 +2324,7 @@
       var box = el('div', 'ch-canvas');
       box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="ch-svg">' + parts.join('') + '</svg>';
       var axis = el('div', 'ch-axis');
-      [hi, (hi + lo) / 2, lo].forEach(function (v) {
+      [hi, Math.round(((hi + lo) / 2) * 100) / 100, lo].forEach(function (v) {
         axis.appendChild(el('span', 'ch-axis-v', fmtNum(v, 2)));
       });
       box.appendChild(axis);
