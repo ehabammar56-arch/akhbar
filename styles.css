@@ -2045,3 +2045,7 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .day-events .de-row { display: flex; align-items: baseline; gap: 6px; width: 100%; background: transparent; border: 0; border-bottom: 1px dashed var(--line); padding: 5px 0; font-family: inherit; cursor: pointer; text-align: right; direction: rtl; }
 .day-events .de-row:last-of-type { border-bottom: 0; }
 .day-events .de-row .ec-title { flex: 1 1 auto; min-width: 0; font-size: .78rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* أحداث الشركات: قسم قادم فوق السجل التاريخي */
+.events-block .ev-sub { font-size: .72rem; font-weight: 800; color: var(--accent); margin: 8px 0 4px; }
+.events-block .ev-row.ev-up .ev-v { color: var(--accent-ink); font-weight: 800; }
