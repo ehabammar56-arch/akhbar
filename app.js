@@ -993,6 +993,28 @@
     return w;
   }
 
+  function numPatchRow() {
+    // تحديث أرقام المجموعة الحالية في مكانها من غير ما الشريط يرجع لورا
+    if (!numRow) return;
+    var g = numGroups[numGi];
+    if (!g || !g.items || !g.items.length) return;
+    var nodes = numRow.querySelectorAll('.num-item');
+    if (nodes.length !== g.items.length) return;   // عدد البنود اتغير → نسيبه يكمل عادي
+    for (var i = 0; i < g.items.length; i++) {
+      var it = g.items[i], node = nodes[i];
+      if (!it || !node) continue;
+      var v = node.querySelector('.num-val');
+      if (v && it.value != null) v.textContent = it.value;
+      var pairs = node.querySelectorAll('.num-pair .num-v');
+      if (pairs.length === 2 && it.buy != null && it.sell != null) {
+        pairs[0].textContent = it.buy + ' ج';
+        pairs[1].textContent = it.sell + ' ج';
+      }
+      node.setAttribute('data-gi', String(numGi));
+      node.setAttribute('data-ii', String(i));
+    }
+  }
+
   function numStartItems() {
     numPhaseStart = performance.now();
     var st = numStage();
@@ -1290,10 +1312,27 @@
       if (!byTitle[t]) { byTitle[t] = { title: t, items: [] }; order.push(byTitle[t]); }
       byTitle[t].items.push(it);
     });
+    var prev = numGroups, prevTitle = (prev[numGi] || {}).title || '';
     numGroups = order;
-    numGi = 0;
+    // نفس المجموعات؟ نبدّل الأرقام في مكانها والشريط يكمل من حيث هو — مفيش reset.
+    // الـreset بس لو المجموعات اتغيرت، أو المجموعة اللي عليها الدور مالهاش بيانات.
+    var sameShape = prev.length === order.length && prev.every(function (g, i) {
+      return order[i] && order[i].title === g.title;
+    });
+    var keep = -1;
+    if (sameShape) {
+      for (var _i = 0; _i < order.length; _i++) {
+        if (order[_i].title === prevTitle && order[_i].items.length) { keep = _i; break; }
+      }
+    }
     box.hidden = false;
-    numStartTitle();
+    if (keep >= 0) {
+      numGi = keep;
+      if (numPhase === 'items' && numRow) numPatchRow();
+    } else {
+      numGi = 0;
+      numStartTitle();
+    }
     numBind();
     bindNumTag();
     if (!numRAF) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); }
