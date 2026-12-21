@@ -1942,9 +1942,11 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .mt-sec-v { font-weight: 800; min-width: 56px; text-align: left; }
 .mt-foot { margin-top: 8px; font-size: .66rem; color: var(--muted); }
 .up { color: #12805c; } .down { color: #b3261e; }
-.co-px { display: flex; gap: 6px; align-items: center; margin-top: 2px; }
-.co-close { font-size: .74rem; color: var(--muted); font-weight: 700; }
-.co-chg { font-size: .72rem; font-weight: 800; color: var(--muted); }
+.co-px { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; white-space: nowrap; }
+.co-close { font-size: .74rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.co-chg { font-size: .72rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.co-open { flex-wrap: nowrap; }
+.co-name { flex: 1 1 0%; min-width: 0; }
 .sp-chip-px { display: inline-flex; gap: 4px; margin-inline-start: 6px; font-size: .66rem; color: var(--muted); }
 
 .mt-mvlist { display: flex; flex-direction: column; margin: 2px 0 6px; }
