@@ -12,7 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
-  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null;
+  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1537,6 +1537,57 @@
       document.body.appendChild(wrap);
       requestAnimationFrame(function () { wrap.classList.add('in'); });
     });
+  }
+
+  /* إفصاحات النهاردة/بكرة في تاب البورصة المصرية — أسهم إيهاب الأول */
+  function loadDayEvents() {
+    if (dayEvents) return Promise.resolve(dayEvents);
+    return fetch('day_events.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { dayEvents = d; return d; })
+      .catch(function () { return null; });
+  }
+  var CAT_AR = { 'Board Meeting Disclosure': 'قرارات مجلس الإدارة', 'Quarterly Report': 'قوائم ربع سنوية',
+                 'Other Disclosures': 'إفصاح آخر', 'Annual Report': 'تقرير سنوي',
+                 'Financial Statements': 'قوائم مالية', 'Disclosure': 'إفصاح' };
+  function renderDayEvents() {
+    var box = document.getElementById('day-events');
+    if (!box) return;
+    box.innerHTML = '';
+    if (activeTab !== 'stocks' || view !== 'feed') { box.hidden = true; return; }
+    if (!dayEvents) { loadDayEvents().then(function () { if (activeTab === 'stocks') render(); }); box.hidden = true; return; }
+    var days = dayEvents.days || [];
+    if (!days.length) { box.hidden = true; return; }
+    var head = el('div', 'ec-head');
+    head.appendChild(el('strong', null, 'إفصاحات الشركات — النهاردة وبكرة'));
+    head.appendChild(el('span', 'ec-sub', 'من إفصاحات البورصة'));
+    box.appendChild(head);
+    days.forEach(function (day) {
+      box.appendChild(el('div', 'ec-day', day.label + ' · ' + (day.label_full || '')));
+      var items = (day.items || []).slice();
+      items.sort(function (a, b) {
+        var pa = (supOf(a.sym) && supOf(a.sym).in_portfolio) ? 0 : 1;
+        var pb = (supOf(b.sym) && supOf(b.sym).in_portfolio) ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        return String(a.name || '').localeCompare(String(b.name || ''), 'ar');
+      });
+      if (!items.length) {
+        box.appendChild(el('p', 'ec-more', 'مفيش إفصاحات منشورة في اليوم ده.'));
+        return;
+      }
+      items.slice(0, 6).forEach(function (it) {
+        var r = el('button', 'de-row');
+        r.type = 'button';
+        r.appendChild(el('span', 'pf-sym', it.sym));
+        r.appendChild(el('span', 'ec-title', it.name || it.sym));
+        r.appendChild(el('span', 'ec-cc', CAT_AR[it.cat] || it.cat || 'إفصاح'));
+        r.addEventListener('click', function () { openStockSheet(it.sym); });
+        box.appendChild(r);
+      });
+      if (items.length > 6) box.appendChild(el('p', 'ec-more', 'و' + arDigits(items.length - 6) + ' شركة تانية في اليوم ده'));
+    });
+    box.appendChild(el('p', 'src-note', 'الإفصاحات وأسماؤها وتواريخها زي ما المنصة بتنشرها (مباشر / البورصة المصرية) — قراءة ' + (dayEvents.generated_at ? fmtAt(dayEvents.generated_at) : '—') + '. أسهم محفظتك بتظهر الأول. الدوس على أي شركة يفتح كارت الشركة.'));
+    box.hidden = false;
   }
 
   /* المفكرة الاقتصادية (البند ٧) — أحداث الأسبوع الجاي من تقويم TradingView */
@@ -3485,7 +3536,7 @@
     if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip') || mn.querySelector(':scope > .lstrip-wrap');
     if (st) seq.push(st);
-    ['markets', 'econ-cal', 'wboxes', 'stocks-top', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
+    ['markets', 'econ-cal', 'wboxes', 'stocks-top', 'day-events', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn && e !== dg) seq.push(e);
     });
@@ -3564,6 +3615,7 @@
     renderStocksTop();
     renderSearchStocks();
     renderEconCal();
+    renderDayEvents();
 
     var items = currentItems();
     if (view === 'feed') {
