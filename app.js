@@ -2653,6 +2653,7 @@
       if (host0 && host0.querySelector && host0.querySelector(':scope > .more-btn')) { e.setAttribute('data-more-ready', '1'); continue; }
       if (e.closest('.breaking-item')) continue;   // «عاجل» ليه رابطه الكامل أصلاً
       if (e.closest('.co-row') || e.classList.contains('co-name')) continue;   // صف الشركة كله بيتداس عليه
+      if (e.closest('.mt-mvr') || e.closest('.mt-ex') || e.closest('.mt-sec-r')) continue;   // بلوك السوق النهاردة: قص بالنقط بس
       var txt = (e.textContent || '').trim();
       if (txt.length < 24) { e.setAttribute('data-more-ready', '1'); continue; }
       var cs = getComputedStyle(e);
