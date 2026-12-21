@@ -2049,3 +2049,7 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 /* أحداث الشركات: قسم قادم فوق السجل التاريخي */
 .events-block .ev-sub { font-size: .72rem; font-weight: 800; color: var(--accent); margin: 8px 0 4px; }
 .events-block .ev-row.ev-up .ev-v { color: var(--accent-ink); font-weight: 800; }
+
+/* أداء: الكروت والصفوف اللي بره الشاشة مش بتترسم لحد ما تقرب (بدون أي تغيير في الشكل) */
+#feed .card, .co-row, .de-row, .ev-row { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+#nums-row, .nums-row { will-change: transform; }
