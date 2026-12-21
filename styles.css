@@ -217,7 +217,7 @@ body {
 }
 .nums-view { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .nums-stage { position: absolute; inset: 0; }
-.nums-run { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; direction: rtl; white-space: nowrap; will-change: transform; }
+.nums-run { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; direction: rtl; white-space: nowrap; }
 .nums-title { transition: opacity .24s ease; position: absolute; inset: 0; display: grid; place-items: center; direction: rtl; color: var(--accent-ink); font-weight: 800; font-size: .9rem; letter-spacing: .2px; animation: numPulse 0.6s ease-in-out 3; }
 @keyframes numPulse { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
 .nums-title.fade-out { opacity: 0 !important; animation: none; }
@@ -2050,6 +2050,3 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .events-block .ev-sub { font-size: .72rem; font-weight: 800; color: var(--accent); margin: 8px 0 4px; }
 .events-block .ev-row.ev-up .ev-v { color: var(--accent-ink); font-weight: 800; }
 
-/* أداء: الكروت والصفوف اللي بره الشاشة مش بتترسم لحد ما تقرب (بدون أي تغيير في الشكل) */
-#feed .card, .co-row, .de-row, .ev-row { content-visibility: auto; contain-intrinsic-size: auto 120px; }
-#nums-row, .nums-row { will-change: transform; }
