@@ -3,6 +3,8 @@
 """يبني news.json من مصادر عربية مباشرة + جوجل نيوز. Stdlib فقط — يشتغل على GitHub Actions."""
 import json, urllib.request, urllib.parse, re, html, email.utils, datetime, os, sys
 import clean_data
+import socket as _sock
+_sock.setdefaulttimeout(12)  # مفيش طلب يعلّق الدورة
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
 CAIRO = datetime.timezone(datetime.timedelta(hours=2))
@@ -25,17 +27,17 @@ QUERIES = [
 ]
 DIRECT = [
     ("https://www.alborsaanews.com/feed", "جريدة البورصة", "markets", 0),
-    ("https://www.almalnews.com/rss.aspx", "جريدة المال", "markets", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=297", "اليوم السابع — اقتصاد وبورصة", "markets", 0),
     ("https://www.amwalalghad.com/feed/", "أموال الغد", "markets", 0),
-    ("https://www.enterprise.press/feed/", "إنتربرايز", "markets", 0),
+    ("https://sa.investing.com/rss/news_14.rss", "إنفستنج عربي — اقتصاد", "markets", 0),
     ("https://www.skynewsarabia.com/rss", "سكاي نيوز عربية", "world", 0),
     ("https://feeds.bbci.co.uk/arabic/rss.xml", "BBC عربي", "world", 0),
     ("https://www.aljazeera.net/rss", "الجزيرة نت", "world", 0),
     ("https://www.france24.com/ar/rss", "فرانس 24", "world", 0),
-    ("https://www.alarabiya.net/.rss/default.aspx", "العربية", "world", 0),
+    ("https://arabi21.com/feed", "عربي 21", "world", 0),
     ("https://arabic.cnn.com/api/v1/rss/rss.xml", "CNN عربية", "world", 0),
     ("https://rss.dw.com/rdf/rss-ar-all", "DW عربية", "world", 0),
-    ("https://www.alaraby.co.uk/rss", "العربي الجديد", "world", 0),
+    ("https://arabic.rt.com/rss/", "RT عربية", "world", 0),
     ("https://aawsat.com/feed", "الشرق الأوسط", "world", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=0", "اليوم السابع", "egypt", 0),
     ("https://www.shorouknews.com/upload/rss/", "الشروق", "egypt", 0),
@@ -48,11 +50,19 @@ DIRECT = [
     ("https://arabic.rt.com/rss/sport/", "RT عربية رياضة", "sport", 0),
     ("https://www.france24.com/ar/sport/rss", "فرانس 24 رياضة", "sport", 0),
     ("https://aawsat.com/feed/sport", "الشرق الأوسط رياضة", "sport", 0),
+    ("https://www.alhurra.com/rss", "الحرة", "world", 0),
+    ("https://news.un.org/feed/subscribe/ar/news/all/rss.xml", "أخبار الأمم المتحدة", "world", 0),
+    ("https://sa.investing.com/rss/news_25.rss", "إنفستنج عربي — أسواق", "markets", 0),
+    ("https://feeds.bbci.co.uk/arabic/business/rss.xml", "BBC عربي — اقتصاد", "markets", 0),
+    ("https://aawsat.com/feed/economy", "الشرق الأوسط — اقتصاد", "markets", 0),
+    ("https://rss.dw.com/rdf/rss-ar-bus", "DW عربية — اقتصاد", "markets", 0),
 ]
 SKIP = re.compile(r"رياضة|الأهلي|الزمالك|مباراة|الدوري|لاعب|مصارعة|فيلم|مسلسل|مهرجان|مطرب|أغنية|تلاوة|مشاهير|خطوبة|أولمبية|منتخب|كأس|بيراميدز|الأبطال|الهلال السوداني|لاتسيو|روما|الدوري الإيطالي|جاسبريني|سباق|ماراثون|الأولمبياد|ميدالية|أولمبياد|رونالدو|ميسي")
 
 SPORT_KW = re.compile(r"رياضة|رياضي|الأهلي|الزمالك|بيراميدز|المصري|إنبي|سموحة|المقاولون|الاتحاد|الإسماعيلي|الجونة|سيراميكا|فاركو|طلائع|غزل المحلة|البنك الأهلي|زد|مودرن|بتروجت|مباراة|مباريات|الدوري|لاعب|لاعبين|منتخب|كأس|هدف|أهداف|ملعب|الحكم|تدريب|انتقال|صفقة|أولمبياد|الأولمبية|دوري أبطال|كأس العالم|ميسي|رونالدو|صلاح|كرة القدم|كرة السلة|كرة اليد|تنس|سباحة|ملاكمة|مصارعة|فيفا|كاف|يويفا|تشيلسي|ريال مدريد|برشلونة|ليفربول|مانشستر|يوفنتوس|إنتر|ميلان|بايرن|باريس سان جيرمان|الهلال|النصر|الاتحاد السعودي|الأهلي السعودي|الترجي|الوداد|الرجاء|السوبر|الترتيب|هدافين|إصابة|بطولة|فريق|منتخبات")
 # كلمات المال: لو العنوان مالي، مينفعش يتحول لرياضة حتى لو فيه «الأهلي» أو «الاتحاد» (بنك مش نادي)
+SPORT_STRONG = re.compile(r"مباراة|مباريات|الدوري|كأس|منتخب|هداف|هدافين|ملعب|الحكم|دوري أبطال|كرة القدم|كرة السلة|كرة اليد|تنس|سباحة|ملاكمة|فيفا|كاف|يويفا|تشيلسي|ريال مدريد|برشلونة|ليفربول|مانشستر|يوفنتوس|ميلان|بايرن|باريس سان جيرمان|بيراميدز|الزمالك|الأهلي لكرة|لاعب كرة|لاعبين|انتقالات|إصابة|بطولة|أولمبياد|الأولمبية|الهلال السوداني|الترجي|الوداد|الرجاء")
+NOT_SPORT = re.compile(r"تموين|بنزين|سولار|أسطوانات|محطة وقود|وقود|ضبط|وزارة|مباحث|رقابة|أسعار|سعر|الدولار|العملات|الذهب|عيار|الصاغة|بورصة|الأسهم|المؤشر|التضخم|الفائدة|المركزي|قرض|تمويل|إيرادات|مليار|مليون دولار")
 MONEY_KW = re.compile(r"سعر الدولار|الدولار|العملات|العملة|الجنيه|البنوك|بنوك|بورصة|الذهب|عيار|الصاغة|الأسهم|المؤشر|التضخم|الفائدة|المركزي|قرض|تمويل|إيرادات|مليار|مليون دولار")
 MAX_PER_SOURCE = 3          # أقصى عدد أخبار من نفس المصدر في التاب الواحد
 MAJOR = {"اليوم السابع": 3, "الشروق": 3, "الأهرام": 3, "المصري اليوم": 3, "سكاي نيوز عربية": 3,
@@ -83,11 +93,26 @@ OFFICIAL_HINT = ("وزارة", "البنك المركزي", "الحكومة", "�
                  "الجيش", "الشرطة", "النيابة", "الرئاسة", "السيسي", "منظمة الصحة", "الفاو", "أوتشا")
 DISASTER_HINT = ("قتلى", "قتيل", "مصاب", "وفيات", "ضحايا", "انهيار", "غرق", "حريق كبير", "زلزال", "فيضان")
 
+# كلمات العجلة الخاصة بكل تاب — بنفس درجة الجدية بتاعة كلمات مصر، مش أوسع منها.
+# الكلمة لوحدها مش كفاية: لازم معاها دليل جدية (رقم/جهة رسمية/كارثة) زي القاعدة الأصلية.
+TAB_BREAK_WORDS = {
+    "markets": ("تعليق التداول", "وقف التداول", "انهيار", "هبوط حاد", "قفزة", "قياسي",
+                "أعلى مستوى", "أدنى مستوى", "تعويم", "رفع الفائدة", "خفض الفائدة", "إفلاس",
+                "تخلف عن السداد", "وقف الضخ", "توقف الإنتاج", "استهداف", "حظر", "رسوم جمركية"),
+    "global": ("انهيار", "هبوط حاد", "قفزة", "قياسي", "أعلى مستوى", "أدنى مستوى",
+               "رفع الفائدة", "خفض الفائدة", "إفلاس", "تخلف عن السداد", "رسوم جمركية", "حظر"),
+    "stocks": ("تعليق التداول", "وقف التداول", "إيقاف التداول", "انهيار", "هبوط حاد", "قفزة",
+               "إفلاس", "شطب", "الشطب الاختياري", "استحواذ", "تخارج", "غرامة", "تراجع حاد"),
+    "sport": ("إقالة", "استقالة", "اعتزال", "إيقاف", "وفاة", "خروج من البطولة"),
+    "weather": ("عاصفة", "سيول", "أمطار غزيرة", "إغلاق الموانئ", "إلغاء الرحلات", "موجة حارة"),
+}
 
-def is_breaking(title, summary, hours):
-    """عاجل بشرطين: كلمة عاجلة + دليل جدية (رقم كبير أو جهة رسمية أو كارثة)."""
+
+def is_breaking(title, summary, hours, tab=""):
+    """عاجل بشرطين: كلمة عاجلة (عامة أو خاصة بالتاب) + دليل جدية (رقم كبير أو جهة رسمية أو كارثة)."""
     hay = (title or "") + " " + (summary or "")
-    if not any(w in (title or "") for w in BREAK_WORDS):
+    words = BREAK_WORDS + TAB_BREAK_WORDS.get(tab or "", ())
+    if not any(w in (title or "") for w in words):
         return False
     if hours >= 24:
         return False
@@ -95,10 +120,67 @@ def is_breaking(title, summary, hours):
     return serious
 
 
+def _brk_key(t):
+    """مفتاح مقارنة عناوين العاجل: حروف وأرقام من غير تشكيل ولا ترقيم."""
+    t = re.sub(r"[\u064B-\u0652\u0640]", "", t or "")
+    t = re.sub(r"[^\u0600-\u06FFA-Za-z0-9 ]", " ", t)
+    t = re.sub(r"\d+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
-def get(u, data=None, hdrs=None):
+
+def _brk_same(a, b):
+    """نفس الواقعة؟ تشابه كلمات كفاية (بدون أرقام) — نفس روح فلتر التكرار بتاع الإشعارات."""
+    wa = set(_brk_key(a).split())
+    wb = set(_brk_key(b).split())
+    if len(wa) < 3 or len(wb) < 3:
+        return False
+    inter = wa & wb
+    if len(inter) < 3:
+        return False
+    return len(inter) / float(len(wa | wb)) >= 0.45 or len(inter) / float(min(len(wa), len(wb))) >= 0.6
+
+
+def merge_breaking(items):
+    """بند واحد لكل واقعة: نفس الخبر من تابين يطلع مرة واحدة ومعاه التابين."""
+    out = []
+    for it in items:
+        hit = None
+        for e in out:
+            if _brk_same(e.get("title") or "", it.get("title") or ""):
+                hit = e
+                break
+        if hit is None:
+            e = dict(it)
+            e["tabs"] = [it["tab"]] if it.get("tab") else []
+            out.append(e)
+        else:
+            t = it.get("tab")
+            if t and t not in hit["tabs"]:
+                hit["tabs"].append(t)
+    return out
+
+
+
+def get(u, data=None, hdrs=None, timeout=12):
     h = dict(UA); h.update(hdrs or {})
-    return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h), timeout=25).read().decode("utf-8", "ignore")
+    return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h), timeout=timeout).read().decode("utf-8", "ignore")
+
+
+def get_hard(u, timeout=10):
+    """نفس get لكن بسقف زمني صارم: السيرفرات اللي بتبعت الرد ببطء (chunked) ميقدراش يعلّق الدورة."""
+    import threading
+    box = {}
+
+    def _run():
+        try:
+            box["d"] = get(u, timeout=timeout)
+        except Exception:
+            box["d"] = ""
+
+    t = threading.Thread(target=_run, daemon=True)
+    t.start()
+    t.join(timeout + 3)
+    return box.get("d", "")
 
 
 EMOJI_RE = re.compile(
@@ -196,7 +278,7 @@ def decode(u):
 def article_page(u):
     """(نص الخبر, صورة og:image) من صفحة المصدر."""
     try:
-        b = get(u)
+        b = get_hard(u)
         img = ""
         mimg = (re.search(r'(?is)<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', b)
                 or re.search(r'(?is)<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', b)
@@ -229,8 +311,8 @@ def summary_of(desc, title):
     if len(d) < 30: d = title
     parts = re.split(r"(?<=[.!؟])\s+", d)
     s = " ".join(parts[:2])
-    if len(s) > 230:
-        s = s[:230]; s = s[:s.rfind(" ")] + "…"
+    if len(s) > 700:
+        s = s[:700]; s = s[:s.rfind(" ")] + "…"
     return s
 
 
@@ -241,15 +323,15 @@ def from_article(txt, title):
     parts = re.split(r"(?<=[.!؟])\s+", txt)
     s = ""
     for p in parts:
-        if len(s) > 150:
+        if len(s) > 600:
             break
         if len(p) < 25:
             continue
         s = (s + " " + p).strip()
     if len(s) < 60:
         return None
-    if len(s) > 240:
-        s = s[:240]; s = s[:s.rfind(" ")] + "…"
+    if len(s) > 700:
+        s = s[:700]; s = s[:s.rfind(" ")] + "…"
     return s
 
 
@@ -366,6 +448,47 @@ def explain_matches(title, khulasa, dalala, summary=""):
 
 
 
+WIDGET_PAT = [
+    r"(?<=[A-Za-z0-9])\s*شارك\s*(?=[A-Za-z0-9]|$)",
+    r"^\s*شارك\s+(?=[A-Za-z])",
+    r"\bPost to (?:X|Facebook|Twitter|WhatsApp|LinkedIn|Reddit|Telegram)\b",
+    r"\bبريد إلكتروني\b", r"\(\s*[A-Za-z][A-Za-z0-9&.']*\s*\)",
+    r"\bShare (?:on|via) (?:X|Facebook|Twitter|WhatsApp|LinkedIn)\b",
+    r"\bتم نسخ الرابط\b", r"\bنسخ الرابط\b", r"\bانسخ الرابط\b",
+    r"\bشارك على (?:X|فيسبوك|تويتر|واتساب|تلجرام)\b", r"\bشارك الخبر\b", r"\bشارك المقال\b",
+    r"\bحفظ المقال\b", r"\bاقرأ (?:أيضًا|أيضا)\b.*$", r"\bاقرأ المزيد\b.*$",
+]
+CREDIT_WORDS = ("via", "photo", "getty", "afp", "reuters", "ap", "shutterstock", "post", "share",
+                "facebook", "twitter", "whatsapp", "linkedin", "instagram", "x")
+
+
+def _latin_runs(t):
+    """مقاطع لاتينية متتالية (كلمتين أو أكتر) من غير أي حرف عربي."""
+    return list(re.finditer(r"(?:[A-Za-z][A-Za-z&.'\-]*)(?:[\s/,|·]+[A-Za-z][A-Za-z&.'\-]*)+", t or ""))
+
+
+def strip_widgets(s):
+    """يشيل بقايا ويدجت المشاركة وتوقيعات المصورين/الوكالات اللي بتتسحب مع نص الخبر."""
+    if not s:
+        return s
+    t = re.sub(r"\s+", " ", s).strip()
+    for pat in WIDGET_PAT:
+        t = re.sub(pat, " ", t, flags=re.I)
+    # مقاطع لاتينية فيها علامة ويدجت أو وكالة (ARIS MESSINIS/AFP via / Post to X / Getty Images)
+    for m in reversed(_latin_runs(t)):
+        chunk = m.group(0)
+        low = chunk.lower()
+        toks = [w for w in re.split(r"[^A-Za-z]+", low) if w]
+        if any(w in CREDIT_WORDS for w in toks) or chunk.count("/") >= 1:
+            t = (t[:m.start()] + " " + t[m.end():]).strip()
+    # توقيع في أول النص: مقطع لاتيني متصل بالبداية (اسم مصور/وكالة)
+    m = re.match(r"^[\s\-–—:،.|/]*((?:[A-Za-z][A-Za-z&.'\-]*)(?:[\s/,|·]+[A-Za-z][A-Za-z&.'\-]*)+)[\s\-–—:،.|/]*", t)
+    if m:
+        t = t[m.end():].strip()
+    t = re.sub(r"\s{2,}", " ", t).strip(" -–—:،|/")
+    return t
+
+
 def dejunk_summary(s, title):
     """Strip scraped site chrome (nav menus, reading-time, repeated headline) from a summary."""
     if not s:
@@ -388,6 +511,7 @@ def dejunk_summary(s, title):
         m = re.search(r"[.؟!]\s", t)
         if m:
             t = t[m.end():].strip()
+    t = strip_widgets(t)
     return t.strip()
 
 def build_item(c, curated):
@@ -429,7 +553,7 @@ def build_item(c, curated):
     # المواعيد والنتايج والأرقام مش بتتحسب هنا (ليها مصادرها ومواعيدها الخاصة).
     if fresh_hours > MAX_AGE_HOURS:
         return None
-    breaking = is_breaking(c["title"], summ or c.get("desc") or "", fresh_hours)
+    breaking = is_breaking(c["title"], summ or c.get("desc") or "", fresh_hours, c["tab"])
     title = clean(title)
     summ = clean(dejunk_summary(summ, title))
     if is_dirty(title) or is_dirty(summ) or not title:
@@ -450,7 +574,7 @@ def build_item(c, curated):
             "url": url, "published": dt.isoformat(), "breaking": breaking}
 
 
-ARCHIVE_MAX = 1000
+ARCHIVE_MAX = 600
 ARCHIVE_DAYS = 3
 
 
@@ -758,6 +882,41 @@ def build_digest():
                     "published": it.get("published"), "tab": it.get("tab"), "image": it.get("image")})
         if len(out) >= 30:
             break
+    # كل قسم لازم يكون ليه ملخص: لو مفيش أخبار ليه امبارح، ناخد أقرب يوم قبله وبنكتب تاريخه
+    AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    TABS_ALL = ["egypt", "world", "sport", "markets", "stocks", "global", "weather"]
+    for it in out:
+        it["day"] = yday.isoformat()
+    have = {it.get("tab") for it in out}
+    missing = [t for t in TABS_ALL if t not in have]
+    if missing:
+        buckets = {}
+        for it in items:
+            if not (it.get("khulasa") and it.get("dalala")):
+                continue
+            try:
+                dt = datetime.datetime.fromisoformat(it.get("published"))
+            except Exception:
+                continue
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=CAIRO)
+            dt = dt.astimezone(CAIRO)
+            d = dt.date()
+            if d >= yday:
+                continue
+            sc = MAJOR.get(it.get("source"), 1) * 3.0 + (4.0 if it.get("breaking") else 0.0) + dt.hour / 24.0
+            buckets.setdefault((it.get("tab"), d), []).append((sc, dt, it))
+        for t in missing:
+            days = sorted({d for (tab, d) in buckets if tab == t}, reverse=True)
+            if not days:
+                continue
+            d = days[0]
+            best = sorted(buckets[(t, d)], key=lambda x: (-x[0], -x[1].timestamp()))[0][2]
+            out.append({"title": best.get("title"), "khulasa": best.get("khulasa"), "dalala": best.get("dalala"),
+                        "summary": best.get("summary"), "source": best.get("source") or "مصادر أخرى",
+                        "url": best.get("url"), "published": best.get("published"), "tab": t,
+                        "image": best.get("image"), "day": d.isoformat(),
+                        "label": "ملخص " + str(d.day) + " " + AR_MONTHS[d.month - 1]})
     payload = {"generated_at": NOW.isoformat(), "date": yday.isoformat(), "count": len(out), "items": out}
     try:
         if isinstance(payload.get("items"), list):
@@ -815,6 +974,84 @@ def tab_ok(c, tab):
     return True
 
 
+EN_FEEDS = [
+    ("https://feeds.bbci.co.uk/news/world/rss.xml", "BBC News"),
+    ("https://feeds.bbci.co.uk/news/business/rss.xml", "BBC News"),
+    ("https://www.egyptindependent.com/feed/", "Egypt Independent"),
+    ("https://www.dailynewsegypt.com/feed/", "Daily News Egypt"),
+    ("https://enterprise.press/feed/", "Enterprise"),
+]
+EN_GNEWS = [
+    ("site:reuters.com world", "Reuters"),
+    ("site:apnews.com", "AP"),
+    ("site:english.ahram.org.eg", "Ahram Online"),
+]
+EN_SPORT = re.compile(r'\b(football|match|league|goal|club|coach|stadium|cup|derby|Salah)\b', re.I)
+EN_STOCKS = re.compile(r'\b(EGX|bourse|stock exchange|index|shares)\b', re.I)
+EN_MONEY = re.compile(r'\b(oil|gold|dollar|pound|currency|price|prices|inflation|interest rate|brent)\b', re.I)
+EN_EGYPT = re.compile(r'\b(Egypt|Egyptian|Cairo|Sisi|Giza|Alexandria|Sinai|Nile|parliament|ministry)\b', re.I)
+EN_WEATHER = re.compile(r'\b(weather|temperature|heatwave|rain|forecast)\b', re.I)
+
+
+def en_tab(title, desc):
+    t = (title or '') + ' ' + (desc or '')
+    if EN_WEATHER.search(t) and not EN_SPORT.search(t):
+        return 'weather'
+    if EN_SPORT.search(t):
+        return 'sport'
+    if EN_STOCKS.search(t):
+        return 'stocks'
+    if EN_MONEY.search(t):
+        return 'markets'
+    if EN_EGYPT.search(t):
+        return 'egypt'
+    return 'world'
+
+
+def build_english():
+    """أخبار إنجليزية منشورة أصلًا بالإنجليزي — مفيش ترجمة آلية."""
+    out = []
+    seen = set()
+    for u, src in EN_FEEDS:
+        try:
+            for it in parse_rss(get(u, timeout=12))[:14]:
+                it['src'] = it.get('src') or src
+                out.append(it)
+        except Exception as e:
+            print('en feed fail', src, e, file=sys.stderr)
+    for q, src in EN_GNEWS:
+        try:
+            u = 'https://news.google.com/rss/search?q=%s&hl=en-US&gl=US&ceid=US:en' % urllib.parse.quote(q)
+            for it in parse_rss(get(u, timeout=12))[:14]:
+                it['src'] = src
+                out.append(it)
+        except Exception as e:
+            print('en gnews fail', src, e, file=sys.stderr)
+    out.sort(key=lambda x: x['pub'].timestamp() if x.get('pub') else 0, reverse=True)
+    items, per = [], {}
+    for c in out:
+        if not c.get('pub') or not c.get('title') or not c.get('url'):
+            continue
+        if bad_url(c.get('url')):
+            continue
+        key = re.sub(r'[^A-Za-z0-9]', '', c['title'])[:50].lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        tab = en_tab(c['title'], c.get('desc'))
+        if per.get(tab, 0) >= 8:
+            continue
+        per[tab] = per.get(tab, 0) + 1
+        items.append({
+            'title': c['title'], 'url': c['url'], 'summary': c.get('desc') or '',
+            'source': c.get('src') or '', 'tab': tab, 'lang': 'en',
+            'published': c['pub'].astimezone().isoformat(),
+            'pending_explain': False, 'breaking': False, 'image': None,
+        })
+    print('english items', len(items), {t: n for t, n in per.items()}, file=sys.stderr)
+    return items
+
+
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -822,21 +1059,40 @@ def main():
         curated = json.load(open(cp, encoding="utf-8"))
 
     cands = []
-    for q, tab in QUERIES:
+    def one_query(spec):
+        q, tab = spec
         u = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote(q)
         try:
-            for it in parse_rss(get(u))[:10]:
-                it["tab"] = tab; it["google"] = True; cands.append(it)
+            return [(tab, it) for it in parse_rss(get(u, timeout=9))[:10]]
         except Exception as e:
-            print("q fail", q, e, file=sys.stderr)
+            return [("__err__", (q, str(e)[:60]))]
 
-    for u, src, tab, off in DIRECT:
+    from concurrent.futures import ThreadPoolExecutor as _TPE
+    with _TPE(max_workers=4) as ex:
+        for chunk in ex.map(one_query, QUERIES):
+            for tab, it in chunk:
+                if tab == "__err__":
+                    print("q fail", it[0], it[1], file=sys.stderr)
+                    continue
+                it["tab"] = tab; it["google"] = True; cands.append(it)
+
+    # الفيدات المباشرة بالتوازي: 30 فيد ورا بعض كان بيخلي الدورة تتعدى الدقيقتين
+    def one_feed(spec):
+        u, src, tab, off = spec
         try:
-            for it in parse_rss(get(u)):
+            return [(src, tab, off, it) for it in parse_rss(get(u, timeout=10))]
+        except Exception as e:
+            return [("__err__", src, str(e)[:60], None)]
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for chunk in ex.map(one_feed, DIRECT):
+            for src, tab, off, it in chunk:
+                if src == "__err__":
+                    print("feed fail", tab, off, file=sys.stderr)
+                    continue
                 it["tab"] = tab; it["google"] = False; it["src"] = src; it["off"] = off
                 cands.append(it)
-        except Exception as e:
-            print("feed fail", src, e, file=sys.stderr)
 
     # فلترة وتوحيد العناوين
     seen = set(); pool = []
@@ -844,7 +1100,8 @@ def main():
     for c in cands:
         if not c["pub"]: continue
         if SKIP.search(c["title"]):
-            if c.get("tab") != "sport" and SPORT_KW.search(c["title"] + " " + (c.get("summary") or "")) and not MONEY_KW.search(c["title"]):
+            _txt = c["title"] + " " + (c.get("summary") or "")
+            if c.get("tab") != "sport" and SPORT_STRONG.search(c["title"]) and not NOT_SPORT.search(_txt):
                 c["tab"] = "sport"
             else:
                 continue
@@ -881,17 +1138,31 @@ def main():
     try:
         bt = source_breaking_titles()
         if bt:
+            keys = list(bt.keys())
             for it in items:
                 k = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", it["title"])[:40]
                 if k in bt:
                     it["breaking"] = True
+                    continue
+                # نفس الخبر بعنوان مختلف شوية: مطابقة بأول ٢٢ حرف
+                head = k[:22]
+                if len(head) >= 14 and any(b.startswith(head) or k.startswith(b[:22]) for b in keys):
+                    it["breaking"] = True
+            print("breaking flagged", sum(1 for i in items if i.get("breaking")), file=sys.stderr)
     except Exception as e:
         print("breaking match fail", e, file=sys.stderr)
     manual_breaking = apply_manual_breaking(items)
+    try:
+        _man = json.load(open(os.path.join(HERE, "breaking.json"), encoding="utf-8"))
+        _n = len((_man.get("items") if isinstance(_man, dict) else _man) or [])
+        if _n and not manual_breaking:
+            print("WARN manual breaking: %d entries, 0 matched current items" % _n, file=sys.stderr)
+    except Exception:
+        pass
     items.sort(key=lambda i: i["published"], reverse=True)
-    breaking = [i for i in items if i.get("breaking")]
+    breaking = merge_breaking([i for i in items if i.get("breaking")])
     breaking.sort(key=lambda i: i["published"], reverse=True)
-    breaking = breaking[:5]
+    breaking = breaking[:12]
 
     markets = []
     try:
@@ -924,10 +1195,54 @@ def main():
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
                "items": items}
     clean_data.clean_news(payload)
+    dg_n = build_digest()
+    try:
+        _dg = json.load(open(os.path.join(HERE, "digest.json"), encoding="utf-8"))
+        _per = {}
+        for _it in (_dg.get("items") or []):
+            _t = _it.get("tab")
+            if _t and _t not in _per:
+                _per[_t] = _it
+        payload["digest"] = _per
+    except Exception as e:
+        print("digest map fail", e, file=sys.stderr)
+    # English version removed - Arabic only
+    # تصنيف صريح على التابات + منع تكرار نفس الواقعة بين تابين (قبل الكتابة)
+    try:
+        import classify as _cl
+        _its = payload.get("items") or []
+        for _it in _its:
+            _new = _cl.classify(_it)
+            if _new and _new != _it.get("tab"):
+                _it["tab"] = _new
+        _drop = set()
+        for _i in range(len(_its)):
+            _a = _its[_i]
+            if not _a.get("url"):
+                continue
+            for _j in range(_i + 1, len(_its)):
+                _b = _its[_j]
+                if not _b.get("url") or _a.get("tab") == _b.get("tab"):
+                    continue
+                if _cl.similar(_cl._t(_a), _cl._t(_b)) >= 0.72:
+                    _loser = _b if _cl.PRIORITY.get(_a.get("tab"), 9) <= _cl.PRIORITY.get(_b.get("tab"), 9) else _a
+                    _drop.add(id(_loser))
+        if _drop:
+            payload["items"] = [x for x in _its if id(x) not in _drop]
+            items = payload["items"]
+    except Exception as _e:
+        print("classify skip", _e, file=sys.stderr)
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(HERE, "img_fill.py")], timeout=90,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
+        items = payload.get("items", items)
+    except Exception as e:
+        print("img_fill skip", e, file=sys.stderr)
     arch_n = update_archive(items)
     hl_n = update_highlights()
-    dg_n = build_digest()
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "sport", "markets", "stocks")},
           "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n, "| digest", dg_n)
 
