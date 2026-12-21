@@ -1366,6 +1366,41 @@
 
   var CHART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 15.5l4-4.5 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7.5" r="1.4" fill="currentColor"/></svg>';
 
+  /* بحث شامل: الأخبار + الأسهم (البند ٣) */
+  function searchStockHits() {
+    if (!stocksList) { loadStocksList(); return []; }
+    var q = (query || '').trim().toLowerCase();
+    if (q.length < 2) return [];
+    var hits = stocksList.filter(function (x) {
+      var ar = (x.name_ar || '').toLowerCase(), en = (x.name_en || '').toLowerCase(), sy = (x.sym || '').toLowerCase();
+      return ar.indexOf(q) !== -1 || en.indexOf(q) !== -1 || sy === q || (q.length >= 2 && sy.indexOf(q) === 0);
+    });
+    return hits.slice(0, 6);
+  }
+
+  function renderSearchStocks() {
+    var box = document.getElementById('search-stocks');
+    if (!box) return;
+    box.innerHTML = '';
+    if (view !== 'search' || !query || query.trim().length < 2) { box.hidden = true; return; }
+    var hits = searchStockHits();
+    if (!hits.length) { box.hidden = true; return; }
+    box.appendChild(el('div', 'ss-head', (isEN() ? 'Matching stocks (' : 'أسهم مطابقة (') + hits.length + ')'));
+    var rows = el('div', 'ss-rows');
+    hits.forEach(function (x) {
+      var b = el('button', 'ss-row');
+      b.type = 'button';
+      b.appendChild(el('span', 'ss-sym', x.sym));
+      b.appendChild(el('span', 'ss-nm', x.name_ar || x.name_en || x.sym));
+      var pl = pxLine(x.sym, 'ss-px');
+      if (pl) b.appendChild(pl);
+      b.addEventListener('click', function () { openStockSheet(x.sym); });
+      rows.appendChild(b);
+    });
+    box.appendChild(rows);
+    box.hidden = false;
+  }
+
   function renderStocksTop() {
     var box = document.getElementById('stocks-top');
     if (!box) return;
@@ -2681,13 +2716,13 @@
 
       /* «البيانات الأساسية» اتشالت: «بيانات التداول» فوق بيغطيها بأرقام منشورة أدق */
 
-      var srcs = {};
-      ((data && data.items) || []).forEach(function (i) {
-        var hay = (i.title + ' ' + (i.summary || '')).toLowerCase();
-        if (hay.indexOf((st.name_ar || '').toLowerCase()) !== -1 || hay.indexOf(sym.toLowerCase()) !== -1) srcs[i.source] = 1;
-      });
-      var srcList = Object.keys(srcs);
-      card.appendChild(el('p', 'fund-src', 'أخبار السهم دي بتتجمع من: ' + (srcList.length ? srcList.join(' • ') : 'مفيش أخبار عن السهم ده دلوقتي')));
+      /* سطر المصادر بيتبع اللي معروض فعلاً: مفيش أخبار = مفيش سطر مصادر (كان بيتناقض مع البلوك فوقه) */
+      if (mine.length) {
+        var srcs = {};
+        mine.forEach(function (i) { if (i.source) srcs[i.source] = 1; });
+        var srcList = Object.keys(srcs);
+        if (srcList.length) card.appendChild(el('p', 'fund-src', 'مصادر الأخبار دي: ' + srcList.join(' • ')));
+      }
 
       var sh = el('button', 'ss-open', 'مشاركة');
       sh.type = 'button';
@@ -3188,7 +3223,7 @@
     if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip') || mn.querySelector(':scope > .lstrip-wrap');
     if (st) seq.push(st);
-    ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
+    ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn && e !== dg) seq.push(e);
     });
@@ -3265,6 +3300,7 @@
     renderTop3();
     renderMarkets();
     renderStocksTop();
+    renderSearchStocks();
 
     var items = currentItems();
     if (view === 'feed') {
@@ -3274,6 +3310,16 @@
     }
     if (view === 'saved' && !items.length) {
       showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا، وهتلاقيه في الصفحة دي.', 'رجوع للأخبار', function () { view = 'feed'; render(); });
+      return;
+    }
+    if (view === 'search' && !items.length && searchStockHits().length) {
+      /* فيه أسهم مطابقة للكلمة: نعرضها فوق بدل رسالة «مفيش نتايج» اللي كانت بتتناقض معاها */
+      feedEl.innerHTML = '';
+      feedEl.appendChild(el('p', 'tabnote', 'مفيش أخبار بالكلمة دي، بس فيه أسهم مطابقة فوق — دوس على أي سهم يفتح كارت الشركة.'));
+      stateEl.hidden = true;
+      var w3 = document.getElementById('more-wrap');
+      if (w3) w3.hidden = true;
+      orderMain(); markSeen();
       return;
     }
     if (view === 'search' && !items.length) {
