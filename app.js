@@ -6,12 +6,14 @@
   var RAIL_MAX = 12;
   var K_DATA = 'akhbar.data.v3', K_SAVED = 'akhbar.saved.v1', K_TABS = 'akhbar.tabs.v1',
       K_SEEN = 'akhbar.seen.v1', K_THEME = 'akhbar.theme.v1', K_FS = 'akhbar.fs.v1', K_COLOR = 'akhbar.color.v1',
-      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2', K_READ = 'akhbar.read.v1', K_DAILY = 'akhbar.daily.v1';
+      K_FOLLOW = 'akhbar.follow.v1', K_STATS = 'akhbar.stats.unlocked.v2', K_READ = 'akhbar.read.v1', K_DAILY = 'akhbar.daily.v1',
+      K_ALERTS = 'akhbar.alerts.v1';
   var REFRESH_MS = 5 * 60 * 1000;
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var follow = readJSON(K_FOLLOW, []);
+  var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
   var dailyDays = readJSON(K_DAILY, []);
   var dailyEl = document.getElementById('daily'), dailyPick = null;
@@ -1434,7 +1436,7 @@
     if (marketDoc) return Promise.resolve(marketDoc);
     return fetch('market.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { marketDoc = d; return d; })
+      .then(function (d) { marketDoc = d; try { checkAlerts(); } catch (e) {} return d; })
       .catch(function () { return null; });
   }
   function fundOf(sym) {
@@ -2418,6 +2420,102 @@
     requestAnimationFrame(function () { wrap.classList.add('in'); });
   }
 
+  /* ===== تنبيه سعر: بيتحفظ على الجهاز، وبيتفحص مع كل تحديث للأرقام ===== */
+  function toastMsg(txt) {
+    try {
+      var t = document.getElementById('nabd-toast');
+      if (!t) {
+        t = el('div', 'nabd-toast'); t.id = 'nabd-toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = txt;
+      t.classList.add('on');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(function () { t.classList.remove('on'); }, 2600);
+    } catch (e) {}
+  }
+  var ALERT_GAP_MS = 30 * 60 * 1000;
+  function saveAlerts() { try { writeJSON(K_ALERTS, alerts); } catch (e) {} }
+  function alertsOf(sym) {
+    return (alerts || []).filter(function (a) { return a.sym === sym; });
+  }
+  function askNotify() {
+    try {
+      if (typeof Notification === 'undefined') return;
+      if (Notification.permission === 'default') Notification.requestPermission();
+    } catch (e) {}
+  }
+  function fireLocal(title, body) {
+    try {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      new Notification(title, { body: body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'nabd-price' });
+    } catch (e) {}
+    try { toastMsg(title + ' — ' + body); } catch (e) {}
+  }
+  function checkAlerts() {
+    if (!alerts || !alerts.length || !marketDoc || !marketDoc.changes) return;
+    var now = Date.now(), hit = 0;
+    alerts.forEach(function (a) {
+      var m = marketDoc.changes[a.sym];
+      if (!m || m.close == null) return;
+      var crossed = a.dir === 'above' ? (m.close >= a.price) : (m.close <= a.price);
+      if (!crossed) return;
+      if (a.lastFired && (now - a.lastFired) < ALERT_GAP_MS) return;
+      if (hit >= 1) return;
+      a.lastFired = now; hit++;
+      var nm = (stockBySym(a.sym) || {}).name_ar || a.sym;
+      fireLocal('نبض — تنبيه سعر', nm + ' وصل ' + fmtNum(m.close, 2) + ' ج (' + (a.dir === 'above' ? 'فوق' : 'تحت') + ' ' + fmtNum(a.price, 2) + ' ج)');
+    });
+    if (hit) saveAlerts();
+  }
+  function alertBlock(sym) {
+    var box = el('div', 'block alert-block');
+    box.appendChild(el('span', 'lbl', 'تنبيه سعر'));
+    var row = el('div', 'al-row');
+    var inp = document.createElement('input');
+    inp.type = 'number';
+    inp.step = '0.01';
+    inp.className = 'al-input';
+    inp.placeholder = 'السعر بالجنيه';
+    row.appendChild(inp);
+    [['فوق', 'above'], ['تحت', 'below']].forEach(function (d) {
+      var b = el('button', 'al-btn', d[0]);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        var v = parseFloat(inp.value);
+        if (!v || v <= 0) { toastMsg('اكتب سعر صحيح'); return; }
+        alerts.push({ sym: sym, dir: d[1], price: v, created: Date.now(), lastFired: 0 });
+        saveAlerts(); askNotify(); inp.value = ''; paint();
+        toastMsg('اتحفظ التنبيه: ' + (d[1] === 'above' ? 'فوق ' : 'تحت ') + fmtNum(v, 2) + ' ج');
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    var list = el('div', 'al-list');
+    box.appendChild(list);
+    function paint() {
+      list.innerHTML = '';
+      var mine = alertsOf(sym);
+      if (!mine.length) { list.appendChild(el('p', 'al-empty', 'مفيش تنبيه على السهم ده.')); return; }
+      mine.forEach(function (a, i) {
+        var r = el('div', 'al-item');
+        r.appendChild(el('span', 'al-txt', (a.dir === 'above' ? 'فوق ' : 'تحت ') + fmtNum(a.price, 2) + ' ج'));
+        var x = el('button', 'al-del', '×');
+        x.type = 'button';
+        x.setAttribute('aria-label', 'إلغاء التنبيه');
+        x.addEventListener('click', function () {
+          alerts = alerts.filter(function (b) { return b !== a; });
+          saveAlerts(); paint();
+        });
+        r.appendChild(x);
+        list.appendChild(r);
+      });
+    }
+    paint();
+    box.appendChild(el('p', 'src-note', 'التنبيه بيتحفظ على جهازك وبيتفحص مع كل تحديث للأسعار وانت فاتح التطبيق، وبينبّهك مرة كل ٣٠ دقيقة للسهم الواحد.'));
+    return box;
+  }
+
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
     Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket()]).then(function (rr) {
@@ -2475,6 +2573,7 @@
       card.appendChild(about);
 
       card.appendChild(chartBlock(sym));
+      card.appendChild(alertBlock(sym));
 
       /* بيانات التداول: ١٠ سطور، وكل خانة مش منشورة «—» */
       var numsB = el('div', 'block meaning');
