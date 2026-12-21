@@ -2336,7 +2336,7 @@
       var chg1 = mk1 && mk1.chg != null ? mk1.chg : (dd.change != null ? dd.change : null);
       addFact(facts1, 'آخر إغلاق (ج)', dd.close != null ? fmtNum(dd.close, 2) : (mk1 && mk1.close != null ? fmtNum(mk1.close, 2) : ''));
       addFact(facts1, 'الإغلاق السابق (ج)', prev1 != null ? fmtNum(prev1, 2) : '');
-      addFact(facts1, 'التغير اليومي', chg1 != null ? (chg1 > 0 ? '+' : '') + Number(chg1).toFixed(2) + '%' : '');
+      addFact(facts1, 'التغير اليومي', chg1 != null ? '\u2066' + (chg1 > 0 ? '+' : '') + Number(chg1).toFixed(2) + '%\u2069' : '');
       addFact(facts1, 'حجم التداول (سهم)', dd.volume != null ? fmtNum(dd.volume, 0) : '');
       addFact(facts1, 'القيمة السوقية (ج)', dd.market_cap_basic != null ? fmtNum(dd.market_cap_basic, 0) : '');
       addFact(facts1, 'مكرر الربحية', dd.price_earnings_ttm != null ? dd.price_earnings_ttm.toFixed(2) : '');
