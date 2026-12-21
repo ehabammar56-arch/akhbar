@@ -1998,3 +1998,9 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .nabd-toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 12px); background: #12292f; color: #fff; font-size: .8rem; font-weight: 700; padding: 9px 14px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 400; max-width: 86vw; text-align: center; }
 .nabd-toast.on { opacity: 1; transform: translate(-50%, 0); }
 .al-hint { font-size: .74rem; font-weight: 700; color: var(--accent-ink, var(--accent)); background: var(--accent-soft); border-radius: 9px; padding: 8px 10px; margin: 6px 0 2px; line-height: 1.6; }
+/* أحداث الشركات */
+.ev-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: .78rem; }
+.ev-row:last-of-type { border-bottom: 0; }
+.ev-v { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.ev-k { color: var(--muted); text-align: end; }
+.ev-empty { font-size: .78rem; color: var(--muted); margin: 4px 0; }
