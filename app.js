@@ -1843,6 +1843,7 @@
     hideNewsBlocks();
     top3El.hidden = false;
     renderTop3();
+    renderDayEvents();
     feedEl.innerHTML = '';
     /* كروت أخبار البورصة — زي باقي التابات */
     var newsItems = currentItems();
