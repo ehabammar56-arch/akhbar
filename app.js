@@ -1144,7 +1144,7 @@
     if (it.buy != null && it.sell != null) {
       var note = el('div', 'block meaning');
       note.appendChild(el('span', 'lbl', 'شراء / بيع'));
-      note.appendChild(el('p', null, 'شراء = السعر اللي بتشتري بيه. بيع = السعر اللي بتبيع بيه. الرقمين منشورين من المصدر، مش محسوبين.'));
+      note.appendChild(el('p', null, 'شراء وبيع زي ما البنك بينشرهم: شراء = سعر شراء البنك منك، بيع = سعر بيعه ليك. عشان كده الشراء أقل من البيع. الرقمين منشورين من المصدر، مش محسوبين.'));
       card.appendChild(note);
     }
     var isSport = it.group === 'رياضة' || it.kickoff;
@@ -2312,7 +2312,7 @@
       var addFact = function (host, k, v) {
         var row = el('div', 'co-fact');
         row.appendChild(el('span', 'co-k', k));
-        row.appendChild(el('span', 'co-v', v == null || v === '' ? 'غير منشور' : String(v)));
+        row.appendChild(el('span', 'co-v', v == null || v === '' ? '—' : String(v)));
         host.appendChild(row);
       };
       addFact(facts0, 'الاسم', st.name_ar || st.name_en || sym);
@@ -2326,22 +2326,26 @@
       about.appendChild(facts0);
       card.appendChild(about);
 
-      /* أرقام الشركة المنشورة */
+      /* بيانات التداول: ١٠ سطور، وكل خانة مش منشورة «—» */
       var numsB = el('div', 'block meaning');
-      numsB.appendChild(el('span', 'lbl', 'أرقام الشركة'));
+      numsB.appendChild(el('span', 'lbl', 'بيانات التداول'));
       var facts1 = el('div', 'co-facts');
       var dd = (f && f.items && f.items[sym]) || {};
-      addFact(facts1, 'الإغلاق', dd.close != null ? fmtNum(dd.close, 2) + ' ج' : '');
-      addFact(facts1, 'التغير', dd.change != null ? (dd.change > 0 ? '+' : '') + dd.change.toFixed(2) + '%' : '');
-      addFact(facts1, 'القيمة السوقية', dd.market_cap_basic != null ? fmtNum(dd.market_cap_basic, 0) + ' ج' : '');
-      addFact(facts1, 'عدد الأسهم', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
+      var mk1 = mkOf(sym);
+      var prev1 = mk1 && mk1.prev != null ? mk1.prev : null;
+      var chg1 = mk1 && mk1.chg != null ? mk1.chg : (dd.change != null ? dd.change : null);
+      addFact(facts1, 'آخر إغلاق (ج)', dd.close != null ? fmtNum(dd.close, 2) : (mk1 && mk1.close != null ? fmtNum(mk1.close, 2) : ''));
+      addFact(facts1, 'الإغلاق السابق (ج)', prev1 != null ? fmtNum(prev1, 2) : '');
+      addFact(facts1, 'التغير اليومي', chg1 != null ? (chg1 > 0 ? '+' : '') + Number(chg1).toFixed(2) + '%' : '');
+      addFact(facts1, 'حجم التداول (سهم)', dd.volume != null ? fmtNum(dd.volume, 0) : '');
+      addFact(facts1, 'القيمة السوقية (ج)', dd.market_cap_basic != null ? fmtNum(dd.market_cap_basic, 0) : '');
       addFact(facts1, 'مكرر الربحية', dd.price_earnings_ttm != null ? dd.price_earnings_ttm.toFixed(2) : '');
-      addFact(facts1, 'ربحية السهم', dd.earnings_per_share_basic_ttm != null ? dd.earnings_per_share_basic_ttm.toFixed(2) : '');
-      addFact(facts1, 'أعلى ٥٢ أسبوع', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
-      addFact(facts1, 'أدنى ٥٢ أسبوع', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
-      addFact(facts1, 'حجم التداول', dd.volume != null ? fmtNum(dd.volume, 0) : '');
+      addFact(facts1, 'ربحية السهم (ج)', dd.earnings_per_share_basic_ttm != null ? dd.earnings_per_share_basic_ttm.toFixed(2) : '');
+      addFact(facts1, 'أعلى ٥٢ أسبوع (ج)', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
+      addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
+      addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
       numsB.appendChild(facts1);
-      numsB.appendChild(el('p', 'src-note', 'المصدر: TradingView — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. اللي مش منشور مكتوب جنبه «غير منشور» ومفيش تخمين.'));
+      numsB.appendChild(el('p', 'src-note', 'الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير محسوب عندنا من إغلاقين مسجلين. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
       card.appendChild(numsB);
 
       /* أخبار السهم: من الأخبار والأرشيف، بالاسم أو الرمز */
