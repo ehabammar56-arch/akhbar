@@ -222,12 +222,12 @@ body {
 @keyframes numPulse { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
 .nums-title.fade-out { opacity: 0 !important; animation: none; }
 .num-item { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 0 2px; color: var(--ink); cursor: pointer; direction: rtl; }
-.num-label { color: var(--muted); font-weight: 700; font-size: .74rem; }
+.num-label { color: var(--muted); font-weight: 700; font-size: .7rem; }
 .num-val { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
 .num-src { color: var(--muted); font-size: .6rem; font-weight: 600; opacity: .8; }
 .num-pair { display: inline-flex; align-items: baseline; gap: 3px; }
 .num-k { color: var(--muted); font-size: .58rem; font-weight: 700; }
-.num-v { font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.num-v { font-weight: 800; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .num-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin: 0 10px; align-self: center; animation: numPulse 1.2s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .num-dot, .nums-title { animation: none !important; } }
 
@@ -1955,3 +1955,9 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .mt-mvr-n { flex: 1; min-width: 0; font-size: .82rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mt-mvr-p { font-size: .78rem; color: var(--muted); white-space: nowrap; }
 .mt-mvr-c { font-size: .82rem; font-weight: 800; min-width: 62px; text-align: left; }
+
+/* سطر التحركات الاستثنائية تحت جدول القطاعات */
+.mt-ex { margin: 10px 0 2px; padding: 9px 11px; border-radius: 11px; background: var(--bg); border: 1px dashed var(--line); font-size: .74rem; color: var(--muted); line-height: 1.75; }
+.mt-ex-h { display: block; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+/* تاج «تغير استثنائي» */
+.co-x { font-size: .58rem; font-weight: 800; color: #8a5a00; background: #fdf1dc; border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
