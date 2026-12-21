@@ -983,7 +983,7 @@
       [['شراء', it.buy], ['بيع', it.sell]].forEach(function (pr) {
         var box = el('span', 'num-pair');
         box.appendChild(el('span', 'num-k', pr[0]));
-        box.appendChild(el('span', 'num-v', pr[1] + ' ج'));
+        box.appendChild(el('span', 'num-v', pr[1]));
         w.appendChild(box);
       });
     } else {
@@ -1007,8 +1007,8 @@
       if (v && it.value != null) v.textContent = it.value;
       var pairs = node.querySelectorAll('.num-pair .num-v');
       if (pairs.length === 2 && it.buy != null && it.sell != null) {
-        pairs[0].textContent = it.buy + ' ج';
-        pairs[1].textContent = it.sell + ' ج';
+        pairs[0].textContent = it.buy;
+        pairs[1].textContent = it.sell;
       }
       node.setAttribute('data-gi', String(numGi));
       node.setAttribute('data-ii', String(i));
@@ -1442,15 +1442,26 @@
     if (!it || it.close == null) return null;
     return it;
   }
+  function mkOf(sym) {
+    var m = marketDoc && marketDoc.changes && marketDoc.changes[sym];
+    return (m && m.close != null) ? m : null;
+  }
+  function chgTag(ch) {
+    if (ch == null || isNaN(ch) || Math.abs(ch) <= 25) return null;
+    return el('span', 'co-x', 'تغير استثنائي');
+  }
   function pxLine(sym, cls) {
-    var it = fundOf(sym);
-    if (!it) return null;
+    var it = fundOf(sym), m = mkOf(sym);
+    var close = (m && m.close != null) ? m.close : (it ? it.close : null);
+    if (close == null) return null;
     var w = el('span', cls || 'co-px');
-    w.appendChild(el('span', 'co-close', fmtNum(it.close, 2) + ' ج'));
-    var ch = it.change;
+    w.appendChild(el('span', 'co-close', fmtNum(close, 2) + ' ج'));
+    var ch = (m && m.chg != null) ? m.chg : (it ? it.change : null);
     if (ch != null && !isNaN(ch)) {
       w.appendChild(el('span', 'co-chg' + (ch < 0 ? ' down' : (ch > 0 ? ' up' : '')),
         '\u2066' + (ch > 0 ? '+' : '') + Number(ch).toFixed(2) + '%\u2069'));
+      var tg = chgTag(ch);
+      if (tg) w.appendChild(tg);
     }
     return w;
   }
@@ -1496,6 +1507,15 @@
         tb.appendChild(r);
       });
       box.appendChild(tb);
+    }
+    if (marketDoc.extraordinary && marketDoc.extraordinary.length) {
+      var ex = el('div', 'mt-ex');
+      ex.appendChild(el('span', 'mt-ex-h', 'تحركات استثنائية (ممكن تكون إجراء شركة مش حركة سوق):'));
+      ex.appendChild(el('span', 'mt-ex-b', marketDoc.extraordinary.map(function (m) {
+        return (m.name || m.sym) + ' ' + fmtNum(m.close, 2) + ' ج ' +
+          '\u2066' + (m.change > 0 ? '+' : '') + m.change + '%\u2069';
+      }).join(' · ')));
+      box.appendChild(ex);
     }
     if (marketDoc.generated_at) box.appendChild(el('div', 'mt-foot', 'تحديث ' + fmtAt(marketDoc.generated_at)));
     return box;
@@ -2252,7 +2272,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2268,12 +2288,17 @@
       card.appendChild(el('div', 'ss-meta', 'كود السهم: ' + sym));
 
       var d = (f && f.items && f.items[sym]) || null;
-      if (d && d.close != null) {
+      var mkt0 = mkOf(sym);
+      var sClose = (mkt0 && mkt0.close != null) ? mkt0.close : (d ? d.close : null);
+      var sChg = (mkt0 && mkt0.chg != null) ? mkt0.chg : (d ? d.change : null);
+      if (sClose != null) {
         var pr = el('div', 'stock-price');
-        pr.appendChild(el('strong', null, fmtNum(d.close, 2) + ' ج'));
-        if (d.change != null) {
-          var chg = el('span', 'stock-chg' + (d.change < 0 ? ' down' : ''), (d.change > 0 ? '+' : '') + d.change.toFixed(2) + '%');
-          pr.appendChild(chg);
+        pr.appendChild(el('strong', null, fmtNum(sClose, 2) + ' ج'));
+        if (sChg != null && !isNaN(sChg)) {
+          pr.appendChild(el('span', 'stock-chg' + (sChg < 0 ? ' down' : (sChg > 0 ? ' up' : '')),
+            '\u2066' + (sChg > 0 ? '+' : '') + Number(sChg).toFixed(2) + '%\u2069'));
+          var tg0 = chgTag(sChg);
+          if (tg0) pr.appendChild(tg0);
         }
         card.appendChild(pr);
       }
@@ -2627,6 +2652,7 @@
       var host0 = e.parentNode;
       if (host0 && host0.querySelector && host0.querySelector(':scope > .more-btn')) { e.setAttribute('data-more-ready', '1'); continue; }
       if (e.closest('.breaking-item')) continue;   // «عاجل» ليه رابطه الكامل أصلاً
+      if (e.closest('.co-row') || e.classList.contains('co-name')) continue;   // صف الشركة كله بيتداس عليه
       var txt = (e.textContent || '').trim();
       if (txt.length < 24) { e.setAttribute('data-more-ready', '1'); continue; }
       var cs = getComputedStyle(e);
