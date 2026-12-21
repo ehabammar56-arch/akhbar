@@ -1385,6 +1385,9 @@
     if (view !== 'search' || !query || query.trim().length < 2) { box.hidden = true; return; }
     var hits = searchStockHits();
     if (!hits.length) { box.hidden = true; return; }
+    /* نجيب الأسعار لو لسه متحمّلة، عشان كل سهم مطابق يبان جنبه سعره */
+    if (!marketDoc) loadMarket().then(function () { if (view === 'search') render(); });
+    if (!fundamentals) loadFundamentals().then(function () { if (view === 'search') render(); });
     box.appendChild(el('div', 'ss-head', (isEN() ? 'Matching stocks (' : 'أسهم مطابقة (') + hits.length + ')'));
     var rows = el('div', 'ss-rows');
     hits.forEach(function (x) {
