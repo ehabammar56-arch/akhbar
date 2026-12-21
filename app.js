@@ -2672,15 +2672,33 @@
       addFact(facts1, 'أعلى ٥٢ أسبوع (ج)', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
       addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
       addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
+      /* الدعوم والوقف: سهم في محفظة إيهاب → وقفه المعتمد من ملفه هو الحاكم. غيره → وقف محسوب بقاعدة الملف */
       var sup = supOf(sym);
-      addFact(facts1, 'دعم (محسوب)', sup ? fmtNum(sup.support, 2) : '');
-      addFact(facts1, 'مقاومة (محسوبة)', sup ? fmtNum(sup.resistance, 2) : '');
-      addFact(facts1, 'وقف (محسوب)', sup ? fmtNum(sup.stop, 2) : '');
-      numsB.appendChild(facts1);
       var supBasis = sup ? String(sup.basis || '').replace(/[0-9]/g, function (dg) { return '٠١٢٣٤٥٦٧٨٩'[+dg]; }) : '';
-      numsB.appendChild(el('p', 'src-note', sup
-        ? 'الدعم والمقاومة والوقف محسوبين عندنا من نفس سلسلة الشموع اللي في الشارت: ' + supBasis + ' — قراءة السلسلة ' + (sup.series_at ? fmtAt(sup.series_at) : '—') + '. مش توصية بيع أو شراء، ومش أرقام منشورة من مصدر.'
-        : 'مفيش سلسلة شموع للسهم ده عندنا، فمفيش دعوم ومقاومات محسوبة — مش بنخترع أرقام.'));
+      var supNote = '';
+      if (sup && sup.in_portfolio) {
+        addFact(facts1, 'دعم', sup.support != null ? fmtNum(sup.support, 2) : '');
+        addFact(facts1, 'مقاومة (محسوبة)', sup.resistance != null ? fmtNum(sup.resistance, 2) : '');
+        addFact(facts1, 'وقفك المعتمد', sup.approved_stop != null ? fmtNum(sup.approved_stop, 2) : '');
+        supNote = 'وقفك المعتمد من ملفك (تاب الدعوم) — إغلاق ٢١/١٢'
+          + (sup.status ? ' · الحالة: ' + sup.status : '')
+          + (sup.dist_pct != null ? ' · بعده عن السعر ' + (Number(sup.dist_pct) * 100).toFixed(2) + '%' : '')
+          + '. ده الحاكم ومفيش وقف تاني معروض جنبه. المقاومة محسوبة عندنا: أعلى قمة آخر ٢٠ جلسة.';
+      } else if (sup) {
+        addFact(facts1, 'دعم (محسوب)', sup.support != null ? fmtNum(sup.support, 2) : '');
+        addFact(facts1, 'مقاومة (محسوبة)', sup.resistance != null ? fmtNum(sup.resistance, 2) : '');
+        addFact(facts1, 'وقف محسوب (مش وقفك)', sup.computed_stop != null ? fmtNum(sup.computed_stop, 2) : '');
+        supNote = supBasis + (sup.atr14 != null ? ' · ATR١٤ = ' + fmtNum(sup.atr14, 2) : '')
+          + ' — قراءة السلسلة ' + (sup.series_at ? fmtAt(sup.series_at) : '—')
+          + '. السهم ده مش في محفظتك، فالرقم ده محسوب بقاعدة ملفك ومش وقفك.';
+      } else {
+        addFact(facts1, 'دعم (محسوب)', '');
+        addFact(facts1, 'مقاومة (محسوبة)', '');
+        addFact(facts1, 'وقف محسوب (مش وقفك)', '');
+        supNote = 'مفيش سلسلة شموع للسهم ده عندنا، فمفيش دعوم ولا مقاومة ولا وقف محسوب — مش بنخترع أرقام.';
+      }
+      numsB.appendChild(facts1);
+      numsB.appendChild(el('p', 'src-note', supNote));
       numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
       card.appendChild(numsB);
       card.appendChild(eventsBlock(sym));
