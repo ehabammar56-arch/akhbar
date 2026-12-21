@@ -1514,13 +1514,14 @@
         r.appendChild(el('span', 'ec-cc', ECON_CC[it.country] || it.country));
         r.appendChild(el('span', 'ec-title', it.title));
         var bits = [];
-        if (it.forecast != null && it.forecast !== '') bits.push('توقع ' + it.forecast);
-        if (it.previous != null && it.previous !== '') bits.push('سابق ' + it.previous);
-        if (it.actual != null && it.actual !== '') bits.push('فعلي ' + it.actual);
+        var iso = function (v) { return '\u2066' + String(v) + '\u2069'; };
+        if (it.forecast != null && it.forecast !== '') bits.push('توقع ' + iso(it.forecast));
+        if (it.previous != null && it.previous !== '') bits.push('سابق ' + iso(it.previous));
+        if (it.actual != null && it.actual !== '') bits.push('فعلي ' + iso(it.actual));
         if (bits.length) r.appendChild(el('span', 'ec-nums', bits.join(' · ')));
         box.appendChild(r);
       });
-      if (list.length > shown.length) box.appendChild(el('p', 'ec-more', 'و' + (list.length - shown.length) + ' حدث تاني في اليوم ده'));
+      if (list.length > shown.length) box.appendChild(el('p', 'ec-more', 'و' + arDigits(list.length - shown.length) + ' حدث تاني في اليوم ده'));
     });
     box.appendChild(el('p', 'src-note', 'الأحداث وأرقامها (توقع/سابق/فعلي) زي ما المصدر بينشرها: تقويم TradingView — قراءة ' + (econCal.generated_at ? fmtAt(econCal.generated_at) : '—') + '. أسماء الأحداث بالإنجليزي زي المصدر، ومفيش أحداث مصرية منشورة على المصدر ده — مش بنخترع مواعيد.'));
     box.hidden = false;
