@@ -2039,3 +2039,4 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .pf-row .pf-sub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; font-size: .7rem; color: var(--muted); }
 .pf-row .pf-dist.near { color: var(--warn); font-weight: 800; }
 .pf-row .pf-st.bad { color: var(--warn); font-weight: 800; }
+.econ-cal .ec-row.ec-eg { background: var(--accent-soft); border-radius: 8px; padding: 6px; border-bottom: 0; margin-bottom: 4px; }
