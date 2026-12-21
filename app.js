@@ -5396,6 +5396,26 @@
       }
     });
   }
+  /* متابعة تنبيهات السعر وانت فاتح التطبيق: تحديث الأرقام كل ٥ دقايق وفحص التنبيهات */
+  function refreshMarket() {
+    return fetch('market.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { marketDoc = d; } return d; })
+      .catch(function () { return null; });
+  }
+  function startAlertWatch() {
+    if (!alerts || !alerts.length) return;
+    loadMarket().then(function () { try { checkAlerts(); } catch (e) {} });
+    setInterval(function () {
+      if (document.hidden) return;
+      refreshMarket().then(function () { try { checkAlerts(); } catch (e) {} });
+    }, 5 * 60 * 1000);
+  }
+  window.addEventListener('nabd:unlocked', startAlertWatch);
+  window.addEventListener('focus', function () {
+    if (!alerts || !alerts.length) return;
+    refreshMarket().then(function () { try { checkAlerts(); } catch (e) {} });
+  });
   window.__nabdStock = function(sym){ try { openStockSheet(sym); return 'ok'; } catch(e){ return String(e.message||e); } };
   window.__nabdDeep = { open: openDeep, find: findItemByUrl, q: function(){ return location.search; }, sample: function(){ try { return (data && data.items || []).slice(0,3).map(function(i){ return i.url; }); } catch(e){ return []; } } };
   window.addEventListener('nabd:unlocked', deepFromQuery);
