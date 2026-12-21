@@ -12,7 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
-  var supportsDoc = null, indexPerf = null, econCal = null;
+  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1548,6 +1548,14 @@
       .catch(function () { return null; });
   }
   var ECON_CC = { US: 'أمريكا', EU: 'أوروبا', GB: 'بريطانيا', CN: 'الصين', JP: 'اليابان', SA: 'السعودية', AE: 'الإمارات', EG: 'مصر' };
+  function loadEgyCal() {
+    if (egyCal) return Promise.resolve(egyCal);
+    return fetch('egy_calendar.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { egyCal = d; return d; })
+      .catch(function () { return null; });
+  }
+
   function renderEconCal() {
     var box = document.getElementById('econ-cal');
     if (!box) return;
@@ -1561,9 +1569,31 @@
       return;
     }
     var head = el('div', 'ec-head');
-    head.appendChild(el('strong', null, 'المفكرة الاقتصادية — الأسبوع الجاي'));
+    head.appendChild(el('strong', null, 'المفكرة الاقتصادية — مصر والعالم'));
     head.appendChild(el('span', 'ec-sub', 'بتوقيت القاهرة'));
     box.appendChild(head);
+    /* قسم مصر الأول: اجتماعات المركزي وموعد التضخم (مصادر رسمية) */
+    if (!egyCal) loadEgyCal().then(function () { if (activeTab === 'markets') render(); });
+    if (egyCal) {
+      box.appendChild(el('div', 'ec-day', 'مصر'));
+      var mpc = (egyCal.mpc && egyCal.mpc.items) || [];
+      mpc.slice(0, 3).forEach(function (m) {
+        var r = el('div', 'ec-row ec-eg');
+        r.appendChild(el('span', 'ec-time', m.day_ar || m.date));
+        r.appendChild(el('span', 'ec-cc', 'مصر'));
+        r.appendChild(el('span', 'ec-title', m.label + (m.note ? ' — ' + m.note : '')));
+        box.appendChild(r);
+      });
+      if (mpc.length > 3) box.appendChild(el('p', 'ec-more', 'و' + arDigits(mpc.length - 3) + ' اجتماع تاني في ٢٠٢٧'));
+      var inf = egyCal.inflation || {};
+      var ir = el('div', 'ec-row ec-eg');
+      ir.appendChild(el('span', 'ec-time', inf.date ? inf.date : 'مش منشور'));
+      ir.appendChild(el('span', 'ec-cc', 'مصر'));
+      ir.appendChild(el('span', 'ec-title', 'بيان التضخم الشهري' + (inf.note ? ' — ' + inf.note : '')));
+      box.appendChild(ir);
+      box.appendChild(el('p', 'src-note', 'مصر: مواعيد لجنة السياسة النقدية من ' + ((egyCal.mpc && egyCal.mpc.source) || 'البنك المركزي') + ' — قراءة ' + ((egyCal.mpc && egyCal.mpc.read_at) || '—') + '. التضخم من ' + (inf.source || 'الجهاز المركزي للتعبئة') + ' — قراءة ' + (inf.read_at || '—') + '.'));
+      box.appendChild(el('div', 'ec-day', 'العالم'));
+    }
     var days = {}, order = [];
     items.forEach(function (it) { if (!days[it.date]) { days[it.date] = []; order.push(it.date); } days[it.date].push(it); });
     order.sort();
