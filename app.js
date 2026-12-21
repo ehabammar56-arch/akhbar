@@ -12,7 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
-  var supportsDoc = null;
+  var supportsDoc = null, indexPerf = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1446,7 +1446,7 @@
         var mag = mm[2].replace(/^\+/, '');
         t.appendChild(el('span', 'idx-chg' + (ch < 0 ? ' down' : ''), (ch > 0 ? '+' : '') + mag + '%'));
       }
-      t.addEventListener('click', function () { openNumSheet(hit.gi, hit.ii); });
+      t.addEventListener('click', function () { openIndexSheet(nm); });
       row.appendChild(t);
     });
     if (!found) return null;
@@ -1471,6 +1471,56 @@
   }
 
   var marketDoc = null;
+  /* أداء المؤشرات لفترات (البند ٥) — محسوب من سلسلة المؤشر نفسه */
+  function loadIndexPerf() {
+    if (indexPerf) return Promise.resolve(indexPerf);
+    return fetch('index_perf.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { indexPerf = d; return d; })
+      .catch(function () { return null; });
+  }
+  function arDigits(x) { return String(x == null ? '' : x).replace(/[0-9]/g, function (dg) { return '٠١٢٣٤٥٦٧٨٩'[+dg]; }); }
+
+  function openIndexSheet(name) {
+    var key = name.indexOf('EGX33') === 0 ? 'EGX33' : name;
+    loadIndexPerf().then(function (d) {
+      var old = document.getElementById('idxsheet');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var wrap = el('div', 'ss-backdrop'); wrap.id = 'idxsheet';
+      var card = el('div', 'ss-card');
+      card.appendChild(el('div', 'ss-grab'));
+      var closeBtn = el('button', 'ss-close', '×');
+      closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+      closeBtn.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+      card.appendChild(closeBtn);
+      card.appendChild(el('h3', 'ss-title', 'مؤشر ' + name));
+      var it = d && d.items && d.items[key];
+      if (!it) {
+        card.appendChild(el('p', 'tabnote', 'مفيش سلسلة تاريخية للمؤشر ده عندنا، فمش بنحسب أداء فترات — القيمة اللي في الشريط هي القيمة المنشورة من المصدر بس، ومش بنخترع أرقام.'));
+      } else {
+        var pr = el('div', 'stock-price');
+        pr.appendChild(el('strong', null, fmtNum(it.last, 2)));
+        card.appendChild(pr);
+        card.appendChild(el('p', 'tabnote', 'آخر جلسة في السلسلة: ' + (it.last_date || '—')));
+        var b = el('div', 'block meaning');
+        b.appendChild(el('span', 'lbl', 'أداء المؤشر (محسوب)'));
+        var f = el('div', 'co-facts');
+        var pf = it.perf || {};
+        function row(lbl, v) { addFact(f, lbl, v == null ? '' : '\u2066' + (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%\u2069'); }
+        row('آخر شهر', pf.month);
+        row('آخر ٣ شهور', pf.m3);
+        row('من أول السنة', pf.ytd);
+        row('آخر سنة', pf.year);
+        b.appendChild(f);
+        b.appendChild(el('p', 'src-note', (it.basis ? arDigits(it.basis) : '') + ' الأسعار من TradingView — قراءة ' + (it.at ? fmtAt(it.at) : '—') + '. الفترة اللي ملهاش جلسات كفاية بتطلع «—»، مش صفر.'));
+        card.appendChild(b);
+      }
+      wrap.appendChild(card);
+      wrap.addEventListener('click', function (ev) { if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+      document.body.appendChild(wrap);
+    });
+  }
+
   /* الدعوم والمقاومات والوقف — محسوبة من نفس سلسلة الشموع (البند ٤) */
   function loadSupports() {
     if (supportsDoc) return Promise.resolve(supportsDoc);
