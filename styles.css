@@ -1967,3 +1967,20 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
   -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%);
   mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%);
 }
+
+/* ===== الشارت ===== */
+.ch-tabs { display: flex; gap: 6px; margin: 6px 0 8px; }
+.ch-tab { flex: 1; padding: 7px 4px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font: inherit; font-size: .74rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+.ch-tab.on { background: var(--accent-soft); color: var(--accent-ink, var(--accent)); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ch-canvas { width: 100%; }
+.ch-svg { width: 100%; height: 132px; display: block; }
+.ch-foot { display: flex; justify-content: space-between; gap: 6px; font-size: .68rem; color: var(--muted); margin-top: 4px; }
+.ch-foot .ch-hi, .ch-foot .ch-lo { font-weight: 800; }
+.ch-empty { font-size: .78rem; color: var(--muted); }
+.ch-sheet-body { padding: 4px 2px 8px; }
+.ch-pick { display: grid; gap: 4px; margin: 6px 0 8px; }
+.ch-pick-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font: inherit; font-size: .78rem; cursor: pointer; }
+.ch-pick-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink); }
+.ch-pick-s { font-size: .68rem; font-weight: 800; color: var(--muted); }
+.ch-openco { width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px; border: 1px dashed var(--line); background: transparent; font: inherit; font-size: .8rem; font-weight: 800; color: var(--accent-ink, var(--accent)); cursor: pointer; }
+.stock-price-line { display: flex; gap: 8px; align-items: center; margin: 2px 0 6px; font-size: .82rem; }
