@@ -1473,13 +1473,13 @@
     box.appendChild(row);
     if (marketDoc.movers && marketDoc.movers.length) {
       box.appendChild(el('div', 'mt-h', 'أكثر حركة'));
-      var mv = el('div', 'mt-movers');
+      var mv = el('div', 'mt-mvlist');
       marketDoc.movers.forEach(function (m) {
-        var b = el('button', 'mt-mv');
+        var b = el('button', 'mt-mvr');
         b.type = 'button';
-        b.appendChild(el('span', 'mt-mv-n', m.name || m.sym));
-        b.appendChild(el('span', 'mt-mv-p', fmtNum(m.close, 2) + ' ج'));
-        b.appendChild(el('span', 'mt-mv-c' + (m.change < 0 ? ' down' : ' up'), '\u2066' + (m.change > 0 ? '+' : '') + m.change + '%\u2069'));
+        b.appendChild(el('span', 'mt-mvr-n', m.name || m.sym));
+        b.appendChild(el('span', 'mt-mvr-p', fmtNum(m.close, 2) + ' ج'));
+        b.appendChild(el('span', 'mt-mvr-c' + (m.change < 0 ? ' down' : ' up'), '\u2066' + (m.change > 0 ? '+' : '') + m.change + '%\u2069'));
         b.addEventListener('click', function () { openStockSheet(m.sym); });
         mv.appendChild(b);
       });
