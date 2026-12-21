@@ -1972,8 +1972,10 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .ch-tabs { display: flex; gap: 6px; margin: 6px 0 8px; }
 .ch-tab { flex: 1; padding: 7px 4px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font: inherit; font-size: .74rem; font-weight: 800; color: var(--muted); cursor: pointer; }
 .ch-tab.on { background: var(--accent-soft); color: var(--accent-ink, var(--accent)); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.ch-canvas { width: 100%; }
-.ch-svg { width: 100%; height: 132px; display: block; }
+.ch-canvas { width: 100%; position: relative; }
+.ch-svg { width: calc(100% - 48px); height: 150px; display: block; }
+.ch-axis { position: absolute; top: 0; bottom: 0; right: 0; width: 46px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 2px 0; font-size: .6rem; font-weight: 700; color: var(--muted); pointer-events: none; }
+.ch-xaxis { display: flex; justify-content: space-between; width: calc(100% - 48px); font-size: .6rem; color: var(--muted); margin-top: 3px; }
 .ch-foot { display: flex; justify-content: space-between; gap: 6px; font-size: .68rem; color: var(--muted); margin-top: 4px; }
 .ch-foot .ch-hi, .ch-foot .ch-lo { font-weight: 800; }
 .ch-empty { font-size: .78rem; color: var(--muted); }
