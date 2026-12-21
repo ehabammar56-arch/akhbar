@@ -13,6 +13,8 @@
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null, corpActions = null, extrasDoc = null;
+  /* قفل «محاولة واحدة» لكل ملف: يمنع أي لوب إعادة رسم لو الملف مش جاي */
+  var _tried = {};
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1545,6 +1547,8 @@
   /* إفصاحات النهاردة/بكرة في تاب البورصة المصرية — أسهم إيهاب الأول */
   function loadDayEvents() {
     if (dayEvents) return Promise.resolve(dayEvents);
+    if (_tried.dayEvents) return Promise.resolve(null);
+    _tried.dayEvents = true;
     return fetch('day_events.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { dayEvents = d; return d; })
@@ -1558,7 +1562,7 @@
     if (!box) return;
     box.innerHTML = '';
     if (activeTab !== 'stocks' || view !== 'feed') { box.hidden = true; return; }
-    if (!dayEvents) { loadDayEvents().then(function () { if (activeTab === 'stocks') render(); }); box.hidden = true; return; }
+    if (!dayEvents) { if (!_tried.dayEvents) loadDayEvents().then(function () { if (activeTab === 'stocks') render(); }); box.hidden = true; return; }
     var days = dayEvents.days || [];
     if (!days.length) { box.hidden = true; return; }
     var head = el('div', 'ec-head');
@@ -1566,7 +1570,7 @@
     head.appendChild(el('span', 'ec-sub', 'من إفصاحات البورصة'));
     box.appendChild(head);
     /* أحداث قادمة (تقويم FoudaLens) — أسهم محفظتك متعلّمة */
-    if (!corpActions) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
+    if (!corpActions && !_tried.corpActions) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
     if (corpActions) {
       var lim0 = corpHorizon(120);
       var up = (corpActions.upcoming || []).filter(function (x) { return x.date <= lim0; }).slice(0, 12);
@@ -1617,7 +1621,9 @@
   /* المفكرة الاقتصادية (البند ٧) — أحداث الأسبوع الجاي من تقويم TradingView */
   function loadEconCal() {
     if (econCal) return Promise.resolve(econCal);
-    return fetch('econ_calendar.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+    if (_tried.econCal) return Promise.resolve(null);
+    _tried.econCal = true;
+    return fetch('econ_calendar.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { econCal = d; return d; })
       .catch(function () { return null; });
@@ -1625,7 +1631,9 @@
   var ECON_CC = { US: 'أمريكا', EU: 'أوروبا', GB: 'بريطانيا', CN: 'الصين', JP: 'اليابان', SA: 'السعودية', AE: 'الإمارات', EG: 'مصر' };
   function loadEgyCal() {
     if (egyCal) return Promise.resolve(egyCal);
-    return fetch('egy_calendar.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+    if (_tried.egyCal) return Promise.resolve(null);
+    _tried.egyCal = true;
+    return fetch('egy_calendar.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { egyCal = d; return d; })
       .catch(function () { return null; });
@@ -1636,7 +1644,7 @@
     if (!box) return;
     box.innerHTML = '';
     if (activeTab !== 'markets' || view !== 'feed') { box.hidden = true; return; }
-    if (!econCal) { loadEconCal().then(function () { if (activeTab === 'markets') render(); }); box.hidden = true; return; }
+    if (!econCal) { if (!_tried.econCal) loadEconCal().then(function () { if (activeTab === 'markets') render(); }); box.hidden = true; return; }
     var items = (econCal.items || []).slice();
     if (!items.length) {
       box.appendChild(el('p', 'tabnote', 'مفيش أحداث اقتصادية منشورة في الأسبوع الجاي على المصدر.'));
@@ -1648,7 +1656,7 @@
     head.appendChild(el('span', 'ec-sub', 'بتوقيت القاهرة'));
     box.appendChild(head);
     /* قسم مصر الأول: اجتماعات المركزي وموعد التضخم (مصادر رسمية) */
-    if (!egyCal) loadEgyCal().then(function () { if (activeTab === 'markets') render(); });
+    if (!egyCal && !_tried.egyCal) loadEgyCal().then(function () { if (activeTab === 'markets') render(); });
     if (egyCal) {
       box.appendChild(el('div', 'ec-day', 'مصر'));
       var mpc = (egyCal.mpc && egyCal.mpc.items) || [];
@@ -2632,6 +2640,8 @@
   /* عائد التوزيع وعدد الصفقات من مباشر (TradingView مش بينشرهم لـEGX) */
   function loadExtras() {
     if (extrasDoc) return Promise.resolve(extrasDoc);
+    if (_tried.extras) return Promise.resolve(null);
+    _tried.extras = true;
     return fetch('extras.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { extrasDoc = d; return d; })
@@ -2644,6 +2654,8 @@
   /* أحداث الشركات القادمة من تقويم FoudaLens (مبني على إفصاحات البورصة) */
   function loadCorpActions() {
     if (corpActions) return Promise.resolve(corpActions);
+    if (_tried.corpActions) return Promise.resolve(null);
+    _tried.corpActions = true;
     return fetch('corporate_actions.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { corpActions = d; return d; })
