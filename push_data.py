@@ -21,10 +21,16 @@ try:
 except Exception as _e:
     print('ir merge skipped:', _e, flush=True)
 
+# «السوق النهاردة»: عدادات وأكثر حركة وقطاعات — بتتولد من fundamentals.json + القطاعات
+try:
+    subprocess.run(['python3', os.path.join(HERE, 'market_today.py')], check=False)
+except Exception as _e:
+    print('market_today skipped:', _e, flush=True)
+
 subprocess.run(['node', os.path.join(HERE, 'build_enc.js')], cwd=HERE, check=False)
 DATA = ['data.enc.json', 'data2.enc.json', 'data3.enc.json', 'news.json', 'egfixtures.json', 'archive.json', 'highlights.json', 'digest.json', 'curated.json',
         'numbers.json', 'weather.json', 'world.json', 'fixtures.json', 'info.json', 'horoscope.json',
-        'company.json', 'breaking.json', 'ir.json', 'books-ar.json', 'books-en.json', 'books-summaries-ar.json', 'books-summaries-en.json']
+        'company.json', 'breaking.json', 'ir.json', 'market.json', 'books-ar.json', 'books-en.json', 'books-summaries-ar.json', 'books-summaries-en.json']
 # حماية النشر: ممنوع ننشر company.json بعدد قوائم مالية أقل من اللي منشور على اللايف.
 # لو الدورة طلعت ناقصة، نسيب النسخة القديمة زي ما هي لحد ما تكتمل.
 def _stm_stats(doc):
