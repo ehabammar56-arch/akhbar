@@ -12,6 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
+  var supportsDoc = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1470,6 +1471,18 @@
   }
 
   var marketDoc = null;
+  /* الدعوم والمقاومات والوقف — محسوبة من نفس سلسلة الشموع (البند ٤) */
+  function loadSupports() {
+    if (supportsDoc) return Promise.resolve(supportsDoc);
+    return fetch('supports.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { supportsDoc = d; return d; })
+      .catch(function () { return null; });
+  }
+  function supOf(sym) {
+    return (supportsDoc && supportsDoc.items && supportsDoc.items[sym]) || null;
+  }
+
   function loadMarket() {
     if (marketDoc) return Promise.resolve(marketDoc);
     return fetch('market.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
@@ -2582,7 +2595,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket(), loadSupports()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2659,7 +2672,14 @@
       addFact(facts1, 'أعلى ٥٢ أسبوع (ج)', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
       addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
       addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
+      var sup = supOf(sym);
+      addFact(facts1, 'دعم (محسوب)', sup ? fmtNum(sup.support, 2) : '');
+      addFact(facts1, 'مقاومة (محسوبة)', sup ? fmtNum(sup.resistance, 2) : '');
+      addFact(facts1, 'وقف (محسوب)', sup ? fmtNum(sup.stop, 2) : '');
       numsB.appendChild(facts1);
+      numsB.appendChild(el('p', 'src-note', sup
+        ? 'الدعم والمقاومة والوقف محسوبين عندنا من نفس سلسلة الشموع اللي في الشارت: ' + sup.basis + ' — قراءة السلسلة ' + (sup.series_at ? fmtAt(sup.series_at) : '—') + '. مش توصية بيع أو شراء، ومش أرقام منشورة من مصدر.'
+        : 'مفيش سلسلة شموع للسهم ده عندنا، فمفيش دعوم ومقاومات محسوبة — مش بنخترع أرقام.'));
       numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
       card.appendChild(numsB);
       card.appendChild(eventsBlock(sym));
