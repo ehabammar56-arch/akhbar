@@ -2394,6 +2394,7 @@
     }
     show(sym || (follow && follow[0]) || (stocksList && stocksList[0] && stocksList[0].sym) || 'COMI');
     document.body.appendChild(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('in'); });
   }
 
   function openStockSheet(sym) {
