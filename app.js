@@ -1442,7 +1442,7 @@
     box.hidden = false;
   }
 
-  var coQuery = '', coLimit = 60;
+  var coQuery = '', coLimit = 20;
 
   /* بند 30: أربع بوكسات مؤشرات + أيقونة الشارت — في تاب البورصة المصرية */
   function indexRow(onChart) {
@@ -1884,11 +1884,11 @@
       if (rows.length > coLimit) {
         var b = el('button', 'co-more-btn', (isEN() ? 'Show remaining companies (' : 'شوف باقي الشركات (') + (rows.length - coLimit) + ')');
         b.type = 'button';
-        b.addEventListener('click', function () { coLimit += 120; paint(); });
+        b.addEventListener('click', function () { coLimit += 40; paint(); });
         moreBox.appendChild(b);
       }
     }
-    inp.addEventListener('input', function () { coQuery = inp.value; coLimit = 60; paint(); });
+    inp.addEventListener('input', function () { coQuery = inp.value; coLimit = 20; paint(); });
     paint();
     loadStocksList().then(paint);
     /* زرار «أخبار أقدم» للتاب */
