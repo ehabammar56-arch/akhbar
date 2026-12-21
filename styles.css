@@ -1961,3 +1961,9 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .mt-ex-h { display: block; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
 /* تاج «تغير استثنائي» */
 .co-x { font-size: .58rem; font-weight: 800; color: #8a5a00; background: #fdf1dc; border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+
+/* شريط الأرقام: تلاشي عند الحرفين — البند اللي بيدخل/بيخرج يبان حركة مش رقم مقطوع */
+.nums-view {
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%);
+}
