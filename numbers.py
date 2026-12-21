@@ -6,7 +6,7 @@ here. If a source does not publish a weight, a currency or an index, that item i
 dropped instead of being estimated. Each item carries its source name and the time
 the source says it was updated.
 """
-import json, re, sys, datetime, zoneinfo, urllib.request
+import json, os, re, sys, datetime, zoneinfo, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 CAIRO = zoneinfo.ZoneInfo("Africa/Cairo")
@@ -45,7 +45,7 @@ def day_at(dt):
     return "%d/%d %s" % (dt.day, dt.month, dt.strftime("%H:%M"))
 
 
-def item(label, value, short, at, source, group, buy=None, sell=None, note=None, fact=None):
+def item(label, value, short, at, source, group, buy=None, sell=None, note=None, fact=None, kickoff=False):
     it = {"label": label, "short": short, "at": at, "time": "تحديث " + at,
           "source": source, "group": group}
     if buy is not None and sell is not None:
@@ -58,6 +58,8 @@ def item(label, value, short, at, source, group, buy=None, sell=None, note=None,
         it["note"] = note
     if fact:
         it["fact"] = fact
+    if kickoff:
+        it["kickoff"] = True
     return it
 
 
@@ -175,15 +177,27 @@ def masrawy_currency(name, code):
 
 def erapi_currency(name, code):
     """Published rate of 1 <code> in EGP straight from the rate table (no conversion)."""
-    d = get_json("https://open.er-api.com/v6/latest/%s" % code)
+    d = None
+    last = None
+    for _attempt in range(3):
+        try:
+            d = get_json("https://open.er-api.com/v6/latest/%s" % code, timeout=8)
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    if d is None:
+        raise ValueError("er-api %s unreachable: %s" % (code, last))
     if d.get("result") != "success":
         raise ValueError("fx not ok")
     val = float(d["rates"]["EGP"])
     if not (0.01 <= val <= 2000):
         raise ValueError("implausible %s = %s" % (code, val))
     upd = datetime.datetime.fromtimestamp(d["time_last_update_unix"], CAIRO)
-    return item(name, ("%.3f ج" if val < 1 else "%.2f ج") % val, "er-api", day_at(upd),
-                "open.er-api.com (%s/EGP)" % code, "عملات", note="سعر واحد (سوق)",
+    # المصدر ده بيحدّث مرة كل 24 ساعة، فالوقت لازم يبان صريح ومكتوب إنه مرجع يومي مش لحظي
+    _at = "%d/%d %s" % (upd.day, upd.month, upd.strftime("%H:%M"))
+    return item(name, ("%.3f ج" if val < 1 else "%.2f ج") % val, "مرجع يومي", _at,
+                "open.er-api.com (%s/EGP)" % code, "عملات",
+                note="سعر مرجعي يومي — المصدر بيحدّث مرة كل 24 ساعة (آخر تحديث %s)" % _at,
                 fact=FACTS.get(name))
 
 
@@ -283,13 +297,14 @@ def gold_bars():
             mr = re.search(r"([\d,]+)", cells[2])
             if mr:
                 resale = int(mr.group(1).replace(",", ""))
+        bf = BAR_FACT
         if resale and 100 <= resale < price:
             out.append(item("سبيكة %s جم (24)" % _wfmt(w), None, "سبايك مصر", at,
                             "sabayekegypt.com (سام للمعادن النفيسة)", "ذهب وفضة",
-                            buy="{:,}".format(price), sell="{:,}".format(resale), fact=BAR_FACT))
+                            buy="{:,}".format(price), sell="{:,}".format(resale), fact=bf))
         else:
             out.append(item("سبيكة %s جم (24)" % _wfmt(w), "{:,} ج".format(price), "سبايك مصر", at,
-                            "sabayekegypt.com (سام للمعادن النفيسة)", "ذهب وفضة", fact=BAR_FACT))
+                            "sabayekegypt.com (سام للمعادن النفيسة)", "ذهب وفضة", fact=bf))
     if len(out) < 3:
         raise ValueError("parsed only %d bar rows" % len(out))
     return out
@@ -458,7 +473,7 @@ WORLD = [
     ("الخليج", [
         ("تداول السعودية", "TADAWUL:TASI"), ("دبي", "DFM:DFMGI"), ("أبوظبي", "ADX:FADGI"),
         ("قطر", "QSE:GNRI"), ("الكويت", "KSE:BKP"), ("مسقط", "MSX:MSX30"),
-        ("البحرين", "BHB:BHX"),
+        ("البحرين", "BAHRAIN:BHBX"),
     ]),
     ("آسيا", [
         ("نيكاي", "TVC:NI225"), ("هانج سنج", "TVC:HSI"), ("شنغهاي", "SSE:000001"),
@@ -560,6 +575,38 @@ SPORT_LEAGUES = ("الدوري المصري", "دوري أبطال أفريقي�
                  "الدوري السعودي")
 
 
+GAME_API = ("https://webws.365scores.com/web/game/?appTypeId=5&langId=27"
+            "&timezoneName=Africa/Cairo&userCountryId=63&gameId=%s")
+
+
+def _scorers_for(gid):
+    """أهداف الماتش ومسجليها من نفس المصدر — مفيش تخمين."""
+    try:
+        j = get_json(GAME_API % gid)
+    except Exception as e:
+        print("fail game %s: %s" % (gid, e), file=sys.stderr)
+        return None
+    g = j.get("game") or {}
+    members = {}
+    for m in (g.get("members") or []):
+        members[m.get("id")] = m.get("shortName") or m.get("name") or ""
+    comps = {c.get("id"): c.get("name") for c in (j.get("competitions") or [])}
+    home = (g.get("homeCompetitor") or {})
+    away = (g.get("awayCompetitor") or {})
+    side = {home.get("id"): home.get("name"), away.get("id"): away.get("name")}
+    goals = []
+    for e in (g.get("events") or []):
+        et = (e.get("eventType") or {}).get("name") or ""
+        if "هدف" not in et:
+            continue
+        who = members.get(e.get("playerId")) or ""
+        team = side.get(e.get("competitorId")) or comps.get(e.get("competitionId")) or ""
+        own = "عكسي" in et
+        goals.append({"player": who, "minute": e.get("gameTimeDisplay") or "",
+                      "team": team, "own": own})
+    return goals
+
+
 def sport_results(limit=10):
     """نتائج ماتشات خلصت فعلاً (الحالة عند المصدر = انتهت) — مفيش مواعيد ولا توقعات."""
     today = datetime.datetime.now(CAIRO).date()
@@ -596,16 +643,119 @@ def sport_results(limit=10):
                 order = sd.toordinal()
             except Exception:
                 when, order = "", 0
-            found.append((SPORT_LEAGUES.index(comp), -order, comp, h, a, hs, as_, when))
+            found.append((SPORT_LEAGUES.index(comp), -order, comp, h, a, hs, as_, when, g.get("id"),
+                          g.get("startTime") or ""))
     found.sort(key=lambda x: (x[0], x[1]))
     fmt = lambda v: ("%d" % v) if float(v) == int(v) else ("%.1f" % v)
+    # mix: up to 5 Egyptian, up to 5 from the big European leagues and the African/European cups
+    picked, eg_n, gl_n = [], 0, 0
+    for row in found:
+        if row[0] == 0:
+            if eg_n >= 5:
+                continue
+            eg_n += 1
+        else:
+            if gl_n >= 5:
+                continue
+            gl_n += 1
+        picked.append(row)
+        if len(picked) >= limit:
+            break
     out = []
-    for pr, _, comp, h, a, hs, as_, when in found[:limit]:
-        out.append(item("%s × %s" % (h.get("name", ""), a.get("name", "")),
-                        "%s - %s" % (fmt(hs), fmt(as_)), comp, now_at,
-                        "365scores · %s" % comp, "رياضة",
-                        note="انتهت" + (" · " + when if when else ""),
-                        fact="النتيجة نهائية من المصدر بعد نهاية الماتش، مش موعد ولا توقع."))
+    from concurrent.futures import ThreadPoolExecutor
+    gids = [row[8] for row in picked]
+    details = {}
+    try:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for gid, res in zip(gids, ex.map(_scorers_for, gids)):
+                details[gid] = res
+    except Exception as e:
+        print("fail sport details: %s" % e, file=sys.stderr)
+    for pr, _, comp, h, a, hs, as_, when, gid, start_iso in picked:
+        when_year, ko = "", ""
+        try:
+            sdt = datetime.datetime.fromisoformat(start_iso)
+            when_year = "%d %s %d" % (sdt.day, MONTHS[sdt.month - 1], sdt.year)
+            ko = sdt.strftime("%H:%M")
+        except Exception:
+            when_year = when
+        # \u2066..\u2069: force the score to render home-away left-to-right inside RTL text
+        score = "\u2066%s - %s\u2069" % (fmt(hs), fmt(as_))
+        it = item("%s × %s" % (h.get("name", ""), a.get("name", "")),
+                  score, comp, now_at,
+                  "365scores.com", "رياضة",
+                  note="انتهت" + (" · " + when if when else ""))
+        it["comp"] = comp
+        it["match_date"] = when_year or when
+        it["kickoff_time"] = ko or ""
+        it["state"] = "انتهت"
+        goals = details.get(gid)
+        if goals is not None:
+            it["scorers"] = goals
+            it["home"] = h.get("name", "")
+            it["away"] = a.get("name", "")
+        out.append(it)
+    return out
+
+
+
+EG_TEAMS = ("الأهلي", "الزمالك", "بيراميدز", "المصري", "إنبي", "سموحة", "المقاولون",
+            "الاتحاد السكندري", "الإسماعيلي", "الجونة", "سيراميكا", "فاركو", "طلائع الجيش",
+            "غزل المحلة", "البنك الأهلي", "مودرن سبورت", "بتروجت", "الداخلية", "أسوان",
+            "المحلة", "النجوم", "حرس الحدود", "منتخب مصر", "الاتحاد", "الإنتاج")
+
+
+def sport_fixtures(limit=40):
+    """مواعيد ماتشات النهاردة اللي لسه ما بدأتش — التوقيت من المصدر بتوقيت القاهرة."""
+    today = datetime.datetime.now(CAIRO)
+    d = today.strftime("%d/%m/%Y")
+    j = get_json(SPORT_API.format(d=d))
+    comps = {c.get("id"): c.get("name") for c in j.get("competitions", [])}
+    now = datetime.datetime.now(CAIRO)
+    found, seen = [], set()
+    for g in j.get("games", []):
+        st = (g.get("statusText") or "").strip()
+        if st != "لم تبدأ":
+            continue
+        raw = g.get("startTime") or ""
+        try:
+            sd = datetime.datetime.fromisoformat(raw)
+        except Exception:
+            continue
+        if sd.tzinfo is None:
+            sd = sd.replace(tzinfo=CAIRO)
+        sd = sd.astimezone(CAIRO)
+        if sd <= now or sd.date() != now.date():
+            continue
+        comp = comps.get(g.get("competitionId")) or (g.get("competitionDisplayName") or "")
+        if comp not in SPORT_LEAGUES:
+            continue
+        h = (g.get("homeCompetitor") or {}).get("name") or ""
+        a = (g.get("awayCompetitor") or {}).get("name") or ""
+        if not h or not a:
+            continue
+        key = (h, a, sd.strftime("%H:%M"))
+        if key in seen:
+            continue
+        seen.add(key)
+        eg = comp == "الدوري المصري" or any(t in h or t in a for t in EG_TEAMS)
+        found.append({"home": h, "away": a, "league": comp, "time": sd.strftime("%H:%M"),
+                      "sort": sd.strftime("%H:%M"), "eg": eg})
+    found.sort(key=lambda x: x["sort"])
+    return found[:limit]
+
+
+def fixture_items(matches, at):
+    out = []
+    for m in matches:
+        out.append(item("%s × %s" % (m["home"], m["away"]), m["time"], "", at,
+                        "365scores.com", "رياضة",
+                        note="النهاردة " + m["time"] + " · " + m["league"],
+                        kickoff=True))
+        out[-1]["comp"] = m["league"]
+        out[-1]["match_date"] = datetime.datetime.now(CAIRO).strftime("%d ") + MONTHS[datetime.datetime.now(CAIRO).month - 1] + datetime.datetime.now(CAIRO).strftime(" %Y")
+        out[-1]["kickoff_time"] = m["time"]
+        out[-1]["state"] = "لسه مابدأش"
     return out
 
 
@@ -647,9 +797,32 @@ def main():
     if sport:
         items.extend(sport)
 
+    fx = first_ok([("365scores", sport_fixtures)], "fixtures") or []
+    if fx:
+        with open("/downloads/egynews/fixtures.json", "w", encoding="utf-8") as f:
+            json.dump({"generated_at": datetime.datetime.now(CAIRO).isoformat(),
+                       "source": "365scores.com", "date": datetime.datetime.now(CAIRO).strftime("%Y-%m-%d"),
+                       "matches": [{"home": m["home"], "away": m["away"], "league": m["league"],
+                                    "time": m["time"], "eg": m["eg"]} for m in fx]},
+                      f, ensure_ascii=False, indent=1)
+        print("fixtures.json %d matches" % len(fx), file=sys.stderr)
+        items.extend(fixture_items(fx, hhmm()))
+
     places = first_ok([("open-meteo-all", weather_fetch)], "weather")
+    fresh = bool(places)
+    if not places:
+        # مصدر الطقس فشل: نعرض آخر قراءة محفوظة بنفس وقتها بدل ما تاب الطقس يفضى
+        try:
+            old = json.load(open("/downloads/egynews/weather.json", encoding="utf-8"))
+            places = old.get("places") or []
+            if places:
+                print("weather: reusing last saved reading from %s" % old.get("generated_at", "?"),
+                      file=sys.stderr)
+        except Exception:
+            places = []
     if places:
         items.extend(weather_all(places))
+    if fresh and places:
         with open("/downloads/egynews/weather.json", "w", encoding="utf-8") as f:
             json.dump({"generated_at": datetime.datetime.now(CAIRO).isoformat(),
                        "source": "open-meteo.com", "places": places}, f, ensure_ascii=False, indent=1)
@@ -672,6 +845,13 @@ def main():
           file=sys.stderr)
     print(json.dumps(out, ensure_ascii=False))
 
+
+    try:
+        import subprocess as _sp
+        _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'egfixtures.py')], timeout=60,
+                stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+    except Exception as _e:
+        print('egfixtures skip', _e, file=sys.stderr)
 
 if __name__ == "__main__":
     main()
