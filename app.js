@@ -2285,6 +2285,37 @@
       .then(function (d) { chartCache[sym] = d; return d; })
       .catch(function () { return null; });
   }
+  var eventsCache = {};
+  function loadEvents(sym) {
+    if (eventsCache[sym]) return Promise.resolve(eventsCache[sym]);
+    return fetch('events/' + sym + '.json?t=' + Math.floor(Date.now() / 86400000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { eventsCache[sym] = d; return d; })
+      .catch(function () { return null; });
+  }
+  function eventsBlock(sym) {
+    var box = el('div', 'block events-block');
+    box.appendChild(el('span', 'lbl', 'أحداث الشركات'));
+    var host = el('div', 'ev-host');
+    box.appendChild(host);
+    loadEvents(sym).then(function (d) {
+      host.innerHTML = '';
+      var rows = (d && d.rows) || [];
+      if (!rows.length) {
+        host.appendChild(el('p', 'ev-empty', 'مفيش أحداث منشورة للشركة دي (توزيعات أو مواعيد).'));
+      } else {
+        rows.slice(0, 6).forEach(function (r) {
+          var row = el('div', 'ev-row');
+          row.appendChild(el('span', 'ev-v', r.v + ' ج'));
+          row.appendChild(el('span', 'ev-k', 'استحقاق ' + r.ex + (r.pay && r.pay !== '—' ? ' · صرف ' + r.pay : '')));
+          host.appendChild(row);
+        });
+      }
+      host.appendChild(el('p', 'src-note', 'التوزيعات النقدية المنشورة في إفصاحات البورصة المصرية (عبر FoudaLens) — ' + ((d && d.at) ? 'قراءة ' + String(d.at).slice(11, 16) : 'قراءة غير متاحة') + '. مفيش أرقام محسوبة.'));
+    });
+    return box;
+  }
+
   function chartBlock(sym) {
     var wrap = el('div', 'block chart-block');
     wrap.appendChild(el('span', 'lbl', 'الشارت'));
@@ -2598,6 +2629,7 @@
       numsB.appendChild(facts1);
       numsB.appendChild(el('p', 'src-note', 'الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
       card.appendChild(numsB);
+      card.appendChild(eventsBlock(sym));
 
       /* أخبار السهم: من الأخبار والأرشيف، بالاسم أو الرمز */
       var pool = [];
