@@ -1450,7 +1450,7 @@
     var ch = it.change;
     if (ch != null && !isNaN(ch)) {
       w.appendChild(el('span', 'co-chg' + (ch < 0 ? ' down' : (ch > 0 ? ' up' : '')),
-        (ch > 0 ? '+' : '') + Number(ch).toFixed(2) + '%'));
+        '\u2066' + (ch > 0 ? '+' : '') + Number(ch).toFixed(2) + '%\u2069'));
     }
     return w;
   }
@@ -1479,7 +1479,7 @@
         b.type = 'button';
         b.appendChild(el('span', 'mt-mv-n', m.name || m.sym));
         b.appendChild(el('span', 'mt-mv-p', fmtNum(m.close, 2) + ' ج'));
-        b.appendChild(el('span', 'mt-mv-c' + (m.change < 0 ? ' down' : ' up'), (m.change > 0 ? '+' : '') + m.change + '%'));
+        b.appendChild(el('span', 'mt-mv-c' + (m.change < 0 ? ' down' : ' up'), '\u2066' + (m.change > 0 ? '+' : '') + m.change + '%\u2069'));
         b.addEventListener('click', function () { openStockSheet(m.sym); });
         mv.appendChild(b);
       });
@@ -1492,7 +1492,7 @@
         var r = el('div', 'mt-sec-r');
         r.appendChild(el('span', 'mt-sec-n', s.name));
         r.appendChild(el('span', 'mt-sec-c', s.count + ' سهم'));
-        r.appendChild(el('span', 'mt-sec-v' + (s.change < 0 ? ' down' : ' up'), (s.change > 0 ? '+' : '') + s.change + '%'));
+        r.appendChild(el('span', 'mt-sec-v' + (s.change < 0 ? ' down' : ' up'), '\u2066' + (s.change > 0 ? '+' : '') + s.change + '%\u2069'));
         tb.appendChild(r);
       });
       box.appendChild(tb);
