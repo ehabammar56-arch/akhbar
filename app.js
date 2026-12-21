@@ -2729,8 +2729,8 @@
       addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
       addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
       addFact(facts1, 'نطاق اليوم (ج)', (dd.low != null && dd.high != null) ? fmtNum(dd.low, 2) + ' — ' + fmtNum(dd.high, 2) : '');
-      addFact(facts1, 'قيمة التداول (ج)', dd['Value.Traded'] != null ? fmtNum(dd['Value.Traded'], 0) : '');
-      addFact(facts1, 'متوسط حجم ١٠ أيام', dd.average_volume_10d_calc != null ? fmtNum(dd.average_volume_10d_calc, 0) : '');
+      addFact(facts1, 'قيمة التداول (ج)', dd['Value.Traded'] != null ? fmtNum(Math.round(dd['Value.Traded']), 0) : '');
+      addFact(facts1, 'متوسط حجم ١٠ أيام', dd.average_volume_10d_calc != null ? fmtNum(Math.round(dd.average_volume_10d_calc), 0) : '');
       addFact(facts1, 'بيتا (سنة)', dd.beta_1_year != null ? Number(dd.beta_1_year).toFixed(2) : '');
       addFact(facts1, 'عائد التوزيع', dd.dividend_yield_recent != null ? (Number(dd.dividend_yield_recent) * 100).toFixed(2) + '%' : '');
       addFact(facts1, 'عدد الصفقات', '');
