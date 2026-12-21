@@ -621,8 +621,9 @@ def _sport_store_load():
 def _sport_store_save(rows):
     try:
         with open(SPORT_STORE, "w", encoding="utf-8") as f:
+            # المخزن دائم: مفيش مسح — الماتش المنتهي بيفضل مسجّل، والمعروض هو أحدث ٦ بس
             json.dump({"generated_at": datetime.datetime.now(CAIRO).isoformat(),
-                       "source": "365scores.com", "matches": rows[:80]}, f, ensure_ascii=False, indent=1)
+                       "source": "365scores.com", "matches": rows}, f, ensure_ascii=False, indent=1)
     except Exception as e:
         print("fail sport store save: %s" % e, file=sys.stderr)
 
