@@ -1497,13 +1497,17 @@
       box.appendChild(mv);
     }
     if (marketDoc.sectors && marketDoc.sectors.length) {
-      box.appendChild(el('div', 'mt-h', 'القطاعات — متوسط تغير أسهم القطاع'));
+      box.appendChild(el('div', 'mt-h', 'القطاعات — متوسط تغير أسهم القطاع (بعد استبعاد التحركات الاستثنائية)'));
       var tb = el('div', 'mt-sec');
       marketDoc.sectors.forEach(function (s) {
         var r = el('div', 'mt-sec-r');
         r.appendChild(el('span', 'mt-sec-n', s.name));
-        r.appendChild(el('span', 'mt-sec-c', s.count + ' سهم'));
-        r.appendChild(el('span', 'mt-sec-v' + (s.change < 0 ? ' down' : ' up'), '\u2066' + (s.change > 0 ? '+' : '') + s.change + '%\u2069'));
+        r.appendChild(el('span', 'mt-sec-c', s.count + ' سهم' + (s.excluded ? ' (استثناء ' + s.excluded + ')' : '')));
+        if (s.change == null) {
+          r.appendChild(el('span', 'mt-sec-v na', '—'));
+        } else {
+          r.appendChild(el('span', 'mt-sec-v' + (s.change < 0 ? ' down' : ' up'), '\u2066' + (s.change > 0 ? '+' : '') + s.change + '%\u2069'));
+        }
         tb.appendChild(r);
       });
       box.appendChild(tb);
