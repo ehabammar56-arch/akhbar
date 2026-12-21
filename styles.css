@@ -1946,3 +1946,10 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .co-close { font-size: .74rem; color: var(--muted); font-weight: 700; }
 .co-chg { font-size: .72rem; font-weight: 800; color: var(--muted); }
 .sp-chip-px { display: inline-flex; gap: 4px; margin-inline-start: 6px; font-size: .66rem; color: var(--muted); }
+
+.mt-mvlist { display: flex; flex-direction: column; margin: 2px 0 6px; }
+.mt-mvr { display: flex; align-items: center; gap: 8px; width: 100%; text-align: right; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 2px; font-family: inherit; cursor: pointer; }
+.mt-mvr:last-child { border-bottom: 0; }
+.mt-mvr-n { flex: 1; min-width: 0; font-size: .82rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-mvr-p { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.mt-mvr-c { font-size: .82rem; font-weight: 800; min-width: 62px; text-align: left; }
