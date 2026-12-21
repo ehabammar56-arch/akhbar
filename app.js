@@ -1542,7 +1542,7 @@
   /* إفصاحات النهاردة/بكرة في تاب البورصة المصرية — أسهم إيهاب الأول */
   function loadDayEvents() {
     if (dayEvents) return Promise.resolve(dayEvents);
-    return fetch('day_events.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+    return fetch('day_events.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { dayEvents = d; return d; })
       .catch(function () { return null; });
