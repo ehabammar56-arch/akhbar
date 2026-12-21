@@ -936,7 +936,7 @@
       var a = el('a', 'bi-main');
       a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.appendChild(el('span', null, tidy(b.title)));
-      var tl = brkTabLabel(src || b);
+      var tl = brkTabLabel(brkTabs(b).length ? b : (src || b));
       a.appendChild(el('small', null, (tl ? 'تاب ' + tl + ' · ' : '') + srcTimeRel(b.source, b.published)));
       card.appendChild(a);
       {
