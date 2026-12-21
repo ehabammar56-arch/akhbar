@@ -1558,12 +1558,7 @@
     if (oldIdx && oldIdx.parentNode) oldIdx.parentNode.removeChild(oldIdx);
     var oldMt = document.querySelector('#main > .mt-box');
     if (oldMt && oldMt.parentNode) oldMt.parentNode.removeChild(oldMt);
-    var mtb = marketTodayBlock();
-    if (mtb) {
-      var mnM = document.getElementById('main');
-      var dgM = document.getElementById('digest-card');
-      if (mnM) mnM.insertBefore(mtb, dgM || mnM.firstChild);
-    }
+    /* «السوق النهاردة» اتشال بالكامل (طلب إيهاب ٢١/١٢ ٥:٥٣م): التاب يبدأ بالمؤشرات على طول */
     if (!marketDoc) loadMarket().then(function () { if (activeTab === 'stocks') render(); });
     if (!fundamentals) loadFundamentals().then(function () { if (activeTab === 'stocks') render(); });
     var irow = indexRow(function () { openChartSheet(); });
