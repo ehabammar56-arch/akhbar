@@ -2298,25 +2298,46 @@
         return;
       }
       var n = ranges[cur][1];
-      var c = doc.c.slice(-n), dts = (doc.d || []).slice(-n);
-      var hi = Math.max.apply(null, c), lo = Math.min.apply(null, c);
-      var W = 320, H = 132, pad = 6, span = (hi - lo) || 1;
-      var pts = c.map(function (v, i) {
-        var x = pad + (W - 2 * pad) * (i / Math.max(1, c.length - 1));
-        var y = pad + (H - 2 * pad) * (1 - (v - lo) / span);
-        return x.toFixed(1) + ',' + y.toFixed(1);
-      }).join(' ');
-      var up = c[c.length - 1] >= c[0];
+      var o = (doc.o || []).slice(-n), h = (doc.h || []).slice(-n);
+      var l = (doc.l || []).slice(-n), c = doc.c.slice(-n);
+      var dts = (doc.d || []).slice(-n);
+      var hi = Math.max.apply(null, h.length ? h : c), lo = Math.min.apply(null, l.length ? l : c);
+      var W = 320, H = 150, padT = 6, padB = 6, padL = 2, padR = 2;
+      var span = (hi - lo) || 1;
+      var bw = (W - padL - padR) / Math.max(1, c.length);
+      var bodyW = Math.max(1.1, bw * 0.62);
+      var y = function (v) { return padT + (H - padT - padB) * (1 - (v - lo) / span); };
+      var parts = [];
+      for (var i = 0; i < c.length; i++) {
+        var x = padL + bw * i + bw / 2;
+        var oo = (o[i] != null ? o[i] : c[i]), cc = c[i];
+        var hh = (h[i] != null ? h[i] : Math.max(oo, cc)), ll = (l[i] != null ? l[i] : Math.min(oo, cc));
+        var up = cc >= oo;
+        var col = up ? '#0a7d5a' : '#b42318';
+        parts.push('<line x1="' + x.toFixed(1) + '" y1="' + y(hh).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y(ll).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>');
+        var y1 = y(Math.max(oo, cc)), y2 = y(Math.min(oo, cc));
+        var bh = Math.max(1, y2 - y1);
+        parts.push('<rect x="' + (x - bodyW / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bodyW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + col + '"/>');
+      }
       var box = el('div', 'ch-canvas');
-      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="ch-svg">' +
-        '<polyline fill="none" stroke="' + (up ? '#0a7d5a' : '#b42318') + '" stroke-width="2" points="' + pts + '"/></svg>';
+      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="ch-svg">' + parts.join('') + '</svg>';
+      var axis = el('div', 'ch-axis');
+      [hi, (hi + lo) / 2, lo].forEach(function (v) {
+        axis.appendChild(el('span', 'ch-axis-v', fmtNum(v, 2)));
+      });
+      box.appendChild(axis);
       host.appendChild(box);
+      var xax = el('div', 'ch-xaxis');
+      var mid = dts[Math.floor(dts.length / 2)] || '';
+      [dts[0] || '', mid, dts[dts.length - 1] || ''].forEach(function (t) {
+        xax.appendChild(el('span', 'ch-xaxis-v', t));
+      });
+      host.appendChild(xax);
       var foot = el('div', 'ch-foot');
       foot.appendChild(el('span', 'ch-hi', 'أعلى ' + fmtNum(hi, 2) + ' ج'));
-      foot.appendChild(el('span', 'ch-mid', (dts[0] || '') + ' ← ' + (dts[dts.length - 1] || '')));
       foot.appendChild(el('span', 'ch-lo', 'أدنى ' + fmtNum(lo, 2) + ' ج'));
       host.appendChild(foot);
-      host.appendChild(el('p', 'src-note', 'إغلاقات يومية من TradingView (متأخر ١٥ د) — ' + (doc.bars || c.length) + ' جلسة في الملف، ومفيش أرقام محسوبة.'));
+      host.appendChild(el('p', 'src-note', 'شموع يابانية (جسم = الفتح والإغلاق، فتيل = أعلى وأدنى) من TradingView، متأخر ١٥ د — ' + c.length + ' جلسة، ومفيش أرقام محسوبة.'));
     }
     ranges.forEach(function (r, i) {
       var b = el('button', 'ch-tab' + (i === cur ? ' on' : ''), r[0]);
