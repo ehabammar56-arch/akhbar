@@ -1374,9 +1374,9 @@
     var wrap = el('div', 'stocks-top-in');
     var chartBtn = el('button', 'chart-btn');
     chartBtn.type = 'button';
-    chartBtn.setAttribute('aria-label', 'بحث الأسهم');
+    chartBtn.setAttribute('aria-label', 'الشارت');
     chartBtn.innerHTML = CHART_SVG;
-    chartBtn.addEventListener('click', openStockSearch);
+    chartBtn.addEventListener('click', function () { openChartSheet(); });
     wrap.appendChild(chartBtn);
     wrap.appendChild(tiles);
     box.appendChild(wrap);
@@ -2274,6 +2274,127 @@
     return Number(n).toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
   }
 
+  /* ===== الشارت: ملف لكل سهم في charts/SYM.json (شموع يومية من نفس مصدر الأسعار) ===== */
+  var chartCache = {};
+  function loadChart(sym) {
+    if (chartCache[sym]) return Promise.resolve(chartCache[sym]);
+    return fetch('charts/' + sym + '.json?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { chartCache[sym] = d; return d; })
+      .catch(function () { return null; });
+  }
+  function chartBlock(sym) {
+    var wrap = el('div', 'block chart-block');
+    wrap.appendChild(el('span', 'lbl', 'الشارت'));
+    var tabs = el('div', 'ch-tabs');
+    var host = el('div', 'ch-host');
+    var ranges = [['شهر', 22], ['٣ شهور', 66], ['سنة', 300]];
+    var cur = 1;
+    var doc = null;
+    function draw() {
+      host.innerHTML = '';
+      if (!doc || !doc.c || !doc.c.length) {
+        host.appendChild(el('p', 'ch-empty', 'مفيش شارت للسهم ده — المصدر مش منشر سلسلة أسعاره.'));
+        return;
+      }
+      var n = ranges[cur][1];
+      var c = doc.c.slice(-n), dts = (doc.d || []).slice(-n);
+      var hi = Math.max.apply(null, c), lo = Math.min.apply(null, c);
+      var W = 320, H = 132, pad = 6, span = (hi - lo) || 1;
+      var pts = c.map(function (v, i) {
+        var x = pad + (W - 2 * pad) * (i / Math.max(1, c.length - 1));
+        var y = pad + (H - 2 * pad) * (1 - (v - lo) / span);
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      }).join(' ');
+      var up = c[c.length - 1] >= c[0];
+      var box = el('div', 'ch-canvas');
+      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="ch-svg">' +
+        '<polyline fill="none" stroke="' + (up ? '#0a7d5a' : '#b42318') + '" stroke-width="2" points="' + pts + '"/></svg>';
+      host.appendChild(box);
+      var foot = el('div', 'ch-foot');
+      foot.appendChild(el('span', 'ch-hi', 'أعلى ' + fmtNum(hi, 2) + ' ج'));
+      foot.appendChild(el('span', 'ch-mid', (dts[0] || '') + ' ← ' + (dts[dts.length - 1] || '')));
+      foot.appendChild(el('span', 'ch-lo', 'أدنى ' + fmtNum(lo, 2) + ' ج'));
+      host.appendChild(foot);
+      host.appendChild(el('p', 'src-note', 'إغلاقات يومية من TradingView (متأخر ١٥ د) — ' + (doc.bars || c.length) + ' جلسة في الملف، ومفيش أرقام محسوبة.'));
+    }
+    ranges.forEach(function (r, i) {
+      var b = el('button', 'ch-tab' + (i === cur ? ' on' : ''), r[0]);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        cur = i;
+        [].forEach.call(tabs.children, function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        draw();
+      });
+      tabs.appendChild(b);
+    });
+    wrap.appendChild(tabs);
+    wrap.appendChild(host);
+    loadChart(sym).then(function (d) { doc = d; draw(); });
+    return wrap;
+  }
+  function openChartSheet(sym) {
+    var old = document.getElementById('chartsheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = el('div', 'ss-backdrop'); wrap.id = 'chartsheet';
+    var card = el('div', 'ss-card');
+    card.appendChild(el('div', 'ss-grab'));
+    var closeBtn = el('button', 'ss-close', '×');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
+    closeBtn.addEventListener('click', function () { wrap.parentNode && wrap.parentNode.removeChild(wrap); });
+    card.appendChild(closeBtn);
+    var body = el('div', 'ch-sheet-body');
+    card.appendChild(body);
+    function show(s) {
+      body.innerHTML = '';
+      var st = stockBySym(s) || { sym: s, name_ar: s };
+      body.appendChild(el('h3', 'ss-title', st.name_ar || s));
+      var pl = pxLine(s, 'stock-price-line');
+      if (pl) body.appendChild(pl);
+      var inp = document.createElement('input');
+      inp.type = 'search';
+      inp.className = 'sp-input';
+      inp.placeholder = 'دوّر على سهم تاني بالاسم أو الرمز';
+      inp.value = '';
+      body.appendChild(inp);
+      var list = el('div', 'ch-pick');
+      body.appendChild(list);
+      var chart = chartBlock(s);
+      body.appendChild(chart);
+      var more = el('button', 'ch-openco', 'كارت الشركة كامل');
+      more.type = 'button';
+      more.addEventListener('click', function () {
+        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        openStockSheet(s);
+      });
+      body.appendChild(more);
+      function paint() {
+        var q = (inp.value || '').trim().toLowerCase();
+        list.innerHTML = '';
+        var src = (stocksList || []).filter(function (x) {
+          if (!q) return (follow || []).indexOf(x.sym) !== -1;
+          return (x.name_ar || '').toLowerCase().indexOf(q) !== -1 ||
+                 (x.name_en || '').toLowerCase().indexOf(q) !== -1 ||
+                 (x.sym || '').toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!src.length) { list.appendChild(el('p', 'tabnote', q ? 'مفيش شركة بالاسم ده.' : 'دوّر على سهم أو اكتب كوده.')); return; }
+        src.forEach(function (x) {
+          var b = el('button', 'ch-pick-row');
+          b.type = 'button';
+          b.appendChild(el('span', 'ch-pick-n', isEN() ? (x.name_en || x.sym) : (x.name_ar || x.name_en || x.sym)));
+          b.appendChild(el('span', 'ch-pick-s', x.sym));
+          b.addEventListener('click', function () { show(x.sym); });
+          list.appendChild(b);
+        });
+      }
+      inp.addEventListener('input', paint);
+      paint();
+    }
+    show(sym || (follow && follow[0]) || (stocksList && stocksList[0] && stocksList[0].sym) || 'COMI');
+    document.body.appendChild(wrap);
+  }
+
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
     Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket()]).then(function (rr) {
@@ -2329,6 +2450,8 @@
       addFact(facts0, 'المؤشرات', idxList && idxList.length ? idxList.join(' · ') : ((comp0 && comp0.indices) || ''));
       about.appendChild(facts0);
       card.appendChild(about);
+
+      card.appendChild(chartBlock(sym));
 
       /* بيانات التداول: ١٠ سطور، وكل خانة مش منشورة «—» */
       var numsB = el('div', 'block meaning');
