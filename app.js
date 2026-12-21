@@ -3457,25 +3457,27 @@
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var wrap = el('div', 'ss-backdrop'); wrap.id = 'booksheet';
     var card = el('div', 'ss-card bks-card');
-    if (en) card.setAttribute('dir', 'ltr');
+    card.setAttribute('dir', 'rtl');
     card.appendChild(el('div', 'ss-grab'));
     var closeBtn = el('button', 'ss-close', '\u00d7');
-    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', en ? 'Close' : 'إغلاق');
+    closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'إغلاق');
     card.appendChild(closeBtn);
-    card.appendChild(el('h3', 'ss-title', b.title || ''));
+    var ttl = el('h3', 'ss-title', b.title || '');
+    if (en) ttl.setAttribute('dir', 'ltr');
+    card.appendChild(ttl);
     var meta = (b.author || '') + (b.year ? ' \u00b7 ' + b.year : '');
-    if (meta) card.appendChild(el('div', 'ss-meta', meta));
+    if (meta) { var mEl = el('div', 'ss-meta', meta); if (en) mEl.setAttribute('dir', 'ltr'); card.appendChild(mEl); }
     var body = el('div', 'bks-body');
-    if (en) body.setAttribute('dir', 'auto');
-    body.appendChild(el('p', 'bks-note', en ? 'Loading the summary…' : 'بنجيب الملخص…'));
+    body.setAttribute('dir', 'rtl');
+    body.appendChild(el('p', 'bks-note', 'بنجيب الملخص…'));
     card.appendChild(body);
     var foot = el('div', 'bks-foot');
     var bookA = document.createElement('a');
     bookA.className = 'bk-btn bk-btn-main';
     bookA.href = bookLink(b); bookA.target = '_blank'; bookA.rel = 'noopener noreferrer';
-    bookA.textContent = en ? 'The book' : 'الكتاب';
+    bookA.textContent = 'الكتاب';
     foot.appendChild(bookA);
-    var done = el('button', 'primary', en ? 'OK' : 'تمام'); done.type = 'button';
+    var done = el('button', 'primary', 'تمام'); done.type = 'button';
     foot.appendChild(done);
     card.appendChild(foot);
     wrap.appendChild(card);
@@ -3494,7 +3496,7 @@
         if (sm.readingTime) {
           var _rt = String(sm.readingTime);
           var _ar = /[\u0600-\u06FF]/.test(_rt);
-          chips.appendChild(el('span', 'bks-chip', en ? (_ar ? _rt : 'About ' + _rt) : ('حوالي ' + _rt)));
+          chips.appendChild(el('span', 'bks-chip', _ar ? _rt : ('حوالي ' + _rt)));
         }
         if (en) chips.querySelectorAll('span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
         if (chips.childNodes.length) body.appendChild(chips);
@@ -3507,7 +3509,7 @@
         (sm.paras || []).forEach(function (t) { body.appendChild(el('p', 'bks-para', t)); });
         var ideas = sm.keyIdeas || [];
         if (ideas.length) {
-                    body.appendChild(el('h4', 'bks-h', en ? 'Key ideas' : 'أهم الأفكار'));
+          body.appendChild(el('h4', 'bks-h', 'أهم الأفكار'));
           var ARN = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
           var list = el('div', 'bks-ideas');
           ideas.forEach(function (t, i) {
@@ -3519,16 +3521,16 @@
           body.appendChild(list);
         }
         if (sm.take) {
-          body.appendChild(el('h4', 'bks-h', en ? 'Bottom line' : 'الخلاصة'));
+          body.appendChild(el('h4', 'bks-h', 'الخلاصة'));
           body.appendChild(el('div', 'bks-take', sm.take));
         }
-        body.appendChild(el('p', 'bks-src', en ? 'Summary written for Nabd from the book\u2019s main ideas.' : 'الملخص مكتوب لنبض من أفكار الكتاب الأساسية.'));
+        body.appendChild(el('p', 'bks-src', 'الملخص مكتوب لنبض من أفكار الكتاب الأساسية.'));
         if (en) {
           body.querySelectorAll('h4,p,li,div,span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
         }
       } else {
-        body.appendChild(el('p', 'bks-empty', en ? 'Summary coming soon' : 'الملخص لسه'));
-        body.appendChild(el('p', 'bks-note', en ? 'We are writing it.' : 'بنكتبه، وهيظهر هنا أول ما يبقى جاهز.'));
+        body.appendChild(el('p', 'bks-empty', 'الملخص لسه'));
+        body.appendChild(el('p', 'bks-note', 'بنكتبه، وهيظهر هنا أول ما يبقى جاهز.'));
       }
     });
   }
