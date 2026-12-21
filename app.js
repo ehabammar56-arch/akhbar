@@ -1036,7 +1036,7 @@
     }
   }
 
-  function _numSpeedNow() { return (numPhaseWeather ? numSpeedWeather : numSpeed) || 35; }
+  function _numSpeedNow() { return (typeof numPhaseWeather !== 'undefined' && numPhaseWeather ? numSpeedWeather : numSpeed) || 35; }
 
   function numStartItems() {
     numPhaseStart = performance.now();
