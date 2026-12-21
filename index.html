@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
-<meta name="site-built" content="2026-12-21T13:48:11+02:00">
-<meta name="site-version" content="v870">
+<meta name="site-built" content="2026-12-21T13:57:10+02:00">
+<meta name="site-version" content="v871">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -88,6 +88,9 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
         });
       }
       if (!NAMES[n]) return origFetch(u, o);
+      // الأرقام تفضل حية: بنجيبها من الشبكة مباشرة (ملف عام أصلاً) مش من الباندل المحفوظ،
+      // عشان الشريط يتحدث وهو مفتوح من غير reload.
+      if (n === 'numbers.json') return origFetch(u, o);
       return READY.then(function(data){
         var payload = (data && data[n] !== undefined) ? data[n] : {};
         return new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
