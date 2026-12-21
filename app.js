@@ -2621,13 +2621,13 @@
       addFact(facts1, 'القيمة السوقية (ج)', dd.market_cap_basic != null ? fmtNum(dd.market_cap_basic, 0) : '');
       var eps1 = dd.earnings_per_share_basic_ttm;
       var pe1 = (eps1 != null && eps1 > 0 && dd.close != null) ? dd.close / eps1 : null;
-      addFact(facts1, 'مكرر الربحية (محسوب)', pe1 != null ? pe1.toFixed(2) : '');
-      addFact(facts1, 'ربحية السهم (ج)', dd.earnings_per_share_basic_ttm != null ? dd.earnings_per_share_basic_ttm.toFixed(2) : '');
+      addFact(facts1, 'مكرر الربحية (محسوب على آخر ١٢ شهر)', pe1 != null ? pe1.toFixed(2) : '');
+      addFact(facts1, 'ربحية السهم (ج) — آخر ١٢ شهر', dd.earnings_per_share_basic_ttm != null ? dd.earnings_per_share_basic_ttm.toFixed(2) : '');
       addFact(facts1, 'أعلى ٥٢ أسبوع (ج)', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
       addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
       addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
       numsB.appendChild(facts1);
-      numsB.appendChild(el('p', 'src-note', 'الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
+      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
       card.appendChild(numsB);
       card.appendChild(eventsBlock(sym));
 
