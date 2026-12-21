@@ -2050,3 +2050,7 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .events-block .ev-sub { font-size: .72rem; font-weight: 800; color: var(--accent); margin: 8px 0 4px; }
 .events-block .ev-row.ev-up .ev-v { color: var(--accent-ink); font-weight: 800; }
 
+
+/* حركة شريط الأرقام على الـcompositor (مفيش شغل من الـJS كل إطار) */
+.nums-run.css-anim { animation: numMarquee var(--dur, 20s) linear forwards; will-change: auto; }
+@keyframes numMarquee { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(var(--to, 0px)); } }
