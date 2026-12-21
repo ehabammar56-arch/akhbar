@@ -2004,3 +2004,12 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .ev-v { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .ev-k { color: var(--muted); text-align: end; }
 .ev-empty { font-size: .78rem; color: var(--muted); margin: 4px 0; }
+
+/* نتايج الأسهم في البحث الشامل (البند ٣) */
+.search-stocks { margin: 0 0 10px; }
+.search-stocks .ss-head { font-size: .78rem; font-weight: 800; color: var(--muted); margin: 2px 2px 6px; }
+.search-stocks .ss-rows { display: grid; gap: 6px; }
+.search-stocks .ss-row { display: flex; align-items: center; gap: 8px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-family: inherit; cursor: pointer; text-align: right; direction: rtl; }
+.search-stocks .ss-sym { flex: 0 0 auto; font-size: .72rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 6px; }
+.search-stocks .ss-nm { flex: 1 1 auto; min-width: 0; font-size: .82rem; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-stocks .ss-px { flex: 0 0 auto; display: flex; align-items: baseline; gap: 5px; font-size: .76rem; }
