@@ -984,14 +984,10 @@
     return numSpeed;
   }
   function numStage() { return document.getElementById('nums-track'); }
-  var _numViewEl = null, _numViewW = 0, _numChildN = 0;
   function numViewW() {
-    /* قياس عرض الشريط مرة واحدة بدل قراءة layout كل إطار (ده اللي كان بيخنق التاب) */
-    if (!_numViewEl || !_numViewEl.isConnected) { _numViewEl = document.querySelector('.nums-view'); _numViewW = 0; }
-    if (!_numViewW) _numViewW = (_numViewEl && _numViewEl.clientWidth) || window.innerWidth || 360;
-    return _numViewW;
+    var v = document.querySelector('.nums-view');
+    return (v && v.clientWidth) || window.innerWidth || 360;
   }
-  window.addEventListener('resize', function () { _numViewW = 0; });
 
   function numClear() {
     var st = numStage();
@@ -1058,8 +1054,6 @@
     st.appendChild(row);
     numRow = row;
     numRowW = row.getBoundingClientRect().width || 1;
-    _numChildN = row.children.length || 1;
-    _numViewW = 0;
     // النص بيدخل من برّه الشاشة ويتكتب كلمة كلمة — مش بيظهر جاهز مرة واحدة
     numX = -numRowW;
     row.style.transform = 'translateX(' + numX + 'px)';
@@ -1097,8 +1091,6 @@
   }
 
   function numTick(t) {
-    /* الشريط مش بيتحرك لما الصفحة في الخلفية أو الشريط مش ظاهر — توفير إطارات */
-    if (document.hidden || !numRow || !numRow.isConnected) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); return; }
     var now = t || performance.now();
     if (!numTick.last) numTick.last = now;
     var dt = Math.min(0.1, (now - numTick.last) / 1000);
@@ -1106,14 +1098,10 @@
     if (!numDragging) {
       if (numPhase === 'items' && numRow) {
         // كل خبر في الشريط بياخد NUM_SECONDS_PER_ITEM ثانية (البطء/السرعة من الرقم ده بس)
-        var _n = _numChildN || numRow.children.length || 1;
+        var _n = numRow.children.length || 1;
         var _sp = (numRowW / _n) / NUM_SECONDS_PER_ITEM;
         numX += _sp * dt;
-        /* الكتابة على الشاشة ٢٠ مرة في الثانية بدل ٦٠ — الشريط بطيء أصلاً فالفرق مش مرئي، والتكلفة تنزل التلت */
-        if (!numTick.lastWrite || now - numTick.lastWrite >= 50) {
-          numRow.style.transform = 'translate3d(' + numX.toFixed(1) + 'px,0,0)';
-          numTick.lastWrite = now;
-        }
+        numRow.style.transform = 'translateX(' + numX + 'px)';
         if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
           numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
         }
