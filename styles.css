@@ -63,8 +63,9 @@ body {
 
 /* ===== top bar ===== */
 .topwrap {
-  position: sticky;
-  top: 0;
+  /* مفيش pinning: الهيدر وشريط العاجل ومعلومة اليوم كلهم بيطلعوا فوق مع السكرول */
+  position: relative;
+  top: auto;
   z-index: 30;
   padding-top: var(--sat);
   background: color-mix(in srgb, var(--bg) 97%, transparent);
