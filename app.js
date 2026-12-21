@@ -1050,14 +1050,8 @@
     var g = numGroups[numGi];
     var row = el('div', 'nums-run');
     row.setAttribute('data-group', g.title);
-    /* الشريط بيعرض ٣ أرقام في المرة (بدل صف بعرض ٢٨٠٠ بكسل) ويلف على الباقي في اللفات الجاية */
-    var PER = 3;
-    var start = g._i || 0;
-    if (start >= g.items.length) start = 0;
-    var its = g.items.slice(start, start + PER);
-    g._i = start + PER;
-    its.forEach(function (it, ii) {
-      row.appendChild(numItemEl(it, numGi, start + ii));
+    g.items.forEach(function (it, ii) {
+      row.appendChild(numItemEl(it, numGi, ii));
     });
     st.appendChild(row);
     numRow = row;
