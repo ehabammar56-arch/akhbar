@@ -12,7 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
-  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null, corpActions = null;
+  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null, corpActions = null, extrasDoc = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -2626,6 +2626,18 @@
       .then(function (d) { eventsCache[sym] = d; return d; })
       .catch(function () { return null; });
   }
+  /* عائد التوزيع وعدد الصفقات من مباشر (TradingView مش بينشرهم لـEGX) */
+  function loadExtras() {
+    if (extrasDoc) return Promise.resolve(extrasDoc);
+    return fetch('extras.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { extrasDoc = d; return d; })
+      .catch(function () { return null; });
+  }
+  function extraOf(sym) {
+    return (extrasDoc && extrasDoc.items && extrasDoc.items[sym]) || null;
+  }
+
   /* أحداث الشركات القادمة من تقويم FoudaLens (مبني على إفصاحات البورصة) */
   function loadCorpActions() {
     if (corpActions) return Promise.resolve(corpActions);
@@ -2915,7 +2927,7 @@
 
   function openStockSheet(sym) {
     var st = stockBySym(sym) || { sym: sym, name_ar: sym };
-    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket(), loadSupports()]).then(function (rr) {
+    Promise.all([loadFundamentals(), loadCompany(), loadProfile(), loadIndices(), loadActivity(), loadIr(), loadMarket(), loadSupports(), loadExtras()]).then(function (rr) {
       var f = rr[0];
       var old = document.getElementById('stocksheet');
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -2996,8 +3008,9 @@
       addFact(facts1, 'قيمة التداول (ج)', dd['Value.Traded'] != null ? fmtNum(Math.round(dd['Value.Traded']), 0) : '');
       addFact(facts1, 'متوسط حجم ١٠ أيام', dd.average_volume_10d_calc != null ? fmtNum(Math.round(dd.average_volume_10d_calc), 0) : '');
       addFact(facts1, 'بيتا (سنة)', dd.beta_1_year != null ? Number(dd.beta_1_year).toFixed(2) : '');
-      addFact(facts1, 'عائد التوزيع', dd.dividend_yield_recent != null ? (Number(dd.dividend_yield_recent) * 100).toFixed(2) + '%' : '');
-      addFact(facts1, 'عدد الصفقات', '');
+      var ex1 = extraOf(sym);
+      addFact(facts1, 'عائد التوزيع', (ex1 && ex1.dy != null) ? Number(ex1.dy).toFixed(2) + '%' : (dd.dividend_yield_recent != null ? (Number(dd.dividend_yield_recent) * 100).toFixed(2) + '%' : ''));
+      addFact(facts1, 'عدد الصفقات', (ex1 && ex1.trades != null) ? fmtNum(ex1.trades, 0) : '');
       /* الدعوم والوقف: سهم في محفظة إيهاب → وقفه المعتمد من ملفه هو الحاكم. غيره → وقف محسوب بقاعدة الملف */
       var sup = supOf(sym);
       var supBasis = sup ? String(sup.basis || '').replace(/[0-9]/g, function (dg) { return '٠١٢٣٤٥٦٧٨٩'[+dg]; }) : '';
@@ -3025,7 +3038,7 @@
       }
       numsB.appendChild(facts1);
       numsB.appendChild(el('p', 'src-note', supNote));
-      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين — وده حال عدد الصفقات وعائد التوزيع على أسهم EGX عند TradingView دلوقتي.'));
+      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين. عائد التوزيع وعدد الصفقات من مباشر — قراءة ' + ((extrasDoc && extrasDoc.generated_at) ? fmtAt(extrasDoc.generated_at) : '—') + ' (بيتجمعوا على دفعات، فالسهم ممكن يبان «—» لحد ما دوره يجي).'));
       card.appendChild(numsB);
       card.appendChild(eventsBlock(sym));
 
