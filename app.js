@@ -13,8 +13,24 @@
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
   var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null, corpActions = null, extrasDoc = null;
-  /* قفل «محاولة واحدة» لكل ملف: يمنع أي لوب إعادة رسم لو الملف مش جاي */
-  var _tried = {};
+  /* تحميل بتراجع متزايد: ٣ محاولات (٥ث · ١٥ث · ٦٠ث) وبعدها «مش متاح» — مفيش ضرب مستمر للمصدر */
+  var _bo = {};
+  function loadWithBackoff(key, url, setter) {
+    var st = _bo[key] || (_bo[key] = { tries: 0, nextAt: 0, failed: false });
+    if (st.failed) return Promise.resolve(null);
+    var now = Date.now();
+    if (now < st.nextAt) return Promise.resolve(null);
+    st.tries++;
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { setter(d); st.failed = false; st.tries = 0; return d; })
+      .catch(function () {
+        if (st.tries >= 3) { st.failed = true; }
+        else { st.nextAt = Date.now() + [5000, 15000, 60000][Math.min(st.tries - 1, 2)]; }
+        return null;
+      });
+  }
+  function boState(key) { return _bo[key] || { tries: 0, nextAt: 0, failed: false }; }
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1479,12 +1495,7 @@
   /* إفصاحات النهاردة/بكرة في تاب البورصة المصرية — أسهم إيهاب الأول */
   function loadDayEvents() {
     if (dayEvents) return Promise.resolve(dayEvents);
-    if (_tried.dayEvents) return Promise.resolve(null);
-    _tried.dayEvents = true;
-    return fetch('day_events.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { dayEvents = d; return d; })
-      .catch(function () { return null; });
+    return loadWithBackoff('dayEvents', 'day_events.json?t=' + Date.now(), function (d) { dayEvents = d; });
   }
   var CAT_AR = { 'Board Meeting Disclosure': 'قرارات مجلس الإدارة', 'Quarterly Report': 'قوائم ربع سنوية',
                  'Other Disclosures': 'إفصاح آخر', 'Annual Report': 'تقرير سنوي',
@@ -1494,7 +1505,7 @@
     if (!box) return;
     box.innerHTML = '';
     if (activeTab !== 'stocks' || view !== 'feed') { box.hidden = true; return; }
-    if (!dayEvents) { if (!_tried.dayEvents) loadDayEvents().then(function () { if (activeTab === 'stocks') render(); }); box.hidden = true; return; }
+    if (!dayEvents) { if (!boState('dayEvents').failed) loadDayEvents().then(function () { if (activeTab === 'stocks') render(); }); box.hidden = true; return; }
     var days = dayEvents.days || [];
     if (!days.length) { box.hidden = true; return; }
     var head = el('div', 'ec-head');
@@ -1502,7 +1513,7 @@
     head.appendChild(el('span', 'ec-sub', 'من إفصاحات البورصة'));
     box.appendChild(head);
     /* أحداث قادمة (تقويم FoudaLens) — أسهم محفظتك متعلّمة */
-    if (!corpActions && !_tried.corpActions) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
+    if (!corpActions && !boState('corpActions').failed) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
     if (corpActions) {
       var lim0 = corpHorizon(120);
       var up = (corpActions.upcoming || []).filter(function (x) { return x.date <= lim0; }).slice(0, 12);
@@ -1547,22 +1558,12 @@
   /* المفكرة الاقتصادية (البند ٧) — أحداث الأسبوع الجاي من تقويم TradingView */
   function loadEconCal() {
     if (econCal) return Promise.resolve(econCal);
-    if (_tried.econCal) return Promise.resolve(null);
-    _tried.econCal = true;
-    return fetch('econ_calendar.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { econCal = d; return d; })
-      .catch(function () { return null; });
+    return loadWithBackoff('econCal', 'econ_calendar.json?t=' + Date.now(), function (d) { econCal = d; });
   }
   var ECON_CC = { US: 'أمريكا', EU: 'أوروبا', GB: 'بريطانيا', CN: 'الصين', JP: 'اليابان', SA: 'السعودية', AE: 'الإمارات', EG: 'مصر' };
   function loadEgyCal() {
     if (egyCal) return Promise.resolve(egyCal);
-    if (_tried.egyCal) return Promise.resolve(null);
-    _tried.egyCal = true;
-    return fetch('egy_calendar.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { egyCal = d; return d; })
-      .catch(function () { return null; });
+    return loadWithBackoff('egyCal', 'egy_calendar.json?t=' + Date.now(), function (d) { egyCal = d; });
   }
 
   function renderEconCal() {
@@ -1570,7 +1571,7 @@
     if (!box) return;
     box.innerHTML = '';
     if (activeTab !== 'markets' || view !== 'feed') { box.hidden = true; return; }
-    if (!econCal) { if (!_tried.econCal) loadEconCal().then(function () { if (activeTab === 'markets') render(); }); box.hidden = true; return; }
+    if (!econCal) { if (!boState('econCal').failed) loadEconCal().then(function () { if (activeTab === 'markets') render(); }); box.hidden = true; return; }
     var items = (econCal.items || []).slice();
     if (!items.length) {
       box.appendChild(el('p', 'tabnote', 'مفيش أحداث اقتصادية منشورة في الأسبوع الجاي على المصدر.'));
@@ -1582,7 +1583,7 @@
     head.appendChild(el('span', 'ec-sub', 'بتوقيت القاهرة'));
     box.appendChild(head);
     /* قسم مصر الأول: اجتماعات المركزي وموعد التضخم (مصادر رسمية) */
-    if (!egyCal && !_tried.egyCal) loadEgyCal().then(function () { if (activeTab === 'markets') render(); });
+    if (!egyCal && !boState('egyCal').failed) loadEgyCal().then(function () { if (activeTab === 'markets') render(); });
     if (egyCal) {
       box.appendChild(el('div', 'ec-day', 'مصر'));
       var mpc = (egyCal.mpc && egyCal.mpc.items) || [];
@@ -2562,12 +2563,7 @@
   /* عائد التوزيع وعدد الصفقات من مباشر (TradingView مش بينشرهم لـEGX) */
   function loadExtras() {
     if (extrasDoc) return Promise.resolve(extrasDoc);
-    if (_tried.extras) return Promise.resolve(null);
-    _tried.extras = true;
-    return fetch('extras.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { extrasDoc = d; return d; })
-      .catch(function () { return null; });
+    return loadWithBackoff('extras', 'extras.json?t=' + Date.now(), function (d) { extrasDoc = d; });
   }
   function extraOf(sym) {
     return (extrasDoc && extrasDoc.items && extrasDoc.items[sym]) || null;
@@ -2576,12 +2572,7 @@
   /* أحداث الشركات القادمة من تقويم FoudaLens (مبني على إفصاحات البورصة) */
   function loadCorpActions() {
     if (corpActions) return Promise.resolve(corpActions);
-    if (_tried.corpActions) return Promise.resolve(null);
-    _tried.corpActions = true;
-    return fetch('corporate_actions.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { corpActions = d; return d; })
-      .catch(function () { return null; });
+    return loadWithBackoff('corpActions', 'corporate_actions.json?t=' + Date.now(), function (d) { corpActions = d; });
   }
   function corpHorizon(days) {
     var lim = new Date(Date.now() + (days || 120) * 86400000);
