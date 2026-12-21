@@ -1073,6 +1073,8 @@
   }
 
   function numTick(t) {
+    /* الشريط مش بيتحرك لما الصفحة في الخلفية أو الشريط مش ظاهر — توفير إطارات */
+    if (document.hidden || !numRow || !numRow.isConnected) { numTick.last = 0; numRAF = requestAnimationFrame(numTick); return; }
     var now = t || performance.now();
     if (!numTick.last) numTick.last = now;
     var dt = Math.min(0.1, (now - numTick.last) / 1000);
@@ -1083,7 +1085,8 @@
         var _n = numRow.children.length || 1;
         var _sp = (numRowW / _n) / NUM_SECONDS_PER_ITEM;
         numX += _sp * dt;
-        numRow.style.transform = 'translateX(' + numX + 'px)';
+        /* مش بنكتب transform لأقل من نص بكسل — نفس الشكل بدون إعادة حساب ستايل كل إطار */
+        if (Math.abs(numX - (numTick.wrote || -999)) >= 0.5) { numRow.style.transform = 'translateX(' + numX + 'px)'; numTick.wrote = numX; }
         if (numX >= numViewW() || (numPhaseLimit && now > numPhaseLimit)) {
           numGi = (numGi + 1) % Math.max(1, numGroups.length); numStartTitle();
         }
