@@ -2027,3 +2027,15 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 .econ-cal .ec-title { flex: 1 1 auto; min-width: 0; color: var(--ink); }
 .econ-cal .ec-nums { flex: 0 0 auto; font-size: .68rem; color: var(--muted); }
 .econ-cal .ec-more { font-size: .68rem; color: var(--muted); margin: 2px 0 0; }
+
+/* محفظتي (البند ٨) */
+.pf-open { flex: 0 0 auto; margin-inline-start: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); border-radius: 999px; font-family: inherit; font-size: .72rem; font-weight: 800; padding: 4px 10px; cursor: pointer; }
+.pf-list { display: grid; gap: 6px; margin-top: 8px; }
+.pf-row { display: block; width: 100%; text-align: right; direction: rtl; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-family: inherit; cursor: pointer; }
+.pf-row .pf-top { display: flex; align-items: baseline; gap: 6px; }
+.pf-row .pf-sym { flex: 0 0 auto; font-size: .7rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 1px 5px; }
+.pf-row .pf-name { flex: 1 1 auto; min-width: 0; font-size: .8rem; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-row .pf-px { flex: 0 0 auto; font-size: .78rem; font-weight: 800; color: var(--ink); }
+.pf-row .pf-sub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; font-size: .7rem; color: var(--muted); }
+.pf-row .pf-dist.near { color: var(--warn); font-weight: 800; }
+.pf-row .pf-st.bad { color: var(--warn); font-weight: 800; }
