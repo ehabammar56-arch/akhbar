@@ -984,10 +984,14 @@
     return numSpeed;
   }
   function numStage() { return document.getElementById('nums-track'); }
+  var _numViewEl = null, _numViewW = 0, _numChildN = 0;
   function numViewW() {
-    var v = document.querySelector('.nums-view');
-    return (v && v.clientWidth) || window.innerWidth || 360;
+    /* قياس عرض الشريط مرة واحدة بدل قراءة layout كل إطار (ده اللي كان بيخنق التاب) */
+    if (!_numViewEl || !_numViewEl.isConnected) { _numViewEl = document.querySelector('.nums-view'); _numViewW = 0; }
+    if (!_numViewW) _numViewW = (_numViewEl && _numViewEl.clientWidth) || window.innerWidth || 360;
+    return _numViewW;
   }
+  window.addEventListener('resize', function () { _numViewW = 0; });
 
   function numClear() {
     var st = numStage();
@@ -1054,6 +1058,8 @@
     st.appendChild(row);
     numRow = row;
     numRowW = row.getBoundingClientRect().width || 1;
+    _numChildN = row.children.length || 1;
+    _numViewW = 0;
     // النص بيدخل من برّه الشاشة ويتكتب كلمة كلمة — مش بيظهر جاهز مرة واحدة
     numX = -numRowW;
     row.style.transform = 'translateX(' + numX + 'px)';
@@ -1100,7 +1106,7 @@
     if (!numDragging) {
       if (numPhase === 'items' && numRow) {
         // كل خبر في الشريط بياخد NUM_SECONDS_PER_ITEM ثانية (البطء/السرعة من الرقم ده بس)
-        var _n = numRow.children.length || 1;
+        var _n = _numChildN || numRow.children.length || 1;
         var _sp = (numRowW / _n) / NUM_SECONDS_PER_ITEM;
         numX += _sp * dt;
         /* الكتابة على الشاشة ٢٠ مرة في الثانية بدل ٦٠ — الشريط بطيء أصلاً فالفرق مش مرئي، والتكلفة تنزل التلت */
