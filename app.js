@@ -1565,7 +1565,8 @@
     /* أحداث قادمة (تقويم FoudaLens) — أسهم محفظتك متعلّمة */
     if (!corpActions) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
     if (corpActions) {
-      var up = (corpActions.upcoming || []).slice(0, 12);
+      var lim0 = corpHorizon(120);
+      var up = (corpActions.upcoming || []).filter(function (x) { return x.date <= lim0; }).slice(0, 12);
       box.appendChild(el('div', 'ec-day', 'أحداث قادمة'));
       if (!up.length) box.appendChild(el('p', 'ec-more', 'مفيش أحداث قادمة منشورة على التقويم.'));
       up.forEach(function (u) {
@@ -1578,7 +1579,8 @@
         r.addEventListener('click', function () { openStockSheet(u.sym); });
         box.appendChild(r);
       });
-      if ((corpActions.upcoming || []).length > up.length) box.appendChild(el('p', 'ec-more', 'و' + arDigits((corpActions.upcoming || []).length - up.length) + ' حدث قادم كمان على التقويم'));
+      var totalUp = (corpActions.upcoming || []).filter(function (x) { return x.date <= lim0; }).length;
+      if (totalUp > up.length) box.appendChild(el('p', 'ec-more', 'و' + arDigits(totalUp - up.length) + ' حدث قادم كمان في الـ٤ شهور الجاية'));
       box.appendChild(el('div', 'ec-day', 'إفصاحات النهاردة وبكرة'));
     }
     days.forEach(function (day) {
@@ -2632,9 +2634,14 @@
       .then(function (d) { corpActions = d; return d; })
       .catch(function () { return null; });
   }
+  function corpHorizon(days) {
+    var lim = new Date(Date.now() + (days || 120) * 86400000);
+    return lim.toISOString().slice(0, 10);
+  }
   function upcomingOf(sym) {
     var up = (corpActions && corpActions.upcoming) || [];
-    return up.filter(function (x) { return x.sym === sym; });
+    var lim = corpHorizon(120);
+    return up.filter(function (x) { return x.sym === sym && x.date <= lim; });
   }
 
   function eventsBlock(sym) {
