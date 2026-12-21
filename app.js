@@ -2353,6 +2353,8 @@
       body.appendChild(el('h3', 'ss-title', st.name_ar || s));
       var pl = pxLine(s, 'stock-price-line');
       if (pl) body.appendChild(pl);
+      var chart = chartBlock(s);
+      body.appendChild(chart);
       var inp = document.createElement('input');
       inp.type = 'search';
       inp.className = 'sp-input';
@@ -2361,8 +2363,6 @@
       body.appendChild(inp);
       var list = el('div', 'ch-pick');
       body.appendChild(list);
-      var chart = chartBlock(s);
-      body.appendChild(chart);
       var more = el('button', 'ch-openco', 'كارت الشركة كامل');
       more.type = 'button';
       more.addEventListener('click', function () {
