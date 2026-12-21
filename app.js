@@ -2401,36 +2401,7 @@
         card.appendChild(bd);
       }
 
-      var b1 = el('div', 'block explain');
-      b1.appendChild(el('span', 'lbl', 'البيانات الأساسية'));
-      var tbl = el('div', 'fund-table');
-      var rows = [
-        ['القيمة السوقية', d && fmtBig(d.market_cap_basic) ? fmtBig(d.market_cap_basic) + ' ج' : null],
-        ['مكرر الربحية', d && d.price_earnings_ttm != null ? fmtNum(d.price_earnings_ttm, 2) : null],
-        ['ربحية السهم', d && d.earnings_per_share_basic_ttm != null ? fmtNum(d.earnings_per_share_basic_ttm, 2) + ' ج' : null],
-        ['عدد الأسهم', d && d.total_shares_outstanding != null ? fmtBig(d.total_shares_outstanding) : null],
-        ['أعلى 52 أسبوع', d && d.price_52_week_high != null ? fmtNum(d.price_52_week_high, 2) + ' ج' : null],
-        ['أدنى 52 أسبوع', d && d.price_52_week_low != null ? fmtNum(d.price_52_week_low, 2) + ' ج' : null],
-        ['حجم التداول', d && d.volume != null ? fmtBig(d.volume) + ' سهم' : null]
-      ];
-      rows.forEach(function (r) {
-        var row = el('div', 'fund-row');
-        row.appendChild(el('span', 'fund-k', r[0]));
-        row.appendChild(el('span', 'fund-v' + (r[1] ? '' : ' na'), r[1] || 'غير متاح'));
-        tbl.appendChild(row);
-      });
-      b1.appendChild(tbl);
-      if (d && d.ts) {
-        var dt = new Date(d.ts);
-        var today = new Date();
-        var sameDay = dt.getFullYear() === today.getFullYear() && dt.getMonth() === today.getMonth() && dt.getDate() === today.getDate();
-        var when = dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        if (!sameDay) when = dt.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) + ' — ' + when;
-        b1.appendChild(el('p', 'fund-src', 'المصدر: TradingView (بيانات البورصة المصرية، متأخرة 15 دقيقة) — آخر تحديث ' + when));
-      } else {
-        b1.appendChild(el('p', 'fund-src', 'مصدر البيانات الأساسية مش متاح دلوقتي — الأرقام هتظهر أول ما المصدر يرجع.'));
-      }
-      card.appendChild(b1);
+      /* «البيانات الأساسية» اتشالت: «بيانات التداول» فوق بيغطيها بأرقام منشورة أدق */
 
       var srcs = {};
       ((data && data.items) || []).forEach(function (i) {
