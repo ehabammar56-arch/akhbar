@@ -3786,9 +3786,9 @@
         render();
         if (infoOpen) {
           var card = document.querySelector('.isec-card.on');
-          var tw = document.querySelector('.topwrap');
           if (card) {
-            var off = (tw ? tw.getBoundingClientRect().height : 0) + 8;
+            // مفيش هيدر مثبّت خلاص، فالمحتوى بيتظبط على حرف الشاشة
+            var off = 8;
             var y = card.getBoundingClientRect().top + window.pageYOffset - off;
             try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
           }
