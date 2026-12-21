@@ -12,7 +12,7 @@
   var ARCH_PAGE = 50;
   var archive = null, archShown = 0, highlights = null, railIdx = 0;
   var stocksList = null, stockQ = '', followFilter = null, digest = null, stockShown = 25, drawerOpen = false, fundamentals = null;
-  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null;
+  var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null, corpActions = null;
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -1559,9 +1559,28 @@
     var days = dayEvents.days || [];
     if (!days.length) { box.hidden = true; return; }
     var head = el('div', 'ec-head');
-    head.appendChild(el('strong', null, 'إفصاحات الشركات — النهاردة وبكرة'));
+    head.appendChild(el('strong', null, 'أحداث الشركات — قادم والنهاردة'));
     head.appendChild(el('span', 'ec-sub', 'من إفصاحات البورصة'));
     box.appendChild(head);
+    /* أحداث قادمة (تقويم FoudaLens) — أسهم محفظتك متعلّمة */
+    if (!corpActions) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
+    if (corpActions) {
+      var up = (corpActions.upcoming || []).slice(0, 12);
+      box.appendChild(el('div', 'ec-day', 'أحداث قادمة'));
+      if (!up.length) box.appendChild(el('p', 'ec-more', 'مفيش أحداث قادمة منشورة على التقويم.'));
+      up.forEach(function (u) {
+        var r = el('button', 'de-row');
+        r.type = 'button';
+        r.appendChild(el('span', 'ec-time', u.day_ar));
+        r.appendChild(el('span', 'pf-sym', u.sym));
+        if (supOf(u.sym) && supOf(u.sym).in_portfolio) r.appendChild(el('span', 'ec-cc', 'محفظتك'));
+        r.appendChild(el('span', 'ec-title', (u.label ? u.label + ' — ' : '') + (u.type || '') + (u.value ? ' (' + u.value + ')' : '')));
+        r.addEventListener('click', function () { openStockSheet(u.sym); });
+        box.appendChild(r);
+      });
+      if ((corpActions.upcoming || []).length > up.length) box.appendChild(el('p', 'ec-more', 'و' + arDigits((corpActions.upcoming || []).length - up.length) + ' حدث قادم كمان على التقويم'));
+      box.appendChild(el('div', 'ec-day', 'إفصاحات النهاردة وبكرة'));
+    }
     days.forEach(function (day) {
       box.appendChild(el('div', 'ec-day', day.label + ' · ' + (day.label_full || '')));
       var items = (day.items || []).slice();
@@ -1586,7 +1605,7 @@
       });
       if (items.length > 6) box.appendChild(el('p', 'ec-more', 'و' + arDigits(items.length - 6) + ' شركة تانية في اليوم ده'));
     });
-    box.appendChild(el('p', 'src-note', 'الإفصاحات وأسماؤها وتواريخها زي ما المنصة بتنشرها (مباشر / البورصة المصرية) — قراءة ' + (dayEvents.generated_at ? fmtAt(dayEvents.generated_at) : '—') + '. أسهم محفظتك بتظهر الأول. الدوس على أي شركة يفتح كارت الشركة.'));
+    box.appendChild(el('p', 'src-note', 'القادم: تقويم أحداث البورصة المصرية على FoudaLens (مبني على إفصاحات البورصة) — قراءة ' + ((corpActions && corpActions.generated_at) ? fmtAt(corpActions.generated_at) : '—') + '. الإفصاحات: زي ما المنصة بتنشرها (مباشر / البورصة المصرية) — قراءة ' + (dayEvents.generated_at ? fmtAt(dayEvents.generated_at) : '—') + '. الدوس على أي شركة يفتح كارت الشركة.'));
     box.hidden = false;
   }
 
@@ -2605,13 +2624,41 @@
       .then(function (d) { eventsCache[sym] = d; return d; })
       .catch(function () { return null; });
   }
+  /* أحداث الشركات القادمة من تقويم FoudaLens (مبني على إفصاحات البورصة) */
+  function loadCorpActions() {
+    if (corpActions) return Promise.resolve(corpActions);
+    return fetch('corporate_actions.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { corpActions = d; return d; })
+      .catch(function () { return null; });
+  }
+  function upcomingOf(sym) {
+    var up = (corpActions && corpActions.upcoming) || [];
+    return up.filter(function (x) { return x.sym === sym; });
+  }
+
   function eventsBlock(sym) {
     var box = el('div', 'block events-block');
     box.appendChild(el('span', 'lbl', 'أحداث الشركات'));
     var host = el('div', 'ev-host');
     box.appendChild(host);
-    loadEvents(sym).then(function (d) {
+    Promise.all([loadEvents(sym), loadCorpActions()]).then(function (res) {
+      var d = res[0];
       host.innerHTML = '';
+      /* «قادم» فوق السجل التاريخي — من تقويم الأحداث المنشور */
+      host.appendChild(el('div', 'ev-sub', 'قادم'));
+      var up = upcomingOf(sym);
+      if (!up.length) {
+        host.appendChild(el('p', 'ev-empty', 'مفيش مواعيد قادمة منشورة للشركة دي على تقويم الأحداث.'));
+      } else {
+        up.slice(0, 4).forEach(function (u) {
+          var row = el('div', 'ev-row ev-up');
+          row.appendChild(el('span', 'ev-v', u.day_ar));
+          row.appendChild(el('span', 'ev-k', (u.label ? u.label + ' · ' : '') + (u.type || '') + (u.value ? ' · ' + u.value : '')));
+          host.appendChild(row);
+        });
+      }
+      host.appendChild(el('div', 'ev-sub', 'السجل التاريخي'));
       var rows = (d && d.rows) || [];
       if (!rows.length) {
         host.appendChild(el('p', 'ev-empty', 'مفيش أحداث منشورة للشركة دي (توزيعات أو مواعيد).'));
@@ -2623,7 +2670,7 @@
           host.appendChild(row);
         });
       }
-      host.appendChild(el('p', 'src-note', 'التوزيعات النقدية المنشورة في إفصاحات البورصة المصرية (عبر FoudaLens) — ' + ((d && d.at) ? 'قراءة ' + String(d.at).slice(11, 16) : 'قراءة غير متاحة') + '. مفيش أرقام محسوبة.'));
+      host.appendChild(el('p', 'src-note', 'قادم: تقويم أحداث البورصة المصرية على FoudaLens (مبني على إفصاحات البورصة) — قراءة ' + ((corpActions && corpActions.generated_at) ? fmtAt(corpActions.generated_at) : '—') + '. السجل التاريخي: إفصاحات التوزيعات — ' + ((d && d.at) ? 'قراءة ' + String(d.at).slice(11, 16) : 'قراءة غير متاحة') + '. مفيش مواعيد مخترعة.'));
     });
     return box;
   }
