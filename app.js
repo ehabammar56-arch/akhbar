@@ -2346,6 +2346,7 @@
     card.appendChild(closeBtn);
     var body = el('div', 'ch-sheet-body');
     card.appendChild(body);
+    wrap.appendChild(card);
     function show(s) {
       body.innerHTML = '';
       var st = stockBySym(s) || { sym: s, name_ar: s };
