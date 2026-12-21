@@ -607,13 +607,36 @@ def _scorers_for(gid):
     return goals
 
 
-def sport_results(limit=10):
-    """نتائج ماتشات خلصت فعلاً (الحالة عند المصدر = انتهت) — مفيش مواعيد ولا توقعات."""
+SPORT_STORE = "/downloads/egynews/sport_results.json"
+
+
+def _sport_store_load():
+    try:
+        d = json.load(open(SPORT_STORE, encoding="utf-8"))
+        return [m for m in (d.get("matches") or []) if m.get("key")]
+    except Exception:
+        return []
+
+
+def _sport_store_save(rows):
+    try:
+        with open(SPORT_STORE, "w", encoding="utf-8") as f:
+            json.dump({"generated_at": datetime.datetime.now(CAIRO).isoformat(),
+                       "source": "365scores.com", "matches": rows[:80]}, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("fail sport store save: %s" % e, file=sys.stderr)
+
+
+def sport_results(limit=6):
+    """الماتشات المنتهية بس، الأحدث الأول.
+
+    الماتش المنتهي بيفضل في المخزن لحد ما ماتش أحدث ياخد مكانه — مفيش حذف
+    بمرور الوقت ولا عند منتصف الليل؛ اللي بيخرج هو الأقدم لما العدد يعدّي الحد.
+    """
+    store = {m["key"]: m for m in _sport_store_load()}
     today = datetime.datetime.now(CAIRO).date()
-    now_at = hhmm()
-    found, seen = [], set()
-    for delta in (0, -1, -2, -3, -4):
-        d = (today + datetime.timedelta(days=delta)).strftime("%d/%m/%Y")
+    for delta in range(0, 11):
+        d = (today - datetime.timedelta(days=delta)).strftime("%d/%m/%Y")
         try:
             j = get_json(SPORT_API.format(d=d))
         except Exception as e:
@@ -632,71 +655,50 @@ def sport_results(limit=10):
             comp = (comps.get(g.get("competitionId")) or {}).get("name") or (g.get("competitionDisplayName") or "")
             if comp not in SPORT_LEAGUES:
                 continue
-            key = (h.get("name"), a.get("name"), hs, as_)
-            if key in seen:
+            start_iso = g.get("startTime") or ""
+            key = "%s|%s|%s" % (h.get("name"), a.get("name"), start_iso[:16])
+            if key in store:
+                store[key].update({"hs": hs, "as_": as_, "state": "انتهت"})
                 continue
-            seen.add(key)
-            start = (g.get("startTime") or "")[:10]
             try:
-                sd = datetime.date.fromisoformat(start)
+                sd = datetime.datetime.fromisoformat(start_iso)
                 when = "%d %s" % (sd.day, MONTHS[sd.month - 1])
-                order = sd.toordinal()
+                ko = sd.astimezone(CAIRO).strftime("%H:%M")
             except Exception:
-                when, order = "", 0
-            found.append((SPORT_LEAGUES.index(comp), -order, comp, h, a, hs, as_, when, g.get("id"),
-                          g.get("startTime") or ""))
-    found.sort(key=lambda x: (x[0], x[1]))
+                when, ko = "", ""
+            store[key] = {"key": key, "home": h.get("name") or "", "away": a.get("name") or "",
+                          "hs": hs, "as_": as_, "comp": comp, "when": when, "kickoff": ko,
+                          "start": start_iso, "gid": g.get("id"), "state": "انتهت",
+                          "league_rank": SPORT_LEAGUES.index(comp)}
+    rows = sorted(store.values(), key=lambda m: ((m.get("start") or ""), -m.get("league_rank", 99)), reverse=True)
+    _sport_store_save(rows)
+    picked = rows[:limit]
     fmt = lambda v: ("%d" % v) if float(v) == int(v) else ("%.1f" % v)
-    # mix: up to 5 Egyptian, up to 5 from the big European leagues and the African/European cups
-    picked, eg_n, gl_n = [], 0, 0
-    for row in found:
-        if row[0] == 0:
-            if eg_n >= 5:
-                continue
-            eg_n += 1
-        else:
-            if gl_n >= 5:
-                continue
-            gl_n += 1
-        picked.append(row)
-        if len(picked) >= limit:
-            break
-    out = []
-    from concurrent.futures import ThreadPoolExecutor
-    gids = [row[8] for row in picked]
     details = {}
     try:
+        from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=6) as ex:
-            for gid, res in zip(gids, ex.map(_scorers_for, gids)):
+            for gid, res in zip([m.get("gid") for m in picked], ex.map(_scorers_for, [m.get("gid") for m in picked])):
                 details[gid] = res
     except Exception as e:
         print("fail sport details: %s" % e, file=sys.stderr)
-    for pr, _, comp, h, a, hs, as_, when, gid, start_iso in picked:
-        when_year, ko = "", ""
-        try:
-            sdt = datetime.datetime.fromisoformat(start_iso)
-            when_year = "%d %s %d" % (sdt.day, MONTHS[sdt.month - 1], sdt.year)
-            ko = sdt.strftime("%H:%M")
-        except Exception:
-            when_year = when
-        # \u2066..\u2069: force the score to render home-away left-to-right inside RTL text
-        score = "\u2066%s - %s\u2069" % (fmt(hs), fmt(as_))
-        it = item("%s × %s" % (h.get("name", ""), a.get("name", "")),
-                  score, comp, now_at,
-                  "365scores.com", "رياضة",
-                  note="انتهت" + (" · " + when if when else ""))
-        it["comp"] = comp
-        it["match_date"] = when_year or when
-        it["kickoff_time"] = ko or ""
+    out = []
+    for m in picked:
+        score = "\u2066%s - %s\u2069" % (fmt(m["hs"]), fmt(m["as_"]))
+        note = "انتهت" + (" · " + m["when"] if m.get("when") else "") + (" · " + m["kickoff"] if m.get("kickoff") else "")
+        it = item("%s × %s" % (m["home"], m["away"]), score, m.get("comp") or "", hhmm(),
+                  "365scores.com", "رياضة", note=note)
+        it["comp"] = m.get("comp") or ""
+        it["match_date"] = m.get("when") or ""
+        it["kickoff_time"] = m.get("kickoff") or ""
         it["state"] = "انتهت"
-        goals = details.get(gid)
+        it["home"] = m["home"]
+        it["away"] = m["away"]
+        goals = details.get(m.get("gid"))
         if goals is not None:
             it["scorers"] = goals
-            it["home"] = h.get("name", "")
-            it["away"] = a.get("name", "")
         out.append(it)
     return out
-
 
 
 EG_TEAMS = ("الأهلي", "الزمالك", "بيراميدز", "المصري", "إنبي", "سموحة", "المقاولون",
@@ -806,7 +808,7 @@ def main():
                                     "time": m["time"], "eg": m["eg"]} for m in fx]},
                       f, ensure_ascii=False, indent=1)
         print("fixtures.json %d matches" % len(fx), file=sys.stderr)
-        items.extend(fixture_items(fx, hhmm()))
+        # ماتشات لسه ما بدأتش مش بتنزل في شريط الأرقام — الشريط للمنتهية بس
 
     places = first_ok([("open-meteo-all", weather_fetch)], "weather")
     fresh = bool(places)
