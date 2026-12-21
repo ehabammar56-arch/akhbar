@@ -2339,13 +2339,15 @@
       addFact(facts1, 'التغير اليومي', chg1 != null ? '\u2066' + (chg1 > 0 ? '+' : '') + Number(chg1).toFixed(2) + '%\u2069' : '');
       addFact(facts1, 'حجم التداول (سهم)', dd.volume != null ? fmtNum(dd.volume, 0) : '');
       addFact(facts1, 'القيمة السوقية (ج)', dd.market_cap_basic != null ? fmtNum(dd.market_cap_basic, 0) : '');
-      addFact(facts1, 'مكرر الربحية', dd.price_earnings_ttm != null ? dd.price_earnings_ttm.toFixed(2) : '');
+      var eps1 = dd.earnings_per_share_basic_ttm;
+      var pe1 = (eps1 != null && eps1 > 0 && dd.close != null) ? dd.close / eps1 : null;
+      addFact(facts1, 'مكرر الربحية (محسوب)', pe1 != null ? pe1.toFixed(2) : '');
       addFact(facts1, 'ربحية السهم (ج)', dd.earnings_per_share_basic_ttm != null ? dd.earnings_per_share_basic_ttm.toFixed(2) : '');
       addFact(facts1, 'أعلى ٥٢ أسبوع (ج)', dd.price_52_week_high != null ? fmtNum(dd.price_52_week_high, 2) : '');
       addFact(facts1, 'أدنى ٥٢ أسبوع (ج)', dd.price_52_week_low != null ? fmtNum(dd.price_52_week_low, 2) : '');
       addFact(facts1, 'عدد الأسهم المصدرة', dd.total_shares_outstanding != null ? fmtNum(dd.total_shares_outstanding, 0) : '');
       numsB.appendChild(facts1);
-      numsB.appendChild(el('p', 'src-note', 'الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير محسوب عندنا من إغلاقين مسجلين. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
+      numsB.appendChild(el('p', 'src-note', 'الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين.'));
       card.appendChild(numsB);
 
       /* أخبار السهم: من الأخبار والأرشيف، بالاسم أو الرمز */
