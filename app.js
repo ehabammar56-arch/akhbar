@@ -868,8 +868,9 @@
       var g = sigKey(it.title); if (g) seen[g] = 1;
     }
     top3Items().forEach(add);
-    var brk = (data && (data.breaking_manual && data.breaking_manual.length ? data.breaking_manual : data.breaking)) || [];
-    brk.slice(0, 5).forEach(add);
+    var _m = (data && data.breaking_manual) || [];
+    var _b = _m.length ? _m.slice(0, 5) : brkPick(((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }));
+    _b.forEach(add);
     return seen;
   }
   function hiddenAbove(it, seen) {
