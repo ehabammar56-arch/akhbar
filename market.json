@@ -1,42 +1,35 @@
 {
- "generated_at": "2026-12-22T10:57:32.536067+02:00",
+ "generated_at": "2026-12-22T11:02:04.545215+02:00",
  "source": "أسعار TradingView (متأخرة 15 د) + تصنيف قطاعات مباشر",
  "note": "التغير٪ محسوب عندنا من إغلاقين مسجلين. متوسط القطاع محسوب لأسهمه بعد استبعاد التحركات الاستثنائية (|التغير| > 25%).",
  "method": "change = (close - prev_close) / prev_close",
  "counts": {
-  "up": 147,
+  "up": 145,
   "down": 55,
-  "flat": 96,
+  "flat": 98,
   "total": 298
  },
  "movers": [
+  {
+   "sym": "HBCO",
+   "name": "هيبكو للاستثمارات التجارية والتنمية العقارية",
+   "close": 8.9,
+   "change": 6.21,
+   "volume": 233693
+  },
   {
    "sym": "VERT",
    "name": "فرتيكا للصناعة والتجارة",
    "close": 3.58,
    "change": -5.29,
-   "volume": 133247
-  },
-  {
-   "sym": "RKAZ",
-   "name": "ركاز القابضة للاستثمار",
-   "close": 3.68,
-   "change": 5.14,
-   "volume": 43296
-  },
-  {
-   "sym": "HBCO",
-   "name": "هيبكو للاستثمارات التجارية والتنمية العقارية",
-   "close": 8.8,
-   "change": 5.01,
-   "volume": 176413
+   "volume": 139068
   },
   {
    "sym": "KABO",
    "name": "النصر للملابس والمنسوجات",
    "close": 7.9,
    "change": 4.77,
-   "volume": 1450021
+   "volume": 1826685
   },
   {
    "sym": "RTVC",
@@ -44,104 +37,103 @@
    "close": 2.82,
    "change": -4.73,
    "volume": 80343
+  },
+  {
+   "sym": "TWSA",
+   "name": "توسع للتخصيم",
+   "close": 8.36,
+   "change": 4.5,
+   "volume": 1347321
   }
  ],
  "extraordinary": [],
  "sectors": [
   {
    "name": "مقاولات وهندسة إنشاءات",
-   "change": 0.79,
+   "change": 0.78,
    "count": 15,
    "excluded": 0,
    "up": 11,
    "down": 2
   },
   {
-   "name": "رعاية صحية وأدوية",
-   "change": 0.64,
-   "count": 20,
-   "excluded": 0,
-   "up": 14,
-   "down": 4
-  },
-  {
    "name": "عقارات",
-   "change": 0.62,
+   "change": 0.66,
    "count": 36,
    "excluded": 0,
    "up": 21,
    "down": 7
   },
   {
-   "name": "منسوجات وسلع معمرة",
-   "change": 0.6,
-   "count": 10,
-   "excluded": 0,
-   "up": 5,
-   "down": 2
-  },
-  {
    "name": "مواد بناء",
-   "change": 0.59,
+   "change": 0.54,
    "count": 19,
    "excluded": 0,
    "up": 9,
    "down": 1
   },
   {
-   "name": "خدمات تعليمية",
-   "change": 0.51,
-   "count": 5,
+   "name": "رعاية صحية وأدوية",
+   "change": 0.53,
+   "count": 20,
    "excluded": 0,
-   "up": 4,
-   "down": 1
+   "up": 14,
+   "down": 3
   },
   {
    "name": "خدمات مالية غير بنكية",
-   "change": 0.46,
+   "change": 0.52,
    "count": 35,
    "excluded": 0,
    "up": 18,
-   "down": 7
-  },
-  {
-   "name": "سلع صناعية وخدمات وسيارات",
-   "change": 0.37,
-   "count": 9,
-   "excluded": 0,
-   "up": 5,
-   "down": 1
-  },
-  {
-   "name": "أغذية ومشروبات ودخان",
-   "change": 0.34,
-   "count": 31,
-   "excluded": 0,
-   "up": 21,
    "down": 6
   },
   {
-   "name": "تكنولوجيا واتصالات وإعلام",
-   "change": 0.29,
-   "count": 9,
+   "name": "منسوجات وسلع معمرة",
+   "change": 0.52,
+   "count": 10,
    "excluded": 0,
-   "up": 4,
+   "up": 5,
+   "down": 2
+  },
+  {
+   "name": "ورق وتغليف",
+   "change": 0.31,
+   "count": 5,
+   "excluded": 0,
+   "up": 1,
    "down": 1
   },
   {
    "name": "سياحة وترفيه",
-   "change": 0.28,
+   "change": 0.27,
    "count": 18,
    "excluded": 0,
    "up": 6,
    "down": 2
   },
   {
-   "name": "ورق وتغليف",
-   "change": 0.17,
-   "count": 5,
+   "name": "بنوك",
+   "change": 0.22,
+   "count": 15,
    "excluded": 0,
-   "up": 1,
+   "up": 9,
+   "down": 2
+  },
+  {
+   "name": "أغذية ومشروبات ودخان",
+   "change": 0.22,
+   "count": 31,
+   "excluded": 0,
+   "up": 17,
+   "down": 9
+  },
+  {
+   "name": "تكنولوجيا واتصالات وإعلام",
+   "change": 0.22,
+   "count": 9,
+   "excluded": 0,
+   "up": 4,
    "down": 1
   },
   {
@@ -149,36 +141,44 @@
    "change": 0.15,
    "count": 19,
    "excluded": 0,
-   "up": 7,
-   "down": 3
-  },
-  {
-   "name": "بنوك",
-   "change": 0.11,
-   "count": 15,
-   "excluded": 0,
-   "up": 7,
-   "down": 3
+   "up": 8,
+   "down": 4
   },
   {
    "name": "طاقة وخدمات مساندة",
-   "change": 0.11,
+   "change": 0.15,
    "count": 5,
    "excluded": 0,
    "up": 2,
    "down": 0
   },
   {
+   "name": "خدمات تعليمية",
+   "change": 0.13,
+   "count": 5,
+   "excluded": 0,
+   "up": 4,
+   "down": 1
+  },
+  {
    "name": "تجارة وتوزيع",
-   "change": -0.04,
+   "change": 0.13,
    "count": 7,
    "excluded": 0,
    "up": 3,
    "down": 3
   },
   {
+   "name": "سلع صناعية وخدمات وسيارات",
+   "change": 0.11,
+   "count": 9,
+   "excluded": 0,
+   "up": 4,
+   "down": 2
+  },
+  {
    "name": "شحن ونقل",
-   "change": -0.13,
+   "change": -0.12,
    "count": 6,
    "excluded": 0,
    "up": 1,
@@ -193,20 +193,20 @@
    "extra": false
   },
   "ABUK": {
-   "close": 68.81,
-   "chg": -0.28,
+   "close": 68.97,
+   "chg": -0.04,
    "prev": 69,
    "extra": false
   },
   "ADIB": {
-   "close": 45.7,
-   "chg": -0.15,
+   "close": 45.66,
+   "chg": -0.24,
    "prev": 45.77,
    "extra": false
   },
   "ACTF": {
-   "close": 1.95,
-   "chg": 0.52,
+   "close": 1.94,
+   "chg": 0.0,
    "prev": 1.94,
    "extra": false
   },
@@ -223,8 +223,8 @@
    "extra": false
   },
   "SAUD": {
-   "close": 23.01,
-   "chg": 0.04,
+   "close": 23.15,
+   "chg": 0.65,
    "prev": 23,
    "extra": false
   },
@@ -247,14 +247,14 @@
    "extra": false
   },
   "ATLC": {
-   "close": 4.94,
-   "chg": 0.41,
+   "close": 4.98,
+   "chg": 1.22,
    "prev": 4.92,
    "extra": false
   },
   "AFDI": {
-   "close": 47.78,
-   "chg": -0.46,
+   "close": 48,
+   "chg": 0.0,
    "prev": 48,
    "extra": false
   },
@@ -271,8 +271,8 @@
    "extra": false
   },
   "AXPH": {
-   "close": 1210,
-   "chg": -0.21,
+   "close": 1205,
+   "chg": -0.62,
    "prev": 1212.5,
    "extra": false
   },
@@ -283,14 +283,14 @@
    "extra": false
   },
   "ALCN": {
-   "close": 29.05,
-   "chg": -0.65,
+   "close": 29.06,
+   "chg": -0.62,
    "prev": 29.24,
    "extra": false
   },
   "AFMC": {
-   "close": 121.8,
-   "chg": 0.74,
+   "close": 121.9,
+   "chg": 0.82,
    "prev": 120.91,
    "extra": false
   },
@@ -301,20 +301,20 @@
    "extra": false
   },
   "AMOC": {
-   "close": 10.88,
-   "chg": 0.09,
+   "close": 10.9,
+   "chg": 0.28,
    "prev": 10.87,
    "extra": false
   },
   "AMES": {
-   "close": 32.95,
-   "chg": 0.15,
+   "close": 32.9,
+   "chg": 0.0,
    "prev": 32.9,
    "extra": false
   },
   "SPIN": {
-   "close": 14.49,
-   "chg": 1.19,
+   "close": 14.48,
+   "chg": 1.12,
    "prev": 14.32,
    "extra": false
   },
@@ -343,8 +343,8 @@
    "extra": false
   },
   "CERA": {
-   "close": 0.908,
-   "chg": 0.89,
+   "close": 0.909,
+   "chg": 1.0,
    "prev": 0.9,
    "extra": false
   },
@@ -355,8 +355,8 @@
    "extra": false
   },
   "ACGC": {
-   "close": 13.34,
-   "chg": 0.98,
+   "close": 13.21,
+   "chg": 0.0,
    "prev": 13.21,
    "extra": false
   },
@@ -367,14 +367,14 @@
    "extra": false
   },
   "ARAB": {
-   "close": 0.301,
-   "chg": 2.38,
+   "close": 0.3,
+   "chg": 2.04,
    "prev": 0.294,
    "extra": false
   },
   "ADRI": {
-   "close": 10.25,
-   "chg": -0.29,
+   "close": 10.21,
+   "chg": -0.68,
    "prev": 10.28,
    "extra": false
   },
@@ -397,8 +397,8 @@
    "extra": false
   },
   "RREI": {
-   "close": 2.49,
-   "chg": 1.22,
+   "close": 2.5,
+   "chg": 1.63,
    "prev": 2.46,
    "extra": false
   },
@@ -409,8 +409,8 @@
    "extra": false
   },
   "ARCC": {
-   "close": 56.51,
-   "chg": 0.73,
+   "close": 56.63,
+   "chg": 0.94,
    "prev": 56.1,
    "extra": false
   },
@@ -439,8 +439,8 @@
    "extra": false
   },
   "AIFI": {
-   "close": 2.81,
-   "chg": 0.36,
+   "close": 2.8,
+   "chg": 0.0,
    "prev": 2.8,
    "extra": false
   },
@@ -451,14 +451,14 @@
    "extra": false
   },
   "BQDC": {
-   "close": 5.08,
-   "chg": 0.0,
+   "close": 5.09,
+   "chg": 0.2,
    "prev": 5.08,
    "extra": false
   },
   "BTFH": {
-   "close": 2.07,
-   "chg": 0.0,
+   "close": 2.06,
+   "chg": -0.48,
    "prev": 2.07,
    "extra": false
   },
@@ -475,8 +475,8 @@
    "extra": false
   },
   "CIRA": {
-   "close": 36.74,
-   "chg": -0.57,
+   "close": 36.55,
+   "chg": -1.08,
    "prev": 36.95,
    "extra": false
   },
@@ -487,8 +487,8 @@
    "extra": false
   },
   "POUL": {
-   "close": 6.09,
-   "chg": -0.33,
+   "close": 6.1,
+   "chg": -0.16,
    "prev": 6.11,
    "extra": false
   },
@@ -505,20 +505,20 @@
    "extra": false
   },
   "CICH": {
-   "close": 9.77,
-   "chg": -0.31,
+   "close": 9.76,
+   "chg": -0.41,
    "prev": 9.8,
    "extra": false
   },
   "CLHO": {
-   "close": 12.31,
-   "chg": 0.24,
+   "close": 12.3,
+   "chg": 0.16,
    "prev": 12.28,
    "extra": false
   },
   "COMI": {
-   "close": 126.4,
-   "chg": -0.07,
+   "close": 126.51,
+   "chg": 0.02,
    "prev": 126.49,
    "extra": false
   },
@@ -541,8 +541,8 @@
    "extra": false
   },
   "CRST": {
-   "close": 0.931,
-   "chg": 0.54,
+   "close": 0.929,
+   "chg": 0.32,
    "prev": 0.926,
    "extra": false
   },
@@ -565,8 +565,8 @@
    "extra": false
   },
   "DTPP": {
-   "close": 52.7,
-   "chg": 0.71,
+   "close": 52.66,
+   "chg": 0.63,
    "prev": 52.33,
    "extra": false
   },
@@ -577,20 +577,20 @@
    "extra": false
   },
   "SUGR": {
-   "close": 53,
-   "chg": 0.0,
+   "close": 52.51,
+   "chg": -0.92,
    "prev": 53,
    "extra": false
   },
   "DAPH": {
-   "close": 78.21,
-   "chg": 0.13,
+   "close": 78.11,
+   "chg": 0.0,
    "prev": 78.11,
    "extra": false
   },
   "DSCW": {
-   "close": 1.34,
-   "chg": 0.0,
+   "close": 1.35,
+   "chg": 0.75,
    "prev": 1.34,
    "extra": false
   },
@@ -601,8 +601,8 @@
    "extra": false
   },
   "EFIH": {
-   "close": 23.97,
-   "chg": -0.17,
+   "close": 24.01,
+   "chg": 0.0,
    "prev": 24.01,
    "extra": false
   },
@@ -613,8 +613,8 @@
    "extra": false
   },
   "EAST": {
-   "close": 33.65,
-   "chg": 0.45,
+   "close": 33.44,
+   "chg": -0.18,
    "prev": 33.5,
    "extra": false
   },
@@ -625,13 +625,13 @@
    "extra": false
   },
   "HRHO": {
-   "close": 24.8,
-   "chg": -0.4,
+   "close": 24.76,
+   "chg": -0.56,
    "prev": 24.9,
    "extra": false
   },
   "EGAL": {
-   "close": 279.89,
+   "close": 279.9,
    "chg": 0.32,
    "prev": 279,
    "extra": false
@@ -643,14 +643,14 @@
    "extra": false
   },
   "EGAS": {
-   "close": 46.25,
-   "chg": 0.46,
+   "close": 46.23,
+   "chg": 0.41,
    "prev": 46.04,
    "extra": false
   },
   "EASB": {
-   "close": 4.55,
-   "chg": -2.36,
+   "close": 4.56,
+   "chg": -2.15,
    "prev": 4.66,
    "extra": false
   },
@@ -673,8 +673,8 @@
    "extra": false
   },
   "EFIC": {
-   "close": 142.5,
-   "chg": 0.82,
+   "close": 142.49,
+   "chg": 0.81,
    "prev": 141.34,
    "extra": false
   },
@@ -691,8 +691,8 @@
    "extra": false
   },
   "PHAR": {
-   "close": 94.5,
-   "chg": -0.15,
+   "close": 94.69,
+   "chg": 0.05,
    "prev": 94.64,
    "extra": false
   },
@@ -703,8 +703,8 @@
    "extra": false
   },
   "IRON": {
-   "close": 23.26,
-   "chg": -0.39,
+   "close": 23.27,
+   "chg": -0.34,
    "prev": 23.35,
    "extra": false
   },
@@ -715,8 +715,8 @@
    "extra": false
   },
   "MPRC": {
-   "close": 30.19,
-   "chg": 1.14,
+   "close": 30.02,
+   "chg": 0.57,
    "prev": 29.85,
    "extra": false
   },
@@ -787,8 +787,8 @@
    "extra": false
   },
   "KWIN": {
-   "close": 66,
-   "chg": 1.1,
+   "close": 66.4,
+   "chg": 1.72,
    "prev": 65.28,
    "extra": false
   },
@@ -823,8 +823,8 @@
    "extra": false
   },
   "OBRI": {
-   "close": 22.13,
-   "chg": 0.91,
+   "close": 22.14,
+   "chg": 0.96,
    "prev": 21.93,
    "extra": false
   },
@@ -835,8 +835,8 @@
    "extra": false
   },
   "SWDY": {
-   "close": 110.99,
-   "chg": 0.9,
+   "close": 110.5,
+   "chg": 0.45,
    "prev": 110,
    "extra": false
   },
@@ -853,8 +853,8 @@
    "extra": false
   },
   "NIPH": {
-   "close": 226.49,
-   "chg": 0.71,
+   "close": 225.21,
+   "chg": 0.14,
    "prev": 224.9,
    "extra": false
   },
@@ -871,8 +871,8 @@
    "extra": false
   },
   "BIGP": {
-   "close": 0.202,
-   "chg": 2.02,
+   "close": 0.198,
+   "chg": 0.0,
    "prev": 0.198,
    "extra": false
   },
@@ -895,8 +895,8 @@
    "extra": false
   },
   "EMFD": {
-   "close": 12.01,
-   "chg": -0.33,
+   "close": 11.95,
+   "chg": -0.83,
    "prev": 12.05,
    "extra": false
   },
@@ -913,20 +913,20 @@
    "extra": false
   },
   "ZEOT": {
-   "close": 12.91,
-   "chg": 0.55,
+   "close": 13.08,
+   "chg": 1.87,
    "prev": 12.84,
    "extra": false
   },
   "FAIT": {
-   "close": 47.19,
-   "chg": 1.22,
+   "close": 47.09,
+   "chg": 1.01,
    "prev": 46.62,
    "extra": false
   },
   "FWRY": {
-   "close": 17.95,
-   "chg": 0.17,
+   "close": 17.99,
+   "chg": 0.39,
    "prev": 17.92,
    "extra": false
   },
@@ -955,20 +955,20 @@
    "extra": false
   },
   "GDWA": {
-   "close": 0.498,
-   "chg": 1.43,
+   "close": 0.492,
+   "chg": 0.2,
    "prev": 0.491,
    "extra": false
   },
   "GBCO": {
-   "close": 18.53,
-   "chg": 0.11,
+   "close": 18.49,
+   "chg": -0.11,
    "prev": 18.51,
    "extra": false
   },
   "PRCL": {
-   "close": 17.25,
-   "chg": 0.94,
+   "close": 17.23,
+   "chg": 0.82,
    "prev": 17.09,
    "extra": false
   },
@@ -1009,8 +1009,8 @@
    "extra": false
   },
   "BIOC": {
-   "close": 325.77,
-   "chg": 0.43,
+   "close": 325.99,
+   "chg": 0.5,
    "prev": 324.36,
    "extra": false
   },
@@ -1027,8 +1027,8 @@
    "extra": false
   },
   "GGRN": {
-   "close": 0.89,
-   "chg": 0.45,
+   "close": 0.886,
+   "chg": 0.0,
    "prev": 0.886,
    "extra": false
   },
@@ -1039,14 +1039,14 @@
    "extra": false
   },
   "GTWL": {
-   "close": 41.99,
-   "chg": 1.03,
+   "close": 41.8,
+   "chg": 0.58,
    "prev": 41.56,
    "extra": false
   },
   "GOUR": {
-   "close": 12.76,
-   "chg": 0.31,
+   "close": 12.79,
+   "chg": 0.55,
    "prev": 12.72,
    "extra": false
   },
@@ -1057,8 +1057,8 @@
    "extra": false
   },
   "GRCA": {
-   "close": 31.6,
-   "chg": 1.94,
+   "close": 31.5,
+   "chg": 1.61,
    "prev": 31,
    "extra": false
   },
@@ -1081,8 +1081,8 @@
    "extra": false
   },
   "HBCO": {
-   "close": 8.8,
-   "chg": 5.01,
+   "close": 8.9,
+   "chg": 6.21,
    "prev": 8.38,
    "extra": false
   },
@@ -1105,14 +1105,14 @@
    "extra": false
   },
   "IEEC": {
-   "close": 0.628,
-   "chg": 2.28,
+   "close": 0.623,
+   "chg": 1.47,
    "prev": 0.614,
    "extra": false
   },
   "ENGC": {
-   "close": 34.6,
-   "chg": 1.05,
+   "close": 34.57,
+   "chg": 0.96,
    "prev": 34.24,
    "extra": false
   },
@@ -1135,8 +1135,8 @@
    "extra": false
   },
   "ICFC": {
-   "close": 28.1,
-   "chg": 0.29,
+   "close": 28.11,
+   "chg": 0.32,
    "prev": 28.02,
    "extra": false
   },
@@ -1147,14 +1147,14 @@
    "extra": false
   },
   "ICID": {
-   "close": 18.93,
-   "chg": -1.15,
+   "close": 18.94,
+   "chg": -1.1,
    "prev": 19.15,
    "extra": false
   },
   "ISMQ": {
-   "close": 6.38,
-   "chg": 0.95,
+   "close": 6.37,
+   "chg": 0.79,
    "prev": 6.32,
    "extra": false
   },
@@ -1171,14 +1171,14 @@
    "extra": false
   },
   "INFI": {
-   "close": 143.5,
-   "chg": 0.55,
+   "close": 143.22,
+   "chg": 0.35,
    "prev": 142.72,
    "extra": false
   },
   "JUFO": {
-   "close": 19.81,
-   "chg": 0.2,
+   "close": 19.78,
+   "chg": 0.05,
    "prev": 19.77,
    "extra": false
   },
@@ -1189,8 +1189,8 @@
    "extra": false
   },
   "CPCI": {
-   "close": 466,
-   "chg": 0.65,
+   "close": 463.18,
+   "chg": 0.04,
    "prev": 463,
    "extra": false
   },
@@ -1207,8 +1207,8 @@
    "extra": false
   },
   "LUTS": {
-   "close": 0.511,
-   "chg": 0.2,
+   "close": 0.51,
+   "chg": 0.0,
    "prev": 0.51,
    "extra": false
   },
@@ -1225,8 +1225,8 @@
    "extra": false
   },
   "MPCO": {
-   "close": 2.13,
-   "chg": 0.95,
+   "close": 2.14,
+   "chg": 1.42,
    "prev": 2.11,
    "extra": false
   },
@@ -1249,8 +1249,8 @@
    "extra": false
   },
   "MBEG": {
-   "close": 5.7,
-   "chg": -0.35,
+   "close": 5.68,
+   "chg": -0.7,
    "prev": 5.72,
    "extra": false
   },
@@ -1261,8 +1261,8 @@
    "extra": false
   },
   "MPCI": {
-   "close": 309,
-   "chg": 1.64,
+   "close": 307,
+   "chg": 0.99,
    "prev": 304,
    "extra": false
   },
@@ -1285,8 +1285,8 @@
    "extra": false
   },
   "CEFM": {
-   "close": 115.87,
-   "chg": 0.76,
+   "close": 112.52,
+   "chg": -2.16,
    "prev": 115,
    "extra": false
   },
@@ -1297,14 +1297,14 @@
    "extra": false
   },
   "MBSC": {
-   "close": 325.8,
-   "chg": 3.43,
+   "close": 324.01,
+   "chg": 2.86,
    "prev": 315.01,
    "extra": false
   },
   "MCQE": {
-   "close": 167,
-   "chg": 1.21,
+   "close": 166.75,
+   "chg": 1.06,
    "prev": 165,
    "extra": false
   },
@@ -1327,8 +1327,8 @@
    "extra": false
   },
   "MHOT": {
-   "close": 15.5,
-   "chg": 1.51,
+   "close": 15.6,
+   "chg": 2.16,
    "prev": 15.27,
    "extra": false
   },
@@ -1339,14 +1339,14 @@
    "extra": false
   },
   "MLIC": {
-   "close": 10.38,
-   "chg": -0.1,
+   "close": 10.4,
+   "chg": 0.1,
    "prev": 10.39,
    "extra": false
   },
   "ATQA": {
-   "close": 9.05,
-   "chg": 0.0,
+   "close": 9.07,
+   "chg": 0.22,
    "prev": 9.05,
    "extra": false
   },
@@ -1393,14 +1393,14 @@
    "extra": false
   },
   "NARE": {
-   "close": 12.9,
-   "chg": 0.7,
+   "close": 13.3,
+   "chg": 3.83,
    "prev": 12.81,
    "extra": false
   },
   "NCCW": {
-   "close": 5.32,
-   "chg": 0.95,
+   "close": 5.31,
+   "chg": 0.76,
    "prev": 5.27,
    "extra": false
   },
@@ -1489,20 +1489,20 @@
    "extra": false
   },
   "ORAS": {
-   "close": 714,
-   "chg": -0.56,
+   "close": 712.99,
+   "chg": -0.7,
    "prev": 717.99,
    "extra": false
   },
   "ORHD": {
-   "close": 10.05,
-   "chg": 0.2,
+   "close": 10.08,
+   "chg": 0.5,
    "prev": 10.03,
    "extra": false
   },
   "OIH": {
-   "close": 1.49,
-   "chg": 0.0,
+   "close": 1.48,
+   "chg": -0.67,
    "prev": 1.49,
    "extra": false
   },
@@ -1513,8 +1513,8 @@
    "extra": false
   },
   "EBSC": {
-   "close": 1.63,
-   "chg": 1.24,
+   "close": 1.64,
+   "chg": 1.86,
    "prev": 1.61,
    "extra": false
   },
@@ -1525,8 +1525,8 @@
    "extra": false
   },
   "PHDC": {
-   "close": 11.14,
-   "chg": 0.54,
+   "close": 11.11,
+   "chg": 0.27,
    "prev": 11.08,
    "extra": false
   },
@@ -1537,8 +1537,8 @@
    "extra": false
   },
   "PRDC": {
-   "close": 6.3,
-   "chg": -0.16,
+   "close": 6.25,
+   "chg": -0.95,
    "prev": 6.31,
    "extra": false
   },
@@ -1567,8 +1567,8 @@
    "extra": false
   },
   "CCAP": {
-   "close": 5.82,
-   "chg": 0.69,
+   "close": 5.8,
+   "chg": 0.35,
    "prev": 5.78,
    "extra": false
   },
@@ -1591,14 +1591,14 @@
    "extra": false
   },
   "RAYA": {
-   "close": 5.72,
-   "chg": -0.52,
+   "close": 5.74,
+   "chg": -0.17,
    "prev": 5.75,
    "extra": false
   },
   "RKAZ": {
-   "close": 3.68,
-   "chg": 5.14,
+   "close": 3.65,
+   "chg": 4.29,
    "prev": 3.5,
    "extra": false
   },
@@ -1621,8 +1621,8 @@
    "extra": false
   },
   "RUBX": {
-   "close": 7.96,
-   "chg": 1.53,
+   "close": 7.98,
+   "chg": 1.79,
    "prev": 7.84,
    "extra": false
   },
@@ -1633,38 +1633,38 @@
    "extra": false
   },
   "SMFR": {
-   "close": 205.05,
-   "chg": -1.26,
+   "close": 207,
+   "chg": -0.32,
    "prev": 207.66,
    "extra": false
   },
   "SEIG": {
-   "close": 209.5,
-   "chg": 0.27,
+   "close": 209.51,
+   "chg": 0.28,
    "prev": 208.93,
    "extra": false
   },
   "SNFC": {
-   "close": 12.39,
-   "chg": -0.16,
+   "close": 12.38,
+   "chg": -0.24,
    "prev": 12.41,
    "extra": false
   },
   "SDTI": {
-   "close": 86.39,
-   "chg": 1.4,
+   "close": 85.7,
+   "chg": 0.59,
    "prev": 85.2,
    "extra": false
   },
   "SKPC": {
-   "close": 14.5,
-   "chg": 0.0,
+   "close": 14.45,
+   "chg": -0.34,
    "prev": 14.5,
    "extra": false
   },
   "SCEM": {
-   "close": 83.5,
-   "chg": 0.28,
+   "close": 83.51,
+   "chg": 0.29,
    "prev": 83.27,
    "extra": false
   },
@@ -1699,8 +1699,8 @@
    "extra": false
   },
   "SVCE": {
-   "close": 8.52,
-   "chg": 2.28,
+   "close": 8.47,
+   "chg": 1.68,
    "prev": 8.33,
    "extra": false
   },
@@ -1723,8 +1723,8 @@
    "extra": false
   },
   "SCTS": {
-   "close": 483,
-   "chg": 1.05,
+   "close": 479,
+   "chg": 0.21,
    "prev": 478,
    "extra": false
   },
@@ -1741,20 +1741,20 @@
    "extra": false
   },
   "TALM": {
-   "close": 19.44,
-   "chg": 1.25,
+   "close": 19.33,
+   "chg": 0.68,
    "prev": 19.2,
    "extra": false
   },
   "TMGH": {
-   "close": 84.8,
-   "chg": -0.22,
+   "close": 84.77,
+   "chg": -0.26,
    "prev": 84.99,
    "extra": false
   },
   "TANM": {
-   "close": 5.9,
-   "chg": 3.87,
+   "close": 5.88,
+   "chg": 3.52,
    "prev": 5.68,
    "extra": false
   },
@@ -1765,14 +1765,14 @@
    "extra": false
   },
   "TWSA": {
-   "close": 8.37,
-   "chg": 4.62,
+   "close": 8.36,
+   "chg": 4.5,
    "prev": 8,
    "extra": false
   },
   "ETEL": {
-   "close": 146.11,
-   "chg": 0.18,
+   "close": 146.45,
+   "chg": 0.41,
    "prev": 145.85,
    "extra": false
   },
@@ -1801,14 +1801,14 @@
    "extra": false
   },
   "TYCN": {
-   "close": 12.19,
-   "chg": 1.92,
+   "close": 12.28,
+   "chg": 2.68,
    "prev": 11.96,
    "extra": false
   },
   "VALU": {
-   "close": 8.44,
-   "chg": -0.94,
+   "close": 8.45,
+   "chg": -0.82,
    "prev": 8.52,
    "extra": false
   },
@@ -1819,8 +1819,8 @@
    "extra": false
   },
   "UBEE": {
-   "close": 14.4,
-   "chg": 0.14,
+   "close": 14.54,
+   "chg": 1.11,
    "prev": 14.38,
    "extra": false
   },
@@ -1831,14 +1831,14 @@
    "extra": false
   },
   "UNIP": {
-   "close": 0.305,
-   "chg": 0.99,
+   "close": 0.307,
+   "chg": 1.66,
    "prev": 0.302,
    "extra": false
   },
   "UEFM": {
-   "close": 430,
-   "chg": -1.55,
+   "close": 429.01,
+   "chg": -1.77,
    "prev": 436.76,
    "extra": false
   },
@@ -1861,20 +1861,20 @@
    "extra": false
   },
   "WKOL": {
-   "close": 160,
-   "chg": 0.13,
+   "close": 160.1,
+   "chg": 0.19,
    "prev": 159.8,
    "extra": false
   },
   "ZMID": {
-   "close": 6.11,
-   "chg": 0.0,
+   "close": 6.12,
+   "chg": 0.16,
    "prev": 6.11,
    "extra": false
   },
   "AIH": {
-   "close": 0.785,
-   "chg": -0.25,
+   "close": 0.789,
+   "chg": 0.25,
    "prev": 0.787,
    "extra": false
   },
@@ -1945,8 +1945,8 @@
    "extra": false
   },
   "EGS3I0S1C019": {
-   "close": 8.17,
-   "chg": -0.85,
+   "close": 8.39,
+   "chg": 1.82,
    "prev": 8.24,
    "extra": false
   },
