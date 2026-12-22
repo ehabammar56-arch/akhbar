@@ -850,12 +850,17 @@
     var u = String(it.url || '').split('#')[0];
     return u ? ('u:' + u) : ('t:' + nrmKey(it.title));
   }
+  function sigKey(t) {
+    var w = nrmKey(t).split(' ').filter(function (x) { return x.length > 3; }).slice(0, 6);
+    return w.length >= 3 ? ('s:' + w.join(' ')) : '';
+  }
   function shownAbove() {
     var seen = {};
     function add(it) {
       if (!it) return;
       var k = storyKey(it); if (k) seen[k] = 1;
       var t = nrmKey(it.title); if (t) seen['t:' + t] = 1;
+      var g = sigKey(it.title); if (g) seen[g] = 1;
     }
     top3Items().forEach(add);
     var brk = (data && (data.breaking_manual && data.breaking_manual.length ? data.breaking_manual : data.breaking)) || [];
@@ -865,7 +870,8 @@
   function hiddenAbove(it, seen) {
     if (!it) return false;
     var k = storyKey(it); if (k && seen[k]) return true;
-    var t = nrmKey(it.title); return !!(t && seen['t:' + t]);
+    var t = nrmKey(it.title); if (t && seen['t:' + t]) return true;
+    var g = sigKey(it.title); return !!(g && seen[g]);
   }
   function top3Items() {
     if (!data || !data.items) return [];
@@ -964,6 +970,13 @@
   function renderBreaking() {
     var manual = (data && data.breaking_manual) || [];
     var list = manual.length ? manual.slice(0, 5) : brkPick(((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }));
+    var _t3 = {};
+    top3Items().forEach(function (i) { var k = storyKey(i); if (k) _t3[k] = 1; var t = nrmKey(i.title); if (t) _t3['t:' + t] = 1; var g = sigKey(i.title); if (g) _t3[g] = 1; });
+    list = list.filter(function (b) {
+      var k = storyKey(b); if (k && _t3[k]) return false;
+      var t = nrmKey(b.title); if (t && _t3['t:' + t]) return false;
+      var g = sigKey(b.title); return !(g && _t3[g]);
+    });
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
     breakingEl.innerHTML = '';
     var h = el('div', 'breaking-h');
