@@ -843,7 +843,9 @@
   function nrmKey(t) {
     t = String(t || '').replace(/[\u064B-\u0652\u0670\u0640\u200e\u200f\u2066-\u2069]/g, '');
     t = t.replace(/[^\u0621-\u064Aa-zA-Z0-9 ]+/g, ' ');
-    return t.replace(/\s+/g, ' ').trim();
+    t = t.replace(/\s+/g, ' ').trim();
+    t = t.replace(/^(?:(?:عاجل|عااااجل|breaking)\s+)+/i, '');
+    return t;
   }
   function storyKey(it) {
     if (!it) return '';
@@ -851,8 +853,9 @@
     return u ? ('u:' + u) : ('t:' + nrmKey(it.title));
   }
   function sigKey(t) {
-    var w = nrmKey(t).split(' ').filter(function (x) { return x.length > 3; }).slice(0, 6);
-    return w.length >= 3 ? ('s:' + w.join(' ')) : '';
+    var w = nrmKey(t).split(' ').filter(function (x) { return x.length > 3; });
+    var tail = w.slice(-6);
+    return tail.length >= 3 ? ('s:' + tail.join(' ')) : '';
   }
   function shownAbove() {
     var seen = {};
