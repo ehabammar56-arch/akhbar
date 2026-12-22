@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T11:51:10.818474+02:00",
+ "generated_at": "2026-12-22T11:51:53.021862+02:00",
  "source": "tradingview.com",
  "regions": [
   {
@@ -53,8 +53,8 @@
     {
      "name": "فوتسي 100",
      "sym": "FTSE:UKX",
-     "value": 10795.54,
-     "change": 0.39140926865331727,
+     "value": 10795.16,
+     "change": 0.3878755190194693,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview FTSE:UKX",
@@ -63,8 +63,8 @@
     {
      "name": "داكس",
      "sym": "XETR:DAX",
-     "value": 26038.88,
-     "change": 0.9768887155024412,
+     "value": 26043.54,
+     "change": 0.9949598576335246,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview XETR:DAX",
@@ -73,8 +73,8 @@
     {
      "name": "كاك 40",
      "sym": "EURONEXT:PX1",
-     "value": 8301.08,
-     "change": 0.967213034995797,
+     "value": 8301.43,
+     "change": 0.9714701346216631,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview EURONEXT:PX1",
@@ -83,8 +83,8 @@
     {
      "name": "يورو ستوكس 50",
      "sym": "TVC:SX5E",
-     "value": 6189.33,
-     "change": 0.47173257016331244,
+     "value": 6189.45,
+     "change": 0.4736805367297112,
      "delay": "لحظي",
      "at": "11:51",
      "source": "tradingview TVC:SX5E",
@@ -93,8 +93,8 @@
     {
      "name": "إيبكس 35",
      "sym": "BME:IBC",
-     "value": 19342.3,
-     "change": 1.0648692426261164,
+     "value": 19340.1,
+     "change": 1.053374088878431,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview BME:IBC",
@@ -103,8 +103,8 @@
     {
      "name": "فوتسي إم آي بي",
      "sym": "TVC:FTMIB",
-     "value": 50786.36,
-     "change": 0.8943868582744433,
+     "value": 50783.63,
+     "change": 0.8889633217948962,
      "delay": "لحظي",
      "at": "11:51",
      "source": "tradingview TVC:FTMIB",
@@ -118,8 +118,8 @@
     {
      "name": "تداول السعودية",
      "sym": "TADAWUL:TASI",
-     "value": 9879.15,
-     "change": -0.10970677451972055,
+     "value": 9878.47,
+     "change": -0.11658240647118964,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview TADAWUL:TASI",
@@ -128,8 +128,8 @@
     {
      "name": "دبي",
      "sym": "DFM:DFMGI",
-     "value": 6813.3,
-     "change": -0.5113662912947925,
+     "value": 6812.6,
+     "change": -0.5215877762721273,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview DFM:DFMGI",
@@ -138,8 +138,8 @@
     {
      "name": "أبوظبي",
      "sym": "ADX:FADGI",
-     "value": 10140.23,
-     "change": -0.24044066359262534,
+     "value": 10139.27,
+     "change": -0.24988514137694226,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview ADX:FADGI",
@@ -148,8 +148,8 @@
     {
      "name": "قطر",
      "sym": "QSE:GNRI",
-     "value": 10446.569,
-     "change": -0.3842996051252785,
+     "value": 10446.95,
+     "change": -0.3806664905734511,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview QSE:GNRI",
@@ -158,8 +158,8 @@
     {
      "name": "الكويت",
      "sym": "KSE:BKP",
-     "value": 9032.03,
-     "change": -0.3641462144678922,
+     "value": 9030.57,
+     "change": -0.3802520452198905,
      "delay": "متأخر 15 د",
      "at": "11:51",
      "source": "tradingview KSE:BKP",
@@ -228,8 +228,8 @@
     {
      "name": "برنت",
      "sym": "TVC:UKOIL",
-     "value": 91.64,
-     "change": 0.936226456658216,
+     "value": 91.68,
+     "change": 0.9802841722656686,
      "delay": "لحظي",
      "at": "11:51",
      "source": "tradingview TVC:UKOIL",
@@ -238,8 +238,8 @@
     {
      "name": "غرب تكساس",
      "sym": "TVC:USOIL",
-     "value": 82.46,
-     "change": 0.7945238968341175,
+     "value": 82.51,
+     "change": 0.8556411196675258,
      "delay": "لحظي",
      "at": "11:51",
      "source": "tradingview TVC:USOIL",
@@ -248,8 +248,8 @@
     {
      "name": "الذهب",
      "sym": "TVC:GOLD",
-     "value": 3588.74,
-     "change": -0.8088711872979812,
+     "value": 3589.08,
+     "change": -0.7994737431263965,
      "delay": "لحظي",
      "at": "11:51",
      "source": "tradingview TVC:GOLD",
@@ -258,8 +258,8 @@
     {
      "name": "الفضة",
      "sym": "TVC:SILVER",
-     "value": 41.1905,
-     "change": -2.1370871941078717,
+     "value": 41.205,
+     "change": -2.1026372059871825,
      "delay": "لحظي",
      "at": "11:51",
      "source": "tradingview TVC:SILVER",
@@ -268,8 +268,8 @@
     {
      "name": "النحاس",
      "sym": "COMEX:HG1!",
-     "value": 5.4525,
-     "change": -0.5471956224350251,
+     "value": 5.453,
+     "change": -0.5380756953944302,
      "delay": "متأخر 10 د",
      "at": "11:51",
      "source": "tradingview COMEX:HG1!",
