@@ -840,6 +840,33 @@
   }
 
 
+  function nrmKey(t) {
+    t = String(t || '').replace(/[\u064B-\u0652\u0670\u0640\u200e\u200f\u2066-\u2069]/g, '');
+    t = t.replace(/[^\u0621-\u064Aa-zA-Z0-9 ]+/g, ' ');
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function storyKey(it) {
+    if (!it) return '';
+    var u = String(it.url || '').split('#')[0];
+    return u ? ('u:' + u) : ('t:' + nrmKey(it.title));
+  }
+  function shownAbove() {
+    var seen = {};
+    function add(it) {
+      if (!it) return;
+      var k = storyKey(it); if (k) seen[k] = 1;
+      var t = nrmKey(it.title); if (t) seen['t:' + t] = 1;
+    }
+    top3Items().forEach(add);
+    var brk = (data && (data.breaking_manual && data.breaking_manual.length ? data.breaking_manual : data.breaking)) || [];
+    brk.slice(0, 5).forEach(add);
+    return seen;
+  }
+  function hiddenAbove(it, seen) {
+    if (!it) return false;
+    var k = storyKey(it); if (k && seen[k]) return true;
+    var t = nrmKey(it.title); return !!(t && seen['t:' + t]);
+  }
   function top3Items() {
     if (!data || !data.items) return [];
     var byUrl = {};
@@ -1505,61 +1532,6 @@
   var CAT_AR = { 'Board Meeting Disclosure': 'قرارات مجلس الإدارة', 'Quarterly Report': 'قوائم ربع سنوية',
                  'Other Disclosures': 'إفصاح آخر', 'Annual Report': 'تقرير سنوي',
                  'Financial Statements': 'قوائم مالية', 'Disclosure': 'إفصاح' };
-  function renderDayEvents() {
-    var box = document.getElementById('day-events');
-    if (!box) return;
-    box.innerHTML = '';
-    if (activeTab !== 'stocks' || view !== 'feed') { box.hidden = true; return; }
-    if (!dayEvents) { if (!boState('dayEvents').failed) loadDayEvents().then(function () { if (activeTab === 'stocks') render(); }); box.hidden = true; return; }
-    var days = dayEvents.days || [];
-    if (!days.length) { box.hidden = true; return; }
-    var head = el('div', 'ec-head');
-    head.appendChild(el('strong', null, 'أحداث الشركات — قادم والنهاردة'));
-    head.appendChild(el('span', 'ec-sub', 'من إفصاحات البورصة'));
-    box.appendChild(head);
-    /* أحداث قادمة (تقويم FoudaLens) — أسهم محفظتك متعلّمة */
-    if (!corpActions && !boState('corpActions').failed) loadCorpActions().then(function () { if (activeTab === 'stocks') render(); });
-    if (corpActions) {
-      var lim0 = corpHorizon(120);
-      var up = (corpActions.upcoming || []).filter(function (x) { return x.date <= lim0; }).slice(0, 12);
-      box.appendChild(el('div', 'ec-day', 'أحداث قادمة'));
-      if (!up.length) box.appendChild(el('p', 'ec-more', 'مفيش أحداث قادمة منشورة على التقويم.'));
-      up.forEach(function (u) {
-        var r = el('button', 'de-row');
-        r.type = 'button';
-        r.appendChild(el('span', 'ec-time', u.day_ar));
-        r.appendChild(el('span', 'pf-sym', u.sym));
-        r.appendChild(el('span', 'ec-title', (u.label ? u.label + ' — ' : '') + (u.type || '') + (u.value ? ' (' + u.value + ')' : '')));
-        r.addEventListener('click', function () { openStockSheet(u.sym); });
-        box.appendChild(r);
-      });
-      var totalUp = (corpActions.upcoming || []).filter(function (x) { return x.date <= lim0; }).length;
-      if (totalUp > up.length) box.appendChild(el('p', 'ec-more', 'و' + arDigits(totalUp - up.length) + ' حدث قادم كمان في الـ٤ شهور الجاية'));
-      box.appendChild(el('div', 'ec-day', 'إفصاحات النهاردة وبكرة'));
-    }
-    days.forEach(function (day) {
-      box.appendChild(el('div', 'ec-day', day.label + ' · ' + (day.label_full || '')));
-      var items = (day.items || []).slice();
-      items.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
-      if (!items.length) {
-        box.appendChild(el('p', 'ec-more', 'مفيش إفصاحات منشورة في اليوم ده.'));
-        return;
-      }
-      items.slice(0, 6).forEach(function (it) {
-        var r = el('button', 'de-row');
-        r.type = 'button';
-        r.appendChild(el('span', 'pf-sym', it.sym));
-        r.appendChild(el('span', 'ec-title', it.name || it.sym));
-        r.appendChild(el('span', 'ec-cc', CAT_AR[it.cat] || it.cat || 'إفصاح'));
-        r.addEventListener('click', function () { openStockSheet(it.sym); });
-        box.appendChild(r);
-      });
-      if (items.length > 6) box.appendChild(el('p', 'ec-more', 'و' + arDigits(items.length - 6) + ' شركة تانية في اليوم ده'));
-    });
-    box.appendChild(el('p', 'src-note', 'القادم: تقويم أحداث البورصة المصرية على FoudaLens (مبني على إفصاحات البورصة) — قراءة ' + ((corpActions && corpActions.generated_at) ? fmtAt(corpActions.generated_at) : '—') + '. الإفصاحات: زي ما المنصة بتنشرها (مباشر / البورصة المصرية) — قراءة ' + (dayEvents.generated_at ? fmtAt(dayEvents.generated_at) : '—') + '. الدوس على أي شركة يفتح كارت الشركة.'));
-    box.hidden = false;
-  }
-
   /* المفكرة الاقتصادية (البند ٧) — أحداث الأسبوع الجاي من تقويم TradingView */
   function loadEconCal() {
     if (econCal) return Promise.resolve(econCal);
@@ -1569,75 +1541,6 @@
   function loadEgyCal() {
     if (egyCal) return Promise.resolve(egyCal);
     return loadWithBackoff('egyCal', 'egy_calendar.json?t=' + Date.now(), function (d) { egyCal = d; });
-  }
-
-  function renderEconCal() {
-    var box = document.getElementById('econ-cal');
-    if (!box) return;
-    box.innerHTML = '';
-    if (activeTab !== 'markets' || view !== 'feed') { box.hidden = true; return; }
-    if (!econCal) { if (!boState('econCal').failed) loadEconCal().then(function () { if (activeTab === 'markets') render(); }); box.hidden = true; return; }
-    var items = (econCal.items || []).slice();
-    if (!items.length) {
-      box.appendChild(el('p', 'tabnote', 'مفيش أحداث اقتصادية منشورة في الأسبوع الجاي على المصدر.'));
-      box.hidden = false;
-      return;
-    }
-    var head = el('div', 'ec-head');
-    head.appendChild(el('strong', null, 'المفكرة الاقتصادية — مصر والعالم'));
-    head.appendChild(el('span', 'ec-sub', 'بتوقيت القاهرة'));
-    box.appendChild(head);
-    /* قسم مصر الأول: اجتماعات المركزي وموعد التضخم (مصادر رسمية) */
-    if (!egyCal && !boState('egyCal').failed) loadEgyCal().then(function () { if (activeTab === 'markets') render(); });
-    if (egyCal) {
-      box.appendChild(el('div', 'ec-day', 'مصر'));
-      var mpc = (egyCal.mpc && egyCal.mpc.items) || [];
-      mpc.slice(0, 3).forEach(function (m) {
-        var r = el('div', 'ec-row ec-eg');
-        r.appendChild(el('span', 'ec-time', m.day_ar || m.date));
-        r.appendChild(el('span', 'ec-cc', 'مصر'));
-        r.appendChild(el('span', 'ec-title', m.label + (m.note ? ' — ' + m.note : '')));
-        box.appendChild(r);
-      });
-      if (mpc.length > 3) box.appendChild(el('p', 'ec-more', 'و' + arDigits(mpc.length - 3) + ' اجتماع تاني في ٢٠٢٧'));
-      var inf = egyCal.inflation || {};
-      var ir = el('div', 'ec-row ec-eg');
-      ir.appendChild(el('span', 'ec-time', inf.date ? inf.date : 'مش منشور'));
-      ir.appendChild(el('span', 'ec-cc', 'مصر'));
-      ir.appendChild(el('span', 'ec-title', 'بيان التضخم الشهري' + (inf.note ? ' — ' + inf.note : '')));
-      box.appendChild(ir);
-      box.appendChild(el('p', 'src-note', 'مصر: مواعيد لجنة السياسة النقدية من ' + ((egyCal.mpc && egyCal.mpc.source) || 'البنك المركزي') + ' — قراءة ' + ((egyCal.mpc && egyCal.mpc.read_at) || '—') + '. التضخم من ' + (inf.source || 'الجهاز المركزي للتعبئة') + ' — قراءة ' + (inf.read_at || '—') + '.'));
-      box.appendChild(el('div', 'ec-day', 'العالم'));
-    }
-    var days = {}, order = [];
-    items.forEach(function (it) { if (!days[it.date]) { days[it.date] = []; order.push(it.date); } days[it.date].push(it); });
-    order.sort();
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    order.slice(0, 6).forEach(function (d) {
-      var list = days[d].slice().sort(function (a, b) { return (b.importance - a.importance) || a.time.localeCompare(b.time); });
-      var shown = list.slice(0, 3);
-      var dt = new Date(d + 'T00:00:00');
-      var diff = Math.round((dt - today) / 86400000);
-      var lbl = diff === 0 ? 'النهاردة' : (diff === 1 ? 'بكرة' : d.slice(8, 10) + '/' + d.slice(5, 7));
-      var dh = el('div', 'ec-day', lbl);
-      box.appendChild(dh);
-      shown.forEach(function (it) {
-        var r = el('div', 'ec-row');
-        r.appendChild(el('span', 'ec-time', it.time));
-        r.appendChild(el('span', 'ec-cc', ECON_CC[it.country] || it.country));
-        r.appendChild(el('span', 'ec-title', it.title));
-        var bits = [];
-        var iso = function (v) { return '\u2066' + String(v) + '\u2069'; };
-        if (it.forecast != null && it.forecast !== '') bits.push('توقع ' + iso(it.forecast));
-        if (it.previous != null && it.previous !== '') bits.push('سابق ' + iso(it.previous));
-        if (it.actual != null && it.actual !== '') bits.push('فعلي ' + iso(it.actual));
-        if (bits.length) r.appendChild(el('span', 'ec-nums', bits.join(' · ')));
-        box.appendChild(r);
-      });
-      if (list.length > shown.length) box.appendChild(el('p', 'ec-more', 'و' + arDigits(list.length - shown.length) + ' حدث تاني في اليوم ده'));
-    });
-    box.appendChild(el('p', 'src-note', 'الأحداث وأرقامها (توقع/سابق/فعلي) زي ما المصدر بينشرها: تقويم TradingView — قراءة ' + (econCal.generated_at ? fmtAt(econCal.generated_at) : '—') + '. أسماء الأحداث بالإنجليزي زي المصدر، ومفيش أحداث مصرية منشورة على المصدر ده — مش بنخترع مواعيد.'));
-    box.hidden = false;
   }
 
   /* أداء المؤشرات لفترات (البند ٥) — محسوب من سلسلة المؤشر نفسه */
@@ -1807,14 +1710,12 @@
     hideNewsBlocks();
     top3El.hidden = false;
     renderTop3();
-    renderDayEvents();
     feedEl.innerHTML = '';
     /* كروت أخبار البورصة — زي باقي التابات */
     var newsItems = currentItems();
     if (view === 'feed') {
-      var skipTop = {};
-      top3Items().forEach(function (i) { skipTop[i.url] = 1; });
-      newsItems = newsItems.filter(function (i) { return !skipTop[i.url]; });
+      var seenAbove = shownAbove();
+      newsItems = newsItems.filter(function (i) { return !hiddenAbove(i, seenAbove); });
     }
     if (newsItems.length) {
       var nfrag = document.createDocumentFragment();
@@ -3529,7 +3430,7 @@
     if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip') || mn.querySelector(':scope > .lstrip-wrap');
     if (st) seq.push(st);
-    ['markets', 'econ-cal', 'wboxes', 'stocks-top', 'day-events', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
+    ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e && e.parentNode === mn && e !== dg) seq.push(e);
     });
@@ -3544,6 +3445,9 @@
   function dedupeList(list) {
     var out = [], seen = [];
     (list || []).forEach(function (it) {
+      if (it && (it.corp_event || it.econ_event ||
+          /foudalens\.com|tradingview\.com/.test(it.url || '') ||
+          /فودا|TradingView|البنك المركزي/.test(it.source || ''))) { out.push(it); return; }
       var k = _dupWords(it && it.title);
       if (!k.length) { out.push(it); return; }
       var mine = {};
@@ -3607,14 +3511,11 @@
     renderMarkets();
     renderStocksTop();
     renderSearchStocks();
-    renderEconCal();
-    renderDayEvents();
 
     var items = currentItems();
     if (view === 'feed') {
-      var skip = {};
-      top3Items().forEach(function (i) { skip[i.url] = 1; });
-      items = items.filter(function (i) { return !skip[i.url]; });
+      var seenAbove2 = shownAbove();
+      items = items.filter(function (i) { return !hiddenAbove(i, seenAbove2); });
     }
     if (view === 'saved' && !items.length) {
       showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا، وهتلاقيه في الصفحة دي.', 'رجوع للأخبار', function () { view = 'feed'; render(); });
@@ -3952,15 +3853,31 @@
     });
   }
 
+  var STALE_MIN = 20;
+  function _ageMin(iso) {
+    var t = Date.parse(iso || '');
+    if (isNaN(t)) return null;
+    return (Date.now() - t) / 60000;
+  }
   function showUpdated(iso) {
     if (!iso) { updatedEl.hidden = true; return; }
     updatedEl.innerHTML = '';
+    var stale = (_ageMin(iso) !== null && _ageMin(iso) > STALE_MIN);
+    updatedEl.classList.toggle('stale', stale);
     updatedEl.appendChild(el('span', 'live'));
     var verEl = document.querySelector('meta[name=site-version]');
-    updatedEl.appendChild(el('span', null, (window.__todayLine ? window.__todayLine + ' • ' : '') + 'آخر تحديث ' + clock(iso) + ' • '));
+    updatedEl.appendChild(el('span', null, (window.__todayLine ? window.__todayLine + ' • ' : '') +
+      (stale ? 'متأخر — آخر تحديث ' : 'آخر تحديث ') + clock(iso) + ' • '));
     if (verEl) updatedEl.appendChild(el('span', 'ver', verEl.content));
+    /* الأسعار: لو أقدم من ٢٠ دقيقة يبان عليها إنها متأخرة */
+    var na = _ageMin(NUMS_AT);
+    if (na !== null && na > STALE_MIN) {
+      updatedEl.appendChild(el('span', 'stale-note', 'الأسعار متأخرة — آخر تحديث ' + clock(NUMS_AT)));
+    }
     updatedEl.hidden = false;
   }
+
+  try { window.__showUpdated = showUpdated; } catch (e) {}
 
   function skeletons() {
     feedEl.innerHTML = '';
