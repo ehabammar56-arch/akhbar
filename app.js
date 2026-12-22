@@ -854,8 +854,10 @@
   }
   function sigKey(t) {
     var w = nrmKey(t).split(' ').filter(function (x) { return x.length > 3; });
-    var tail = w.slice(-6);
-    return tail.length >= 3 ? ('s:' + tail.join(' ')) : '';
+    if (w.length < 3) return '';
+    var longs = w.slice().sort(function (a, b) { return b.length - a.length; }).slice(0, 4).sort();
+    var tail = w.slice(-6).join(' ');
+    return 's:' + longs.join(' ') + '|' + tail;
   }
   function shownAbove() {
     var seen = {};
