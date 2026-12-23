@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-23T09:31:29.447860+02:00",
+ "generated_at": "2026-12-23T09:40:46.007054+02:00",
  "source": "أسعار TradingView (متأخرة 15 د) + تصنيف قطاعات مباشر",
  "note": "التغير٪ محسوب عندنا من إغلاقين مسجلين. متوسط القطاع محسوب لأسهمه بعد استبعاد التحركات الاستثنائية (|التغير| > 25%).",
  "method": "change = (close - prev_close) / prev_close",
  "counts": {
   "up": 0,
   "down": 0,
-  "flat": 298,
-  "total": 298
+  "flat": 297,
+  "total": 297
  },
  "movers": [
   {
@@ -107,7 +107,7 @@
   {
    "name": "شحن ونقل",
    "change": 0.0,
-   "count": 6,
+   "count": 5,
    "excluded": 0,
    "up": 0,
    "down": 0
@@ -982,12 +982,6 @@
    "close": 230,
    "chg": 0.0,
    "prev": 230,
-   "extra": false
-  },
-  "EGWA": {
-   "close": 5,
-   "chg": 0.0,
-   "prev": 5,
    "extra": false
   },
   "GEOS": {
