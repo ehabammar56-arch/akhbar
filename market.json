@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:35:40.412250+02:00",
+ "generated_at": "2026-12-24T14:36:40.355375+02:00",
  "source": "أسعار TradingView (متأخرة 15 د) + تصنيف قطاعات مباشر",
  "note": "التغير٪ محسوب عندنا من إغلاقين مسجلين. متوسط القطاع محسوب لأسهمه بعد استبعاد التحركات الاستثنائية (|التغير| > 25%).",
  "method": "change = (close - prev_close) / prev_close",
@@ -50,7 +50,7 @@
  "sectors": [
   {
    "name": "بنوك",
-   "change": 1.4,
+   "change": 1.42,
    "count": 15,
    "excluded": 0,
    "up": 9,
@@ -58,10 +58,10 @@
   },
   {
    "name": "عقارات",
-   "change": 0.82,
+   "change": 0.83,
    "count": 36,
    "excluded": 0,
-   "up": 25,
+   "up": 24,
    "down": 7
   },
   {
@@ -74,7 +74,7 @@
   },
   {
    "name": "رعاية صحية وأدوية",
-   "change": 0.74,
+   "change": 0.76,
    "count": 20,
    "excluded": 0,
    "up": 14,
@@ -90,7 +90,7 @@
   },
   {
    "name": "موارد أساسية",
-   "change": 0.67,
+   "change": 0.7,
    "count": 19,
    "excluded": 0,
    "up": 10,
@@ -98,7 +98,7 @@
   },
   {
    "name": "خدمات مالية غير بنكية",
-   "change": 0.67,
+   "change": 0.66,
    "count": 35,
    "excluded": 0,
    "up": 19,
@@ -154,10 +154,10 @@
   },
   {
    "name": "أغذية ومشروبات ودخان",
-   "change": -0.09,
+   "change": -0.12,
    "count": 31,
    "excluded": 0,
-   "up": 15,
+   "up": 16,
    "down": 12
   },
   {
@@ -613,8 +613,8 @@
    "extra": false
   },
   "EAST": {
-   "close": 33.01,
-   "chg": -0.33,
+   "close": 33,
+   "chg": -0.36,
    "prev": 33.12,
    "extra": false
   },
@@ -979,8 +979,8 @@
    "extra": false
   },
   "GSSC": {
-   "close": 228,
-   "chg": -0.87,
+   "close": 226.21,
+   "chg": -1.65,
    "prev": 230,
    "extra": false
   },
@@ -997,8 +997,8 @@
    "extra": false
   },
   "GIHD": {
-   "close": 50.41,
-   "chg": 0.02,
+   "close": 50.4,
+   "chg": 0.0,
    "prev": 50.4,
    "extra": false
   },
@@ -1009,8 +1009,8 @@
    "extra": false
   },
   "BIOC": {
-   "close": 317.01,
-   "chg": 1.25,
+   "close": 317.97,
+   "chg": 1.56,
    "prev": 313.1,
    "extra": false
   },
@@ -1057,8 +1057,8 @@
    "extra": false
   },
   "GRCA": {
-   "close": 30.46,
-   "chg": -0.36,
+   "close": 30.4,
+   "chg": -0.56,
    "prev": 30.57,
    "extra": false
   },
@@ -1093,8 +1093,8 @@
    "extra": false
   },
   "HDBK": {
-   "close": 97.7,
-   "chg": -0.31,
+   "close": 97.99,
+   "chg": -0.01,
    "prev": 98,
    "extra": false
   },
@@ -1147,8 +1147,8 @@
    "extra": false
   },
   "ICID": {
-   "close": 18.82,
-   "chg": 0.43,
+   "close": 18.81,
+   "chg": 0.37,
    "prev": 18.74,
    "extra": false
   },
@@ -1159,8 +1159,8 @@
    "extra": false
   },
   "IDRE": {
-   "close": 38.57,
-   "chg": 0.65,
+   "close": 38.5,
+   "chg": 0.47,
    "prev": 38.32,
    "extra": false
   },
@@ -1201,14 +1201,14 @@
    "extra": false
   },
   "LCSW": {
-   "close": 30.67,
-   "chg": -0.71,
+   "close": 30.7,
+   "chg": -0.62,
    "prev": 30.89,
    "extra": false
   },
   "LUTS": {
-   "close": 0.505,
-   "chg": 0.0,
+   "close": 0.506,
+   "chg": 0.2,
    "prev": 0.505,
    "extra": false
   },
@@ -1219,8 +1219,8 @@
    "extra": false
   },
   "MASR": {
-   "close": 6.12,
-   "chg": 1.83,
+   "close": 6.15,
+   "chg": 2.33,
    "prev": 6.01,
    "extra": false
   },
@@ -1309,8 +1309,8 @@
    "extra": false
   },
   "MICH": {
-   "close": 41.5,
-   "chg": 1.97,
+   "close": 41.75,
+   "chg": 2.58,
    "prev": 40.7,
    "extra": false
   },
@@ -1645,8 +1645,8 @@
    "extra": false
   },
   "SNFC": {
-   "close": 12.35,
-   "chg": 0.32,
+   "close": 12.32,
+   "chg": 0.08,
    "prev": 12.31,
    "extra": false
   },
@@ -1675,8 +1675,8 @@
    "extra": false
   },
   "OCDI": {
-   "close": 23.22,
-   "chg": 0.35,
+   "close": 23.23,
+   "chg": 0.39,
    "prev": 23.14,
    "extra": false
   },
@@ -1747,8 +1747,8 @@
    "extra": false
   },
   "TMGH": {
-   "close": 85.15,
-   "chg": 0.29,
+   "close": 85.08,
+   "chg": 0.21,
    "prev": 84.9,
    "extra": false
   },
