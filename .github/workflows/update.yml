@@ -63,7 +63,20 @@ jobs:
           for f in data.enc.json data2.enc.json data3.enc.json news.json numbers.json archive.json highlights.json digest.json weather.json world.json egfixtures.json fixtures.json company.json stocks_list.json fundamentals.json breaking.json sources.json info.json horoscope.json; do
             [ -f "$f" ] && git add "$f"
           done
-          if git diff --cached --quiet; then echo "لا تغيير"; else git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"; git push; fi
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"
+          # الساندبوكس بيكتب برضه على نفس الريبو، فممكن يحصل رفض push لو حد سبقنا.
+          # بنعمل fetch + reset --soft على أحدث main (الملفات المتولدة بتفضل في الـindex) وبنجرب تاني.
+          for i in 1 2 3; do
+            if git push; then echo "push ok (attempt $i)"; exit 0; fi
+            echo "push rejected — retry $i"
+            git fetch origin main
+            git reset --soft origin/main
+            git commit -m "تحديث تلقائي $(date -u +%FT%TZ)" || true
+            sleep 5
+          done
+          echo "::error::push فشل بعد 3 محاولات"
+          exit 1
 
       - name: تنظيف المفتاح
         if: always()
