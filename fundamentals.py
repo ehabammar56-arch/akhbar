@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CAIRO = zoneinfo.ZoneInfo("Africa/Cairo")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Nabd/1.0)", "Content-Type": "application/json"}
 COLS = ["close", "change", "market_cap_basic", "price_earnings_ttm", "earnings_per_share_basic_ttm",
-        "total_shares_outstanding", "price_52_week_high", "price_52_week_low", "volume"]
+        "total_shares_outstanding", "price_52_week_high", "price_52_week_low", "volume",
+        "high", "low", "Value.Traded", "beta_1_year", "dividends_yield", "dividend_yield_recent", "average_volume_10d_calc"]
 
 def scan(symbols):
     body = json.dumps({"symbols": {"tickers": symbols}, "columns": COLS}).encode()
