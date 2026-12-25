@@ -1,0 +1,64 @@
+name: تحديث نبض — أخبار وأرقام
+# ملاحظتان مهمتان:
+# 1) GitHub بيوقف الوركفلو المجدول تلقائيًا بعد ٦٠ يوم من غير أي نشاط في الريبو.
+#    لو حصل: Actions → Run workflow يدويًا، أو أي commit بسيط، والكرون يرجع.
+# 2) الجوب ده بيلمس الملفات العامة بس (أخبار وأرقام). مفيش أي بيانات محفظة أو ملفات خاصة هنا.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nabd-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: تحضير مفتاح التشفير
+        id: cfg
+        run: |
+          if [ -n "${{ secrets.NABD_CONFIG }}" ]; then
+            printf '%s' "${{ secrets.NABD_CONFIG }}" > config.json
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "config.json اتكتب من الـsecret"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::secret NABD_CONFIG مش متعرّف — التحديث متوقف بهدوء"
+          fi
+
+      - name: الأرقام
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          python3 numbers.py
+          python3 fundamentals.py
+
+      - name: الأخبار
+        if: steps.cfg.outputs.ready == 'true'
+        run: python3 update.py
+
+      - name: التشفير
+        if: steps.cfg.outputs.ready == 'true'
+        run: node build_enc.js
+
+      - name: commit
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          git config user.name "akhbar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in data.enc.json data2.enc.json data3.enc.json news.json numbers.json archive.json highlights.json digest.json weather.json world.json egfixtures.json fixtures.json company.json stocks_list.json fundamentals.json breaking.json sources.json info.json horoscope.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then echo "لا تغيير"; else git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"; git push; fi
+
+      - name: تنظيف المفتاح
+        if: always()
+        run: rm -f config.json
