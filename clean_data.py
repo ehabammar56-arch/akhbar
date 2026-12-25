@@ -6,6 +6,8 @@ SOURCE_MAP = {
     "www.alghad.tv": "قناة الغد", "alghad.tv": "قناة الغد",
     "Euronews": "يورونيوز", "Reuters": "رويترز", "Goal.com": "جول",
     "Daily Forex": "ديلي فوركس", "Copts United": "أقباط يونايتد",
+    "www.theconnectmoney.com": "ذا كونكت موني", "theconnectmoney.com": "ذا كونكت موني",
+    "TradingView": "ترايدنج فيو",
 }
 
 TAG = re.compile(r"<[^>]{1,60}>")
@@ -17,6 +19,10 @@ BAD = re.compile(
     r"please (?:try|enable|check)|request blocked|just a moment)",
     re.I)
 BAD_FIELDS = re.compile(r"^\s*(undefined|null|n/?a|nan|—|-)?\s*$", re.I)
+JUNK = re.compile(
+    r"(\bcopy (?:the )?link\b|\bgetty images\b|\bphoto\s*:\s*[A-Za-z]+|\bimage\s*:\s*[A-Za-z]+|"
+    r"video ad feedback|\bread more\b|\badvertisement\b|\bsubscribe\b|\bsign in\b|\blog ?in\b|\bshare\b|"
+    r"شارك الخبر|أضف تعليق|اقرأ أيضا|اقرأ أيضاً|تابعنا على|إعلان|نسخة للطباعة)", re.I)
 
 def clean_text(t):
     if not isinstance(t, str):
@@ -26,6 +32,29 @@ def clean_text(t):
         prev = t
         t = html.unescape(t)
     t = TAG.sub(" ", t)
+    t = JUNK.sub(" ", t)
+    # عزل الأرقام والتواريخ وال percentages عشان تترسم صح في سياق عربي (RTL)
+    t = t.replace("\u2066", "").replace("\u2069", "")
+    AR_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    def _iso_date(m):
+        raw = m.group(1)
+        parts = re.split(r"[-/.]", raw)
+        try:
+            if len(parts[0]) == 4:
+                y, mo, d = int(parts[0]), int(parts[1]), int(parts[2])
+            else:
+                d, mo, y = int(parts[0]), int(parts[1]), int(parts[2])
+                if y < 100:
+                    y += 2000
+            if 1 <= mo <= 12 and 1 <= d <= 31:
+                return "%d %s %d" % (d, AR_M[mo - 1], y)
+        except Exception:
+            pass
+        return raw
+    t = t.replace("\u2011", "-")
+    t = re.sub(r"(?<!\d)(\d{1,4}[-/.]\d{1,2}[-/.]\d{2,4})(?!\d)", _iso_date, t)
+    t = re.sub(r"([+-]?\d+(?:[.,]\d+)?\s*%)", "\u2066\\1\u2069", t)
+    t = re.sub(r"\s{2,}", " ", t).strip(" ·|—-,")
     t = WS.sub(" ", t).strip()
     return t
 
@@ -76,6 +105,22 @@ def clean_news(d):
         if isinstance(d.get(key), list):
             d[key], n = clean_list(d[key])
             dropped += n
+    # top3 و digest نسخ من نفس الأخبار — لازم يتنضفوا هم كمان
+    t3 = d.get("top3")
+    if isinstance(t3, dict):
+        for k in list(t3.keys()):
+            if isinstance(t3[k], list):
+                t3[k], n = clean_list(t3[k])
+                dropped += n
+    dg = d.get("digest")
+    if isinstance(dg, dict):
+        for k in list(dg.keys()):
+            if isinstance(dg[k], dict):
+                c = clean_item(dg[k])
+                if c is None:
+                    dg.pop(k, None)
+                else:
+                    dg[k] = c
     return dropped
 
 def clean_file(path):
