@@ -25,9 +25,12 @@ jobs:
 
       - name: تحضير مفتاح التشفير
         id: cfg
+        env:
+          NABD_CONFIG: ${{ secrets.NABD_CONFIG }}
         run: |
-          if [ -n "${{ secrets.NABD_CONFIG }}" ]; then
-            printf '%s' "${{ secrets.NABD_CONFIG }}" > config.json
+          if [ -n "$NABD_CONFIG" ]; then
+            printf '%s' "$NABD_CONFIG" > config.json
+            python3 -c "import json;json.load(open('config.json'))" || { echo "::error::NABD_CONFIG مش JSON صالح"; exit 1; }
             echo "ready=true" >> "$GITHUB_OUTPUT"
             echo "config.json اتكتب من الـsecret"
           else
