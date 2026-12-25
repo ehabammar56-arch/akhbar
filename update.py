@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """يبني news.json من مصادر عربية مباشرة + جوجل نيوز. Stdlib فقط — يشتغل على GitHub Actions."""
-import json, urllib.request, urllib.parse, re, html, email.utils, datetime, os, sys
+import json, urllib.request, urllib.parse, re, html, email.utils, datetime, os, sys, time
 import clean_data
 import socket as _sock
 _sock.setdefaulttimeout(12)  # مفيش طلب يعلّق الدورة
@@ -520,9 +520,11 @@ def build_item(c, curated):
         return None
     if c.get("google"):
         d = decode(url)
-        if not d:
-            return None
-        url = d
+        if d:
+            url = d
+        # fallback: لو فكّ لينك جوجل فشل (429/تهدئة) منرميش الخبر — بنكمّل بلينك جوجل نفسه،
+        # وهو بيفتح على الخبر في المتصفح. قبل كده كان بيرجع None فالدورة تطلع رقيقة في صمت.
+
     if bad_url(url):
         return None
     title = c["title"].split(" - ")[0].strip()
@@ -622,6 +624,8 @@ def update_archive(items):
 
 
 HIGHLIGHT_DAYS = 7
+WEEK_POOL_DAYS = 8
+WEEK_POOL_MAX = 3000
 HIGHLIGHT_MAX = 70
 HIGHLIGHT_PER_SOURCE = 6
 
@@ -784,19 +788,73 @@ def apply_manual_breaking(items):
     return out
 
 
+def _tab_of(it):
+    t = it.get("tab") or "world"
+    return t
+
+
+def _explained(it):
+    return bool(it.get("khulasa") and it.get("dalala"))
+
+
+def _score_of(it, dt, half_life_days):
+    """درجة أهمية الخبر: وزن المصدر + عاجل + الحداثة (بس الحداثة مش بتاخد كل حاجة)."""
+    age_h = max(0.0, (NOW - dt).total_seconds() / 3600.0)
+    age_term = max(0.0, half_life_days * 24.0 - age_h) / max(1.0, half_life_days * 4.0)
+    score = MAJOR.get(it.get("source"), 1) * 3.0 + age_term
+    if it.get("breaking"):
+        score += 4.0
+    return score
+
+
+def update_week_pool(items):
+    """مخزون أسبوعي خاص بملخص الأسبوع: بيحتفظ بأخبار آخر ٨ أيام اللي ليها شرح (مش بينشر)."""
+    path = os.path.join(HERE, "week_pool.json")
+    old = []
+    try:
+        if os.path.exists(path):
+            d = json.load(open(path, encoding="utf-8"))
+            old = d.get("items", []) if isinstance(d, dict) else d
+    except Exception as e:
+        print("week pool read fail", e, file=sys.stderr)
+    seen = {}
+    for it in (items or []) + old:
+        if not _explained(it):
+            continue
+        k = url_key(it.get("url"))
+        if not k:
+            continue
+        prev = seen.get(k)
+        if prev is None or (len(str(it.get("khulasa") or "")) > len(str(prev.get("khulasa") or ""))):
+            seen[k] = it
+    merged = list(seen.values())
+    cutoff = (NOW - datetime.timedelta(days=WEEK_POOL_DAYS)).isoformat()
+    merged = [i for i in merged if (i.get("published") or "") >= cutoff]
+    merged.sort(key=lambda i: i.get("published", ""), reverse=True)
+    merged = merged[:WEEK_POOL_MAX]
+    try:
+        json.dump({"updated_at": NOW.isoformat(), "count": len(merged), "items": merged},
+                  open(path, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception as e:
+        print("week pool write fail", e, file=sys.stderr)
+    return len(merged)
+
+
 def update_highlights():
-    """يختار أهم الأخبار من آخر 7 أيام (اللي ليها شرح) في ملف صغير highlights.json."""
-    ap = os.path.join(HERE, "archive.json")
+    """ملخص الأسبوع لكل تاب على حدة: أهم خبر في كل يوم من أيام الأسبوع السبعة، مش يوم واحد بس."""
+    ap = os.path.join(HERE, "week_pool.json")
+    if not os.path.exists(ap):
+        ap = os.path.join(HERE, "archive.json")
     items = []
     try:
         d = json.load(open(ap, encoding="utf-8"))
         items = d.get("items", []) if isinstance(d, dict) else d
     except Exception as e:
         print("highlights read fail", e, file=sys.stderr)
-    cutoff = NOW - datetime.timedelta(days=HIGHLIGHT_DAYS)
-    cands = []
+    cutoff = (NOW - datetime.timedelta(days=HIGHLIGHT_DAYS)).date()
+    by_tab_day = {}
     for it in items:
-        if not (it.get("khulasa") and it.get("dalala")):
+        if not _explained(it):
             continue
         try:
             dt = datetime.datetime.fromisoformat(it.get("published"))
@@ -804,30 +862,59 @@ def update_highlights():
             continue
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=CAIRO)
-        if dt < cutoff:
+        dt = dt.astimezone(CAIRO)
+        if dt.date() < cutoff or dt.date() > NOW.date():
             continue
-        age_h = max(0.0, (NOW - dt.astimezone(CAIRO)).total_seconds() / 3600.0)
-        score = MAJOR.get(it.get("source"), 1) * 3.0 + max(0.0, 24 * HIGHLIGHT_DAYS - age_h) / 6.0
-        if it.get("breaking"):
-            score += 5.0
-        cands.append((score, dt, it))
-    cands.sort(key=lambda t: (-t[0], -t[1].timestamp()))
-    per_src = {}
+        by_tab_day.setdefault((_tab_of(it), dt.date()), []).append((_score_of(it, dt, 7), dt, it))
+
     out = []
-    for score, dt, it in cands:
-        src = it.get("source") or "مصادر أخرى"
-        if per_src.get(src, 0) >= HIGHLIGHT_PER_SOURCE:
-            continue
-        per_src[src] = per_src.get(src, 0) + 1
-        out.append({"title": it.get("title"), "dalala": it.get("dalala"), "khulasa": it.get("khulasa"),
-                    "source": src, "url": it.get("url"), "published": it.get("published"),
-                    "tab": it.get("tab"), "image": it.get("image"), "breaking": bool(it.get("breaking"))})
-        if len(out) >= HIGHLIGHT_MAX:
-            break
-    out.sort(key=lambda i: i["published"], reverse=True)
+    by_tab = {}
+    for (tab, day) in by_tab_day:
+        by_tab_day[(tab, day)].sort(key=lambda t: (-t[0], -t[1].timestamp()))
+
+    tabs = sorted({t for (t, _d) in by_tab_day})
+    for tab in tabs:
+        picked, per_src, seen_url = [], {}, set()
+        days = sorted({d for (t, d) in by_tab_day if t == tab}, reverse=True)
+
+        def take(cands, limit, day):
+            n = 0
+            for score, dt, it in cands:
+                if n >= limit or len(picked) >= 12:
+                    break
+                src = it.get("source") or "مصادر أخرى"
+                k = url_key(it.get("url"))
+                if not k or k in seen_url:
+                    continue
+                if per_src.get(src, 0) >= 2:
+                    continue
+                seen_url.add(k); per_src[src] = per_src.get(src, 0) + 1
+                picked.append((score, dt, it, day))
+                n += 1
+
+        # يوم ورا يوم: أهم خبر في كل يوم من أيام الأسبوع (الأساس)
+        for d in days:
+            take(by_tab_day[(tab, d)], 1, d)
+        # وبعدين نملّي باقي المساحة بثاني وثالث أهم خبر في الأيام، من غير ما نسيطر على يوم واحد
+        for d in days:
+            take(by_tab_day[(tab, d)][1:], 2, d)
+        picked.sort(key=lambda t: -t[1].timestamp())
+        lst = []
+        for score, dt, it, d in picked:
+            lst.append({"title": it.get("title"), "dalala": it.get("dalala"), "khulasa": it.get("khulasa"),
+                        "source": it.get("source") or "مصادر أخرى", "url": it.get("url"),
+                        "published": it.get("published"), "tab": tab, "day": d.isoformat(),
+                        "image": it.get("image"), "breaking": bool(it.get("breaking"))})
+        by_tab[tab] = lst
+        out.extend(lst)
+
+    out.sort(key=lambda i: (i["published"] or ""), reverse=True)
     try:
+        for t in list(by_tab):
+            by_tab[t], _d = clean_data.clean_list(by_tab[t])
         out, _dropped = clean_data.clean_list(out)
-        json.dump({"updated_at": NOW.isoformat(), "count": len(out), "items": out},
+        json.dump({"updated_at": NOW.isoformat(), "count": len(out), "days": HIGHLIGHT_DAYS,
+                   "items": out, "by_tab": by_tab},
                   open(os.path.join(HERE, "highlights.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
     except Exception as e:
@@ -837,8 +924,10 @@ def update_highlights():
 
 
 def build_digest():
-    """ملخص الصبح: أهم 5 أخبار من يوم أمس من الأرشيف (اللي ليهم شرح)."""
-    ap = os.path.join(HERE, "archive.json")
+    """ملخص أمس لكل تاب على حدة: أهم أخبار التاب نفسه من يوم أمس (أو أقرب يوم قبله لو مفيش)."""
+    ap = os.path.join(HERE, "week_pool.json")
+    if not os.path.exists(ap):
+        ap = os.path.join(HERE, "archive.json")
     items = []
     try:
         d = json.load(open(ap, encoding="utf-8"))
@@ -846,10 +935,11 @@ def build_digest():
     except Exception as e:
         print("digest read fail", e, file=sys.stderr)
     yday = (NOW - datetime.timedelta(days=1)).date()
-    seen = set()
-    cands = []
+    AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    TABS_ALL = ["egypt", "world", "sport", "markets", "stocks", "global", "weather"]
+    buckets = {}
     for it in items:
-        if not (it.get("khulasa") and it.get("dalala")):
+        if not _explained(it):
             continue
         try:
             dt = datetime.datetime.fromisoformat(it.get("published"))
@@ -858,69 +948,50 @@ def build_digest():
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=CAIRO)
         dt = dt.astimezone(CAIRO)
-        if dt.date() != yday:
+        d = dt.date()
+        if d > yday:
             continue
-        k = url_key(it.get("url"))
-        if not k or k in seen:
-            continue
-        seen.add(k)
-        score = MAJOR.get(it.get("source"), 1) * 3.0
-        if it.get("breaking"):
-            score += 4.0
-        score += dt.hour / 24.0
-        cands.append((score, dt, it))
-    cands.sort(key=lambda t: (-t[0], -t[1].timestamp()))
+        buckets.setdefault((_tab_of(it), d), []).append((_score_of(it, dt, 2), dt, it))
+    for k in buckets:
+        buckets[k].sort(key=lambda t: (-t[0], -t[1].timestamp()))
+
     out = []
-    src_count = {}
-    for score, dt, it in cands:
-        src = it.get("source") or "مصادر أخرى"
-        if src_count.get(src, 0) >= 4:
+    by_tab = {}
+    for tab in TABS_ALL:
+        days = sorted({d for (t, d) in buckets if t == tab}, reverse=True)
+        if not days:
             continue
-        src_count[src] = src_count.get(src, 0) + 1
-        out.append({"title": it.get("title"), "khulasa": it.get("khulasa"), "dalala": it.get("dalala"),
-                    "summary": it.get("summary"), "source": src, "url": it.get("url"),
-                    "published": it.get("published"), "tab": it.get("tab"), "image": it.get("image")})
-        if len(out) >= 30:
-            break
-    # كل قسم لازم يكون ليه ملخص: لو مفيش أخبار ليه امبارح، ناخد أقرب يوم قبله وبنكتب تاريخه
-    AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
-    TABS_ALL = ["egypt", "world", "sport", "markets", "stocks", "global", "weather"]
-    for it in out:
-        it["day"] = yday.isoformat()
-    have = {it.get("tab") for it in out}
-    missing = [t for t in TABS_ALL if t not in have]
-    if missing:
-        buckets = {}
-        for it in items:
-            if not (it.get("khulasa") and it.get("dalala")):
+        day = days[0]                       # أمس، وإلا أقرب يوم قبله للتاب ده بس
+        picked, per_src, seen_url = [], {}, set()
+        for score, dt, it in buckets[(tab, day)]:
+            k = url_key(it.get("url"))
+            if not k or k in seen_url:
                 continue
-            try:
-                dt = datetime.datetime.fromisoformat(it.get("published"))
-            except Exception:
+            src = it.get("source") or "مصادر أخرى"
+            if per_src.get(src, 0) >= 4:
                 continue
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=CAIRO)
-            dt = dt.astimezone(CAIRO)
-            d = dt.date()
-            if d >= yday:
-                continue
-            sc = MAJOR.get(it.get("source"), 1) * 3.0 + (4.0 if it.get("breaking") else 0.0) + dt.hour / 24.0
-            buckets.setdefault((it.get("tab"), d), []).append((sc, dt, it))
-        for t in missing:
-            days = sorted({d for (tab, d) in buckets if tab == t}, reverse=True)
-            if not days:
-                continue
-            d = days[0]
-            best = sorted(buckets[(t, d)], key=lambda x: (-x[0], -x[1].timestamp()))[0][2]
-            out.append({"title": best.get("title"), "khulasa": best.get("khulasa"), "dalala": best.get("dalala"),
-                        "summary": best.get("summary"), "source": best.get("source") or "مصادر أخرى",
-                        "url": best.get("url"), "published": best.get("published"), "tab": t,
-                        "image": best.get("image"), "day": d.isoformat(),
-                        "label": "ملخص " + str(d.day) + " " + AR_MONTHS[d.month - 1]})
-    payload = {"generated_at": NOW.isoformat(), "date": yday.isoformat(), "count": len(out), "items": out}
+            seen_url.add(k); per_src[src] = per_src.get(src, 0) + 1
+            rec = {"title": it.get("title"), "khulasa": it.get("khulasa"), "dalala": it.get("dalala"),
+                   "summary": it.get("summary"), "source": src, "url": it.get("url"),
+                   "published": it.get("published"), "tab": tab, "image": it.get("image"),
+                   "day": day.isoformat()}
+            if day != yday:
+                rec["label"] = "ملخص " + str(day.day) + " " + AR_MONTHS[day.month - 1]
+            picked.append(rec)
+            if len(picked) >= 10:
+                break
+        if not picked:
+            continue
+        by_tab[tab] = picked
+        out.extend(picked)
+
+    payload = {"generated_at": NOW.isoformat(), "date": yday.isoformat(), "count": len(out),
+               "items": out, "by_tab": by_tab}
     try:
         if isinstance(payload.get("items"), list):
             payload["items"], _d = clean_data.clean_list(payload["items"])
+        for t in list(payload.get("by_tab") or {}):
+            payload["by_tab"][t], _d2 = clean_data.clean_list(payload["by_tab"][t])
         json.dump(payload, open(os.path.join(HERE, "digest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as e:
         print("digest write fail", e, file=sys.stderr)
@@ -1063,18 +1134,41 @@ def main():
         q, tab = spec
         u = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote(q)
         try:
-            return [(tab, it) for it in parse_rss(get(u, timeout=9))[:10]]
+            _its = parse_rss(get(u, timeout=9))
         except Exception as e:
             return [("__err__", (q, str(e)[:60]))]
+        if not _its:
+            # جوجل بترد 200 بجسم فاضي/صفحة تهدئة وقت الـ429 — من غير الاستثناء ده الدورة بتطلع رقيقة في صمت
+            return [("__err__", (q, "empty feed"))]
+        return [(tab, it) for it in _its[:10]]
 
+    _failed = []
     from concurrent.futures import ThreadPoolExecutor as _TPE
     with _TPE(max_workers=4) as ex:
         for chunk in ex.map(one_query, QUERIES):
             for tab, it in chunk:
                 if tab == "__err__":
                     print("q fail", it[0], it[1], file=sys.stderr)
+                    _failed.append(it[0])
                     continue
                 it["tab"] = tab; it["google"] = True; cands.append(it)
+
+    # fallback 1: إعادة محاولة واحدة للاستعلامات اللي فشلت (429/تهدئة جوجل) بعد وقفة قصيرة
+    if _failed and len(_failed) < len(QUERIES):
+        _fset = set(_failed)
+        _retry = [(q, t) for q, t in QUERIES if q in _fset]
+        print("q retry %d after pause" % len(_retry), file=sys.stderr)
+        time.sleep(20)
+        try:
+            with _TPE(max_workers=3) as ex:
+                for chunk in ex.map(one_query, _retry):
+                    for tab, it in chunk:
+                        if tab == "__err__":
+                            print("q retry fail", it[0], it[1][:40], file=sys.stderr)
+                            continue
+                        it["tab"] = tab; it["google"] = True; cands.append(it)
+        except Exception as _e:
+            print("q retry skip", _e, file=sys.stderr)
 
     # الفيدات المباشرة بالتوازي: 30 فيد ورا بعض كان بيخلي الدورة تتعدى الدقيقتين
     def one_feed(spec):
@@ -1232,6 +1326,10 @@ def main():
             items = payload["items"]
     except Exception as _e:
         print("classify skip", _e, file=sys.stderr)
+    _srcs = len({i["source"] for i in items})
+    if _srcs < 30 or len(items) < 60:
+        print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف" % (len(items), _srcs), file=sys.stderr)
+        sys.exit(2)
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     try:
         import subprocess
@@ -1242,6 +1340,10 @@ def main():
     except Exception as e:
         print("img_fill skip", e, file=sys.stderr)
     arch_n = update_archive(items)
+    try:
+        update_week_pool(items)
+    except Exception as e:
+        print("week pool skip", e, file=sys.stderr)
     hl_n = update_highlights()
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "sport", "markets", "stocks")},
           "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n, "| digest", dg_n)
