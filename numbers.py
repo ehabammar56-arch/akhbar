@@ -7,6 +7,8 @@ dropped instead of being estimated. Each item carries its source name and the ti
 the source says it was updated.
 """
 import json, os, re, sys, datetime, zoneinfo, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 from concurrent.futures import ThreadPoolExecutor
 
 CAIRO = zoneinfo.ZoneInfo("Africa/Cairo")
@@ -165,7 +167,7 @@ def masrawy_currency(name, code):
     mu = re.search(r"آخر تحديث لسعر[^0-9]{0,60}?(\d{1,2}):(\d{2})", t)
     if mu:
         at = "%02d:%s" % (int(mu.group(1)), mu.group(2))
-    buy, sell = pick["sell"], pick["buy"]      # reader buys at the bank's selling price
+    buy, sell = pick["buy"], pick["sell"]      # زي ما المصدر بينشرهم: شراء البنك أقل من بيعه
     if not (0.001 <= sell <= 5000 and 0.001 <= buy <= 5000):
         raise ValueError("implausible %s buy=%s sell=%s" % (code, buy, sell))
     dec = 3 if buy < 1 else 2
@@ -607,7 +609,7 @@ def _scorers_for(gid):
     return goals
 
 
-SPORT_STORE = "/downloads/egynews/sport_results.json"
+SPORT_STORE = os.path.join(HERE, "sport_results.json")
 
 
 def _sport_store_load():
@@ -802,7 +804,7 @@ def main():
 
     fx = first_ok([("365scores", sport_fixtures)], "fixtures") or []
     if fx:
-        with open("/downloads/egynews/fixtures.json", "w", encoding="utf-8") as f:
+        with open(os.path.join(HERE, "fixtures.json"), "w", encoding="utf-8") as f:
             json.dump({"generated_at": datetime.datetime.now(CAIRO).isoformat(),
                        "source": "365scores.com", "date": datetime.datetime.now(CAIRO).strftime("%Y-%m-%d"),
                        "matches": [{"home": m["home"], "away": m["away"], "league": m["league"],
@@ -816,7 +818,7 @@ def main():
     if not places:
         # مصدر الطقس فشل: نعرض آخر قراءة محفوظة بنفس وقتها بدل ما تاب الطقس يفضى
         try:
-            old = json.load(open("/downloads/egynews/weather.json", encoding="utf-8"))
+            old = json.load(open(os.path.join(HERE, "weather.json"), encoding="utf-8"))
             places = old.get("places") or []
             if places:
                 print("weather: reusing last saved reading from %s" % old.get("generated_at", "?"),
@@ -826,14 +828,14 @@ def main():
     if places:
         items.extend(weather_all(places))
     if fresh and places:
-        with open("/downloads/egynews/weather.json", "w", encoding="utf-8") as f:
+        with open(os.path.join(HERE, "weather.json"), "w", encoding="utf-8") as f:
             json.dump({"generated_at": datetime.datetime.now(CAIRO).isoformat(),
                        "source": "open-meteo.com", "places": places}, f, ensure_ascii=False, indent=1)
         print("weather.json %d places" % len(places), file=sys.stderr)
 
     wm = first_ok([("tradingview", world_markets)], "world")
     if wm:
-        with open("/downloads/egynews/world.json", "w", encoding="utf-8") as f:
+        with open(os.path.join(HERE, "world.json"), "w", encoding="utf-8") as f:
             json.dump(wm, f, ensure_ascii=False, indent=1)
         print("world.json " + " ".join("%s=%d" % (r["name"], len(r["items"])) for r in wm["regions"]),
               file=sys.stderr)
@@ -842,7 +844,7 @@ def main():
     for it in items:
         counts[it["group"]] = counts.get(it["group"], 0) + 1
     out = {"generated_at": datetime.datetime.now(CAIRO).isoformat(), "items": items}
-    with open("/downloads/egynews/numbers.json", "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "numbers.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("items " + " ".join("%s=%d" % (k, v) for k, v in counts.items()) + " total=%d" % len(items),
           file=sys.stderr)
