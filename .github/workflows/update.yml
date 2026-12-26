@@ -79,6 +79,9 @@ jobs:
             sleep 10
             git fetch origin main
             git reset --soft origin/main
+            # ملفات .github لازم تفضل زي ما هي على الريموت: التوكن ماعندوش صلاحية workflows،
+            # فأي محاولة لدفع تغيير فيها بترفض الـpush كله (حصل ٢٦/١٢ ١٠:٢٠).
+            git checkout origin/main -- .github 2>/dev/null || true
             git commit -m "تحديث تلقائي $(date -u +%FT%TZ)" || true
           done
           echo "::error::push فشل بعد 5 محاولات"
