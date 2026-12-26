@@ -71,15 +71,17 @@ jobs:
           git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"
           # الساندبوكس بيكتب برضه على نفس الريبو، فممكن يحصل رفض push لو حد سبقنا.
           # بنعمل fetch + reset --soft على أحدث main (الملفات المتولدة بتفضل في الـindex) وبنجرب تاني.
-          for i in 1 2 3; do
+          # الساندبوكس بيكتب على نفس الريبو، فممكن يحصل رفض push لو سبقنا بثانية.
+          # ٥ محاولات بفاصل ١٠ ثواني — الفشل الحقيقي المسجَّل (٢٦/١٢ ٠٤:١٩) كان رفض ×٣ ورا بعض.
+          for i in 1 2 3 4 5; do
             if git push; then echo "push ok (attempt $i)"; exit 0; fi
             echo "push rejected — retry $i"
+            sleep 10
             git fetch origin main
             git reset --soft origin/main
             git commit -m "تحديث تلقائي $(date -u +%FT%TZ)" || true
-            sleep 5
           done
-          echo "::error::push فشل بعد 3 محاولات"
+          echo "::error::push فشل بعد 5 محاولات"
           exit 1
 
       - name: تنظيف المفتاح
