@@ -1,0 +1,29 @@
+name: beat
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: nabd-beat
+  cancel-in-progress: false
+permissions:
+  actions: write
+jobs:
+  poke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dispatch update if idle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          R="${{ github.repository }}"
+          ST=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$R/actions/workflows/update.yml/runs?per_page=3" \
+            | grep -o '"status": *"[a-z_]*"' | head -3 || true)
+          echo "$ST"
+          if echo "$ST" | grep -qE 'in_progress|queued'; then echo "run already active — skip"; exit 0; fi
+          curl -sS -o /dev/null -w 'dispatch=%{http_code}\n' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$R/actions/workflows/update.yml/dispatches" \
+            -d '{"ref":"main"}'
