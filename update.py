@@ -297,8 +297,9 @@ def article_page(u, title=""):
         hs = [clean(h) for h in re.findall(r"(?is)<h[123][^>]*>(.*?)</h[123]>", blk)]
         hs = [h for h in hs if len(h) > 8]
         tw = _words(title) if title else set()
-        untied = [h for h in hs if tw and not (_words(h) & tw)]
-        if len(untied) >= 2:        # عناوين أخبار تانية جوه البلوك = صفحة قوايم
+        # عنوان خبر تاني = طويل ومش متصل بعنوان الخبر (العناوين الفرعية قصيرة ومش مقياس)
+        untied = [h for h in hs if tw and len(h) > 25 and not (_words(h) & tw)]
+        if len(untied) >= 2:
             return "", img
         if hs and tw and not (_words(hs[0]) & tw):
             return "", img
