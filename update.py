@@ -1329,6 +1329,9 @@ def apply_explain_gate(items):
         dl_ok = bool((it.get("dalala") or "").strip())
         if kh_ok:
             stats["real"] += 1
+            if not dl_ok:      # الشرح مش شرط للدلالة — بس لازم سطر دلالة يطلع
+                it["dalala"] = _numbers_dalala(it) or (ea.DALALA.get(it.get("tab")) or ea.DALALA["world"])
+                stats["dalala_template"] += 1
             keep.append(it)
             continue
         k = url_key(it.get("url"))
