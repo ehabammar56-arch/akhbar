@@ -97,64 +97,11 @@ def build_khulasa(it):
         line = first_sentences(cut_title_prefix(title, summ), 220)
         if line and adds_info(line, title):
             return line
-        # محاولة تانية: الجمل المتصلة بالعنوان بس (بعد ما اتشالت قوايم/تعليقات)
-        tw = set(_cw(title))
-        tied = [q.strip() for q in re.split(r'(?<=[.!؟])\s+|\n+', summ)
-                if len(q.strip().split()) >= 6 and (set(_cw(q)) & tw)]
-        if tied:
-            cand = ' '.join(tied[:2])[:220].strip()
-            if cand and adds_info(cand, title):
-                return cand
     k = clean(it.get('khulasa'))
     if k and adds_info(k, title):
         return k
     # مفيش شرح حقيقي — منكتبش الاحتياطي هنا. update.py بيأجّل الكارت ٣ ساعات وبعدها بيحط الاحتياطي.
     return None
-
-
-DALALA_KEYS = ("سعر", "أسعار", "تكلفة", "جنيه", "دولار", "فائدة", "تضخم", "رسوم", "دعم", "قرار",
-               "مواطن", "مستثمر", "سوق", "شركات", "مصانع", "إنتاج", "تصدير", "استيراد", "وظائف",
-               "مستهلك", "بنزين", "كهرباء", "إيجار", "شحن", "تأمين", "ضرائب", "جمارك", "معاش",
-               "أجور", "ميزانية", "عجز", "احتياطي", "سيولة", "مؤشر", "أسهم", "تداول", "عائد")
-
-
-def build_dalala(it):
-    """«الدلالة ليك» من نص الخبر نفسه: جملة أثر من الفقرة التانية/التالتة (مش الأولى)،
-    أو من بند أرقام مربوط بنفس الرقم. مفيش → None (البوابة بتحط قالب وتعدّه)."""
-    title = it.get('title') or ''
-    kh = clean(it.get('khulasa') or '')
-    sents = []
-    for src in (it.get('summary'), it.get('khulasa')):
-        if not src:
-            continue
-        for q in re.split(r'(?<=[.!؟])\s+|\n+', str(src)):
-            q = clean(q)
-            if len(q.split()) >= 6 and len(q) <= 220:
-                sents.append(q)
-    seen = set()
-    tw = set(_cw(title))
-    kw = set(_cw(kh))
-    scored = []
-    for pos, q in enumerate(sents):
-        if q in seen or q.startswith('التفاصيل في المصدر'):
-            continue
-        seen.add(q)
-        if kh and (q in kh or kh in q):
-            continue
-        qw = set(_cw(q))
-        if not ((tw & qw) or (kw & qw)):
-            continue
-        hits = sum(1 for k in DALALA_KEYS if k in q)
-        has_num = bool(re.search(r'\d', q))
-        if not hits and not has_num:
-            continue
-        # الجملة الأولى غالبًا تفاصيل الحدث: نفضّلها الأخيرة في الترتيب
-        score = hits * 2 + (2 if has_num else 0) + (2 if pos > 0 else 0) + (1 if (tw & qw) else 0)
-        scored.append((score, -pos, q))
-    if not scored:
-        return None
-    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return scored[0][2]
 
 
 def main():

@@ -294,17 +294,8 @@ def article_page(u):
              or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', body))
         blk = m.group(1) if m else body
         ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
-        out, seen = [], set()
-        for x in ps:
-            t = clean(x)
-            if len(t) <= 40 or _looks_nav(t):
-                continue
-            k = re.sub(r"\W+", "", t)[:60]
-            if k in seen:
-                continue          # تعليق صورة مكرر حرفيًا
-            seen.add(k)
-            out.append(t)
-        return "\n".join(out), img
+        txt = " ".join(clean(x) for x in ps if len(clean(x)) > 40)
+        return txt, img
     except Exception:
         return "", ""
 
@@ -325,55 +316,16 @@ def summary_of(desc, title):
     return s
 
 
-NAV_BLOCK = re.compile(r"(الأكثر قراءة|الأكثر مشاهدة|اقرأ (أيضًا|ايضا|أيضا)|شاهد (أيضًا|ايضا)|قد يهمك|"
-                         r"موضوعات ذات صلة|المزيد من|تابعنا|اشترك|تصوير|صورة أرشيفية|صور|فيديو|"
-                         r"Getty|AFP|Reuters|Shutterstock|نشر في|آخر تحديث|حفظ المقال|شارك)")
-
-
-def _looks_nav(t):
-    """سطر من قايمة جانبية أو تعليق صورة — مش متن خبر."""
-    t = (t or "").strip()
-    if not t:
-        return True
-    if NAV_BLOCK.search(t):
-        return True
-    if len(t) < 60 and not re.search(r"[.!؟]$", t):
-        return True          # عنوان قصير من غير نهاية جملة
-    if t.count(":") >= 2:
-        return True
-    return False
-
-
 def from_article(txt, title):
     """ملخص من نص الخبر نفسه، من غير تأليف."""
     if not txt or len(txt) < 80:
         return None
-    # فقرات بس، ونبدأ من أول فقرة متصلة بالعنوان — بلوكات «الأكثر قراءة» وقوايم جانبية
-    # وتعليقات الصور بتتشال قبل التوليد (٢٧/١٢: كانت بتطلّع شرح عن خبر تاني).
-    paras = [x.strip() for x in re.split(r"\n+", txt) if x.strip()]
-    tw = _words(title)
-    start = None
-    for i, x in enumerate(paras):
-        if _looks_nav(x):
-            continue
-        if not tw or (_words(x) & tw):
-            start = i
-            break
-    if start is None:
-        return None
-    parts = []
-    for x in paras[start:]:
-        if _looks_nav(x):
-            break
-        parts.extend([q for q in re.split(r"(?<=[.!؟])\s+", x) if q.strip()])
+    parts = re.split(r"(?<=[.!؟])\s+", txt)
     s = ""
     for p in parts:
         if len(s) > 600:
             break
         if len(p) < 25:
-            continue
-        # جمل تمهيدية مش عن الخبر (تعليق صورة/سطر مقطوع) ما تبدأش الشرح
-        if not s and tw and not (_words(p) & tw):
             continue
         s = (s + " " + p).strip()
     if len(s) < 60:
@@ -1223,35 +1175,6 @@ def _age_hours(ts, now):
         return 999.0
 
 
-_NUMBERS_CACHE = {}
-
-
-def _numbers_dalala(it):
-    """دلالة كارت أرقام: من الرقم المنشور في تاب «أرقام» نفسه، مش جملة عامة."""
-    try:
-        if not _NUMBERS_CACHE:
-            _d = json.load(open(os.path.join(HERE, "numbers.json"), encoding="utf-8"))
-            _NUMBERS_CACHE["items"] = _d.get("items") or []
-        cand = _NUMBERS_CACHE["items"]
-    except Exception:
-        return None
-    hay = (it.get("title") or "") + " " + (it.get("summary") or "")
-    best = None
-    for c in cand:
-        lab = (c.get("label") or "").strip()
-        if not lab or lab not in hay:
-            continue
-        if best is None or len(lab) > len(best.get("label") or ""):
-            best = c
-    if not best:
-        return None
-    val = (best.get("sell") or best.get("buy") or best.get("value") or "").strip()
-    if not val:
-        return None
-    at = (best.get("at") or "").strip()
-    return "%s عند %s (تحديث %s) — الرقم المنشور في تاب أرقام." % (best.get("label"), val, at or "—")
-
-
 def apply_explain_gate(items):
     """شرح حقيقي، أو تأجيل لحد ٣ ساعات، أو احتياطي. بيرجّع (items, deferred, stats, log)."""
     try:
@@ -1289,8 +1212,6 @@ def apply_explain_gate(items):
         prev_map = {}
     now = datetime.datetime.now(CAIRO)
     filled = 0
-    dal_filled = 0
-    _TEMPLATES = set((getattr(ea, "DALALA", {}) or {}).values())
     for it in items:
         if _is_real_explain(it.get("khulasa")):
             it["pending_explain"] = False
@@ -1308,26 +1229,13 @@ def apply_explain_gate(items):
         else:
             it["khulasa"] = ""
             it["pending_explain"] = True
-        cur_dl = (it.get("dalala") or "").strip()
-        if (not cur_dl) or cur_dl in _TEMPLATES or not _tied_to_title(cur_dl, it.get("title")):
-            d = None
-            if ea is not None:
-                try:
-                    d = ea.build_dalala(it)
-                except Exception:
-                    d = None
-            if d and _tied_to_title(d, it.get("title")):
-                it["dalala"] = d
-                dal_filled += 1
-            else:
-                it["dalala"] = ""
+        if not (it.get("dalala") or "").strip() and ea is not None:
+            it["dalala"] = ea.DALALA.get(it.get("tab"), ea.DALALA["world"])
     keep, deferred, log = [], [], []
-    stats = {"real": 0, "filled": filled, "dal_filled": dal_filled, "numbers": 0, "timeout": 0,
-             "deferred": 0, "reinject": 0, "floor": 0, "dalala_template": 0}
+    stats = {"real": 0, "filled": filled, "numbers": 0, "timeout": 0, "deferred": 0,
+             "reinject": 0, "floor": 0}
     for it in items:
-        kh_ok = _is_real_explain(it.get("khulasa"))
-        dl_ok = bool((it.get("dalala") or "").strip())
-        if kh_ok:
+        if _is_real_explain(it.get("khulasa")):
             stats["real"] += 1
             keep.append(it)
             continue
@@ -1338,26 +1246,16 @@ def apply_explain_gate(items):
         rec = {"url": it.get("url"), "title": (it.get("title") or "")[:90],
                "age_h": round(age_def, 2), "breaking": bool(it.get("breaking"))}
         if _numbers_card(it):
-            if not kh_ok:
-                it["khulasa"] = explain_fallback(it.get("source"))
-                stats["numbers"] += 1
-            if not dl_ok:
-                it["dalala"] = _numbers_dalala(it) or (ea.DALALA.get(it.get("tab")) or ea.DALALA["world"])
-                stats["dalala_template"] += 1
-                rec["dalala_reason"] = "numbers"
+            it["khulasa"] = explain_fallback(it.get("source"))
             it["pending_explain"] = False
             rec["reason"] = "numbers"
+            stats["numbers"] += 1
             keep.append(it)
         elif age_def >= EXPLAIN_GRACE_H:
-            if not kh_ok:
-                it["khulasa"] = explain_fallback(it.get("source"))
-                stats["timeout"] += 1
-            if not dl_ok:
-                it["dalala"] = _numbers_dalala(it) or (ea.DALALA.get(it.get("tab")) or ea.DALALA["world"])
-                stats["dalala_template"] += 1
-                rec["dalala_reason"] = "dalala_template"
+            it["khulasa"] = explain_fallback(it.get("source"))
             it["pending_explain"] = False
             rec["reason"] = "timeout_3h"
+            stats["timeout"] += 1
             keep.append(it)
         else:
             d = dict(it)
@@ -1376,9 +1274,6 @@ def apply_explain_gate(items):
         age_def = _age_hours(first, now) if first else _age_hours(it.get("published"), now)
         if age_def >= EXPLAIN_GRACE_H:
             it["khulasa"] = explain_fallback(it.get("source"))
-            if not (it.get("dalala") or "").strip():
-                it["dalala"] = _numbers_dalala(it) or (ea.DALALA.get(it.get("tab")) or ea.DALALA["world"])
-                stats["dalala_template"] += 1
             it["pending_explain"] = False
             keep.append(it)
             kept_keys.add(k)
@@ -1393,9 +1288,6 @@ def apply_explain_gate(items):
             d = deferred.pop(0)
             it = {kk: vv for kk, vv in d.items() if kk != "defer_since"}
             it["khulasa"] = explain_fallback(it.get("source"))
-            if not (it.get("dalala") or "").strip():
-                it["dalala"] = _numbers_dalala(it) or (ea.DALALA.get(it.get("tab")) or ea.DALALA["world"])
-                stats["dalala_template"] += 1
             it["pending_explain"] = False
             keep.append(it)
             stats["floor"] += 1
