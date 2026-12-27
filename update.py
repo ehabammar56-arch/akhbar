@@ -301,7 +301,7 @@ def article_page(u, title=""):
         untied = [h for h in hs if tw and len(h) > 25 and not (_words(h) & tw)]
         if len(untied) >= 2:
             return "", img
-        if hs and tw and not (_words(hs[0]) & tw):
+        if hs and tw and not (_words(hs[0]) & tw) and len(untied) >= 1 and len(hs) >= 3:
             return "", img
         ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
         out, seen = [], set()
