@@ -1,14 +1,10 @@
 name: beat
-# شبكة أمان للجدولة: GitHub بيأخّر أو بيشيل كرون update.yml.
-# 1) كرون كل ٥ دقايق (احتياطي)
-# 2) سلسلة: كل تشغيل لـupdate.yml بيفعّل الجوب ده، يستنى ٣ دقايق، وبعدين يدفع التشغيل اللي بعده
-#    - دي مش بتعتمد على كرون خالص. السلسلة بتشتغل في ساعات السوق المصري بس (9-15 القاهرة، الأحد-الخميس).
+# شبكة أمان للجدولة. GitHub بيأخّر أو بيشيل الكرون، والأحداث المتولدة بـGITHUB_TOKEN
+# مش بتفعّل وركفلوهات تانية (حماية من التكرار) - فالسلسلة العادية بتموت بعد خطوة.
+# الحل: الجوب ده بيلفّ بنفسه ~50 دقيقة، وكل لفة بيدفع update.yml لو مفيش تشغيل شغال.
 on:
   schedule:
     - cron: '*/5 * * * *'
-  workflow_run:
-    workflows: ["تحديث نبض — أخبار وأرقام"]
-    types: [completed]
   workflow_dispatch:
 concurrency:
   group: nabd-beat
@@ -18,36 +14,31 @@ permissions:
 jobs:
   poke:
     runs-on: ubuntu-latest
+    timeout-minutes: 58
     steps:
-      - name: chain wait (market hours only)
-        if: github.event_name == 'workflow_run'
-        run: |
-          export TZ=Africa/Cairo
-          D=$(date +%u); H=$(date +%H)
-          echo "cairo dow=$D hour=$H"
-          if { [ "$D" -ge 1 ] && [ "$D" -le 4 ]; } || [ "$D" = "7" ]; then
-            if [ "$H" -ge 9 ] && [ "$H" -lt 15 ]; then
-              echo "market hours - sleeping 180s before next dispatch"
-              sleep 180
-            else
-              echo "off market - no chain"
-              exit 0
-            fi
-          else
-            echo "weekend - no chain"
-            exit 0
-          fi
-      - name: dispatch update if idle
+      - name: loop dispatch every ~5 min (market hours only)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -u
           R="${{ github.repository }}"
-          ST=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$R/actions/workflows/update.yml/runs?per_page=3" \
-            | grep -o '"status": *"[a-z_]*"' | head -3 || true)
-          echo "$ST"
-          if echo "$ST" | grep -qE 'in_progress|queued'; then echo "run already active - skip"; exit 0; fi
-          curl -sS -o /dev/null -w 'dispatch=%{http_code}\n' -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$R/actions/workflows/update.yml/dispatches" \
-            -d '{"ref":"main"}'
+          for i in $(seq 1 10); do
+            export TZ=Africa/Cairo
+            D=$(date +%u); H=$(date +%H)
+            if ! { { [ "$D" -ge 1 ] && [ "$D" -le 4 ]; } || [ "$D" = "7" ]; } || [ "$H" -lt 9 ] || [ "$H" -ge 15 ]; then
+              echo "off market (dow=$D hour=$H) - stop loop"; exit 0
+            fi
+            ST=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$R/actions/workflows/update.yml/runs?per_page=3" \
+              | grep -o '"status": *"[a-z_]*"' | head -3 || true)
+            if echo "$ST" | grep -qE 'in_progress|queued'; then
+              echo "iteration $i: run active - wait"
+            else
+              curl -sS -o /dev/null -w "iteration $i: dispatch=%{http_code}\n" -X POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$R/actions/workflows/update.yml/dispatches" \
+                -d '{"ref":"main"}'
+            fi
+            sleep 240
+          done
+          echo "loop done"
