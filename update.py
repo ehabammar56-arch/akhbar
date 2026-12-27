@@ -275,8 +275,8 @@ def decode(u):
         return None
 
 
-def article_page(u):
-    """(نص الخبر, صورة og:image) من صفحة المصدر."""
+def article_page(u, title=""):
+    """(نص الخبر, صورة og:image) من صفحة المصدر. بيرجع "" لو الصفحة فيها أكتر من خبر."""
     try:
         b = get_hard(u)
         img = ""
@@ -293,6 +293,13 @@ def article_page(u):
         m = (re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
              or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', body))
         blk = m.group(1) if m else body
+        # استخراج مدمج (أكتر من عنوان) أو بيبدأ بعنوان تاني = صفحة قوايم → نرفض الاستخراج كله
+        hs = [clean(h) for h in re.findall(r"(?is)<h[123][^>]*>(.*?)</h[123]>", blk)]
+        hs = [h for h in hs if len(h) > 8]
+        if len(set(hs)) >= 2:
+            return "", img
+        if hs and title and not (_words(hs[0]) & _words(title)):
+            return "", img
         ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
         out, seen = [], set()
         for x in ps:
@@ -591,7 +598,7 @@ def build_item(c, curated):
         tkey = "t:" + re.sub(r"[^؀-ۿA-Za-z0-9]", "", title)[:45]
         if curated.get(tkey):
             cur = dict(cur, **curated[tkey])
-    art_text, art_img = article_page(url)
+    art_text, art_img = article_page(url, title)
     summ = clean(cur.get("summary") or "")
     if not summ:
         for cand in (clean(from_article(art_text, title) or ""), clean(summary_of(c["desc"], title) or "")):
@@ -1252,6 +1259,50 @@ def _numbers_dalala(it):
     return "%s عند %s (تحديث %s) — الرقم المنشور في تاب أرقام." % (best.get("label"), val, at or "—")
 
 
+ENTITY_TERMS = ("الدعم السريع", "البنك المركزي", "بورصة مصر", "البورصة المصرية", "مؤشر EGX",
+                "سعر الدولار", "الفيدرالي الأمريكي", "وول ستريت", "أوبك", "حماس", "حزب الله",
+                "الاتحاد الأوروبي", "الأمم المتحدة", "مجلس الأمن", "البنك الدولي", "صندوق النقد",
+                "الدوري المصري", "دوري أبطال أوروبا", "الأهلي", "الزمالك", "بيراميدز",
+                "قناة السويس", "الجنيه المصري", "الذهب عيار", "الغاز الطبيعي", "الناتو", "أوبك+",
+                "النفط", "الذهب", "الدولار", "البورصة", "المؤشر", "اليورو", "القمح",
+                "الكهرباء", "الغاز", "الأسهم", "السهم", "الإيجار", "الرسوم")
+
+
+def title_df(items):
+    """تكرار كل كلمة في عناوين الإصدار — الكلمة النادرة (١-٢ عنوان) بتعتبر كيان."""
+    df = {}
+    for it in items:
+        for w in set(_norm(x) for x in re.findall(r"[\u0600-\u06FF]{3,}", it.get("title") or "")):
+            if w and w not in AR_STOP:
+                df[w] = df.get(w, 0) + 1
+    return df
+
+
+def entities_of(t, df):
+    """كيانات: أرقام، مصطلحات مركّبة، وكلمات نادرة في الإصدار (أسماء أعلام).
+    الكلمة الشائعة (بتتكرر في عناوين كتير) مش كيان — عشان «العراق» ما تعديش دلالة خبر سوداني."""
+    out = set()
+    t = t or ""
+    for m in re.finditer(r"\d+(?:[.,]\d+)?", t):
+        out.add("n:" + m.group())
+    for term in ENTITY_TERMS:
+        if term in t:
+            out.add("e:" + term)
+    for w in re.findall(r"[\u0600-\u06FF]{4,}", t):
+        nw = _norm(w)
+        if not nw or nw in AR_STOP:
+            continue
+        if df.get(nw, 0) <= 2:
+            out.add("w:" + nw)
+    return out
+
+
+def _dalala_tied(dl, it, df):
+    if not (dl or "").strip():
+        return False
+    return bool(entities_of(dl, df) & entities_of(it.get("title") or "", df))
+
+
 def apply_explain_gate(items):
     """شرح حقيقي، أو تأجيل لحد ٣ ساعات، أو احتياطي. بيرجّع (items, deferred, stats, log)."""
     try:
@@ -1288,8 +1339,10 @@ def apply_explain_gate(items):
     except Exception:
         prev_map = {}
     now = datetime.datetime.now(CAIRO)
+    _df = title_df(items)
     filled = 0
     dal_filled = 0
+    stats_pre_reject = []
     _TEMPLATES = set((getattr(ea, "DALALA", {}) or {}).values())
     for it in items:
         if _is_real_explain(it.get("khulasa")):
@@ -1309,21 +1362,25 @@ def apply_explain_gate(items):
             it["khulasa"] = ""
             it["pending_explain"] = True
         cur_dl = (it.get("dalala") or "").strip()
-        if (not cur_dl) or cur_dl in _TEMPLATES or not _tied_to_title(cur_dl, it.get("title")):
+        if (not cur_dl) or cur_dl in _TEMPLATES or not _dalala_tied(cur_dl, it, _df):
+            if cur_dl and cur_dl not in _TEMPLATES:
+                stats_pre_reject.append({"url": it.get("url"), "title": (it.get("title") or "")[:80],
+                                         "reason": "dalala_untied", "dalala": cur_dl[:120]})
             d = None
             if ea is not None:
                 try:
                     d = ea.build_dalala(it)
                 except Exception:
                     d = None
-            if d and _tied_to_title(d, it.get("title")):
+            if d and _dalala_tied(d, it, _df):
                 it["dalala"] = d
                 dal_filled += 1
             else:
                 it["dalala"] = ""
     keep, deferred, log = [], [], []
     stats = {"real": 0, "filled": filled, "dal_filled": dal_filled, "numbers": 0, "timeout": 0,
-             "deferred": 0, "reinject": 0, "floor": 0, "dalala_template": 0}
+             "deferred": 0, "reinject": 0, "floor": 0, "dalala_template": 0,
+             "dalala_rejected": 0, "dalala_untied": 0, "dalala_fixed": 0}
     for it in items:
         kh_ok = _is_real_explain(it.get("khulasa"))
         dl_ok = bool((it.get("dalala") or "").strip())
@@ -1405,6 +1462,22 @@ def apply_explain_gate(items):
             log.append({"url": it.get("url"), "title": (it.get("title") or "")[:90],
                         "age_h": round(_age_hours(it.get("published"), now), 2), "reason": "floor"})
     keep.sort(key=lambda i: i.get("published") or "", reverse=True)
+    # بوابة: ممنوع يطلع بند بدلالة حقيقية مش متصلة بعنوانه بكيان
+    _tmpl_vals = set((getattr(ea, "DALALA", {}) or {}).values())
+    for _it in keep:
+        _dl = (_it.get("dalala") or "").strip()
+        if _dl and _dl not in _tmpl_vals and not _dl.endswith("تاب أرقام.") and not _dalala_tied(_dl, _it, _df):
+            _it["dalala"] = _numbers_dalala(_it) or (ea.DALALA.get(_it.get("tab")) or ea.DALALA["world"])
+            stats["dalala_fixed"] += 1
+            log.append({"url": _it.get("url"), "title": (_it.get("title") or "")[:90],
+                        "reason": "dalala_untied_fixed"})
+    stats["dalala_untied"] = sum(1 for _it in keep
+        if (_it.get("dalala") or "").strip()
+        and (_it.get("dalala") or "").strip() not in _tmpl_vals
+        and not (_it.get("dalala") or "").endswith("تاب أرقام.")
+        and not _dalala_tied(_it.get("dalala") or "", _it, _df))
+    stats["dalala_rejected"] = len(stats_pre_reject)
+    log = stats_pre_reject[-20:] + log
     return keep, deferred[:60], stats, log[-40:]
 
 
@@ -1632,6 +1705,9 @@ def main():
                 _b["tab"] = _tabs[0]
 
     # العتبة على عدد الكروت اللي وصلت من المصادر (قبل بوابة الشرح) — عشان التأجيل ما يتقريش كـthrottle
+    if _explain_stats.get("dalala_untied"):
+        print("GATE dalala_untied=%d — الإصدار ما بيتكتبش" % _explain_stats["dalala_untied"], file=sys.stderr)
+        sys.exit(2)
     _srcs = _pre_gate_srcs
     if _srcs < 30 or _pre_gate_n < 60:
         print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف" % (_pre_gate_n, _srcs), file=sys.stderr)
