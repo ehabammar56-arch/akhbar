@@ -1157,6 +1157,14 @@ def _numbers_card(it):
                                   "الفائدة", "التضخم"))
 
 
+def _tied_to_title(kh, title):
+    """الشرح لازم يكون عن نفس الخبر: أول جملة فيه لازم تشترك في كلمة دالة مع العنوان.
+    (اتكشف ٢٧/١٢: استخراج نص بعض الصفحات بيرجّع قوايم «الأكثر قراءة» أو تعليق صورة،
+    فالشرح يطلع عن خبر تاني — ده أسوأ من مفيش شرح.)"""
+    first = re.split(r"(?<=[.!؟])\s+", (kh or "").strip())[0]
+    return bool(_words(title) & _words(first))
+
+
 def _age_hours(ts, now):
     try:
         t = datetime.datetime.fromisoformat(str(ts))
@@ -1214,7 +1222,7 @@ def apply_explain_gate(items):
                 k = ea.build_khulasa(it)
             except Exception:
                 k = None
-        if k and _is_real_explain(k):
+        if k and _is_real_explain(k) and _tied_to_title(k, it.get("title")):
             it["khulasa"] = k
             it["pending_explain"] = False
             filled += 1
