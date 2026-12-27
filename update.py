@@ -1168,6 +1168,25 @@ def apply_explain_gate(items):
     except Exception as _e:
         print("explain_auto skip", _e, file=sys.stderr)
         ea = None
+
+    class _EaStub(object):
+        """احتياطي لو explain_auto وقع: الدلالة من تاب البند، والشرح يفضل مطلوب."""
+        DALALA = {"egypt": "خبر مصري؛ المتابعة هنا لمتابعة أثره على الأسعار والخدمات في مصر.",
+                  "world": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
+                  "markets": "خبر أسواق؛ الأسعار في التاب بتتحدث لوحدها مع كل قراءة.",
+                  "stocks": "خبر بورصة مصرية؛ الأرقام في كروت المؤشرات فوق محدثة.",
+                  "global": "خبر بورصة عالمية؛ بيأثر على شهية المخاطرة والأسواق الناشئة.",
+                  "sport": "خبر رياضي؛ مالوش أثر اقتصادي.",
+                  "weather": "خبر طقس؛ بيفرق في التنقل والزراعة والكهرباء.",
+                  "info": "معلومة عامة؛ مصدرها مكتوب جنبها.",
+                  "books": "دليل قراءة؛ مالوش أثر اقتصادي."}
+
+        @staticmethod
+        def build_khulasa(it):
+            return None
+
+    if ea is None:
+        ea = _EaStub
     prev_map = {}
     try:
         _p = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
