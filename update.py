@@ -1147,8 +1147,14 @@ def _numbers_card(it):
     hay = (it.get("title") or "") + " " + (it.get("summary") or "")
     if "البنك المركزي" in hay:
         return True
-    # كارت السوق/البورصة اللي محتواه رقم فعلي (إغلاق مؤشر، سعر ذهب/دولار، تحرك بنسبة)
-    return tab in ("markets", "stocks") and bool(re.search(r"\d", hay))
+    if not re.search(r"\d", hay):
+        return False          # مفيش رقم في الكارت — مش كارت أرقام
+    if tab in ("markets", "stocks"):
+        return True
+    # أرقام السوق اللي بتقع في تاب مصر (الذهب/الدولار/المؤشر) — الكارت برضه هو الرقم
+    return any(w in hay for w in ("الذهب", "عيار", "الجرام", "الدولار", "اليورو", "المؤشر",
+                                  "EGX", "البورصة", "الأسهم", "السهم", "البرميل", "سعر الصرف",
+                                  "الفائدة", "التضخم"))
 
 
 def _age_hours(ts, now):
