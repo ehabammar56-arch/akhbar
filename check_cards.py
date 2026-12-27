@@ -28,6 +28,10 @@ for i in pick:
     kh = (i.get('khulasa') or '').strip()
     dl = (i.get('dalala') or '').strip()
     kh_ok = bool(kh) and (kh.startswith('التفاصيل') or upd._tied_to_title(kh, i.get('title')))
+    boiler = bool(kh) and not kh.startswith('التفاصيل') and upd._is_boilerplate(kh, i)
+    dup = bool(kh) and not kh.startswith('التفاصيل') and not (upd._words(kh) - upd._words(i.get('title')))
+    if boiler or dup:
+        kh_ok = False
     if dl in tmpl or dl.endswith('تاب أرقام.'):
         dl_kind = 'قالب/أرقام'
         dl_ok = True
@@ -35,8 +39,17 @@ for i in pick:
         dl_kind = 'حقيقية'
         dl_ok = upd._dalala_tied(dl, i, df)
     bad = not (kh_ok and dl_ok)
+    why = []
+    if boiler:
+        why.append('بلربويت')
+    if dup:
+        why.append('عنوان مكرر')
+    if not dl_ok:
+        why.append('دلالة غير متصلة')
     fail += 1 if bad else 0
-    print('%s | %s | %s' % ('FAIL' if bad else 'OK  ', i.get('tab'), (i.get('title') or '')[:55]))
+    print('%s | %s | %s%s' % ('FAIL' if bad else 'OK  ', i.get('tab'), (i.get('title') or '')[:55],
+                              ('  ← ' + ' · '.join(why)) if why else ''))
     print('     نفهم إيه: %s' % kh[:100])
     print('     الدلالة [%s]: %s' % (dl_kind, dl[:100]))
 print('---\nفشل %d من %d' % (fail, len(pick)))
+sys.exit(1 if fail else 0)

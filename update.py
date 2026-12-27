@@ -1312,6 +1312,22 @@ def _dalala_tied(dl, it, df):
     return bool(entities_of(dl, df) & entities_of(it.get("title") or "", df))
 
 
+BOILER_PREFIX = ("يقدم", "نقدم", "تقدم", "موقع", "بوابة", "يغطي", "يعرض", "نعرض", "يوفر", "متابعة أخبار")
+
+
+def _is_boilerplate(kh, it):
+    """شرح بلربويت: وصف موقع/قسم، أو العنوان + اسم المصدر بس — مش شرح."""
+    k = (kh or "").strip()
+    if not k:
+        return True
+    if k.startswith(BOILER_PREFIX):
+        return True
+    tw = _words(it.get("title"))
+    sw = _words(it.get("source"))
+    extra = _words(k) - tw - sw
+    return len(extra) < 3
+
+
 def apply_explain_gate(items):
     """شرح حقيقي، أو تأجيل لحد ٣ ساعات، أو احتياطي. بيرجّع (items, deferred, stats, log)."""
     try:
@@ -1354,7 +1370,7 @@ def apply_explain_gate(items):
     stats_pre_reject = []
     _TEMPLATES = set((getattr(ea, "DALALA", {}) or {}).values())
     for it in items:
-        if _is_real_explain(it.get("khulasa")):
+        if _is_real_explain(it.get("khulasa")) and not _is_boilerplate(it.get("khulasa"), it):
             it["pending_explain"] = False
             continue
         k = None
@@ -1363,7 +1379,7 @@ def apply_explain_gate(items):
                 k = ea.build_khulasa(it)
             except Exception:
                 k = None
-        if k and _is_real_explain(k) and _tied_to_title(k, it.get("title")):
+        if k and _is_real_explain(k) and _tied_to_title(k, it.get("title")) and not _is_boilerplate(k, it):
             it["khulasa"] = k
             it["pending_explain"] = False
             filled += 1
@@ -1389,7 +1405,8 @@ def apply_explain_gate(items):
     keep, deferred, log = [], [], []
     stats = {"real": 0, "filled": filled, "dal_filled": dal_filled, "numbers": 0, "timeout": 0,
              "deferred": 0, "reinject": 0, "floor": 0, "dalala_template": 0,
-             "dalala_rejected": 0, "dalala_untied": 0, "dalala_fixed": 0}
+             "dalala_rejected": 0, "dalala_untied": 0, "dalala_fixed": 0,
+             "kh_boilerplate": 0, "kh_dup_title": 0}
     for it in items:
         kh_ok = _is_real_explain(it.get("khulasa"))
         dl_ok = bool((it.get("dalala") or "").strip())
@@ -1485,6 +1502,16 @@ def apply_explain_gate(items):
         and (_it.get("dalala") or "").strip() not in _tmpl_vals
         and not (_it.get("dalala") or "").endswith("تاب أرقام.")
         and not _dalala_tied(_it.get("dalala") or "", _it, _df))
+    # بوابة الشرح: ممنوع بلربويت أو عنوان مكرر في بند منشور
+    for _it in keep:
+        _kh = (_it.get("khulasa") or "").strip()
+        if not _kh or _kh.startswith(FALLBACK_PREFIX):
+            continue
+        if _is_boilerplate(_kh, _it):
+            _it["khulasa"] = explain_fallback(_it.get("source"))
+            stats["kh_boilerplate"] += 1
+            log.append({"url": _it.get("url"), "title": (_it.get("title") or "")[:90],
+                        "reason": "kh_boilerplate_fixed"})
     stats["dalala_rejected"] = len(stats_pre_reject)
     log = stats_pre_reject[-20:] + log
     return keep, deferred[:60], stats, log[-40:]
