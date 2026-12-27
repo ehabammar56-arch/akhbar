@@ -296,9 +296,11 @@ def article_page(u, title=""):
         # استخراج مدمج (أكتر من عنوان) أو بيبدأ بعنوان تاني = صفحة قوايم → نرفض الاستخراج كله
         hs = [clean(h) for h in re.findall(r"(?is)<h[123][^>]*>(.*?)</h[123]>", blk)]
         hs = [h for h in hs if len(h) > 8]
-        if len(set(hs)) >= 2:
+        tw = _words(title) if title else set()
+        untied = [h for h in hs if tw and not (_words(h) & tw)]
+        if len(untied) >= 2:        # عناوين أخبار تانية جوه البلوك = صفحة قوايم
             return "", img
-        if hs and title and not (_words(hs[0]) & _words(title)):
+        if hs and tw and not (_words(hs[0]) & tw):
             return "", img
         ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
         out, seen = [], set()
