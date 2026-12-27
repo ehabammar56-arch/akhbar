@@ -290,6 +290,12 @@ def article_page(u, title=""):
             if not img.startswith("http"):
                 img = ""
         body = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", b)
+        # وصف الصفحة الرسمي: مصدر نص قصير متصل بالخبر لما الاستخراج يتم رفضه
+        _md = (re.search(r'(?is)<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)', b)
+               or re.search(r'(?is)<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', b))
+        mdesc = clean(html.unescape(_md.group(1))) if _md else ""
+        if len(mdesc) < 60:
+            mdesc = ""
         m = (re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
              or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', body))
         blk = m.group(1) if m else body
@@ -300,9 +306,9 @@ def article_page(u, title=""):
         # عنوان خبر تاني = طويل ومش متصل بعنوان الخبر (العناوين الفرعية قصيرة ومش مقياس)
         untied = [h for h in hs if tw and len(h) > 25 and not (_words(h) & tw)]
         if len(untied) >= 2:
-            return "", img
+            return mdesc, img
         if hs and tw and not (_words(hs[0]) & tw) and len(untied) >= 1 and len(hs) >= 3:
-            return "", img
+            return mdesc, img
         ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", blk)
         out, seen = [], set()
         for x in ps:
@@ -314,7 +320,7 @@ def article_page(u, title=""):
                 continue          # تعليق صورة مكرر حرفيًا
             seen.add(k)
             out.append(t)
-        return "\n".join(out), img
+        return ("\n".join(out) or mdesc), img
     except Exception:
         return "", ""
 
