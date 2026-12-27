@@ -1123,6 +1123,147 @@ def build_english():
     return items
 
 
+# ─── قاعدة الشرح (قرار ٢٧/١٢ ٨:١٨م): الكارت لازم شرح حقيقي ───
+# مفيش شرح حقيقي → البند يتأجل (مش يختفي) لحد ٣ ساعات من نشره، وبعدها ينشر بالاحتياطي.
+# استثناء: أرقام السوق/البورصة والبنك المركزي — الكارت بتاعهم هو الرقم نفسه → احتياطي فورًا.
+# كل بند اتحوّل للاحتياطي أو اتأجل بيتكتب في explain_log بالسبب.
+EXPLAIN_GRACE_H = 3.0
+EXPLAIN_FLOOR = 62
+FALLBACK_PREFIX = "التفاصيل في المصدر"
+
+
+def explain_fallback(src):
+    return "%s — %s." % (FALLBACK_PREFIX, src or "المصدر")
+
+
+def _is_real_explain(kh):
+    kh = (kh or "").strip()
+    return bool(kh) and not kh.startswith(FALLBACK_PREFIX)
+
+
+def _numbers_card(it):
+    """أرقام السوق/البورصة/البنك المركزي: الكارت نفسه رقم — ميتأجلش."""
+    tab = it.get("tab") or ""
+    hay = (it.get("title") or "") + " " + (it.get("summary") or "")
+    if "البنك المركزي" in hay:
+        return True
+    # كارت السوق/البورصة اللي محتواه رقم فعلي (إغلاق مؤشر، سعر ذهب/دولار، تحرك بنسبة)
+    return tab in ("markets", "stocks") and bool(re.search(r"\d", hay))
+
+
+def _age_hours(ts, now):
+    try:
+        t = datetime.datetime.fromisoformat(str(ts))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=CAIRO)
+        return (now - t.astimezone(CAIRO)).total_seconds() / 3600.0
+    except Exception:
+        return 999.0
+
+
+def apply_explain_gate(items):
+    """شرح حقيقي، أو تأجيل لحد ٣ ساعات، أو احتياطي. بيرجّع (items, deferred, stats, log)."""
+    try:
+        import explain_auto as ea
+    except Exception as _e:
+        print("explain_auto skip", _e, file=sys.stderr)
+        ea = None
+    prev_map = {}
+    try:
+        _p = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
+        for _d in (_p.get("deferred") or []):
+            _k = url_key(_d.get("url"))
+            if _k:
+                prev_map[_k] = _d
+    except Exception:
+        prev_map = {}
+    now = datetime.datetime.now(CAIRO)
+    filled = 0
+    for it in items:
+        if _is_real_explain(it.get("khulasa")):
+            it["pending_explain"] = False
+            continue
+        k = None
+        if ea is not None:
+            try:
+                k = ea.build_khulasa(it)
+            except Exception:
+                k = None
+        if k and _is_real_explain(k):
+            it["khulasa"] = k
+            it["pending_explain"] = False
+            filled += 1
+        else:
+            it["khulasa"] = ""
+            it["pending_explain"] = True
+        if not (it.get("dalala") or "").strip() and ea is not None:
+            it["dalala"] = ea.DALALA.get(it.get("tab"), ea.DALALA["world"])
+    keep, deferred, log = [], [], []
+    stats = {"real": 0, "filled": filled, "numbers": 0, "timeout": 0, "deferred": 0,
+             "reinject": 0, "floor": 0}
+    for it in items:
+        if _is_real_explain(it.get("khulasa")):
+            stats["real"] += 1
+            keep.append(it)
+            continue
+        k = url_key(it.get("url"))
+        first = (prev_map.get(k) or {}).get("defer_since")
+        age_pub = _age_hours(it.get("published"), now)
+        age_def = _age_hours(first, now) if first else age_pub
+        rec = {"url": it.get("url"), "title": (it.get("title") or "")[:90],
+               "age_h": round(age_def, 2), "breaking": bool(it.get("breaking"))}
+        if _numbers_card(it):
+            it["khulasa"] = explain_fallback(it.get("source"))
+            it["pending_explain"] = False
+            rec["reason"] = "numbers"
+            stats["numbers"] += 1
+            keep.append(it)
+        elif age_def >= EXPLAIN_GRACE_H:
+            it["khulasa"] = explain_fallback(it.get("source"))
+            it["pending_explain"] = False
+            rec["reason"] = "timeout_3h"
+            stats["timeout"] += 1
+            keep.append(it)
+        else:
+            d = dict(it)
+            d["defer_since"] = first or it.get("published") or now.isoformat()
+            deferred.append(d)
+            rec["reason"] = "deferred" + (":breaking" if it.get("breaking") else "")
+            stats["deferred"] += 1
+        log.append(rec)
+    kept_keys = {url_key(i.get("url")) for i in keep}
+    def_keys = {url_key(d.get("url")) for d in deferred}
+    for k, d in prev_map.items():
+        if k in kept_keys or k in def_keys:
+            continue
+        it = {kk: vv for kk, vv in d.items() if kk != "defer_since"}
+        first = d.get("defer_since")
+        age_def = _age_hours(first, now) if first else _age_hours(it.get("published"), now)
+        if age_def >= EXPLAIN_GRACE_H:
+            it["khulasa"] = explain_fallback(it.get("source"))
+            it["pending_explain"] = False
+            keep.append(it)
+            kept_keys.add(k)
+            stats["reinject"] += 1
+            log.append({"url": it.get("url"), "title": (it.get("title") or "")[:90],
+                        "age_h": round(age_def, 2), "reason": "timeout_3h_reinject"})
+        else:
+            deferred.append(d)
+    if len(keep) < EXPLAIN_FLOOR and deferred:
+        deferred.sort(key=lambda x: _age_hours(x.get("published"), now))
+        while deferred and len(keep) < EXPLAIN_FLOOR:
+            d = deferred.pop(0)
+            it = {kk: vv for kk, vv in d.items() if kk != "defer_since"}
+            it["khulasa"] = explain_fallback(it.get("source"))
+            it["pending_explain"] = False
+            keep.append(it)
+            stats["floor"] += 1
+            log.append({"url": it.get("url"), "title": (it.get("title") or "")[:90],
+                        "age_h": round(_age_hours(it.get("published"), now), 2), "reason": "floor"})
+    keep.sort(key=lambda i: i.get("published") or "", reverse=True)
+    return keep, deferred[:60], stats, log[-40:]
+
+
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -1254,6 +1395,9 @@ def main():
     except Exception:
         pass
     items.sort(key=lambda i: i["published"], reverse=True)
+    _pre_gate_n = len(items)
+    _pre_gate_srcs = len({i.get("source") for i in items})
+    items, _deferred_items, _explain_stats, _explain_log = apply_explain_gate(items)
     breaking = merge_breaking([i for i in items if i.get("breaking")])
     breaking.sort(key=lambda i: i["published"], reverse=True)
     breaking = breaking[:12]
@@ -1286,6 +1430,8 @@ def main():
                "breaking_manual": manual_breaking, "daily": daily,
                "top3": pick_top3(items, curated),
                "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
+               "explain": _explain_stats, "explain_log": _explain_log,
+               "deferred": _deferred_items,
                "items": items}
     clean_data.clean_news(payload)
     dg_n = build_digest()
@@ -1341,10 +1487,14 @@ def main():
             if _b.get("tab") not in _tabs:
                 _b["tab"] = _tabs[0]
 
-    _srcs = len({i["source"] for i in items})
-    if _srcs < 30 or len(items) < 60:
-        print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف" % (len(items), _srcs), file=sys.stderr)
+    # العتبة على عدد الكروت اللي وصلت من المصادر (قبل بوابة الشرح) — عشان التأجيل ما يتقريش كـthrottle
+    _srcs = _pre_gate_srcs
+    if _srcs < 30 or _pre_gate_n < 60:
+        print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف" % (_pre_gate_n, _srcs), file=sys.stderr)
         sys.exit(2)
+    print("explain: real %d | filled %d | fallback numbers %d · timeout3h %d · floor %d · reinject %d | deferred %d | published %d" % (
+        _explain_stats["real"], _explain_stats["filled"], _explain_stats["numbers"], _explain_stats["timeout"],
+        _explain_stats["floor"], _explain_stats["reinject"], _explain_stats["deferred"], len(items)), file=sys.stderr)
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     try:
         import subprocess
