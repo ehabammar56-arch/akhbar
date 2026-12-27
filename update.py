@@ -1257,22 +1257,6 @@ def main():
     breaking = merge_breaking([i for i in items if i.get("breaking")])
     breaking.sort(key=lambda i: i["published"], reverse=True)
     breaking = breaking[:12]
-    # توحيد تاب العاجل مع تاب البند في items.
-    # (٢٧/١٢ — «إسرائيل على حافة الانفجار» كان items=world وbreaking=egypt، فطلع في شريط عاجل تاب مصر.)
-    for _b in breaking:
-        _u = (_b.get("url") or "").split("#")[0]
-        _tabs = []
-        for _i in items:
-            _iu = (_i.get("url") or "").split("#")[0]
-            if _iu == _u or _brk_same(_b.get("title") or "", _i.get("title") or ""):
-                _t = _i.get("tab")
-                if _t and _t not in _tabs:
-                    _tabs.append(_t)
-        if _tabs:
-            _b["tabs"] = _tabs
-            if _b.get("tab") not in _tabs:
-                _b["tab"] = _tabs[0]
-
     markets = []
     try:
         g = json.loads(get("https://api.gold-api.com/price/XAU"))
@@ -1341,6 +1325,22 @@ def main():
             items = payload["items"]
     except Exception as _e:
         print("classify skip", _e, file=sys.stderr)
+    # توحيد تاب العاجل مع تاب البند في items — بعد classify، لأنه هو اللي بيحسم التاب النهائي.
+    # (٢٧/١٢ — «إسرائيل على حافة الانفجار»: items=world وbreaking=egypt، فطلع في شريط عاجل تاب مصر.)
+    for _b in (payload.get("breaking") or []):
+        _u = (_b.get("url") or "").split("#")[0]
+        _tabs = []
+        for _i in items:
+            _iu = (_i.get("url") or "").split("#")[0]
+            if _iu == _u or _brk_same(_b.get("title") or "", _i.get("title") or ""):
+                _t = _i.get("tab")
+                if _t and _t not in _tabs:
+                    _tabs.append(_t)
+        if _tabs:
+            _b["tabs"] = _tabs
+            if _b.get("tab") not in _tabs:
+                _b["tab"] = _tabs[0]
+
     _srcs = len({i["source"] for i in items})
     if _srcs < 30 or len(items) < 60:
         print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف" % (len(items), _srcs), file=sys.stderr)
