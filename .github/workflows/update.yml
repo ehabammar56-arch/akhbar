@@ -64,7 +64,9 @@ jobs:
         run: |
           git config user.name "akhbar-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data.enc.json data2.enc.json data3.enc.json news.json numbers.json archive.json highlights.json digest.json weather.json world.json egfixtures.json fixtures.json company.json stocks_list.json fundamentals.json breaking.json sources.json info.json horoscope.json; do
+          # company.json وstocks_list.json ملك الساندبوكس (company.py) — ممنوع الجوب يكتبهم:
+          # تشغيل بدأ قبل دفع الساندبوكس كان بيكتب نسخته القديمة فوق الأحدث (٢٧/١٢ ٠٩:٤٤).
+          for f in data.enc.json data2.enc.json data3.enc.json news.json numbers.json archive.json highlights.json digest.json weather.json world.json egfixtures.json fixtures.json fundamentals.json; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
