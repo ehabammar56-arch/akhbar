@@ -102,12 +102,32 @@ def _arabic_source(name, url=''):
     for cand in (norm(n), norm((n or '').split('.')[0]), norm(host), norm(label)):
         if cand and cand in table:
             return table[cand]
-    return ''
+    # مش في خريطة push_send: نستخدم خريطة المصادر الموحّدة (اسم مقروء، مش دومين خام)
+    try:
+        from fix_sources import pretty
+        pretty_name = pretty(n or host)
+        if pretty_name:
+            return pretty_name
+    except Exception:
+        pass
+    return host or n
+
+
+FALLBACK_MARK = 'التفاصيل في المصدر'
+
+
+# كلام سقط من صفحة المصدر (تعليق صورة، حقوق، «اقرأ أيضا») — مش خلاصة.
+JUNK_BODY = re.compile(r'صورة أرشيفية|صور(?:ة)? أرشيف|تصوير\s*:|اقرأ أيض|اقرأ أيضاً|حقوق النشر|'
+                       r'جميع الحقوق محفوظة|\bA A\b|^وزارة الخارجية المصرية\s*-')
 
 
 def _one_sentence(it):
     for key in ('khulasa', 'summary'):
         t = re.sub(r'\s+', ' ', (it.get(key) or '')).strip()
+        if FALLBACK_MARK in t:
+            continue   # «التفاصيل في المصدر» مش جسم حقيقي — إيهاب رفضه
+        if JUNK_BODY.search(t):
+            continue   # تعليق صورة/حقوق — مش محتوى
         if len(t) >= 25:
             cut = re.split(r'(?<=[.!؟])\s', t)[0]
             if len(cut) > 140:
@@ -116,7 +136,7 @@ def _one_sentence(it):
     return ''
 
 
-def build_notice(head, it, extra_src='', url=''):
+def build_notice(head, it, extra_src='', url='', urgent=True):
     """نص الإشعار: عنوان واضح + جملة واحدة مفهومة (ولو مفيش جملة، العنوان نفسه)."""
     head = re.sub(r'\s+', ' ', (head or '')).strip()
     # المصادر بتحط «عاجل |» أو «عاجل:» في العنوان، فبنتشالها عشان ميبقاش «عاجل: عاجل»
@@ -127,11 +147,12 @@ def build_notice(head, it, extra_src='', url=''):
     tnames = [TAB_AR[t] for t in tabs if t in TAB_AR]
     tail = (' · تاب ' + ' و'.join(tnames)) if tnames else ''
     sentence = _one_sentence(it)
-    if sentence:
-        body = sentence + (' — ' + src if src else '') + tail
-    else:
-        body = head[:140] + ('…' if len(head) > 140 else '') + (' — ' + src if src else '') + tail
-    return 'عاجل: ' + head, body
+    if not sentence:
+        # مفيش خلاصة من المصدر → مفيش إشعار. «المصدر · التاب» مش محتوى،
+        # والبند يتأجل دورة لحد ما explain_auto يكتب الخلاصة (قرار الأب ٢٦/١٢).
+        return ('عاجل: ' + head if urgent else head), ''
+    body = sentence + (' — ' + src if src else '') + tail
+    return ('عاجل: ' + head if urgent else head), body
 
 
 def log_push(title, body, url='', skipped_reason='', deduped=''):
@@ -143,7 +164,7 @@ def log_push(title, body, url='', skipped_reason='', deduped=''):
     if deduped:
         rec['deduped'] = deduped
     items.append(rec)
-    items = items[-20:]
+    items = items[-200:]
     save(PUSHLOG, items)
     # الملف لازم يبقى في الموقع المنشور عشان المراجع يقراه
     try:
@@ -292,13 +313,47 @@ TAB_AR = {'egypt': 'مصر', 'world': 'عالم', 'sport': 'رياضة', 'market
           'stocks': 'البورصة المصرية', 'global': 'البورصة العالمية', 'weather': 'الطقس'}
 
 
-def _same_story(a, b):
-    """نفس الواقعة من تابين مختلفين؟ (نفس منطق فلتر التكرار)"""
+def _ent_same(a, b):
+    """بصمة الواقعة بالكيانات: أسماء مميزة مشتركة + مكان/سنة — مش صياغة العنوان."""
+    na, nb = _name_tokens(a), _name_tokens(b)
+    shared = na & nb
+    if len(shared) >= 3:
+        return True
+    if len(shared) < 2:
+        return False
+    pa, _, _ = _event_sig(a)
+    pb, _, _ = _event_sig(b)
+    if pa and pb:
+        return pa == pb
+    ya = set(re.findall(r'\b(19|20)\d{2}\b', a or ''))
+    yb = set(re.findall(r'\b(19|20)\d{2}\b', b or ''))
+    if ya and yb:
+        return bool(ya & yb)
+    return True
+
+
+def _title_sim(a, b):
+    """تشابه العنوانين: تقاطع الكلمات المفتاحية ÷ أصغر عنوان (بعد شيل كلمات الربط)."""
+    ka, kb = _keys(a or ''), _keys(b or '')
+    if not ka or not kb:
+        return 0.0
+    return len(ka & kb) / float(min(len(ka), len(kb)))
+
+
+def _canon(u):
+    u = (u or '').strip().lower().split('#')[0].split('?')[0]
+    u = re.sub(r'^https?://', '', u)
+    u = re.sub(r'^www\.', '', u)
+    return u.rstrip('/')
+
+
+def _same_story(a, b, ua=None, ub=None):
+    """نفس الخبر؟ العنوان بس — نفس الرابط أو تشابه عنوان ≥ ٧٥٪. مفيش مكان/نوع/أرقام."""
+    if ua and ub and _canon(ua) == _canon(ub):
+        return True
     if not a or not b:
         return False
-    if _similar(a, b) >= 0.6:
-        return True
-    return bool(_shared_names(a, b))
+    return _title_sim(a, b) >= 0.75
 
 
 def _event_cmp(a, b):
@@ -309,49 +364,30 @@ def _event_cmp(a, b):
     return same, na, nb
 
 
-def _is_dup(title, body, refs):
-    """يرجّع (action, reason) — action: '' يعدّي · 'dup' يتلغي · 'update' يعدّي كتحديث.
+def _is_dup(title, body, refs, url=None):
+    """قاعدة نهائية (٢٥/١٢): التكرار على العنوان بس.
 
-    refs: [(عنوان مرجعي, نص مرجعي, وقت الإرسال أو None)]
-    التشابه بيتقاس على العنوانين بس، وبصمة الحدث على العنوان + النص.
-    نفس الحدث ونفس الرقم = تكرار · الرقم زاد = تحديث (بس إشعار واحد كل 30 دقيقة) ·
-    الرقم قل أو فضل زي ما هو = تكرار · حدث مختلف = يعدّي.
-    أي مرجع بيقول «تكرار» بيغلب أي مرجع بيقول «تحديث».
+    يتلغي لو: نفس الـURL/canonical، أو تشابه العنوان ≥ ٧٥٪ (تقاطع كلمات العنوان بعد شيل كلمات الربط).
+    مفيش أي مقارنة على المكان أو نوع الحدث أو الأرقام — أي حاجة أقل من كده يتبعت.
+    refs: [(عنوان, نص, وقت الإرسال, رابط)]
     """
-    tfull = title + ' ' + (body or '')
-    acts = {}
-    for rt, rb, ts in refs:
-        rfull = (rt or '') + ' ' + (rb or '')
-        same, ma, mb = _event_cmp(tfull, rfull)
-        sim = _similar(title, rt or '')
-        if same and sim < 0.45:
-            same = False
-        if not same and sim < 0.6 and _shared_names(tfull, rfull):
-            # نفس الواقعة بصياغتين مختلفتين (مصدرين مختلفين): أسماء/كلمات مميزة مشتركة
-            same = True
-        if same:
-            if ma is not None and (mb is None or ma > mb):
-                if ts is None:
-                    acts.setdefault('update', 'نفس الحدث بعدد أكبر داخل نفس الدفعة')
-                    continue
-                try:
-                    gap = (datetime.datetime.now().astimezone() - ts).total_seconds() / 60.0
-                except Exception:
-                    gap = 999
-                if gap < 30:
-                    acts.setdefault('dup', 'نفس الحدث — اتكلمنا عنه قبل %d دقيقة' % int(gap))
-                else:
-                    acts.setdefault('update', ('تحديث بعدد أكبر (كان %d وبقى %d)' % (mb, ma))
-                                    if mb is not None else ('تحديث بعدد جديد (%d)' % ma))
-            else:
-                acts.setdefault('dup', 'نفس الحدث بنفس الرقم')
-            continue
-        if sim >= 0.6:
-            acts.setdefault('dup', 'تشابه %d%%' % int(sim * 100))
-    if 'dup' in acts:
-        return 'dup', acts['dup']
-    if 'update' in acts:
-        return 'update', acts['update']
+    cur = _canon(url)
+    best = 0.0
+    best_rt, best_ts = '', None
+    for ref in refs:
+        ref = list(ref)
+        rt = (ref[0] if len(ref) > 0 else '') or ''
+        ts = ref[2] if len(ref) > 2 else None
+        ru = ref[3] if len(ref) > 3 else None
+        if cur and ru and _canon(ru) == cur:
+            return 'dup', 'نفس الرابط (المرجع: «%s» %s)' % (
+                rt[:50], ts.strftime('%H:%M') if ts else '—')
+        sim = _title_sim(title, rt)
+        if sim > best:
+            best, best_rt, best_ts = sim, rt, ts
+    if best >= 0.75:
+        return 'dup', 'تشابه %d%% في العنوان مع «%s» %s' % (
+            int(best * 100), best_rt[:50], best_ts.strftime('%H:%M') if best_ts else '—')
     return '', ''
 
 
@@ -538,7 +574,86 @@ def main():
         import urllib.parse
         import time as _t
         news = load(os.path.join(HERE, 'news.json'), {})
+        _gen = news.get('generated_at') or '?'
+        _age = None
+        try:
+            _g = datetime.datetime.fromisoformat(_gen)
+            _age = (datetime.datetime.now(_g.tzinfo) - _g).total_seconds() / 60.0
+        except Exception:
+            pass
+        print('news.json edition %s | age %s min | items %d' %
+              (_gen, ('%.1f' % _age) if _age is not None else '?', len(news.get('items') or [])), flush=True)
         cands = [i for i in (news.get('items') or []) if i.get('breaking') and i.get('url')]
+        # لو فيه بند عاجل من غير خلاصة، شغّل explain_auto مرة واحدة قبل الإرسال
+        # (البند اللي مفيش له خلاصة مش بيتبعت، فبدون كده يتأجل للأبد).
+        if any(not _one_sentence(i) for i in cands):
+            try:
+                import subprocess as _sp
+                _sp.run(['python3', os.path.join(HERE, 'explain_auto.py')], timeout=90,
+                        stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+                news = load(os.path.join(HERE, 'news.json'), {})
+                cands = [i for i in (news.get('items') or []) if i.get('breaking') and i.get('url')]
+                print('explain_auto ran: bodies now %d/%d' % (sum(1 for i in cands if _one_sentence(i)), len(cands)), flush=True)
+            except Exception as _e:
+                print('explain_auto skipped:', str(_e)[:60], flush=True)
+        # أول لحظة شفنا فيها كل بند (بالـurl): العمر المحسوب للإشعار = الأصغر بين عمر النشر وعمر المشاهدة،
+        # عشان تأخير تصنيفنا إحنا مايقتلش خبر عاجل.
+        SEEN = os.path.join(HERE, '.seen.json')
+        try:
+            _seen = load(SEEN, {})
+        except Exception:
+            _seen = {}
+        _now_iso = datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
+        for _i in (news.get('items') or []):
+            _u = _i.get('url') or ''
+            if _u and _u not in _seen:
+                _seen[_u] = _now_iso
+        try:
+            save(SEEN, dict(list(_seen.items())[-4000:]))
+        except Exception:
+            pass
+        # الإصدار اللايف هو المرجع: أي بند عاجل في اللايف ومش في النسخة المحلية بيتضاف للمرشحين.
+        # (٢٧/١٢ — بند «حافة الانفجار» كان في لايف ٠٤:٣١ ومتبعتش غير ٠٤:٤٧ لأن نسختنا المحلية كانت ٠٣:٤٨.)
+        _lv_all = None
+        try:
+            import urllib.request as _ur2
+            _rq2 = _ur2.Request(APP + 'news.json?z=' + str(int(_t.time())),
+                                headers={'User-Agent': 'nabd-guard'})
+            _lv_all = json.loads(_ur2.urlopen(_rq2, timeout=15).read().decode('utf-8')).get('items') or []
+        except Exception as _e2:
+            print('live merge skipped:', str(_e2)[:60], flush=True)
+
+        def _age_of(it):
+            try:
+                _p = datetime.datetime.fromisoformat((it.get('published') or '').replace('Z', '+00:00'))
+                return (datetime.datetime.now(_p.tzinfo) - _p).total_seconds() / 60.0
+            except Exception:
+                return None
+
+        _live_added = []
+        if _lv_all:
+            _have = set(_canon(_c.get('url') or '') for _c in cands)
+            for _x in _lv_all:
+                if not (_x.get('breaking') and _x.get('url')):
+                    continue
+                if _canon(_x['url']) in _have:
+                    continue
+                _am = _age_of(_x)
+                if _am is not None and _am > 45:
+                    continue
+                cands.append(_x)
+                _have.add(_canon(_x['url']))
+                _live_added.append((_x.get('url'), _x.get('title') or '', _am))
+            for _u, _ti, _am in _live_added:
+                print('live-only candidate: age %s min | %s | %s' %
+                      (('%.0f' % _am) if _am is not None else '?', _ti[:50], _u), flush=True)
+
+        if '--cands' in args:
+            print('CANDIDATES (%d):' % len(cands))
+            for i in cands:
+                print('  id=%s | published=%s | breaking=%s | %s | %s' %
+                      (i.get('id') or '-', i.get('published'), i.get('breaking'),
+                       (i.get('source') or '')[:20], (i.get('title') or '')[:60]))
         manual = load(os.path.join(HERE, 'breaking.json'), {})
         pool = {}
         for name in ('news.json', 'archive.json'):
@@ -557,10 +672,11 @@ def main():
 
         # بند واحد لكل واقعة عبر التابات: نفس الخبر في تابين يتبعت مرة واحدة ويذكر التابين
         _merged = []
+        _dry_pre = '--dry' in args
         for _it in cands:
             _hit = None
             for _m in _merged:
-                if _same_story(_m.get('title') or '', _it.get('title') or ''):
+                if _same_story(_m.get('title') or '', _it.get('title') or '', _m.get('url'), _it.get('url')):
                     _hit = _m
                     break
             if _hit is None:
@@ -571,20 +687,167 @@ def main():
                 _tg = _it.get('tab')
                 if _tg and _tg not in _hit['tabs']:
                     _hit['tabs'].append(_tg)
+                # كل بند لازم يبقى له سطر: المدمج بيتسجل متخطى بسبب واضح
+                if not _dry_pre:
+                    log_push('(متخطى) ' + (_it.get('title') or '')[:80],
+                             'متخطى: نفس واقعة بند تاني في نفس الدورة (اتدمج في: %s)' % ((_hit.get('title') or '')[:60]),
+                             _it.get('url') or '', skipped_reason='مدمج — نفس الواقعة')
         cands = _merged
+        # قاعدة الأب: أي بند عاجل في اللايف عمره < ٤٥ دقيقة وبرّه قايمة المرشحين لازم يتكتب له سبب واحد.
+        if _lv_all:
+            _cset = set(_canon(_c.get('url') or '') for _c in cands)
+            for _x in _lv_all:
+                if not (_x.get('breaking') and _x.get('url')):
+                    continue
+                if _canon(_x['url']) in _cset:
+                    continue
+                _am = _age_of(_x)
+                if _am is None or _am > 45:
+                    continue
+                log_push('(متخطى) ' + (_x.get('title') or '')[:80],
+                         'متخطى: في اللايف وعمره %.0f دقيقة وبرّه قائمة المرشحين — السبب: نسختنا المحلية أقدم من اللايف' % _am,
+                         _x.get('url') or '', skipped_reason='مش مرشح')
         JUNK = re.compile(r'جدول ترتيب|مواعيد مباريات|تحديث يومي|تحديث لحظي|نتائج الجولة|ترتيب الهدافين')
-        recent = _recent_notices(6)
+        recent = _recent_notices(24)
+        # تحقق أخير: أي بند هيتبعت لازم يكون موجود في إصدار اللايف بمصدر ولينك حقيقي.
+        # (٢٦/١٢ — بند اختبار بلينك وهمي عدّى لبعت إشعار.)
+        _live_urls = {}
+        try:
+            if _lv_all is None:
+                import urllib.request as _ur
+                import time as _tt
+                _rq = _ur.Request(APP + 'news.json?z=' + str(int(_tt.time())),
+                                  headers={'User-Agent': 'nabd-guard'})
+                _lv = json.loads(_ur.urlopen(_rq, timeout=15).read().decode('utf-8'))
+                _lv_items = _lv.get('items') or []
+            else:
+                _lv_items = _lv_all
+            for _x in _lv_items:
+                _u = (_x.get('url') or '').strip()
+                if _u:
+                    _live_urls[_u] = (_x.get('source') or '').strip()
+            print('live check: %d بند في إصدار اللايف' % len(_live_urls), flush=True)
+        except Exception as _e:
+            print('live check skipped:', str(_e)[:60], flush=True)
+        # الإصدار المحلي (مسحوب من اللايف بـsync_from_repo) بيكمل التحقق:
+        # صفحات GitHub بتتأخر دقايق في النشر، فبند جديد بيبان في الملف المحلي قبل اللينك.
+        _local_urls = {}
+        _sync_ok = False
+        try:
+            _sa = datetime.datetime.fromisoformat(
+                open(os.path.join(HERE, '.synced_at'), encoding='utf-8').read().strip())
+            _sync_ok = (datetime.datetime.now().astimezone() - _sa).total_seconds() < 20 * 60
+        except Exception:
+            _sync_ok = False
+        if not _sync_ok:
+            print('local edition not trusted (no recent sync)', flush=True)
+        try:
+            for _x in ([] if not _sync_ok else (load(os.path.join(HERE, 'news.json'), {}) or {}).get('items') or []):
+                _u = (_x.get('url') or '').strip()
+                if _u:
+                    _local_urls[_u] = (_x.get('source') or '').strip()
+        except Exception:
+            pass
+
         DRY = '--dry' in args
+        # حاجز أمان: أي نسخة من الملف برّه مجلد اللايف ممنوع تبعت إشعارات.
+        # (٢٦/١٢ — نسخة اختبار في /tmp بعتت إشعار وهمي للمشتركين بالغلط.)
+        _LIVE_DIR = '/downloads/egynews'
+        if os.path.realpath(HERE) != os.path.realpath(_LIVE_DIR):
+            if not DRY:
+                print('SAFEGUARD: نسخة مش في مجلد اللايف (%s) — الإرسال متوقف، شغال dry.' % HERE, flush=True)
+            DRY = True
         sent_now, skipped, deduped = 0, 0, 0
+        _normal_sent = 0
+        _urgent_sent = 0
+        _deferred = 0
         chosen = []          # (rank, title, body, url, item) — واحد لكل واقعة في الدورة دي
+        MAX_BREAK_AGE_MIN = 180      # سقف الإرسال (خبر عادي) — بعد كده مايتبعتش
+        URGENT_AGE_MIN = 60          # فوق كده ميبقاش «عاجل»، يبقى خبر عادي
+        NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
+        _processed = set()
         for it in cands:
             url = it['url']
+            _processed.add(url)
             head = (it.get('title') or '').strip()
             if not head:
                 skipped += 1
+                if not DRY:
+                    log_push('(متخطى) بند بدون عنوان', 'متخطى: عنوان فاضي', url, skipped_reason='عنوان فاضي')
+                continue
+            # خبر أقدم من ٤٥ دقيقة ما ينفعش «عاجل» — بيفضل خبر عادي في التطبيق
+            try:
+                _pub = datetime.datetime.fromisoformat((it.get('published') or '').replace('Z', '+00:00'))
+                _now = datetime.datetime.now(_pub.tzinfo) if _pub.tzinfo else datetime.datetime.now()
+                _age = (_now - _pub).total_seconds() / 60.0
+            except Exception:
+                _age = None
+            _age_pub = _age
+            _age_seen = None
+            try:
+                _fs = _seen.get(url)
+                if _fs:
+                    _fd = datetime.datetime.fromisoformat(_fs)
+                    _age_seen = (datetime.datetime.now(_fd.tzinfo) - _fd).total_seconds() / 60.0
+            except Exception:
+                _age_seen = None
+            if _age_seen is not None and (_age is None or _age_seen < _age):
+                _age = _age_seen          # القرار يتأثر بعمر الخبر الحقيقي أو تأخير تصنيفنا — الأقرب منهما
+            # سقف صلب: خبر عمره أكتر من 3 ساعات من النشر مايتبعتش عاجل مهما كان
+            if _age_pub is not None and _age_pub > 180:
+                skipped += 1
+                if DRY:
+                    print('  TOOOLD |', it.get('source'), '|', head[:60], '| عمره %.0f دقيقة' % _age_pub)
+                else:
+                    log_push('(متخطى) ' + head[:80], 'متخطى: خبر أقدم من 3 ساعات (%.0f دقيقة)' % _age_pub, url,
+                             skipped_reason='أقدم من 3 ساعات')
+                continue
+            if _age_pub is not None and _age_pub > MAX_BREAK_AGE_MIN:
+                skipped += 1
+                if DRY:
+                    print('  OLD |', it.get('source'), '|', head[:60], '| عمره %.0f دقيقة' % _age_pub)
+                else:
+                    log_push('(متخطى) ' + head[:80], 'متخطى: خبر أقدم من %d دقيقة (%.0f)' % (MAX_BREAK_AGE_MIN, _age_pub), url,
+                             skipped_reason='أقدم من حد العجلة')
+                continue
+            # العاجل بجد: عمره من النشر ≤ 60 دقيقة. اللي دخل عندنا متأخر بيتبعت «خبر» مش «عاجل»
+            _urgent = _age_pub is None or _age_pub <= URGENT_AGE_MIN
+            if not _urgent and _normal_sent >= NORMAL_CAP:
+                skipped += 1
+                if DRY:
+                    print('  NORMALCAP |', it.get('source'), '|', head[:60])
+                else:
+                    _deferred += 1
+                    log_push('(مؤجل) ' + head[:80], 'اتأجل: فوق سقف الخبر العادي في الدورة (%d)' % NORMAL_CAP, url,
+                             skipped_reason='مؤجل — سقف الخبر العادي')
                 continue
             if url in sent:
                 skipped += 1
+                if DRY:
+                    print('  HANDLED |', it.get('source'), '|', head[:60], '| سبق التعامل مع البند')
+                else:
+                    # نكتب السطر مرة واحدة بس — مش كل دورة (كان بيعمل ٣ سطور كل ٧ دقايق)
+                    HANDLED = os.path.join(HERE, '.handled_logged.json')
+                    try:
+                        _hl = load(HANDLED, {})
+                    except Exception:
+                        _hl = {}
+                    _last = _hl.get(url)
+                    _fresh = True
+                    if _last:
+                        try:
+                            _fresh = (datetime.datetime.now().astimezone() -
+                                      datetime.datetime.fromisoformat(_last)).total_seconds() > 6 * 3600
+                        except Exception:
+                            _fresh = True
+                    if _fresh:
+                        log_push('(متخطى) ' + head[:80], 'متخطى: البند اتعالج في دورة سابقة', url,
+                                 skipped_reason='سبق التعامل مع البند')
+                        _hl[url] = datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
+                        try:
+                            save(HANDLED, dict(list(_hl.items())[-2000:]))
+                        except Exception:
+                            pass
                 continue
             if JUNK.search(head):
                 skipped += 1
@@ -602,7 +865,16 @@ def main():
                     log_push('(متخطى) ' + head[:80], 'متخطى: ' + sreason, url, skipped_reason=sreason)
                 sent.append(url)
                 continue
-            title, body = build_notice(head, it, url=url)
+            title, body = build_notice(head, it, url=url, urgent=_urgent)
+            if not body:
+                skipped += 1
+                if DRY:
+                    print('  NOBODY |', it.get('source'), '|', head[:60])
+                else:
+                    log_push('(متخطى) ' + head[:80], 'متخطى: مفيش جسم حقيقي للإشعار', url,
+                             skipped_reason='مفيش جسم حقيقي')
+                # مبنضيفهوش لـsent: ممكن الجسم يتوفر في دورة جاية، والقرار مش نهائي
+                continue
             text = title + ' ' + body
             # 1) نفس الواقعة اتبعتت في آخر 6 ساعات؟ (تشابه 60% أو نفس بصمة الحدث)
             _refs = []
@@ -611,8 +883,8 @@ def main():
                     _ts = datetime.datetime.fromisoformat(rec.get('ts', ''))
                 except Exception:
                     _ts = None
-                _refs.append((rec.get('title', ''), rec.get('body', ''), _ts))
-            action, why = _is_dup(title, body, _refs)
+                _refs.append((rec.get('title', ''), rec.get('body', ''), _ts, rec.get('url', '')))
+            action, why = _is_dup(title, body, _refs, url=url)
             if action == 'dup':
                 deduped += 1
                 if not DRY:
@@ -625,31 +897,41 @@ def main():
                 _w = why[8:] if why.startswith('تحديث ') else why
                 body = 'تحديث — ' + _w + '\n' + body
                 text = title + ' ' + body
-            # 2) نفس الواقعة من أكتر من مصدر في نفس الدورة: واحد بس، الأعلى ترتيب
+            # 2) توأم في نفس الدورة: نفس الخبر من مصدرين، نفس التاب، تشابه ≥ ٦٥٪ أو نفس الرابط.
+            #    واحد بس يتبعت (الأعلى ترتيب مصدر)، والتاني يتسجل «توأم في نفس الدورة» بمرجع للأول.
+            #    تابين مختلفين = مش توأم: نفس الخبر لازم يفضل يظهر في تاب مصر وتاب عالم.
             twin = None
-            _tact = ''
+            _tw = ''
+            _tab = it.get('tab')
             for c in chosen:
-                _tact, _tw = _is_dup(title, body, [(c[1], c[2], None)])
-                if _tact:
+                _ctab = (c[4] or {}).get('tab') if len(c) > 4 else None
+                if _tab and _ctab and _tab != _ctab:
+                    continue
+                _same_url = bool(url and len(c) > 3 and c[3] and _canon(c[3]) == _canon(url))
+                _sim = _title_sim(title, c[1] or '')
+                # كلمات مميزة مشتركة: نفس الواقعة بصياغة مختلفة (تعزي/تعازي، فيضانات/الفيضانات)
+                _shared = len(_keys(title) & _keys(c[1] or ''))
+                if _same_url or _sim >= 0.65 or _shared >= 4:
                     twin = c
+                    _tw = ('نفس الرابط' if _same_url else
+                           ('تشابه %d%% في العنوان' % int(_sim * 100) if _sim >= 0.65 else
+                            '%d كلمات مميزة مشتركة' % _shared))
                     break
             rank = _src_rank(it.get('source'))
-            if twin and _tact == 'update':
-                # نفس الحدث بعدد أكبر داخل نفس الدفعة: التحديث الجديد بياخد مكان القديم
-                chosen.remove(twin)
-                if DRY: print('  UPDATE |', it.get('source'), '|', head[:60], '| استبدل رقم أقدم')
-                twin = None
             if twin:
                 deduped += 1
                 if rank < twin[0]:
                     chosen.remove(twin)
-                    if DRY: print('  DEDUP |', twin[4].get('source'), '|', twin[1][:60], '| مصدر أقل ترتيب')
-                    else: log_push('(مكرر) ' + twin[1][:80], 'اتمنع: نفس الواقعة من مصدر أقل ترتيب', twin[3],
-                                   deduped='نفس الواقعة — اتختار مصدر أعلى')
+                    sent.append(twin[3])
+                    if DRY: print('  TWIN |', twin[4].get('source'), '|', twin[1][:60], '|', _tw, '— الأعلى ترتيب اتبعت')
+                    else: log_push('(توأم) ' + (twin[1] or '')[:80],
+                                   'توأم في نفس الدورة — %s؛ اتساب الأعلى ترتيب: «%s»' % (_tw, (title or '')[:50]),
+                                   twin[3], deduped='توأم في نفس الدورة')
                 else:
-                    if DRY: print('  DEDUP |', it.get('source'), '|', head[:60], '| المصدر الأعلى اتبعت')
-                    else: log_push('(مكرر) ' + head[:80], 'اتمنع: نفس الواقعة اتبعتت من مصدر أعلى ترتيب (%s)' % twin[4].get('source', ''),
-                                   url, deduped='نفس الواقعة — المصدر الأعلى اتبعت')
+                    if DRY: print('  TWIN |', it.get('source'), '|', head[:60], '|', _tw)
+                    else: log_push('(توأم) ' + head[:80],
+                                   'توأم في نفس الدورة — %s (المرجع: «%s»)' % (_tw, (twin[1] or '')[:50]),
+                                   url, deduped='توأم في نفس الدورة')
                     sent.append(url)
                     continue
             chosen.append((rank, title, body, url, it))
@@ -658,18 +940,137 @@ def main():
         if DRY:
             print('DRY RUN — هيتبعت %d من %d مرشح (اتمنع %d)' % (len(chosen[:6]), len(cands), deduped))
             for rank, title, body, url, it in chosen[:6]:
+                _bad = ''
+                _src_live = _live_urls.get(url)
+                _src_local = _local_urls.get(url)
+                if _live_urls or _local_urls:
+                    if _src_live is None and _src_local is None:
+                        _bad = 'مش في إصدار اللايف ولا المحلي'
+                    elif not ((_src_live or '').strip() or (_src_local or '').strip()):
+                        _bad = 'من غير مصدر'
+                elif not (it.get('source') or '').strip():
+                    _bad = 'من غير مصدر'
+                if not re.match(r'^https?://[^\s]+\.[^\s]+', url or ''):
+                    _bad = 'لينك مش صالح'
+                if _bad:
+                    print('  REFUSE |', it.get('source'), '|', title[:60], '|', _bad)
+                    continue
                 print('  SEND |', it.get('source'), '|', title[:70])
                 print('       |', body[:110])
             return
+        for rank, title, body, url, it in chosen[6:]:
+            _deferred += 1
+            log_push('(مؤجل) ' + title[:80], 'اتأجل للدورة الجاية: ترتيب المصدر %d خارج أول 6' % rank, url,
+                     skipped_reason='مؤجل — خارج أول 6')
         for rank, title, body, url, it in chosen[:6]:
+            # ممنوع إرسال بند مش في إصدار اللايف، أو من غير مصدر حقيقي، أو بلينك وهمي
+            _bad = ''
+            _src_live = _live_urls.get(url)
+            _src_local = _local_urls.get(url)
+            if _live_urls or _local_urls:
+                if _src_live is None and _src_local is None:
+                    _bad = 'مش في إصدار اللايف ولا المحلي'
+                elif not ((_src_live or '').strip() or (_src_local or '').strip()):
+                    _bad = 'من غير مصدر'
+            elif not (it.get('source') or '').strip():
+                _bad = 'من غير مصدر'
+            if not re.match(r'^https?://[^\s]+\.[^\s]+', url or ''):
+                _bad = 'لينك مش صالح'
+            if _bad:
+                print('  REFUSE |', it.get('source'), '|', title[:60], '|', _bad, flush=True)
+                log_push('(مرفوض) ' + title[:80], 'مرفوض: ' + _bad, url, skipped_reason='مرفوض — ' + _bad)
+                continue
             tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
             link = APP + '?a=' + urllib.parse.quote(url, safe='')
-            if broadcast({'title': title, 'body': body, 'url': link, 'tag': tag}):
+            _ok = broadcast({'title': title[:120], 'body': body[:220], 'url': link, 'tag': tag})
+            if _ok:
                 log_push(title, body, url)
                 sent_now += 1
-            sent.append(url)
+                if title.startswith('عاجل:'):
+                    _urgent_sent += 1
+                else:
+                    _normal_sent += 1
+                sent.append(url)
+            else:
+                log_push('(فشل إرسال) ' + title[:80], 'فشل الإرسال — هيتعاد في الدورة الجاية', url,
+                         skipped_reason='فشل الإرسال')
         save(SENT, sent[-800:])
         print('breaking sent %d | deduped %d | skipped %d | candidates %d' % (sent_now, deduped, skipped, len(cands)))
+        # قاعدة الأب (٢٨/١٢ ١:٥٩ص): كل بند عاجل في الإصدار لازم سطر.
+        _ed_breaking = [i for i in (news.get('items') or []) if i.get('breaking') and i.get('url')]
+        _unproc = [i for i in _ed_breaking if (i.get('url') or '') not in _processed]
+        if _unproc and not DRY:
+            for _i in _unproc:
+                log_push('(مؤجل) ' + (_i.get('title') or '')[:80],
+                         'اتأجل: الإصدار نزل بعد آخر دورة بوش — بيتعالج في الدورة الجاية',
+                         _i.get('url') or '', skipped_reason='مؤجل — الإصدار أحدث من الدورة')
+            print('urgent queued for next pass: %d' % len(_unproc), flush=True)
+        # تدقيق: كل بند breaking في نفس الإصدار لازم يبقى له سطر في pushlog
+        try:
+            _log = load(PUSHLOG, [])
+            _urls = {(r.get('url') or '') for r in _log}
+            _norm = lambda t: re.sub(r'[^\u0600-\u06FFA-Za-z0-9]', '', t or '')
+            _titles = [_norm(r.get('title')) for r in _log]
+            _miss = []
+            for _i in cands:
+                _u = _i.get('url') or ''
+                if _u in _urls:
+                    continue
+                _h = _norm(_i.get('title'))[:30]
+                if _h and any(_h in t for t in _titles):
+                    continue
+                _miss.append(_i)
+            # عدّاد urgent_late: بند breaking عدّى عليه أكتر من ٦٠ دقيقة من غير إشعار
+            _urgent_late = 0
+            try:
+                # أي سطر في اللوج = البند اتقرر فيه (اتبعت أو اتلغي أو اتأجل بسبب).
+                # العداد بيهمه بس البند اللي مالوش أي سطر — ده اللي ضاع فعلًا.
+                _sent_urls = {(r.get('url') or '') for r in load(PUSHLOG, [])}
+                _now2 = datetime.datetime.now().astimezone()
+                for _i in cands:
+                    if not _i.get('breaking'):
+                        continue
+                    if (_i.get('url') or '') in _sent_urls:
+                        continue
+                    try:
+                        _p = datetime.datetime.fromisoformat(_i.get('published') or '')
+                    except Exception:
+                        continue
+                    _age_min = (_now2 - _p).total_seconds() / 60.0
+                    # ٦٠–١٨٠ دقيقة = لسه في نافذة الإرسال ومع ذلك مفيش إشعار = عيب حقيقي.
+                    # أقدم من ١٨٠ = قاعدة السن، مش عيب.
+                    if 60 < _age_min <= 180:
+                        _urgent_late += 1
+            except Exception:
+                pass
+            _log2 = load(PUSHLOG, [])
+            _u2 = {(r.get('url') or '') for r in _log2}
+            _t2 = [_norm(r.get('title')) for r in _log2]
+            _unlogged = 0
+            for _i in _ed_breaking:
+                _uu = _i.get('url') or ''
+                if _uu in _u2:
+                    continue
+                _hh = _norm(_i.get('title'))[:30]
+                if _hh and any(_hh in t for t in _t2):
+                    continue
+                _unlogged += 1
+            print('AUDIT breaking=%d urgent=%d news=%d deferred=%d logged=%d missing=%d urgent_late=%d urgent_unlogged=%d' %
+                  (len(cands), _urgent_sent, _normal_sent, _deferred, len(cands) - len(_miss), len(_miss),
+                   _urgent_late, _unlogged))
+            if _unlogged:
+                print('GATE urgent_unlogged=%d — إصدار فيه بند عاجل من غير سطر' % _unlogged, flush=True)
+                sys.exit(2)
+            if _miss:
+                try:
+                    with open(os.path.join(HERE, '.findings.txt'), 'a', encoding='utf-8') as _f:
+                        _f.write('[%s] AUDIT: %d بند breaking من غير سطر: %s\n' % (
+                            datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M'), len(_miss),
+                            ' | '.join((_i.get('title') or '')[:50] for _i in _miss[:5])))
+                except Exception:
+                    pass
+        except Exception as _e:
+            print('audit fail', str(_e)[:60])
         return
     print(__doc__)
     if args[0] == '--add-enc':
