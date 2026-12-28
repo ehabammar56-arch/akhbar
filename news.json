@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-28T03:40:33.497269+02:00",
+ "generated_at": "2026-12-28T03:58:13.106661+02:00",
  "markets": [
   {
    "label": "الذهب عالميًا",
-   "value": "$3,620.71",
-   "sub": "الأونصة • 03:40",
+   "value": "$3,613.04",
+   "sub": "الأونصة • 03:58",
    "wide": true
   },
   {
@@ -14,11 +14,27 @@
   },
   {
    "label": "الذهب عيار 21 (تقريبي)",
-   "value": "≈ 5,490 ج",
+   "value": "≈ 5,475 ج",
    "sub": "الجرام • محسوب من الأونصة والدولار"
   }
  ],
  "breaking": [
+  {
+   "tab": "world",
+   "title": "نائب في حزب الله: تفاعل مواد كيميائية في معمل أدى إلى حصول انفجارات في الضاحية الجنوبية لبيروت",
+   "summary": "شهود عيان لبي بي سي ووسائل إعلام لبنانية تفيد بسماع دوي ثلاثة انفجارات متتالية في ضاحية بيروت الجنوبية، فجر الاثنين، والجيش الإسرائيلي يقول \"لم نشن غارات على الضاحية\".",
+   "khulasa": "شهود عيان لبي بي سي ووسائل إعلام لبنانية تفيد بسماع دوي ثلاثة انفجارات متتالية في ضاحية بيروت الجنوبية، فجر الاثنين، والجيش الإسرائيلي يقول \"لم نشن غارات على الضاحية\"",
+   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
+   "pending_explain": false,
+   "source": "BBC عربي",
+   "image": "https://ichef.bbci.co.uk/news/1200/branded_arabic/4655/live/052a4610-025c-11f2-9081-17f93e14a6a4.jpg",
+   "url": "https://www.bbc.com/arabic/articles/crwyyw5xyx89o",
+   "published": "2026-12-28T03:47:10+02:00",
+   "breaking": true,
+   "tabs": [
+    "world"
+   ]
+  },
   {
    "tab": "weather",
    "title": "غزة تستقبل منخفضا جويا جديدا.. أمطار ورياح وبرد يطرق أبواب خيام النازحين.. أكثر من 1.15 مليون نازح يفترشون الأرض و230 ألف أسرة تعيش فى…",
@@ -82,22 +98,6 @@
    "tabs": [
     "egypt"
    ]
-  },
-  {
-   "tab": "world",
-   "title": "شهيدان ومصابون في قصف الاحتلال الإسرائيلي مدينتي غزة وخان يونس",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — الأهرام.",
-   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
-   "pending_explain": false,
-   "source": "الأهرام",
-   "image": "",
-   "url": "https://gate.ahram.org.eg/Massai/News/6040799.aspx",
-   "published": "2026-12-27T16:52:00+02:00",
-   "breaking": true,
-   "tabs": [
-    "world"
-   ]
   }
  ],
  "breaking_manual": [],
@@ -105,18 +105,18 @@
  "top3": {
   "egypt": [
    "https://www.youm7.com/story/2026/12/28/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-28-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%B9%D9%8A%D8%A7%D8%B1-21/7670666",
-   "https://www.aljazeera.net/news/2026/12/27/%D8%A3%D8%B5%D8%AF%D8%B1-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-7-%D8%A2%D9%84%D8%A7%D9%81-%D9%81%D8%AA%D9%88%D9%89-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%81%D8%AA%D9%8A-%D9%85%D8%B5%D8%B1",
-   "https://www.vetogate.com/5800091"
+   "https://www.skynewsarabia.com/varieties/1914025-6-%D9%88%D9%81%D9%8A%D8%A7%D8%AA-%D9%8814-%D9%85%D8%B5%D8%A7%D8%A8%D8%A7-%D8%AA%D8%B3%D9%85%D9%85-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D8%A8%D8%AD%D9%81%D9%84-%D8%B2%D9%81%D8%A7%D9%81-%D9%85%D8%B5%D8%B1",
+   "https://www.aljazeera.net/news/2026/12/27/%D8%A3%D8%B5%D8%AF%D8%B1-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-7-%D8%A2%D9%84%D8%A7%D9%81-%D9%81%D8%AA%D9%88%D9%89-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%81%D8%AA%D9%8A-%D9%85%D8%B5%D8%B1"
   ],
   "world": [
    "https://www.youm7.com/story/2026/12/28/%D8%BA%D8%B2%D8%A9-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%85%D9%86%D8%AE%D9%81%D8%B6%D8%A7-%D8%AC%D9%88%D9%8A%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7-%D8%A3%D9%85%D8%B7%D8%A7%D8%B1-%D9%88%D8%B1%D9%8A%D8%A7%D8%AD-%D9%88%D8%A8%D8%B1%D8%AF-%D9%8A%D8%B7%D8%B1%D9%82-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8/7670742",
-   "https://www.france24.com/ar/%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7/20261228-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A7%D9%84%D9%83%D9%88%D9%86%D8%BA%D8%B1%D8%B3-%D9%82%D9%8A%D9%88%D8%AF-%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-   "https://www.aljazeera.net/opinions/2026/12/28/%D8%AD%D8%B5%D8%A7%D8%B1-%D9%88%D8%AD%D8%B1%D8%A8-%D8%AA%D8%B9%D8%B2-%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D9%81%D8%B9-%D8%A7%D9%84%D8%B9%D9%82%D8%AF%D9%8A%D8%A9?traffic_source=rss"
+   "https://www.skynewsarabia.com/world/1914036-%D9%85%D8%B9%D8%B6%D9%84%D8%A9-%D9%83%D9%88%D8%A8%D8%A7-%D8%B9%D8%B1%D8%B6-%D9%88%D8%B3%D8%A7%D8%B7%D8%A9-%D8%AA%D9%87%D8%AF%D9%8A%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%88%D9%86%D8%BA%D8%B1%D8%B3",
+   "https://www.france24.com/ar/%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7/20261228-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A7%D9%84%D9%83%D9%88%D9%86%D8%BA%D8%B1%D8%B3-%D9%82%D9%8A%D9%88%D8%AF-%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"
   ],
   "markets": [
    "https://www.youm7.com/story/2026/12/28/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%AA%D8%AD%D8%AA-%D8%B3%D9%82%D9%81-%D8%A7%D9%84%D9%8054-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D9%81%D9%89-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83/7670777",
    "https://www.almasryalyoum.com/news/details/4450317",
-   "https://gate.ahram.org.eg/Massai/News/6040794.aspx"
+   "https://www.alarabiya.net/alarabiya-today/2026/12/28/%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D9%88%D8%B3%D8%B7-%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B9%D8%A7%D8%A6%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7"
   ],
   "stocks": [
    "https://alborsaanews.com/2026/12/27/2016411",
@@ -126,15 +126,15 @@
  },
  "markets_note": "أسعار لحظة آخر تحديث للموقع. الذهب من gold-api، والدولار سعر مرجعي، وسعر الجرام محسوب تقريبيًا.",
  "explain": {
-  "real": 51,
-  "filled": 50,
-  "dal_filled": 20,
-  "numbers": 9,
-  "timeout": 22,
-  "deferred": 2,
-  "reinject": 0,
+  "real": 58,
+  "filled": 57,
+  "dal_filled": 21,
+  "numbers": 7,
+  "timeout": 19,
+  "deferred": 0,
+  "reinject": 2,
   "floor": 0,
-  "dalala_template": 61,
+  "dalala_template": 64,
   "dalala_rejected": 0,
   "dalala_untied": 0,
   "dalala_fixed": 0,
@@ -145,69 +145,47 @@
   {
    "url": "https://sa.investing.com/news/commodities-news/article-3478226",
    "title": "النفط يتراجع دون 90 دولاراً مع رفض إيران المفاوضات واستمرار الهجمات",
-   "age_h": 0.53,
+   "age_h": 0.82,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi8AJBVV95cUxQT0phbGpHbDVYWU5jVlhnNnpqMDl0eHFjX1B1a1pNZ19ERHcxLTE2NzQ4RWRHM0dvTUlHX1N1aXBlcUM1VlNqVWliMkNmYk90MF9kZVlqeDRtQ1NMaVlXRkczWmdTM2JsOVVxQTMyUjZKYWk5cmZZUHFabjhuM21FX1dxTS1YVHFCZXZNT1RCdk9YaDY4bnlMZ24tRnFTVzg1ZWhZTzVFakhaVUJQUXdZbE9VWjhWUG9fVzFManl5SWtiWmc0YWN5T2trZHAzTVNGZWQ0NlVvelZmc1c3bUZwOXA4ZW5RUE5ELVQ0dzltaDkwZVhhZ2JuYzdjaVBLVmFoUlRsNFNaUllEcTdDOXc1elVJNnZSWHRtSGtSYjh5U2p5Tk94aUxkR3RsX2lJbmZqM3ltbEd2N1lBMk5IcnRpcnFRNVNQQTRHYVBiZTZoSTBPUF9feU16M2NhVnNDVGRUVGpMT2ZJMGljakJHd2M3aA?oc=5",
-   "title": "لافروف: روسيا تسعى إلى سلام دائم في أوكرانيا",
-   "age_h": 0.9,
-   "breaking": false,
-   "reason": "deferred"
   },
   {
    "url": "https://www.skynewsarabia.com/varieties/1914025-6-%D9%88%D9%81%D9%8A%D8%A7%D8%AA-%D9%8814-%D9%85%D8%B5%D8%A7%D8%A8%D8%A7-%D8%AA%D8%B3%D9%85%D9%85-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D8%A8%D8%AD%D9%81%D9%84-%D8%B2%D9%81%D8%A7%D9%81-%D9%85%D8%B5%D8%B1",
    "title": "6 وفيات و14 مصابا.. \"تسمم جماعي\" بحفل زفاف في مصر",
-   "age_h": 2.72,
+   "age_h": 3.02,
    "breaking": false,
-   "reason": "deferred"
+   "dalala_reason": "dalala_template",
+   "reason": "timeout_3h"
   },
   {
    "url": "https://www.almasryalyoum.com/news/details/4450317",
    "title": "سعر الذهب في السعودية وعيار 21 اليوم الاثنين 28 ديسمبر 2026",
-   "age_h": 2.79,
+   "age_h": 3.09,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgRBVV95cUxNXzBsVVZtU1pNVlpHWnZVWTNZc0F0YmEzTGplb051OEtPdFdHeHVFX2J1TVJ3MVQ4TVdCRzJhVUhqa240NjdfeG5jbVB4TXlmQjlzdzlwa01UVVdLNWNENWU4LWNOVGJzNXNzSnlqeGlndGp0Rkl6alNkMGozR3BLTGU4cjZ2dnB6OVMxZC1uV0dOSHhJbGhJVk1fRDRaWGVWcTB1Z3gyRFk5ZllXUVFuMjlDZ29hQnNfZ0p4aUMzcGptWEwtaFpTYXdZLXNvX2NKYXFDekV1c1A2eFdzZnZlQ0FpNlB5WVVfYnJ3YUJiQmlLRVhKOU5oS1NWdmx6S3FMVVNWUTRCdTN6b3FkdEVDT293bVhuMDJxd3ZBN0hrWktZRjBYNHRZYWQ1TU5iLTJ1eWswOVBsaEtsZDExd1FmbXQ5VXlpT3hTbDU4T1pGX19WdUxYcW1nOHhQaE1ZZnJ6SXRzSlozcFUxV3l2cGQ4R09qbVBuMk1KeUoxNXRkemJVTENnbnQ2dGRXNy1YLWJWMEw4eFZUTGxfOW9zWVRsT1FMN2M1bThtOC1HYnlVMHpFeHotUXhSY3E2YTA0TDFleXB0NmhLZW55MVdXeU4yVVc2Z3cwb2JURGl0QkFtV2sxbkhoNG12U0tqRVJwcDNTQU5SSV85RktLM2x2b1lrZ0haV2hSaXd5cHhGalJ4YmtlbkJkRTIySjAyUjZ3MWtFQU1NMFZXQk9wZFlDQUHSAbMEQVVfeXFMT1k2Y0MtUnlJX2lmWVEwZW1sWXl0QW1mV2s0MWFLcHdPelp6N3pVSS1BSFpObTN6RGwzMDN5blBGdUwwZS1DMGhBUHVpWWZWaGFpYVBCTVRwZkQyR0xJYmZDYjF6UzFYTy1VZmhfTUhZTmt2TXE4NUJEUUg2RlkydGtEMmRBckFoWGlocGdkM01jT3h2YmlYbllEcVk5bGN2aHZmUDBuQkxLOTNMQXA2dmJLMG1Ral90WTdmNGhNd1JVWkFvVmYzSU5sNkNpc2ZmQXVzTFh2SGF6QTRPa1JwWWJyb28wNEFxV1E2TGc3MkFsRGpKcjVTZFRRZU5Gd0FTZ29zV0lpWGJKMHJ6UktxekkxT1ZBYUxONW9xbHRZaExkM20yMzh1UGMxb2hXcW5jVmo5RjlwUGdzcUdsUGMtU1BRTnV4WEtoV3VNRm13bl9idW9DNXo2a2NtemF6OXYwUzY0NVFhekJ4Z0N6N29GWDV6QlhBNDgzYkVCZVRlU0RKaEdhOWlIbFdIcFV0NTFISzJMTGdGc1NJdWdXMjZ3ZmYwSVVLVnBHTENNOTRtTXNZdjBpblp3Y2p3cUZhRlV1dGJHd3Q2eGU4OWQxU3hDaWRvUHFBcXVGdngwa20tanVpckdJS3ROQnBOamlHX203S1RaSVdBczdKZ1ZxMXhSU2VqNFVwb2lqNWJQdF84VmphMW43NmZpREQ5VkEzN2ZrQlExN1dwcmNsNTN5dTJ1UUp1Tzg?oc=5",
-   "title": "بعد 7 مباريات بلا فوز.. إيدي هاو مرشح لخلافة ديفيد مويس في تدريب إيفرتون",
-   "age_h": 3.73,
+   "url": "https://gate.ahram.org.eg/daily/News/205816/25/1040135/%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9--%D8%B9%D8%AF%D8%AF-%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-%D8%BA%D8%B2%D8%A9-%D9%85%D9%86%D8%B0-%D8%AA%D9%88%D9%84%D9%89-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA.aspx",
+   "title": "ارتفاع عدد شهداء غزة منذ تولى آيزنكوت",
+   "age_h": 4.17,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcmVXZ2N0SWtaX25FWHZQekhIRUR0MlJEeTZwcGhabTR3NEUtTVlFYWZpU21BSXFoRkI0X1ZGai1rZ1pWSW4wekU5aHJEMXJLV3lmYWJXYnk3cElPaEd2MEszV2dmMFBabHVUbGZwdWlOem1CbktVM3BQSHNfWGJ4SXlRbkZlZjBwYU43RlhFOV9XNnFibjRJZENJN0xpMmRJQmhTYll0Yw?oc=5",
-   "title": "فخري الفقي: اقتصاد مصر يحتاج لإصلاحات هيكلية لمعالجة التشوهات ودمج 40% من الاقتصاد غير الر",
-   "age_h": 3.78,
-   "breaking": false,
-   "dalala_reason": "numbers",
-   "reason": "numbers"
   },
   {
    "url": "https://alborsaanews.com/2026/12/27/2016411",
    "title": "هل ينجح \"EGX30\" فى اختراق 51 ألف نقطة قبل نهاية 2026؟",
-   "age_h": 5.17,
+   "age_h": 5.46,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
   },
   {
-   "url": "https://www.argaam.com/ar/article/articledetail/id/1951078",
-   "title": "انقطاع متسلسل في وول ستريت .. ما سر التحول العنيف في السوق؟",
-   "age_h": 5.79,
-   "breaking": false,
-   "dalala_reason": "dalala_template",
-   "reason": "timeout_3h"
-  },
-  {
    "url": "https://roayahnews.com/%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B7%D9%82%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%BA%D8%AF%D9%8B%D8%A7-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-28-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/",
    "title": "حالة الطقس في مصر غدًا الإثنين 28 ديسمبر 2026.. أمطار وشبورة ورياح",
-   "age_h": 7.17,
+   "age_h": 7.46,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -215,22 +193,15 @@
   {
    "url": "https://www.madamasr.com/2026/12/27/news/u/%D9%85%D8%AA%D8%B5%D8%AF%D9%82%D8%B4-%D8%AA%D8%A3%D8%AC%D9%8A%D9%84-%D9%84%D9%8025-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1/",
    "title": "«متصدقش».. تأجيل لـ25 يناير",
-   "age_h": 7.47,
+   "age_h": 7.76,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
   },
   {
-   "url": "https://shaam.org/business/%D8%A7%D9%84%D9%81%D9%88%D8%B3%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D9%8A%D8%B9%D9%88%D8%AF-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-98-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D9%88%D8%AE%D8%B7%D8%A9-%D9%84%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%A5%D9%84%D9%89-3-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%B7%D9%86",
-   "title": "الفوسفات السوري يعود إلى الأسواق العالمية.. 98 مليون دولار من الصادرات وخطة لرفع الإنتاج إ",
-   "age_h": 7.89,
-   "breaking": false,
-   "reason": "timeout_3h"
-  },
-  {
    "url": "https://www.elwatannews.com/news/details/8425872",
    "title": "منخفض جوي يغير خريطة الطقس في مصر.. هل تفاجئ الأمطار القاهرة خلال الأيام المقبلة؟",
-   "age_h": 7.99,
+   "age_h": 8.29,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -238,7 +209,7 @@
   {
    "url": "https://www.alkhaleej.ae/2026-12-27/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9/%D9%85%D8%B5%D8%B1-%D8%AA%D9%85%D8%B3%D8%AD-30-%D9%85%D9%86-%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%D9%87%D8%A7-%D8%A8%D8%AD%D8%AB%D8%A7-%D8%B9%D9%86-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%88%D8%A7%D9%84%D8%BA%D8%A7%D8%B2",
    "title": "مصر تمسح 30 % من أراضيها بحثاً عن النفط والغاز",
-   "age_h": 8.8,
+   "age_h": 9.09,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
@@ -246,7 +217,7 @@
   {
    "url": "https://akhbarak.net/news/details/49632223/4/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%AA%D8%A8%D8%AF%D8%A3-%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%A8%D8%A3%D8%AF%D8%A7%D8%A1-%D9%85%D8%AA%D8%A8%D8%A7%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9-%D8%AA%D8%B6%D8%B9-egx30-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D9%88%D9%85%D8%A9-51-%D8%A3%D9%84%D9%81-%D9%86%D9%82%D8%B7%D8%A9-%D8%A3%D9%85%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%BA%D8%AF",
    "title": "البورصة تبدأ الأسبوع بأداء متباين.. والسيولة تضع EGX30 أمام اختبار مقاومة 51 ألف نقطة | أم",
-   "age_h": 9.01,
+   "age_h": 9.31,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
@@ -254,22 +225,15 @@
   {
    "url": "https://www.alarabiya.net/aswaq/egypt-economy/2026/12/27/%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%88%D8%A7%D9%84%D9%81%D8%AC%D9%88%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AC%D9%84-205",
    "title": "تراجع سعر الذهب في مصر والفجوة السعرية تسجل 2.05%",
-   "age_h": 9.51,
+   "age_h": 9.81,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
   },
   {
-   "url": "https://egyptbanks.info/13664/article/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D9%85%D8%B9-%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1",
-   "title": "سعر الدولار أمام الجنيه في البنوك مع نهاية تعاملات الأحد 27 ديسمبر",
-   "age_h": 9.8,
-   "breaking": false,
-   "reason": "numbers"
-  },
-  {
    "url": "https://www.elwatannews.com/news/details/8425751",
    "title": "بوتين: أثق بترامب.. وأتمنى السلام في أوكرانيا واستعادة العلاقات مع أوروبا",
-   "age_h": 10.43,
+   "age_h": 10.73,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -277,31 +241,15 @@
   {
    "url": "https://swiftnewz.com/archives/802651",
    "title": "البورصة المصرية تغلق على تباين",
-   "age_h": 10.71,
+   "age_h": 11.0,
    "breaking": false,
-   "dalala_reason": "dalala_template",
-   "reason": "timeout_3h"
-  },
-  {
-   "url": "https://gate.ahram.org.eg/Massai/News/6040799.aspx",
-   "title": "شهيدان ومصابون في قصف الاحتلال الإسرائيلي مدينتي غزة وخان يونس",
-   "age_h": 10.83,
-   "breaking": true,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
   },
   {
    "url": "https://gate.ahram.org.eg/Massai/News/6040794.aspx",
    "title": "اشتعال النيران في ناقلتي نفط شرق مضيق هرمز وموازنة إيران الجديدة ليس فيها بند للبنزين والد",
-   "age_h": 10.83,
-   "breaking": false,
-   "dalala_reason": "dalala_template",
-   "reason": "timeout_3h"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VRXh5QXBacEp1WHFiR3FZNXpCNFV1WVdtSkxsQi12YThvTURUMW5PUUVpY1c5Z0xORi1BMnhBck9vSVR0LVdRSE40VVZpZGoyRHdYdjgwaXVhaFFlcUcw?oc=5",
-   "title": "أوكرانيا تنقل كنوزها إلى متاحف أوروبا هربا من مخاطر الحرب",
-   "age_h": 13.79,
+   "age_h": 11.12,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -309,7 +257,7 @@
   {
    "url": "https://www.elwatannews.com/news/details/8425634",
    "title": "توقعات أسعار الذهب 2027.. كيف تؤثر قرارات الفيدرالي وبيانات الاقتصاد العالمي؟",
-   "age_h": 13.93,
+   "age_h": 14.22,
    "breaking": false,
    "dalala_reason": "numbers",
    "reason": "numbers"
@@ -317,7 +265,7 @@
   {
    "url": "https://www.alarabiya.net/aswaq/special-stories/2026/12/27/%D9%85%D9%83%D8%B1%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%A8%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%A7%D8%B0%D8%A8%D8%A9-%D8%AA%D8%B1%D9%81%D8%B9-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D8%A8%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
    "title": "مكررات الربحية الجاذبة ترفع توقعات المكاسب بالبورصة المصرية",
-   "age_h": 14.38,
+   "age_h": 14.67,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -325,7 +273,7 @@
   {
    "url": "https://www.skynewsarabia.com/world/1913903-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D8%B5%D8%B7%D8%AF%D8%A7%D9%85-%D9%86%D8%A7%D9%82%D9%84%D8%AA%D9%8A-%D9%86%D9%81%D8%B7-%D8%A8%D9%84%D8%BA%D9%85-%D8%A8%D8%AD%D8%B1%D9%8A-%D8%B4%D8%B1%D9%82-%D9%87%D8%B1%D9%85%D8%B2",
    "title": "إيران تعلن اصطدام ناقلتي نفط بلغم بحري شرق هرمز",
-   "age_h": 15.13,
+   "age_h": 15.42,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -333,22 +281,14 @@
   {
    "url": "https://alboslanews.com/%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D9%85%D8%A7%D9%84/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%88%D9%82%D9%81-%D8%A7%D9%84%D8%AA%D8%AF%D8%A7%D9%88%D9%84-%D8%B9%D9%84%D9%89-%D8%A3%D8%B3%D9%87%D9%85-%D8%B3%D9%8A%D8%B1%D8%A7-%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-433053",
    "title": "البورصة المصرية توقف التداول على أسهم \"سيرا للتعليم\"",
-   "age_h": 15.51,
+   "age_h": 15.81,
    "breaking": false,
-   "reason": "timeout_3h"
-  },
-  {
-   "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%B3%D9%85-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%BA%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D9%86%D9%8A-%D9%88%D8%AA%D9%83%D8%B4%D9%81-%D9%85%D8%B5%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D8%B5%D9%81-%D8%AC%D9%86%D9%8A%D9%87",
-   "title": "مصر تحسم حقيقة إلغاء الجنيه المعدني.. وتكشف مصير النصف جنيه",
-   "age_h": 18.49,
-   "breaking": false,
-   "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
   },
   {
    "url": "https://gate.ahram.org.eg/News/6040495.aspx",
    "title": "طقس كفرالشيخ اليوم الأحد",
-   "age_h": 18.91,
+   "age_h": 19.21,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -356,14 +296,14 @@
   {
    "url": "https://www.cnewsarab.com/%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B7%D9%82%D8%B3-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B4%D8%A8%D9%88%D8%B1%D8%A9/",
    "title": "حالة الطقس اليوم الأحد 27 ديسمبر 2026.. شبورة كثيفة وأمطار على السواحل",
-   "age_h": 21.07,
+   "age_h": 21.36,
    "breaking": false,
    "reason": "timeout_3h"
   },
   {
-   "url": "https://arabic.cnn.com/entertainment/article/2026/12/26/mohamed-mounir-asala-and-jannat-banned-from-performing-in-egypt",
-   "title": "منع أصالة وجنات من الغناء في مصر على خلفية فيديو اُعتبر مُسيئاً لمحمد منير",
-   "age_h": 30.38,
+   "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/26/%D9%85%D8%B5%D8%B1-%D8%AA%D8%B1%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1-%D8%A7%D8%A8%D9%8A-%D8%A7%D8%AD%D9%85%D8%AF-%D8%B3%D9%86%D9%82%D9%81-%D8%AD%D8%B5%D9%86%D8%A7-%D9%85%D9%86%D9%8A%D8%B9%D8%A7-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%88%D9%84%D8%A7%D8%AA%D9%82%D8%AD%D9%85-%D9%86%D9%81%D8%B3%D9%83-%D9%81%D9%8A-%D8%B9%D9%84%D8%A7%D9%82%D8%AA%D9%86%D8%A7",
+   "title": "مصر ترد على مستشار آبي أحمد: سنقف حصنا منيعا لحماية السودان ولا تقحم نفسك في علاقتنا",
+   "age_h": 34.09,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -371,15 +311,15 @@
   {
    "url": "https://almalnews.com/2156457/%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D9%85%D9%84%D8%AD%D9%88%D8%B8-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%B7%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A/",
    "title": "انخفاض ملحوظ في أسعار القطن اليوم في الأسواق العالمية",
-   "age_h": 35.39,
+   "age_h": 35.69,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBZWF9MWDJsN3N0bXQzTGs1dmlEV3ZsZTNUSUFhdWozUGtsSXhXWVozbE9fcFM2VWI2bDc0QUtuZS01aU1nZDJLdFgxYWlnTnhtRTREOHE4M25rWFZmTmRF?oc=5",
+   "url": "https://www.almasryalyoum.com/news/details/4448966",
    "title": "ليفربول يتحرك لضم نجم ريال مدريد",
-   "age_h": 36.68,
+   "age_h": 36.97,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -387,7 +327,7 @@
   {
    "url": "https://alborsaanews.com/2026/12/25/2016090",
    "title": "عجز إمدادات النحاس يهدد الأسواق العالمية",
-   "age_h": 61.5,
+   "age_h": 61.8,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
@@ -395,10 +335,30 @@
   {
    "url": "https://www.alarabiya.net/aswaq/financial-markets/2026/12/24/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D8%A8%D8%B9%D8%AF-%D8%AA%D9%85%D8%AF%D9%8A%D8%AF-%D9%87%D8%AF%D9%86%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%85%D9%8A%D8%B1%D9%83%D8%A7-%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D9%86",
    "title": "ارتفاع \"وول ستريت\" بعد تمديد هدنة تجارية بين أميركا والصين",
-   "age_h": 82.94,
+   "age_h": 83.24,
    "breaking": false,
    "dalala_reason": "dalala_template",
    "reason": "timeout_3h"
+  },
+  {
+   "url": "https://www.alaraby.co.uk/economy/%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D8%AC%D9%88%D8%B1%D9%86%D8%A7%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AA%D8%AA%D8%AE%D8%A7%D8%B1%D8%AC-%D9%85%D9%86%C2%A0%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA",
+   "title": "\"وول ستريت جورنال\": شركة إماراتية تتخارج من مشروع ترامب للعملات",
+   "age_h": 109.46,
+   "breaking": false,
+   "dalala_reason": "dalala_template",
+   "reason": "timeout_3h"
+  },
+  {
+   "url": "https://www.alarabiya.net/alarabiya-today/2026/12/28/%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D9%88%D8%B3%D8%B7-%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B9%D8%A7%D8%A6%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7",
+   "title": "ميزانية إيران الجديدة تراهن على الضرائب وسط غياب عائدات النفط",
+   "age_h": 3.04,
+   "reason": "timeout_3h_reinject"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijwRBVV95cUxPRGRYendXS1JWQ3RENlNwNEFfUTFTOGN3cnZLdGJ1cDJ0WEduSVppS1BSREFhazFRdHdNWmFJanAzUlZvcDhsaE5ZUFhLY0dvNHNvTTlBSldkRVktTWR5OFVaYkdQenU1Qm1YMXlUYUJOaEExSmN0TkNRTFROMllqMnJuUzhaX0RPai1fejBOcVNSWVRrV2JFLVpKVWliX1JXOGhGLTlQSFVXV2s0RXhxbTVsdTZYUnRiV2NoSkFGa3hSUDgyS2pWNnZrQmJteTVjSUhXQnBLSlFvVkZaSjU0MGF0UXk0RVZGRkF1b1FERDNHQnp6bm1HaUpDeGFYdmVUeFNVWVd4TUZrVVVjWWpQWVYwdHZSbWVIak1iSnBNWnFEdTlVOUtPbzBROFNGalR1WWlnY01DLUxDYW1YZlR5RXRpMUx0bUlpX2xZamtYY0R5VllSVlU5YUx4QzVqQzlIRGNqdmtOa1gwX2pUQWJ1ZlQ2UVNFZG5vUjdtTGJjbTc5NVB4WjdOekR6WUllQWM5aHNadWhaZTRjOW5kVERNVmM0TXNMWThXbDVoenNMcXVrQVAxSlB4NWJCMXR1bUlxX3k3SzZuMVZjSW1HMUJfTzVCTl8yVWtfUkRxdkNIS2VGNmdheng3N240WWNhUUd1R1JBd0duTGVKT0Q5X2tkNVVwUHBtNHFtRi1yVnBlONIBlARBVV95cUxPQUtZb1ZDZU9NUHBqSUphZl9aRDBVdmxic2paTVhMY3hZcElRWW85TjMya3I4SGliUkhkUnNqcTVQeGxxRXFCdFkyRWJsblJxejE0N3FmV0xwNnEzVzd6YmM5V2x1c1JJaUJvYk83V21ZVXlZVkh1aXR3V1h4aTVqYWtkM19OaENXeE5paURVYld2dVQtOG9YQjV5bUZkWkQxaHlBNmZ5cDRzRVdyWF95ek12dHNWRlExTzAyalVyN2lnR0s0V2RZTGdNWkJLVE5VU0k3UzltNTdBNUN1UmNCVjRuVkpTSENIa3BZU2lUd3REU2JyUHoycm9qQVpvSXJlNmJyRno0eWlZYzdNSnJ5Q0IxOVNqLUtrUENEODB5Z2xXUEZjVlhiMnhIMkxjQUpaSzNFTGhTMnU0TEhiVU9tWTY3bkxhNHA4V0ZJSDJTeUpVMFNnelV0dktUQjVCZXRidmtFNTliTDZ2ZVRjUjZrWFhXR0hMRUpTWDRvYVpLU0diLXd0LU1GLUVWM0tyb2sxZnZTX2lPbndjdm4xZUdUbGxoXzlnWGdFZWFXbXVBeTlpdlRzODE0b0h5TzJrNTJ4MW1xUHRiWDNadU10WTNwdkdaUXdQUnRWaWV2LVRNbmd2ZVlGa2poenR4Y1pMaGRhT2h3M05DVnhTTWZRWEsyWHFvSzI5d1poOUlsWXVBejA5UGxR?oc=5",
+   "title": "ميزانية إيران الجديدة تراهن على الضرائب وسط غياب عائدات النفط",
+   "age_h": 3.04,
+   "reason": "timeout_3h_reinject"
   }
  ],
  "deferred": [
@@ -417,34 +377,6 @@
    "defer_since": "2026-12-28T02:47:32+02:00"
   },
   {
-   "tab": "egypt",
-   "title": "6 وفيات و14 مصابا.. \"تسمم جماعي\" بحفل زفاف في مصر",
-   "summary": "",
-   "khulasa": "",
-   "dalala": "",
-   "pending_explain": true,
-   "source": "سكاي نيوز عربية",
-   "image": "",
-   "url": "https://www.skynewsarabia.com/varieties/1914025-6-%D9%88%D9%81%D9%8A%D8%A7%D8%AA-%D9%8814-%D9%85%D8%B5%D8%A7%D8%A8%D8%A7-%D8%AA%D8%B3%D9%85%D9%85-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D8%A8%D8%AD%D9%81%D9%84-%D8%B2%D9%81%D8%A7%D9%81-%D9%85%D8%B5%D8%B1",
-   "published": "2026-12-28T00:58:25+02:00",
-   "breaking": false,
-   "defer_since": "2026-12-28T00:58:25+02:00"
-  },
-  {
-   "tab": "markets",
-   "title": "ميزانية إيران الجديدة تراهن على الضرائب وسط غياب عائدات النفط",
-   "summary": "",
-   "khulasa": "",
-   "dalala": "",
-   "pending_explain": true,
-   "source": "العربية",
-   "image": "",
-   "url": "https://www.alarabiya.net/alarabiya-today/2026/12/28/%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D9%88%D8%B3%D8%B7-%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B9%D8%A7%D8%A6%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7",
-   "published": "2026-12-28T00:57:00+02:00",
-   "breaking": false,
-   "defer_since": "2026-12-28T00:57:00+02:00"
-  },
-  {
    "tab": "world",
    "title": "الراعي الرسمي لتفكيك الشرق الأوسط",
    "summary": "",
@@ -457,23 +389,22 @@
    "published": "2026-12-28T01:12:41+02:00",
    "breaking": false,
    "defer_since": "2026-12-28T01:12:41+02:00"
-  },
-  {
-   "tab": "markets",
-   "title": "ميزانية إيران الجديدة تراهن على الضرائب وسط غياب عائدات النفط",
-   "summary": "",
-   "khulasa": "",
-   "dalala": "",
-   "pending_explain": true,
-   "source": "العربية",
-   "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300-rw",
-   "url": "https://news.google.com/rss/articles/CBMijwRBVV95cUxPRGRYendXS1JWQ3RENlNwNEFfUTFTOGN3cnZLdGJ1cDJ0WEduSVppS1BSREFhazFRdHdNWmFJanAzUlZvcDhsaE5ZUFhLY0dvNHNvTTlBSldkRVktTWR5OFVaYkdQenU1Qm1YMXlUYUJOaEExSmN0TkNRTFROMllqMnJuUzhaX0RPai1fejBOcVNSWVRrV2JFLVpKVWliX1JXOGhGLTlQSFVXV2s0RXhxbTVsdTZYUnRiV2NoSkFGa3hSUDgyS2pWNnZrQmJteTVjSUhXQnBLSlFvVkZaSjU0MGF0UXk0RVZGRkF1b1FERDNHQnp6bm1HaUpDeGFYdmVUeFNVWVd4TUZrVVVjWWpQWVYwdHZSbWVIak1iSnBNWnFEdTlVOUtPbzBROFNGalR1WWlnY01DLUxDYW1YZlR5RXRpMUx0bUlpX2xZamtYY0R5VllSVlU5YUx4QzVqQzlIRGNqdmtOa1gwX2pUQWJ1ZlQ2UVNFZG5vUjdtTGJjbTc5NVB4WjdOekR6WUllQWM5aHNadWhaZTRjOW5kVERNVmM0TXNMWThXbDVoenNMcXVrQVAxSlB4NWJCMXR1bUlxX3k3SzZuMVZjSW1HMUJfTzVCTl8yVWtfUkRxdkNIS2VGNmdheng3N240WWNhUUd1R1JBd0duTGVKT0Q5X2tkNVVwUHBtNHFtRi1yVnBlONIBlARBVV95cUxPQUtZb1ZDZU9NUHBqSUphZl9aRDBVdmxic2paTVhMY3hZcElRWW85TjMya3I4SGliUkhkUnNqcTVQeGxxRXFCdFkyRWJsblJxejE0N3FmV0xwNnEzVzd6YmM5V2x1c1JJaUJvYk83V21ZVXlZVkh1aXR3V1h4aTVqYWtkM19OaENXeE5paURVYld2dVQtOG9YQjV5bUZkWkQxaHlBNmZ5cDRzRVdyWF95ek12dHNWRlExTzAyalVyN2lnR0s0V2RZTGdNWkJLVE5VU0k3UzltNTdBNUN1UmNCVjRuVkpTSENIa3BZU2lUd3REU2JyUHoycm9qQVpvSXJlNmJyRno0eWlZYzdNSnJ5Q0IxOVNqLUtrUENEODB5Z2xXUEZjVlhiMnhIMkxjQUpaSzNFTGhTMnU0TEhiVU9tWTY3bkxhNHA4V0ZJSDJTeUpVMFNnelV0dktUQjVCZXRidmtFNTliTDZ2ZVRjUjZrWFhXR0hMRUpTWDRvYVpLU0diLXd0LU1GLUVWM0tyb2sxZnZTX2lPbndjdm4xZUdUbGxoXzlnWGdFZWFXbXVBeTlpdlRzODE0b0h5TzJrNTJ4MW1xUHRiWDNadU10WTNwdkdaUXdQUnRWaWV2LVRNbmd2ZVlGa2poenR4Y1pMaGRhT2h3M05DVnhTTWZRWEsyWHFvSzI5d1poOUlsWXVBejA5UGxR?oc=5",
-   "published": "2026-12-28T00:57:00+02:00",
-   "breaking": false,
-   "defer_since": "2026-12-28T00:57:00+02:00"
   }
  ],
  "items": [
+  {
+   "tab": "world",
+   "title": "نائب في حزب الله: تفاعل مواد كيميائية في معمل أدى إلى حصول انفجارات في الضاحية الجنوبية لبيروت",
+   "summary": "شهود عيان لبي بي سي ووسائل إعلام لبنانية تفيد بسماع دوي ثلاثة انفجارات متتالية في ضاحية بيروت الجنوبية، فجر الاثنين، والجيش الإسرائيلي يقول \"لم نشن غارات على الضاحية\".",
+   "khulasa": "شهود عيان لبي بي سي ووسائل إعلام لبنانية تفيد بسماع دوي ثلاثة انفجارات متتالية في ضاحية بيروت الجنوبية، فجر الاثنين، والجيش الإسرائيلي يقول \"لم نشن غارات على الضاحية\"",
+   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
+   "pending_explain": false,
+   "source": "BBC عربي",
+   "image": "https://ichef.bbci.co.uk/news/1200/branded_arabic/4655/live/052a4610-025c-11f2-9081-17f93e14a6a4.jpg",
+   "url": "https://www.bbc.com/arabic/articles/crwyyw5xyx89o",
+   "published": "2026-12-28T03:47:10+02:00",
+   "breaking": true
+  },
   {
    "tab": "world",
    "title": "الرئيس الكولومبي السابق يدعو لتعبئة شعبية لاتينية دفاعا عن كوبا.. هذا ما قاله لترامب",
@@ -557,7 +488,7 @@
    "title": "أسعار العملات الأجنبية اليوم الإثنين 28 ديسمبر 2026.. استقرار اليورو في بنك مصر",
    "summary": "استقرت أسعار العملات الأجنبية مطلع تعاملات الأسبوع أمس الأحد. استقر سعر الدولار اليوم في بنك مصر،اليوم عند 53.83 جنيه للشراء و53.93 جنيه للبيع. سجل سعر اليورو مقابل الجنيه المصري اليوم نحو 57.58 جنيه للشراء، و57.75 جنيه للبيع. وصل سعر الجنيه الإسترليني إلي 68.75 جنيه للشراء، و69.02 جنيه للبيع. سجل سعر الفرنك السويسري نحو 62.30 جنيه للشراء و62.56 جنيه للبيع. وسجل الدولار الكندي نحو 37.51 جنيه للشراء و37.63 جنيه للبيع. سجل الدولار الأسترالي نحو 35.07 جنيه للشراء و35.18 جنيه للبيع. وتداول سعر 100 ين ياباني عند 33.23 جنيه للشراء و33.33 جنيه للبيع. بلغ سعر اليوان الصيني نحو 8.04 جنيه للشراء و8.07 جنيه للبيع.",
    "khulasa": "استقرت أسعار العملات الأجنبية مطلع تعاملات الأسبوع أمس الأحد. استقر سعر الدولار اليوم في بنك مصر،اليوم عند 53.83 جنيه للشراء و53.93 جنيه للبيع.",
-   "dalala": "الفرنك السويسري عند 62.57 (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "الفرنك السويسري عند 62.57 (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "صدى البلد",
    "image": "https://media.elbalad.news/2026/12/large/680149096468520261227103701371.jpg",
@@ -567,13 +498,26 @@
   },
   {
    "tab": "world",
+   "title": "لافروف: روسيا تسعى إلى سلام دائم في أوكرانيا",
+   "summary": "أكد وزير الخارجية الروسي سيرجي لافروف ، أن الرئيس فلاديمير بوتين يسعى إلى إرساء سلام دائم في أوكرانيا، مشددا على انفتاح موسكو على الحوار لتحقيق هذا الهدف. وقال لافروف، في مقابلة مع وكالة \"تاس\" تناولت حصيلة عام 2026: \"تسعى روسيا إلى إرساء سلام راسخ وأبدي، على حد تعبير الرئيس فلاديمير بوتين، ولذلك فإننا منفتحون على الحوار\". وكان بوتين قد أكد في وقت سابق، خلال مقابلة مع الصحفي بافل زاروبين من برنامج \"فيستي\"، أن روسيا تريد سلاما أبديا في أوكرانيا وستواصل السعي لتحقيقه. وأوضح الرئيس الروسي في المقابلة التي نشرت في 24 ديسمبر أن أي اتفاق سلام يجب أن يكون مقبولا لدى موسكو وكييف، وأن يتمتع بالقوة القانونية اللازمة للحيلولة دون الانقلاب عليه مستقبلا واستئناف القتال.",
+   "khulasa": "أكد وزير الخارجية الروسي سيرجي لافروف ، أن الرئيس فلاديمير بوتين يسعى إلى إرساء سلام دائم في أوكرانيا، مشددا على انفتاح موسكو على الحوار لتحقيق هذا الهدف.",
+   "dalala": "وقال لافروف، في مقابلة مع وكالة \"تاس\" تناولت حصيلة عام 2026: \"تسعى روسيا إلى إرساء سلام راسخ وأبدي، على حد تعبير الرئيس فلاديمير بوتين، ولذلك فإننا منفتحون على الحوار\"",
+   "pending_explain": false,
+   "source": "بوابة أخبار اليوم الإلكترونية",
+   "image": "https://Images.akhbarelyom.com/images/images/large/20261228023641117.jpg",
+   "url": "https://akhbarelyom.com/news/newdetails/4929740/1/%D9%84%D8%A7%D9%81%D8%B1%D9%88%D9%81-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%AA%D8%B3%D8%B9%D9%89-%D8%A5%D9%84%D9%89-%D8%B3%D9%84%D8%A7%D9%85-%D8%AF%D8%A7%D8%A6%D9%85-%D9%81%D9%8A-%D8%A3%D9%88%D9%83%D8%B1%D8%A7",
+   "published": "2026-12-28T02:47:32+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "world",
    "title": "معضلة كوبا.. عرض وساطة بعد تهديدات ترامب وتحذير الكونغرس",
-   "summary": "لوح الرئيس الأميركي دونالد ترامب مجددا بشن عمل عسكري على كوبا، وسط تحذيرات من الكونغرس ومساع للوساطة بين البلدين.",
-   "khulasa": "لوح الرئيس الأميركي دونالد ترامب مجددا بشن عمل عسكري على كوبا، وسط تحذيرات من الكونغرس ومساع للوساطة بين البلدين",
+   "summary": "لوح الرئيس الأميركي دونالد ترامب مجددا بشن عمل عسكري على كوبا، وسط تحذيرات من الكونغرس ومساع للوساطة بين البلدين. وعبر ترامب عن موقفه بوضوح قائلا: \"لدينا فرصة لتحرير كوبا\". وأفادت \"فوكس نيوز\" أن ترامب \"يشعر بالاستياء إزاء التوسع العسكري الأميركي \"، ويرى أنه \"ما كان ينبغي لواشنطن أن تجد نفسها في مثل هذا الموقف\". ورغم أن الرئيس الأميركي رفض مناقشة احتمالية القيام بعمل عسكري ضد كوبا، فإنه \"أوضح تماما مدى خطورة هذا التهديد من وجهة نظره\". وفي السياق ذاته، تتزايد التحذيرات في الكونغرس الأميركي من أن يلجأ ترامب إلى شن عمل عسكري ضد كوبا، مما قد يدخل الولايات المتحدة في نزاع جديد، وهي التي لم تجد بعد مخرجا من الحرب التي بدأتها على إيران.",
+   "khulasa": "لوح الرئيس الأميركي دونالد ترامب مجددا بشن عمل عسكري على كوبا، وسط تحذيرات من الكونغرس ومساع للوساطة بين البلدين. وعبر ترامب عن موقفه بوضوح قائلا: \"لدينا فرصة لتحرير كوبا\".",
    "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
    "pending_explain": false,
    "source": "سكاي نيوز عربية",
-   "image": "",
+   "image": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913608/1200/630/1-1913608.jpeg",
    "url": "https://www.skynewsarabia.com/world/1914036-%D9%85%D8%B9%D8%B6%D9%84%D8%A9-%D9%83%D9%88%D8%A8%D8%A7-%D8%B9%D8%B1%D8%B6-%D9%88%D8%B3%D8%A7%D8%B7%D8%A9-%D8%AA%D9%87%D8%AF%D9%8A%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%88%D9%86%D8%BA%D8%B1%D8%B3",
    "published": "2026-12-28T02:43:17+02:00",
    "breaking": false
@@ -596,7 +540,7 @@
    "title": "مصر.. الكشف عن تفاصيل جديدة في قضية \"جمارك مطار سوهاج\"",
    "summary": "كشف مصدر أمني مصري عن تفاصيل جديدة في قضية \"جمارك مطار سوهاج\" الدولي المتهم فيها عدد من المسؤولين والموظفين بالمطار، على خلفية تتعلق بالاشتباه في تسهيل مرور مواد مخدرة. وأوضح المصدر أن بداية الواقعة تعود إلى ضبط سيدتين تحملان الجنسية السورية قدمتا من إسطنبول إلى مطار الرياض بالمملكة العربية السعودية، ثم وصلتا إلى مطار سوهاج الدولي وبحوزتهما مواد مخدرة. وأضاف أنه وبعد خروجهما من المطار توجهتا إلى أحد مصانع المواد المخدرة بمدينة السادس من أكتوبر حيث جرى ضبطهما والتحقيق معهما. وصرح المصدر بأن التحقيقات كشفت عن اتهامات تتعلق بتورط عدد من العاملين بجمارك مطار سوهاج الدولي في تسهيل مرور المواد المخدرة من بينهم مدير جمارك المطار، ومسؤول الضبط، ومسؤول جهاز الإشعاع حيث جرى القبض عليهم للتحقيق في مدى…",
    "khulasa": "مصدر أمني مصري عن تفاصيل جديدة في قضية \"جمارك مطار سوهاج\" الدولي المتهم فيها عدد من المسؤولين والموظفين بالمطار، على خلفية تتعلق بالاشتباه في تسهيل مرور مواد مخدرة.",
-   "dalala": "سوهاج عند 20° / 7° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "سوهاج عند 20° / 7° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "RT عربية",
    "image": "https://cdnv.russiatoday.com/media/pics/2026.12/original/6b31adb14236044079534975.jpg",
@@ -609,7 +553,7 @@
    "title": "ترامب يرفض توقيع قانون لتقييد صادرات الرقائق الإلكترونية لكنه يسمح بسريانه",
    "summary": "رغم معارضته الشديدة للقيود الجديدة على تصدير الرقائق الإلكترونية، قرر الرئيس الأمريكي دونالد ترامب السماح بدخول قانون أقره الكونغرس حيز التنفيذ من دون توقيعه. وحذر ترامب من أن التشريع، الذي يحظى بدعم واسع من الحزبين الجمهوري والديمقراطي، قد يلحق ضررا بالعلاقات مع الصين وبالصادرات الزراعية الأمريكية.",
    "khulasa": "رغم معارضته الشديدة للقيود الجديدة على تصدير الرقائق الإلكترونية، قرر الرئيس الأمريكي دونالد ترامب السماح بدخول قانون أقره الكونغرس حيز التنفيذ من دون توقيعه.",
-   "dalala": "وحذر ترامب من أن التشريع، الذي يحظى بدعم واسع من الحزبين الجمهوري والديمقراطي، قد يلحق ضررا بالعلاقات مع الصين وبالصادرات الزراعية الأمريكية",
+   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
    "pending_explain": false,
    "source": "فرانس 24",
    "image": "",
@@ -632,23 +576,10 @@
   },
   {
    "tab": "markets",
-   "title": "الجنيه الذهب اليوم الإثنين في مصر عند 45040 جنيهًا",
-   "summary": "سجل سعر الجنيه الذهب في تعاملات اليوم الأثنين 28 ديسمبر 2026 سعر 45040 جنيهًا، مع استقرار نسبي في أسعار الأعيرة المختلفة. وتتأثر أسعار الذهب في مصر بتغيرات أسعار الفائدة العالمية و مؤشرات التضخم ، وهو ما أبقى المعدن النفيس قرب مستوياته المرتفعة بدعم إعادة تسعير المخاطر. - سجل سعر جرام الذهب عيار 24 نحو 6434 جنيها. - وبلغ سعر جرام الذهب عيار 21 نحو 5630 جنيها. - وسجل سعر جرام الذهب عيار 18 نحو 4825 جنيها. - ووصل سعر جرام الذهب عيار 14 إلى 3753 جنيها. - وسجل سعر الجنيه الذهب نحو 45040 جنيها. وتشهد أسعار الذهب في مصر تذبذبًا يوميًا يتراوح بين 20 و30 جنيهًا صعودًا وهبوطًا، وفقًا للتغيرات العالمية وحركة الطلب.",
-   "khulasa": "سجل سعر الجنيه الذهب في تعاملات اليوم الأثنين سعر 45040 جنيهًا، مع استقرار نسبي في أسعار الأعيرة المختلفة.",
-   "dalala": "وتتأثر أسعار الذهب في مصر بتغيرات أسعار الفائدة العالمية و مؤشرات التضخم ، وهو ما أبقى المعدن النفيس قرب مستوياته المرتفعة بدعم إعادة تسعير المخاطر",
-   "pending_explain": false,
-   "source": "اليوم السابع",
-   "image": "https://img.youm7.com/xlarge/202412230344364436.jpg",
-   "url": "https://www.youm7.com/story/2026/12/28/%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B9%D9%86%D8%AF-45040-%D8%AC%D9%86%D9%8A%D9%87%D9%8B%D8%A7/7670492",
-   "published": "2026-12-28T02:00:00+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "markets",
    "title": "سعر الدولار تحت سقف الـ54 جنيها فى البنوك",
    "summary": "استقر سعر الدولار الأمريكي مقابل الجنيه المصرى، اليوم الإثنين 28 ديسمبر 2026، فى البنوك تحت سقف الـ54 جنيها سواء فى عمليات الشراء أو البيع. وثبت سعر الدولار في البنك التجارى الدولى عند 53.83 جنيه للشراء، و53.93 جنيه للبيع، وفى البنك المركزى المصرى 53.81 جنيه للشراء، 53.95 جنيه للبيع.واستقر سعر الدولار في بنك مصر عند 53.83 جنيه للشراء، و 53.93 جنيه للبيع، وفى البنك الأهلى المصرى 53.83 جنيه للشراء، و 53.93 جنيه للبيع.",
    "khulasa": "استقر سعر الدولار الأمريكي مقابل الجنيه المصرى، اليوم الإثنين ، فى البنوك تحت سقف الـ54 جنيها سواء فى عمليات الشراء أو البيع.",
-   "dalala": "الدولار عند 53.93 (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "الدولار عند 53.93 (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "اليوم السابع",
    "image": "https://img.youm7.com/xlarge/202610080727302730_420.jpg",
@@ -707,6 +638,45 @@
    "url": "https://www.youm7.com/story/2026/12/28/%D8%BA%D8%B2%D8%A9-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%85%D9%86%D8%AE%D9%81%D8%B6%D8%A7-%D8%AC%D9%88%D9%8A%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7-%D8%A3%D9%85%D8%B7%D8%A7%D8%B1-%D9%88%D8%B1%D9%8A%D8%A7%D8%AD-%D9%88%D8%A8%D8%B1%D8%AF-%D9%8A%D8%B7%D8%B1%D9%82-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8/7670742",
    "published": "2026-12-28T01:00:00+02:00",
    "breaking": true
+  },
+  {
+   "tab": "egypt",
+   "title": "6 وفيات و14 مصابا.. \"تسمم جماعي\" بحفل زفاف في مصر",
+   "summary": "",
+   "khulasa": "التفاصيل في المصدر — سكاي نيوز عربية.",
+   "dalala": "خبر مصري؛ المتابعة هنا لمتابعة أثره على الأسعار والخدمات في مصر.",
+   "pending_explain": false,
+   "source": "سكاي نيوز عربية",
+   "image": "",
+   "url": "https://www.skynewsarabia.com/varieties/1914025-6-%D9%88%D9%81%D9%8A%D8%A7%D8%AA-%D9%8814-%D9%85%D8%B5%D8%A7%D8%A8%D8%A7-%D8%AA%D8%B3%D9%85%D9%85-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D8%A8%D8%AD%D9%81%D9%84-%D8%B2%D9%81%D8%A7%D9%81-%D9%85%D8%B5%D8%B1",
+   "published": "2026-12-28T00:58:25+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "markets",
+   "title": "ميزانية إيران الجديدة تراهن على الضرائب وسط غياب عائدات النفط",
+   "summary": "",
+   "khulasa": "التفاصيل في المصدر — العربية.",
+   "dalala": "خبر أسواق؛ الأسعار في التاب بتتحدث لوحدها مع كل قراءة.",
+   "pending_explain": false,
+   "source": "العربية",
+   "image": "",
+   "url": "https://www.alarabiya.net/alarabiya-today/2026/12/28/%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D9%88%D8%B3%D8%B7-%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B9%D8%A7%D8%A6%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7",
+   "published": "2026-12-28T00:57:00+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "markets",
+   "title": "ميزانية إيران الجديدة تراهن على الضرائب وسط غياب عائدات النفط",
+   "summary": "",
+   "khulasa": "التفاصيل في المصدر — العربية.",
+   "dalala": "خبر أسواق؛ الأسعار في التاب بتتحدث لوحدها مع كل قراءة.",
+   "pending_explain": false,
+   "source": "العربية",
+   "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300-rw",
+   "url": "https://news.google.com/rss/articles/CBMijwRBVV95cUxPRGRYendXS1JWQ3RENlNwNEFfUTFTOGN3cnZLdGJ1cDJ0WEduSVppS1BSREFhazFRdHdNWmFJanAzUlZvcDhsaE5ZUFhLY0dvNHNvTTlBSldkRVktTWR5OFVaYkdQenU1Qm1YMXlUYUJOaEExSmN0TkNRTFROMllqMnJuUzhaX0RPai1fejBOcVNSWVRrV2JFLVpKVWliX1JXOGhGLTlQSFVXV2s0RXhxbTVsdTZYUnRiV2NoSkFGa3hSUDgyS2pWNnZrQmJteTVjSUhXQnBLSlFvVkZaSjU0MGF0UXk0RVZGRkF1b1FERDNHQnp6bm1HaUpDeGFYdmVUeFNVWVd4TUZrVVVjWWpQWVYwdHZSbWVIak1iSnBNWnFEdTlVOUtPbzBROFNGalR1WWlnY01DLUxDYW1YZlR5RXRpMUx0bUlpX2xZamtYY0R5VllSVlU5YUx4QzVqQzlIRGNqdmtOa1gwX2pUQWJ1ZlQ2UVNFZG5vUjdtTGJjbTc5NVB4WjdOekR6WUllQWM5aHNadWhaZTRjOW5kVERNVmM0TXNMWThXbDVoenNMcXVrQVAxSlB4NWJCMXR1bUlxX3k3SzZuMVZjSW1HMUJfTzVCTl8yVWtfUkRxdkNIS2VGNmdheng3N240WWNhUUd1R1JBd0duTGVKT0Q5X2tkNVVwUHBtNHFtRi1yVnBlONIBlARBVV95cUxPQUtZb1ZDZU9NUHBqSUphZl9aRDBVdmxic2paTVhMY3hZcElRWW85TjMya3I4SGliUkhkUnNqcTVQeGxxRXFCdFkyRWJsblJxejE0N3FmV0xwNnEzVzd6YmM5V2x1c1JJaUJvYk83V21ZVXlZVkh1aXR3V1h4aTVqYWtkM19OaENXeE5paURVYld2dVQtOG9YQjV5bUZkWkQxaHlBNmZ5cDRzRVdyWF95ek12dHNWRlExTzAyalVyN2lnR0s0V2RZTGdNWkJLVE5VU0k3UzltNTdBNUN1UmNCVjRuVkpTSENIa3BZU2lUd3REU2JyUHoycm9qQVpvSXJlNmJyRno0eWlZYzdNSnJ5Q0IxOVNqLUtrUENEODB5Z2xXUEZjVlhiMnhIMkxjQUpaSzNFTGhTMnU0TEhiVU9tWTY3bkxhNHA4V0ZJSDJTeUpVMFNnelV0dktUQjVCZXRidmtFNTliTDZ2ZVRjUjZrWFhXR0hMRUpTWDRvYVpLU0diLXd0LU1GLUVWM0tyb2sxZnZTX2lPbndjdm4xZUdUbGxoXzlnWGdFZWFXbXVBeTlpdlRzODE0b0h5TzJrNTJ4MW1xUHRiWDNadU10WTNwdkdaUXdQUnRWaWV2LVRNbmd2ZVlGa2poenR4Y1pMaGRhT2h3M05DVnhTTWZRWEsyWHFvSzI5d1poOUlsWXVBejA5UGxR?oc=5",
+   "published": "2026-12-28T00:57:00+02:00",
+   "breaking": false
   },
   {
    "tab": "markets",
@@ -776,27 +746,14 @@
   {
    "tab": "sport",
    "title": "بعد 7 مباريات بلا فوز.. إيدي هاو مرشح لخلافة ديفيد مويس في تدريب إيفرتون",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — يلاكورة.",
-   "dalala": "خبر رياضي؛ مالوش أثر اقتصادي.",
+   "summary": "طُرح اسم إيدي هاو كأبرز المرشحين للعودة مجددًا إلى أجواء الدوري الإنجليزي الممتاز عبر بوابة نادي إيفرتون، في ظل تصاعد الضغوط بشكل لافت على ديفيد مويس، المدير الفني الحالي لـ\"التوفيز\"، عقب السقوط على أرضه بهدفين دون رد أمام سندرلاند في \"بوكسينج داي\". وبعد بداية واعدة لموسم 2026-2027، دخل إيفرتون نفقاً مظلماً بغيابه عن لغة الانتصارات خلال 7 مباريات متتالية في البريميرليج، ليتراجع الفريق إلى المركز الرابع عشر بجدول الترتيب. لم يرتبط هاو بأي نادٍ منذ رحيله عن تدريب نيوكاسل يونايتد في الصيف الماضي، رغم تداول اسمه بقوة ضمن خيارات مانشستر يونايتد خلال الأشهر الأخيرة، قبل أن يحسم \"الشياطين الحمر\" موقفهم بالتعاقد مع ماوريسيو بوتشيتينو.",
+   "khulasa": "طُرح اسم إيدي هاو كأبرز المرشحين للعودة مجددًا إلى أجواء الدوري الإنجليزي الممتاز عبر بوابة نادي إيفرتون، في ظل تصاعد الضغوط بشكل لافت على ديفيد مويس، المدير الفني الحالي لـ\"التوفيز\"، عقب السقوط على أرضه بهدفين دون رد أمام سندرلاند في \"بوكسينج داي\".",
+   "dalala": "لم يرتبط هاو بأي نادٍ منذ رحيله عن تدريب نيوكاسل يونايتد في الصيف الماضي، رغم تداول اسمه بقوة ضمن خيارات مانشستر يونايتد خلال الأشهر الأخيرة، قبل أن يحسم \"الشياطين الحمر\" موقفهم بالتعاقد مع ماوريسيو بوتشيتينو",
    "pending_explain": false,
    "source": "يلاكورة",
-   "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300-rw",
-   "url": "https://news.google.com/rss/articles/CBMirgRBVV95cUxNXzBsVVZtU1pNVlpHWnZVWTNZc0F0YmEzTGplb051OEtPdFdHeHVFX2J1TVJ3MVQ4TVdCRzJhVUhqa240NjdfeG5jbVB4TXlmQjlzdzlwa01UVVdLNWNENWU4LWNOVGJzNXNzSnlqeGlndGp0Rkl6alNkMGozR3BLTGU4cjZ2dnB6OVMxZC1uV0dOSHhJbGhJVk1fRDRaWGVWcTB1Z3gyRFk5ZllXUVFuMjlDZ29hQnNfZ0p4aUMzcGptWEwtaFpTYXdZLXNvX2NKYXFDekV1c1A2eFdzZnZlQ0FpNlB5WVVfYnJ3YUJiQmlLRVhKOU5oS1NWdmx6S3FMVVNWUTRCdTN6b3FkdEVDT293bVhuMDJxd3ZBN0hrWktZRjBYNHRZYWQ1TU5iLTJ1eWswOVBsaEtsZDExd1FmbXQ5VXlpT3hTbDU4T1pGX19WdUxYcW1nOHhQaE1ZZnJ6SXRzSlozcFUxV3l2cGQ4R09qbVBuMk1KeUoxNXRkemJVTENnbnQ2dGRXNy1YLWJWMEw4eFZUTGxfOW9zWVRsT1FMN2M1bThtOC1HYnlVMHpFeHotUXhSY3E2YTA0TDFleXB0NmhLZW55MVdXeU4yVVc2Z3cwb2JURGl0QkFtV2sxbkhoNG12U0tqRVJwcDNTQU5SSV85RktLM2x2b1lrZ0haV2hSaXd5cHhGalJ4YmtlbkJkRTIySjAyUjZ3MWtFQU1NMFZXQk9wZFlDQUHSAbMEQVVfeXFMT1k2Y0MtUnlJX2lmWVEwZW1sWXl0QW1mV2s0MWFLcHdPelp6N3pVSS1BSFpObTN6RGwzMDN5blBGdUwwZS1DMGhBUHVpWWZWaGFpYVBCTVRwZkQyR0xJYmZDYjF6UzFYTy1VZmhfTUhZTmt2TXE4NUJEUUg2RlkydGtEMmRBckFoWGlocGdkM01jT3h2YmlYbllEcVk5bGN2aHZmUDBuQkxLOTNMQXA2dmJLMG1Ral90WTdmNGhNd1JVWkFvVmYzSU5sNkNpc2ZmQXVzTFh2SGF6QTRPa1JwWWJyb28wNEFxV1E2TGc3MkFsRGpKcjVTZFRRZU5Gd0FTZ29zV0lpWGJKMHJ6UktxekkxT1ZBYUxONW9xbHRZaExkM20yMzh1UGMxb2hXcW5jVmo5RjlwUGdzcUdsUGMtU1BRTnV4WEtoV3VNRm13bl9idW9DNXo2a2NtemF6OXYwUzY0NVFhekJ4Z0N6N29GWDV6QlhBNDgzYkVCZVRlU0RKaEdhOWlIbFdIcFV0NTFISzJMTGdGc1NJdWdXMjZ3ZmYwSVVLVnBHTENNOTRtTXNZdjBpblp3Y2p3cUZhRlV1dGJHd3Q2eGU4OWQxU3hDaWRvUHFBcXVGdngwa20tanVpckdJS3ROQnBOamlHX203S1RaSVdBczdKZ1ZxMXhSU2VqNFVwb2lqNWJQdF84VmphMW43NmZpREQ5VkEzN2ZrQlExN1dwcmNsNTN5dTJ1UUp1Tzg?oc=5",
+   "image": "https://mediayk.gemini.media/img/yallakora/xlarge/2026/3/18/gettyimages-2267244233-612x6122026_3_18_23_30.webp",
+   "url": "https://www.yallakora.com/epl/3033/news/579911/%D8%A8%D8%B9%D8%AF-7-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A8%D9%84%D8%A7-%D9%81%D9%88%D8%B2-%D8%A5%D9%8A%D8%AF%D9%8A-%D9%87%D8%A7%D9%88-%D9%85%D8%B1%D8%B4%D8%AD-%D9%84%D8%AE%D9%84%D8%A7%D9%81%D8%A9-%D8%AF%D9%8A%D9%81%D9%8A%D8%AF-%D9%85%D9%88%D9%8A%D8%B3-%D9%81%D9%8A-%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A5%D9%8A%D9%81%D8%B1%D8%AA%D9%88%D9%86",
    "published": "2026-12-27T23:58:00+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "egypt",
-   "title": "فخري الفقي: اقتصاد مصر يحتاج لإصلاحات هيكلية لمعالجة التشوهات ودمج ⁦40%⁩ من الاقتصاد غير الرسمي",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — الشروق.",
-   "dalala": "خبر أسواق؛ الأسعار في التاب بتتحدث لوحدها مع كل قراءة.",
-   "pending_explain": false,
-   "source": "الشروق",
-   "image": "",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcmVXZ2N0SWtaX25FWHZQekhIRUR0MlJEeTZwcGhabTR3NEUtTVlFYWZpU21BSXFoRkI0X1ZGai1rZ1pWSW4wekU5aHJEMXJLV3lmYWJXYnk3cElPaEd2MEszV2dmMFBabHVUbGZwdWlOem1CbktVM3BQSHNfWGJ4SXlRbkZlZjBwYU43RlhFOV9XNnFibjRJZENJN0xpMmRJQmhTYll0Yw?oc=5",
-   "published": "2026-12-27T23:55:08+02:00",
    "breaking": false
   },
   {
@@ -810,6 +767,19 @@
    "image": "https://images.alborsaanews.com/2025/12/جوليانا-ليو،-كاتبة-مقالات-رأي-لدى-بلومبرج.png",
    "url": "https://alborsaanews.com/2026/12/27/2016364",
    "published": "2026-12-27T23:51:45+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "world",
+   "title": "ارتفاع عدد شهداء غزة منذ تولى آيزنكوت",
+   "summary": "",
+   "khulasa": "التفاصيل في المصدر — الأهرام.",
+   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
+   "pending_explain": false,
+   "source": "الأهرام",
+   "image": "",
+   "url": "https://gate.ahram.org.eg/daily/News/205816/25/1040135/%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9--%D8%B9%D8%AF%D8%AF-%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-%D8%BA%D8%B2%D8%A9-%D9%85%D9%86%D8%B0-%D8%AA%D9%88%D9%84%D9%89-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA.aspx",
+   "published": "2026-12-27T23:49:17+02:00",
    "breaking": false
   },
   {
@@ -869,7 +839,7 @@
    "title": "هل ينجح \"EGX30\" فى اختراق 51 ألف نقطة قبل نهاية 2026؟",
    "summary": "",
    "khulasa": "التفاصيل في المصدر — جريدة البورصة.",
-   "dalala": "EGX30 عند 50,717 (⁦-0.09%⁩) (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "EGX30 عند 50,717 (⁦-0.09%⁩) (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "جريدة البورصة",
    "image": "https://images.alborsaanews.com/2025/04/NVoqcJEO-14779932631659949536.jpeg",
@@ -888,6 +858,19 @@
    "image": "",
    "url": "https://www.skynewsarabia.com/sport/1914015-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D9%8A%D8%B7%D9%8A%D8%AD-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%88%D9%8A%D8%A8%D8%AA%D8%B9%D8%AF-%D8%A8%D8%B5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A",
    "published": "2026-12-27T22:31:30+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "markets",
+   "title": "خبراء يتوقعون ارتفاع أسعار الذهب ⁦40%⁩ لتقترب من 5 آلاف دولار للأونصة في 2027",
+   "summary": "سي إن بي سي_ توقع خبراء في صناعة الذهب ارتفاع أسعار المعدن النفيس بنحو ⁦40%⁩ لتقترب من مستوى 5 آلاف دولار للأونصة خلال عام 2027، بما يعادل نحو 170 ألف روبية هندية لكل 10 غرامات، بعد التصحيح الحاد الذي شهدته الأسعار خلال العام الجاري، بدعم من مشتريات البنوك المركزية واحتمال توقف رفع أسعار الفائدة واستمرار حالة عدم اليقين الجيوسياسي، بحسب تقرير نشرته منصة «بيزنس لاين» ، اليوم الأحد. وشهدت أسعار الذهب دورة حادة من الصعود والهبوط خلال 2026، إذ تراجعت الأسعار في السوق الهندية بنحو ⁦8%⁩ إلى 125 ألفًا و452 روبية لكل 10 غرامات يوم الخميس الماضي، مقارنة بـ135 ألفًا و943 روبية في الأول من يناير.",
+   "khulasa": "سي إن بي سي_ توقع خبراء في صناعة الذهب ارتفاع أسعار المعدن النفيس بنحو ⁦40%⁩ لتقترب من مستوى 5 آلاف دولار للأونصة خلال عام 2027، بما يعادل نحو 170 ألف روبية هندية لكل 10 غرامات، بعد التصحيح الحاد الذي شهدته الأسعار خلال العام الجاري، بدعم من مشتريات البنوك المركزية واحتمال توقف رفع أسعار الفائدة واستمرار حالة عدم اليقين الجيوسياسي، بحسب تقرير نشرته منصة «بيزنس لاين» ، اليوم الأحد.",
+   "dalala": "وشهدت أسعار الذهب دورة حادة من الصعود والهبوط خلال 2026، إذ تراجعت الأسعار في السوق الهندية بنحو ⁦8%⁩ إلى 125 ألفًا و452 روبية لكل 10 غرامات يوم الخميس الماضي، مقارنة بـ135 ألفًا و943 روبية في الأول من يناير",
+   "pending_explain": false,
+   "source": "جريدة حابي",
+   "image": "https://hapijournal.com/wp-content/uploads/2026/08/9-17.png",
+   "url": "https://hapijournal.com/2026/12/27/%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D9%88%D9%82%D8%B9%D9%88%D9%86-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-40-%D9%84%D8%AA%D9%82%D8%AA/",
+   "published": "2026-12-27T22:28:36+02:00",
    "breaking": false
   },
   {
@@ -921,25 +904,12 @@
    "title": "حالة الطقس غدًا الإثنين في مصر.. أمطار رعدية وانخفاض درجات الحرارة",
    "summary": "كشفت الهيئة العامة للأرصاد الجوية عن حالة الطقس المتوقعة غدًا الإثنين 28 ديسمبر 2026، حيث يسود طقس شتوي معتدل إلى مائل للبرودة نهارًا على أغلب الأنحاء، وبارد إلى شديد البرودة ليلًا وفي الصباح الباكر. وأشارت هيئة الأرصاد الجوية، في بيانًا لها، إلى وجود فرص لسقوط الأمطار متفاوتة الشدة على عدد من المناطق، إلى جانب نشاط الرياح واضطراب الملاحة البحرية على بعض السواحل الشمالية. وأوضحت هيئة الأرصاد الجوية، الظواهر المتوقعة غدوا الإثنين في مصر، على أن تشهد الأحوال الجوية وجود: شبورة مائية : تتكون خلال الفترة من الثالثة وحتى التاسعة صباحًا على مناطق من شمال البلاد وحتى القاهرة الكبرى ومدن القناة ووسط سيناء وشمال الصعيد.",
    "khulasa": "كشفت الهيئة العامة للأرصاد الجوية عن حالة الطقس المتوقعة غدًا الإثنين ، حيث يسود طقس شتوي معتدل إلى مائل للبرودة نهارًا على أغلب الأنحاء، وبارد إلى شديد البرودة ليلًا وفي الصباح الباكر.",
-   "dalala": "القاهرة عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "القاهرة عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "القاهرة 24",
    "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/8/1200x675o/120.webp",
    "url": "https://www.cairo24.com/2555094",
    "published": "2026-12-27T22:13:51+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "global",
-   "title": "انقطاع متسلسل في وول ستريت .. ما سر التحول العنيف في السوق؟",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — Argaam.",
-   "dalala": "خبر بورصة عالمية؛ بيأثر على شهية المخاطرة والأسواق الناشئة.",
-   "pending_explain": false,
-   "source": "Argaam",
-   "image": "",
-   "url": "https://www.argaam.com/ar/article/articledetail/id/1951078",
-   "published": "2026-12-27T21:54:00+02:00",
    "breaking": false
   },
   {
@@ -960,7 +930,7 @@
    "title": "بنك سيز السويسري يحذر من سيناريوهات مفاجئة قد تهز الأسواق العالمية في 2027",
    "summary": "كشف بنك مجموعة سيز السويسري الخاص عن قائمته السنوية للسيناريوهات المفاجئة المحتمل أن تهز الأسواق المالية خلال عام 2027، تحت عنوان «ماذا لو؟»، متضمنة 10 أحداث استثنائية تتراوح بين السيناريوهات الواقعية والفرضيات غير التقليدية. وضمت القائمة احتمالات من بينها هجوم سيبراني مدعوم بالذكاء الاصطناعي يستهدف نظام المدفوعات في أحد البنوك المركزية الكبرى، إلى جانب انتقال المقر الرئيسي لبنك «يو بي إس» السويسري إلى مدينة ميامي الأمريكية. وتصدّر السيناريوهات احتمال تعرض نظام المدفوعات في أحد البنوك المركزية الكبرى لهجوم سيبراني مدعوم بالذكاء الاصطناعي، يؤدي إلى خروجه عن الخدمة لمدة يوم عمل كامل، ما قد يدفع البنك المركزي إلى ضخ سيولة طارئة للحفاظ على استقرار النظام المالي.",
    "khulasa": "كشف بنك مجموعة سيز السويسري الخاص عن قائمته السنوية للسيناريوهات المفاجئة المحتمل أن تهز الأسواق المالية خلال عام 2027، تحت عنوان «ماذا لو؟»، متضمنة 10 أحداث استثنائية تتراوح بين السيناريوهات الواقعية والفرضيات غير التقليدية.",
-   "dalala": "السويس عند 20° / 12° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "السويس عند 20° / 12° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "صحيفة الاقتصاد الإلكترونية",
    "image": "https://www.aleqtsad.org/wp-content/uploads/2026/12/IMG_4871.webp",
@@ -983,6 +953,19 @@
   },
   {
    "tab": "egypt",
+   "title": "تفاصيل تحذير مصر و5 دول من تصعيد خطير على الحدود السودانية الإثيوبية",
+   "summary": "قدم تليفزيون اليوم السابع تغطية إخبارية تناول خلالها البيان المشترك الصادر عن مصر والكويت وباكستان وقطر والسعودية وتركيا، بشأن التطورات الأخيرة على الحدود الشرقية للسودان، في ظل تقارير عن عبور عناصر مسلحة تابعة لقوات الدعم السريع من الأراضي الإثيوبية إلى داخل الأراضي السودانية، وما يثيره ذلك من مخاوف بشأن تصاعد المواجهات وتهديد استقرار المنطقة. وأكدت الدول الست، في بيان مشترك، بالغ قلقها إزاء هذه التطورات، محذرة من التداعيات الخطيرة لأي تصعيد عسكري على أمن السودان والمنطقة، ومشددة على دعمها الكامل لسيادة السودان ووحدته واستقلاله وسلامة أراضيه. ورفض البيان بشكل قاطع أي محاولات تستهدف تقويض مؤسسات الدولة السودانية أو المساس بأمنها واستقرارها، مؤكدًا ضرورة احترام سيادة الدول، وعدم استخدام…",
+   "khulasa": "قدم تليفزيون اليوم السابع تغطية إخبارية تناول خلالها البيان المشترك الصادر عن مصر والكويت وباكستان وقطر والسعودية وتركيا، بشأن التطورات الأخيرة على الحدود الشرقية للسودان، في ظل تقارير عن عبور عناصر مسلحة تابعة لقوات الدعم السريع من الأراضي الإثيوبية إلى داخل الأراضي السودانية، وما يثيره ذلك من مخاوف بشأن تصاعد المواجهات وتهديد استقرار المنطقة.",
+   "dalala": "ورفض البيان بشكل قاطع أي محاولات تستهدف تقويض مؤسسات الدولة السودانية أو المساس بأمنها واستقرارها، مؤكدًا ضرورة احترام سيادة الدول، وعدم استخدام…",
+   "pending_explain": false,
+   "source": "اليوم السابع",
+   "image": "https://img.youm7.com/xlarge/202612180412311231_192.jpg",
+   "url": "https://www.youm7.com/story/2026/12/27/%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D8%B5%D8%B1-%D9%885-%D8%AF%D9%88%D9%84-%D9%85%D9%86-%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D8%AE%D8%B7%D9%8A%D8%B1-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF/7670892",
+   "published": "2026-12-27T20:25:00+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "egypt",
    "title": "«متصدقش».. تأجيل لـ25 يناير",
    "summary": "",
    "khulasa": "التفاصيل في المصدر — مدى مصر.",
@@ -995,37 +978,11 @@
    "breaking": false
   },
   {
-   "tab": "global",
-   "title": "الفوسفات السوري يعود إلى الأسواق العالمية.. 98 مليون دولار من الصادرات وخطة لرفع الإنتاج إلى 3 ملايين طن",
-   "summary": "الفوسفات السوري يعود إلى الأسواق العالمية.. 98 مليون دولار من الصادرات وخطة لرفع الإنتاج إلى 3 ملايين طن × اقتصاد ٢٧ ديسمبر ٢٠٢٦ الفوسفات السوري يعود إلى الأسواق العالمية.. 98 مليون دولار من الصادرات وخطة لرفع الإنتاج إلى 3 ملايين طن سجلت صادرات الفوسفات السوري أكثر من 98 مليون دولار منذ بداية عام 2026 وحتى منتصف كانون الأول الجاري، مع تصدير نحو 1.57 مليون طن عبر 82 باخرة، في مؤشر على استعادة القطاع جزءاً من نشاطه التصديري، وسط خطط حكومية لزيادة الإنتاج خلال العام المقبل، وتوجهات لاستقطاب استثمارات جديدة وتطوير الصناعات المرتبطة بهذه الثروة المعدنية. وتكشف الأرقام المعلنة عن اتساع النشاط التصديري للفوسفات السوري، إلا أن تحقيق المستهدفات الإنتاجية المقبلة يرتبط بمعالجة تحديات النقل والتخزين…",
-   "khulasa": "التفاصيل في المصدر — شبكة شام الإخبارية.",
-   "dalala": "98 مليون دولار من الصادرات وخطة لرفع الإنتاج إلى 3 ملايين طن × اقتصاد الفوسفات السوري يعود إلى الأسواق العالمية",
-   "pending_explain": false,
-   "source": "شبكة شام الإخبارية",
-   "image": "https://shaam.org/imgs/posts/2026/12/1798393454667.webp",
-   "url": "https://shaam.org/business/%D8%A7%D9%84%D9%81%D9%88%D8%B3%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D9%8A%D8%B9%D9%88%D8%AF-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-98-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D9%88%D8%AE%D8%B7%D8%A9-%D9%84%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%A5%D9%84%D9%89-3-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%B7%D9%86",
-   "published": "2026-12-27T19:48:28+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "world",
-   "title": "العراق: كيف يمكن احتواء التصعيد الجاري بين الحكومة وكتائب حزب الله؟",
-   "summary": "أعلن مكتب القائد العام للقوات المسلحة العراقية، السبت 26 ديسمبر/كانون الأول 2026، رفع درجة الإنذار ومستوى الاستعداد القتالي إلى أقصى مستوياتهما في عموم البلاد، في أعقاب تهديدات أطلقتها كتائب حزب الله العراقية باستهداف السفارة الأمريكية في بغداد ومصالح اقتصادية مرتبطة برئيس الوزراء العراقي، علي الزيدي.",
-   "khulasa": "أعلن مكتب القائد العام للقوات المسلحة العراقية، السبت 26 ديسمبر/كانون الأول 2026، رفع درجة الإنذار ومستوى الاستعداد القتالي إلى أقصى مستوياتهما في عموم البلاد، في أعقاب تهديدات أطلقتها كتائب حزب الله العراقية باستهداف السفارة الأمريكية في بغداد ومصالح اقتصادية مرتبطة برئيس الوزراء العراقي، علي الزيدي",
-   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
-   "pending_explain": false,
-   "source": "BBC عربي",
-   "image": "https://ichef.bbci.co.uk/news/1200/branded_arabic/277c/live/b576eff0-021b-11f2-83aa-1be806eb3ef7.jpg",
-   "url": "https://www.bbc.com/arabic/articles/c6rmm7vn7elko",
-   "published": "2026-12-27T19:43:40+02:00",
-   "breaking": false
-  },
-  {
    "tab": "weather",
    "title": "منخفض جوي يغير خريطة الطقس في مصر.. هل تفاجئ الأمطار القاهرة خلال الأيام المقبلة؟",
    "summary": "",
    "khulasa": "التفاصيل في المصدر — الوطن.",
-   "dalala": "القاهرة عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "القاهرة عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "الوطن",
    "image": "",
@@ -1077,7 +1034,7 @@
    "title": "حالة الطقس غدا في القاهرة والمحافظات.. والأرصاد تحذر: شبورة كثيفة وأمطار ورياح",
    "summary": "تشهد حالة الطقس غدا الاثنين 28 ديسمبر 2026، استمرار الانخفاض التدريجي في درجات الحرارة على أغلب أنحاء الجمهورية، وفقا لتوقعات الهيئة العامة للأرصاد الجوية، حيث يسود طقس معتدل...",
    "khulasa": "تشهد حالة الطقس غدا الاثنين ، استمرار الانخفاض التدريجي في درجات الحرارة على أغلب أنحاء الجمهورية، وفقا لتوقعات الهيئة العامة للأرصاد الجوية، حيث يسود طقس معتدل",
-   "dalala": "القاهرة عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "القاهرة عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "المصري اليوم",
    "image": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/27/2194679.webp",
@@ -1090,7 +1047,7 @@
    "title": "البورصة تبدأ الأسبوع بأداء متباين.. والسيولة تضع EGX30 أمام اختبار مقاومة 51 ألف نقطة | أموال الغد",
    "summary": "",
    "khulasa": "التفاصيل في المصدر — اخبارك نت.",
-   "dalala": "EGX30 عند 50,717 (⁦-0.09%⁩) (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "EGX30 عند 50,717 (⁦-0.09%⁩) (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "اخبارك نت",
    "image": "https://aws-web-images.akhbarak.net/2026/12/27/49632223/49632223-original.webp",
@@ -1129,25 +1086,12 @@
    "title": "أسعار الأسهم بالبورصة المصرية اليوم الأحد 27 ديسمبر 2026",
    "summary": "ينشر \"اليوم السابع\" أسعار أسهم أكبر 5 شركات حققت ارتفاعًا، وأسعار أسهم أكثر 5 شركات انخفاضًا، ب البورصة المصرية في ختام تعاملات اليوم الأحد 27 ديسمبر 2026. أعلنت إدارة البورصة المصرية ، إيقاف التداول على 4 أسهم لمدة 10 دقائق لتجاوزها نسبة الـ⁦5%⁩ صعودًا أو هبوطًا خلال جلسة تداول اليوم الأحد، وهم: مستشفى النزهة الدولي، والعالمية للاستثمار والتنمية، والصناعات الغذائية العربية-دومتي، والشرقية الوطنية للأمن الغذائي. تباين أداء مؤشرات البورصة المصرية ، بختام تعاملات جلسة اليوم الأحد، بداية جلسات الأسبوع، إذ تراجع المؤشر الرئيسي بضغوط هبوط أسهم قيادية، فيما ارتفع مؤشرا إيجي إكس 70 وإيجي إكس 100، ومالت تعاملات المستثمرين المصريين للبيع، فيما مالت تعاملات العرب والأجانب للشراء، وخسر رأس المال السوقى نحو…",
    "khulasa": "ينشر \"اليوم السابع\" أسعار أسهم أكبر 5 شركات حققت ارتفاعًا، وأسعار أسهم أكثر 5 شركات انخفاضًا، ب البورصة المصرية في ختام تعاملات اليوم الأحد 27 ديسمبر 2026.",
-   "dalala": "الشرقية عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "الشرقية عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "اليوم السابع",
    "image": "https://img.youm7.com/xlarge/202612011159575957_248.jpg",
    "url": "https://www.youm7.com/story/2026/12/27/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%A8%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-12-2026/7670557",
    "published": "2026-12-27T17:54:00+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "markets",
-   "title": "سعر الدولار أمام الجنيه في البنوك مع نهاية تعاملات الأحد 27 ديسمبر",
-   "summary": "يقدم أخبار البنوك وسعر الصرف والعملات ومنتجات البنوك من قروض وشهادات استثمار وتمويل العقارات والمشروعات والاستثمار في الصناديق وأذون الخزانة وطرق الادخار",
-   "khulasa": "التفاصيل في المصدر — مباشر بنوك مصر.",
-   "dalala": "يقدم أخبار البنوك وسعر الصرف والعملات ومنتجات البنوك من قروض وشهادات استثمار وتمويل العقارات والمشروعات والاستثمار في الصناديق وأذون الخزانة وطرق الادخار",
-   "pending_explain": false,
-   "source": "مباشر بنوك مصر",
-   "image": "https://mubasher-open-banking.s3.amazonaws.com/20691/conversions/%D8%AF%D9%88%D9%84%D8%A7%D8%B1-5-sharable.jpg",
-   "url": "https://egyptbanks.info/13664/article/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D9%85%D8%B9-%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1",
-   "published": "2026-12-27T17:53:44+02:00",
    "breaking": false
   },
   {
@@ -1174,6 +1118,19 @@
    "image": "https://media.almalnews.com/2026/12/large/2993338946881202612270520502050.jpg",
    "url": "https://almalnews.com/2156776/%C2%AB%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B0%D9%87%D8%A8%C2%BB-%D9%88%C2%AB%D8%A3%D9%88%D8%AF%D9%86%C2%BB-%D8%AA%D8%B7%D8%B1%D8%AD%D8%A7%D9%86-%D8%B5%D9%86%D8%AF%D9%88%D9%82-%C2%AB%D8%A3%D9%88%D8%AF%D9%86-%D8%B3%D9%8A%D9%84%D9%81%D8%B1%C2%BB/",
    "published": "2026-12-27T17:32:11+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "egypt",
+   "title": "وفد حماس ينقل 3 لاءات قاطعة إلى مجلس السلام عبر مصر",
+   "summary": "زاهر جبارين ترأس وفد حركة حماس إلى مباحثات القاهرة (مواقع التواصل) وأوضح المصدر للجزيرة نت أن وفد حركة حماس حمّل الوسيط المصري رسالة إلى مجلس السلام تضمنت ثلاث لاءات واضحة: وقال المصدر إن وفد الحركة نقل للمسؤولين في مصر انفتاحه على الجهود الرامية لتنفيذ خطة الرئيس الأمريكي دونالد ترمب بشأن غزة، شريطة التزام الجانب الإسرائيلي بكافة تفاصيلها ووقف الخروقات اليومية، وإدخال المساعدات الإنسانية والكرفانات. ولفت المصدر إلى أنه من المقرر أن يكون هناك لقاء رسمي لقيادات من مجلس السلام، مع المسؤولين والضامنين في مصر وقطر وتركيا في الأسبوع الأول من يناير/كانون الثاني المقبل عقب انتهاء المجلس من مناقشة كافة التفاصيل مع رئيس الحكومة الإسرائيلية الجديدة.",
+   "khulasa": "زاهر جبارين ترأس وفد حركة حماس إلى مباحثات القاهرة (مواقع التواصل) وأوضح المصدر للجزيرة نت أن وفد حركة حماس حمّل الوسيط المصري رسالة إلى مجلس السلام تضمنت ثلاث لاءات واضحة: وقال المصدر إن وفد الحركة نقل للمسؤولين في مصر انفتاحه على الجهود الرامية لتنفيذ خطة الرئيس الأمريكي دونالد ترمب بشأن غزة، شريطة التزام الجانب الإسرائيلي بكافة تفاصيلها ووقف الخروقات اليومية، وإدخال المساعدات الإنسانية والكرفانات.",
+   "dalala": "القاهرة عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
+   "pending_explain": false,
+   "source": "www.ajnet.me",
+   "image": "https://www.ajnet.me/wp-content/uploads/2024/04/F8_Ptp2WcAAX4k-1713725144.jpg?resize=1920%2C1280&quality=80",
+   "url": "https://www.ajnet.me/news/2026/12/27/%D9%88%D9%81%D8%AF-%D8%AD%D9%85%D8%A7%D8%B3-%D9%8A%D9%86%D9%82%D9%84-3-%D9%84%D8%A7%D8%A1%D8%A7%D8%AA-%D9%82%D8%A7%D8%B7%D8%B9%D8%A9-%D8%A5%D9%84%D9%89-%D9%85%D8%AC%D9%84%D8%B3",
+   "published": "2026-12-27T17:21:13+02:00",
    "breaking": false
   },
   {
@@ -1204,19 +1161,6 @@
   },
   {
    "tab": "world",
-   "title": "شهيدان ومصابون في قصف الاحتلال الإسرائيلي مدينتي غزة وخان يونس",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — الأهرام.",
-   "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
-   "pending_explain": false,
-   "source": "الأهرام",
-   "image": "",
-   "url": "https://gate.ahram.org.eg/Massai/News/6040799.aspx",
-   "published": "2026-12-27T16:52:00+02:00",
-   "breaking": true
-  },
-  {
-   "tab": "world",
    "title": "اشتعال النيران في ناقلتي نفط شرق مضيق هرمز وموازنة إيران الجديدة ليس فيها بند للبنزين والديزل",
    "summary": "",
    "khulasa": "التفاصيل في المصدر — الأهرام.",
@@ -1233,7 +1177,7 @@
    "title": "البورصة المصرية تختتم جلسة الأحد على تباين جماعي للمؤشرات",
    "summary": "اختتمت البورصة المصرية ، تعاملات جلسة اليوم الأحد، بداية جلسات الأسبوع، علي تباين جماعي للمؤشرات، حيث تراجع المؤشر الرئيسي بضغوط هبوط أسهم قيادية على رأسها البنك التجاري الدولي-مصر (سي أي بي)، والشرقية-إيسترن كومباني، والمصرية للاتصالات، ومالت تعاملات المتعاملين المصريين للبيع، وسط تداولات ضعيفة بلغت 4.5 مليار جنيه، وتراجع رأس المال السوقى نحو 3 مليارات جنيه ليغلق عند مستوى 4.030 تريليون جنيه. وتراجع مؤشر \"EGX 30\" بنسبة ⁦0.09%⁩ ليغلق عند مستوى 50716 نقطة،وارتفع مؤشر الشركات المتوسطة والصغيرة \"EGX 70 متساوي الأوزان\" بنسبة ⁦0.26%⁩ ليغلق عند مستوى 16717 نقطة، وصعد مؤشر \"EGX 100 متساوى الأوزان\" بنسبة ⁦0.24%⁩ ليغلق عند مستوى 22357 نقطة، وقفز مؤشر الشريعة الإسلامية بنسبة ⁦0.44%⁩ ليغلق عند مستوى 6094 نقطة.",
    "khulasa": "اختتمت البورصة المصرية ، تعاملات جلسة اليوم الأحد، بداية جلسات الأسبوع، علي تباين جماعي للمؤشرات، حيث تراجع المؤشر الرئيسي بضغوط هبوط أسهم قيادية على رأسها البنك التجاري الدولي-مصر (سي أي بي)، والشرقية-إيسترن كومباني، والمصرية للاتصالات، ومالت تعاملات المتعاملين المصريين للبيع، وسط تداولات ضعيفة بلغت 4.5 مليار جنيه، وتراجع رأس المال السوقى نحو 3 مليارات جنيه ليغلق عند مستوى 4.030 تريليون جنيه.",
-   "dalala": "الشرقية عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "الشرقية عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "بوابة أخبار اليوم الإلكترونية",
    "image": "https://Images.akhbarelyom.com/images/images/large/20261227161018739.jpg",
@@ -1259,7 +1203,7 @@
    "title": "البورصة المصرية تنهي تعاملات الأحد على تباين مؤشراتها وEGX30 يتراجع ⁦0.09%⁩",
    "summary": "الأحد على تباين مؤشراتها وEGX30 يتراجع ⁦0.09%⁩ ليغلق عند مستوى 50716 نقطة",
    "khulasa": "الأحد على تباين مؤشراتها وEGX30 يتراجع ⁦0.09%⁩ ليغلق عند مستوى 50716 نقطة",
-   "dalala": "EGX30 عند 50,717 (⁦-0.09%⁩) (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "EGX30 عند 50,717 (⁦-0.09%⁩) (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "جريدة المال",
    "image": "https://media.almalnews.com/2026/12/large/29701098811491202612081036343634.jpg",
@@ -1272,7 +1216,7 @@
    "title": "البورصة المصرية تغلق على تباين المؤشرات وتراجع EGX30",
    "summary": "أغلقت البورصة المصرية تعاملات جلسة الأحد 27 ديسمبر 2026 على تباين في أداء المؤشرات، إذ تراجع المؤشر الرئيسي EGX30 بنسبة ⁦0.09%⁩ ليغلق عند مستوى 50,716.57 نقطة، بعد أن افتتح الجلسة عند 50,760.76 نقطة، وتحرك خلال التعاملات بين أعلى مستوى 51,018.90 نقطة وأدنى مستوى 50,689.16 نقطة. في المقابل، صعد مؤشر EGX70 للشركات المتوسطة والصغيرة بنسبة ⁦0.26%⁩ ليغلق عند 16,717.43 نقطة، وارتفع مؤشر EGX100 الأوسع نطاقًا بنسبة ⁦0.24%⁩ إلى 22,357.84 نقطة، بعد أن افتتح عند 22,305.17 نقطة وسجل أعلى مستوى له خلال الجلسة عند 22,516.39 نقطة. وبلغت قيمة التداولات على الأسهم 4,505,480,355 جنيهًا (نحو 4.51 مليار جنيه)، عبر 1,596,813,634 سهمًا موزعة على 126,565 صفقة.",
    "khulasa": "أغلقت البورصة المصرية تعاملات جلسة الأحد على تباين في أداء المؤشرات، إذ تراجع المؤشر الرئيسي EGX30 بنسبة ⁦0.09%⁩ ليغلق عند مستوى 50,716.57 نقطة، بعد أن افتتح الجلسة عند 50,760.76 نقطة، وتحرك خلال التعاملات بين أعلى مستوى 51,018.90 نقطة وأدنى مستوى 50,689.16 نقطة.",
-   "dalala": "EGX100 عند 22,358 (⁦+0.24%⁩) (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "EGX100 عند 22,358 (⁦+0.24%⁩) (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "سي نيوز",
    "image": "https://www.cnewsarab.com/wp-content/uploads/egx-featured-1200x675-2.jpg",
@@ -1296,13 +1240,13 @@
   {
    "tab": "world",
    "title": "أوكرانيا تنقل كنوزها إلى متاحف أوروبا هربا من مخاطر الحرب",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — المصري اليوم.",
+   "summary": "في خطوه تستهدف حماية الكنوز الأوكرانية والمقتنيات الفنية والأثرية من الحرب الجارية مع روسيا، أقر البرلمان الأوكراني تعديلات تشريعية تسمح ببقاء هذه المقتنيات خارج البلاد حتى...",
+   "khulasa": "في خطوه تستهدف حماية الكنوز الأوكرانية والمقتنيات الفنية والأثرية من الحرب الجارية مع روسيا، أقر البرلمان الأوكراني تعديلات تشريعية تسمح ببقاء هذه المقتنيات خارج البلاد حتى",
    "dalala": "خبر خارجي؛ تأثيره بيوصل لمصر عبر الأسعار والطاقة والاستيراد.",
    "pending_explain": false,
    "source": "المصري اليوم",
-   "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300-rw",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VRXh5QXBacEp1WHFiR3FZNXpCNFV1WVdtSkxsQi12YThvTURUMW5PUUVpY1c5Z0xORi1BMnhBck9vSVR0LVdRSE40VVZpZGoyRHdYdjgwaXVhaFFlcUcw?oc=5",
+   "image": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/27/2194116.webp",
+   "url": "https://www.almasryalyoum.com/news/details/4449798",
    "published": "2026-12-27T13:54:00+02:00",
    "breaking": false
   },
@@ -1333,19 +1277,6 @@
    "breaking": false
   },
   {
-   "tab": "egypt",
-   "title": "مصر.. شيخ الأزهر ودار الإفتاء ينعيان المفتي الأسبق نصر فريد واصل",
-   "summary": "وقال الأزهر في بيان: \"نعى أحمد الطيب، شيخ الأزهر الشريف، وعلماء الأزهر وأساتذته وطلابه، العالم الجليل فضيلة الأستاذ الدكتور نصر فريد واصل، عضو هيئة كبار العلماء بالأزهر الشريف، ومفتي الديار المصرية الأسبق، والعميد الأسبق لكلية الشريعة والقانون بجامعة الأزهر بالدقهلية، الذي وافته المنية، الأحد، بعد مسيرة علمية ووطنية حافلة بالعطاء في خدمة الإسلام وشريعته وعلومه\". وأكد شيخ الأزهر أن \"رحيل العالم الجليل يمثل خسارة فادحة للأزهر الشريف وللأمتين العربية والإسلامية؛ فقد كان -رحمه الله- فقيهًا أصوليًّا راسخ القدم، وواحدًا من كبار أعلام الفقه الإسلامي المعاصر، وقد تصدَّر مسؤولية الإفتاء في الديار المصرية في الفترة ما بين (1999 وحتى 2002)، فنهض بأعبائها وترك فيها أثرًا بالغًا، ثم أصبح أحد أعمدة هيئة…",
-   "khulasa": "وقال الأزهر في بيان: \"نعى أحمد الطيب، شيخ الأزهر الشريف، وعلماء الأزهر وأساتذته وطلابه، العالم الجليل فضيلة الأستاذ الدكتور نصر فريد واصل، عضو هيئة كبار العلماء بالأزهر الشريف، ومفتي الديار المصرية الأسبق، والعميد الأسبق لكلية الشريعة والقانون بجامعة الأزهر بالدقهلية، الذي وافته المنية، الأحد، بعد مسيرة علمية ووطنية حافلة بالعطاء في خدمة الإسلام وشريعته وعلومه\".",
-   "dalala": "الدقهلية عند 19° / 11° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
-   "pending_explain": false,
-   "source": "CNN عربية",
-   "image": "https://media.cnn.com/api/v1/images/stellar/prod/353730.jpg?c=16x9&q=w_800,c_fill",
-   "url": "https://arabic.cnn.com/middle-east/article/2026/12/27/al-azhar-and-dar-al-ifta-mourn-former-grand-mufti-egypt",
-   "published": "2026-12-27T12:45:44+02:00",
-   "breaking": false
-  },
-  {
    "tab": "world",
    "title": "إيران تعلن اصطدام ناقلتي نفط بلغم بحري شرق هرمز",
    "summary": "",
@@ -1369,19 +1300,6 @@
    "image": "https://alboslanews.com/UploadedFiles/News/202612271209293936216.jpg",
    "url": "https://alboslanews.com/%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D9%85%D8%A7%D9%84/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%88%D9%82%D9%81-%D8%A7%D9%84%D8%AA%D8%AF%D8%A7%D9%88%D9%84-%D8%B9%D9%84%D9%89-%D8%A3%D8%B3%D9%87%D9%85-%D8%B3%D9%8A%D8%B1%D8%A7-%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-433053",
    "published": "2026-12-27T12:10:58+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "markets",
-   "title": "مصر تحسم حقيقة إلغاء الجنيه المعدني.. وتكشف مصير النصف جنيه",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — العربية.",
-   "dalala": "خبر مصري؛ المتابعة هنا لمتابعة أثره على الأسعار والخدمات في مصر.",
-   "pending_explain": false,
-   "source": "العربية",
-   "image": "",
-   "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%B3%D9%85-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%BA%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D9%86%D9%8A-%D9%88%D8%AA%D9%83%D8%B4%D9%81-%D9%85%D8%B5%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D8%B5%D9%81-%D8%AC%D9%86%D9%8A%D9%87",
-   "published": "2026-12-27T09:12:00+02:00",
    "breaking": false
   },
   {
@@ -1428,25 +1346,12 @@
    "title": "4 مقاعد تتبدل في الفيدرالي الأمريكي.. هل يتغير مسار أسعار الفائدة في 2027؟",
    "summary": "تغيير أربعة مقاعد تصويتية بالفيدرالي الأمريكي في يناير 2027 يفتح باب التساؤلات حول مستقبل أسعار الفائدة وتأثيرها على الدولار والذهب.",
    "khulasa": "تغيير أربعة مقاعد تصويتية بالفيدرالي الأمريكي في يناير 2027 يفتح باب التساؤلات حول مستقبل أسعار الفائدة وتأثيرها على الدولار والذهب",
-   "dalala": "الدولار عند 53.93 (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "الدولار عند 53.93 (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "بوابة المصرف",
    "image": "https://www.almasraf.news/wp-content/uploads/2026/12/الفيدرالي-الاميركي-4.webp",
    "url": "https://www.almasraf.news/4-%D9%85%D9%82%D8%A7%D8%B9%D8%AF-%D8%AA%D8%AA%D8%A8%D8%AF%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%87%D9%84/",
    "published": "2026-12-27T01:38:40+02:00",
-   "breaking": false
-  },
-  {
-   "tab": "egypt",
-   "title": "منع أصالة وجنات من الغناء في مصر على خلفية فيديو اُعتبر مُسيئاً لمحمد منير",
-   "summary": "",
-   "khulasa": "التفاصيل في المصدر — CNN عربية.",
-   "dalala": "خبر مصري؛ المتابعة هنا لمتابعة أثره على الأسعار والخدمات في مصر.",
-   "pending_explain": false,
-   "source": "CNN عربية",
-   "image": "https://media.cnn.com/api/v1/images/stellar/prod/353703.jpg?c=16x9&q=w_800,c_fill",
-   "url": "https://arabic.cnn.com/entertainment/article/2026/12/26/mohamed-mounir-asala-and-jannat-banned-from-performing-in-egypt",
-   "published": "2026-12-26T21:18:51+02:00",
    "breaking": false
   },
   {
@@ -1460,6 +1365,19 @@
    "image": "https://www.aljazeera.net/wp-content/uploads/2026/11/doc-d737277-1794602999.jpg?resize=1920%2C1440",
    "url": "https://www.aljazeera.net/ebusiness/2026/12/26/%D9%87%D9%84-%D8%AA%D8%A8%D8%A7%D9%84%D8%BA-%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D9%81%D9%8A-%D8%AA%D9%81%D8%A7%D8%A4%D9%84%D9%87%D8%A7-%D8%A8%D8%A3%D8%AF%D8%A7%D8%A1",
    "published": "2026-12-26T18:41:52+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "world",
+   "title": "مصر ترد على مستشار آبي أحمد: سنقف حصنا منيعا لحماية السودان ولا تقحم نفسك في علاقتنا",
+   "summary": "",
+   "khulasa": "التفاصيل في المصدر — العربية.",
+   "dalala": "خبر مصري؛ المتابعة هنا لمتابعة أثره على الأسعار والخدمات في مصر.",
+   "pending_explain": false,
+   "source": "العربية",
+   "image": "",
+   "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/26/%D9%85%D8%B5%D8%B1-%D8%AA%D8%B1%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1-%D8%A7%D8%A8%D9%8A-%D8%A7%D8%AD%D9%85%D8%AF-%D8%B3%D9%86%D9%82%D9%81-%D8%AD%D8%B5%D9%86%D8%A7-%D9%85%D9%86%D9%8A%D8%B9%D8%A7-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%88%D9%84%D8%A7%D8%AA%D9%82%D8%AD%D9%85-%D9%86%D9%81%D8%B3%D9%83-%D9%81%D9%8A-%D8%B9%D9%84%D8%A7%D9%82%D8%AA%D9%86%D8%A7",
+   "published": "2026-12-26T17:54:00+02:00",
    "breaking": false
   },
   {
@@ -1483,9 +1401,22 @@
    "dalala": "خبر رياضي؛ مالوش أثر اقتصادي.",
    "pending_explain": false,
    "source": "المصري اليوم",
-   "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300-rw",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBZWF9MWDJsN3N0bXQzTGs1dmlEV3ZsZTNUSUFhdWozUGtsSXhXWVozbE9fcFM2VWI2bDc0QUtuZS01aU1nZDJLdFgxYWlnTnhtRTREOHE4M25rWFZmTmRF?oc=5",
+   "image": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/26/2192332.webp",
+   "url": "https://www.almasryalyoum.com/news/details/4448966",
    "published": "2026-12-26T15:01:00+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "global",
+   "title": "تقرير الأسواق العالمية 2026: الأسهم والعملات المشفرة والذهب",
+   "summary": "نظرة شاملة على أداء الأسواق العالمية في نهاية 2026 مع تحركات الأسهم، البيتكوين، الذهب، وأسعار النفط وسط تحديات التضخم وأسعار الفائدة.",
+   "khulasa": "نظرة شاملة على أداء الأسواق العالمية في نهاية 2026 مع تحركات الأسهم، البيتكوين، الذهب، وأسعار النفط وسط تحديات التضخم وأسعار الفائدة",
+   "dalala": "خبر بورصة عالمية؛ بيأثر على شهية المخاطرة والأسواق الناشئة.",
+   "pending_explain": false,
+   "source": "annahar.com",
+   "image": "https://www.annahar.com/Assets/ContentPhotos/Photos/BitcoinBullionandOilMarketsAI_143252.webp?width=1416&height=805&mode=crop&scale=both",
+   "url": "https://www.annahar.com/economy/378438/%D8%AC%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%AA%D9%86%D8%AA%D8%B9%D8%B4-%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86-%D8%AA%D9%82%D9%81%D8%B2-9-%D9%88%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1%D9%87",
+   "published": "2026-12-26T14:37:00+02:00",
    "breaking": false
   },
   {
@@ -1493,12 +1424,25 @@
    "title": "هجوم بري لـ«الدعم السريع» على القضارف.. وانقسامات داخل الكتلة الديمقراطية وحزب الأمة.. و«الدعم السريع» يسيطر على مناجم ذهب بالنيل…",
    "summary": "في نشرة السودان هذا الأسبوع: في الساعات الأولى من صباح أمس، بدأ الحشد العسكري الذي استمر لأشهر على طول الحدود الشرقية للسودان أول هجوم بري تشنه قوات الدعم السريع على ولاية القضارف انطلاقًا من الأراضي الإثيوبية. بدأ الهجوم على قرية تايا وسط ضربات بالطائرات المسيّرة طالت أنحاء متفرقة من الولاية، ثم",
    "khulasa": "في نشرة السودان هذا الأسبوع: في الساعات الأولى من صباح أمس، بدأ الحشد العسكري الذي استمر لأشهر على طول الحدود الشرقية للسودان أول هجوم بري تشنه قوات الدعم السريع على ولاية القضارف انطلاقًا من الأراضي الإثيوبية.",
-   "dalala": "الشرقية عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
+   "dalala": "الشرقية عند 19° / 10° (تحديث 03:58) — الرقم المنشور في تاب أرقام.",
    "pending_explain": false,
    "source": "مدى مصر",
    "image": "https://www.madamasr.com/wp-content/uploads/2026/03/نشرة-السودان-1.jpg",
    "url": "https://www.madamasr.com/2026/12/26/news/u/%D9%87%D8%AC%D9%88%D9%85-%D8%A8%D8%B1%D9%8A-%D9%84%D9%80%D8%A7%D9%84%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%B1%D9%81/",
    "published": "2026-12-26T14:23:41+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "world",
+   "title": "\"تصعيد له تداعيات خطيرة\".. مصر تعلّق على عبور عناصر من \"الدعم السريع\" إلى السودان عبر منفذ حدودي إثيوبي",
+   "summary": "وقالت وزارة الخارجية المصرية، في بيان، إن مصر تتابع \"بقلق بالغ عبور عناصر من ميليشيا الدعم السريع إلى الأراضي السودانية عبر منفذ حدودي إثيوبي صباح اليوم\". وأكدت الوزارة أن مثل هذه التحركات تمثل \"اعتداءً سافرا على سيادة السودان ووحدته وسلامة أراضيه، وتصعيداً له تداعيات خطيرة على أمن واستقرار المنطقة ويقوض الجهود الرامية إلى استعادة الأمن والاستقرار في السودان وفي منطقة القرن الأفريقي\". وشددت مصر على \"ضرورة التزام دولة الجوار وباقي دول الجوار بقواعد القانون الدولي وميثاق الأمم المتحدة ومبادئ حسن الجوار، والامتناع عن تسهيل أي اعتداء على الأراضي السودانية\". وأضافت الوزارة أن مصر تدين بأشد العبارات \"هذا الخرق للحدود السودانية وأية خروقات او انتهاكات لسيادة السودان\"، مجددة موقفها الثابت الداعم…",
+   "khulasa": "وقالت وزارة الخارجية المصرية، في بيان، إن مصر تتابع \"بقلق بالغ عبور عناصر من ميليشيا الدعم السريع إلى الأراضي السودانية عبر منفذ حدودي إثيوبي صباح اليوم\".",
+   "dalala": "خبر مصري؛ المتابعة هنا لمتابعة أثره على الأسعار والخدمات في مصر.",
+   "pending_explain": false,
+   "source": "CNN عربية",
+   "image": "https://media.cnn.com/api/v1/images/stellar/prod/353649.jpg?c=16x9&q=w_800,c_fill",
+   "url": "https://arabic.cnn.com/middle-east/article/2026/12/25/egypt-comments-e-crossing-rapid-support-elements-sudan-ethiopia",
+   "published": "2026-12-25T17:55:58+02:00",
    "breaking": false
   },
   {
@@ -1515,6 +1459,19 @@
    "breaking": false
   },
   {
+   "tab": "world",
+   "title": "معركة الرقائق الأميركية الصينية المنتظرة... من يدفع التكلفة؟",
+   "summary": "وقال مسؤول أميركي لـ«رويترز» إن ضوابط التصدير تقع خارج نطاق الهدنة. وتُوسّع الحزمة التي أقرّها الكونغرس الرقابة على قرارات تصدير الرقائق المتقدّمة، وتُلزم المصدّرين بالتحقّق من وجهة الشحنات والإبلاغ عن أي اشتباه في تحويل مسارها. وتسعى أيضاً إلى دفع حلفاء واشنطن، ومنهم هولندا واليابان، إلى تشديد القيود على بيع معدات التصنيع للصين. وتقع التكلفة الأقرب على مزوّدي الحوسبة السحابية ومطوّري الذكاء الاصطناعي، فتقلّص المعروض من الرقائق الأعلى أداءً قد يضطر الشركات إلى تخصيص مزيد من موارد الحوسبة لإنجاز العمل نفسه أو تأجيل توسعة مراكز البيانات. ويصعّب تقييد معدات التصنيع تعويض النقص محلياً؛ لأن زيادة الطاقة الإنتاجية تحتاج أيضاً إلى رفع نسبة الرقائق الصالحة للاستخدام التجاري، وتأمين مكوّنات مثل…",
+   "khulasa": "وقال مسؤول أميركي لـ«رويترز» إن ضوابط التصدير تقع خارج نطاق الهدنة.",
+   "dalala": "وتُوسّع الحزمة التي أقرّها الكونغرس الرقابة على قرارات تصدير الرقائق المتقدّمة، وتُلزم المصدّرين بالتحقّق من وجهة الشحنات والإبلاغ عن أي اشتباه في تحويل مسارها",
+   "pending_explain": false,
+   "source": "الشرق الأوسط",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924579.jpeg.webp?VersionId=ZyXGaJ7Ta0JdmBhsDX5iz_FipxkXhF4z",
+   "url": "https://aawsat.com/node/5356786",
+   "published": "2026-12-25T13:16:34+02:00",
+   "breaking": false
+  },
+  {
    "tab": "global",
    "title": "ارتفاع \"وول ستريت\" بعد تمديد هدنة تجارية بين أميركا والصين",
    "summary": "",
@@ -1525,6 +1482,19 @@
    "image": "",
    "url": "https://www.alarabiya.net/aswaq/financial-markets/2026/12/24/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D8%A8%D8%B9%D8%AF-%D8%AA%D9%85%D8%AF%D9%8A%D8%AF-%D9%87%D8%AF%D9%86%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%85%D9%8A%D8%B1%D9%83%D8%A7-%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D9%86",
    "published": "2026-12-24T16:45:00+02:00",
+   "breaking": false
+  },
+  {
+   "tab": "global",
+   "title": "\"وول ستريت جورنال\": شركة إماراتية تتخارج من مشروع ترامب للعملات",
+   "summary": "",
+   "khulasa": "التفاصيل في المصدر — العربي الجديد.",
+   "dalala": "خبر بورصة عالمية؛ بيأثر على شهية المخاطرة والأسواق الناشئة.",
+   "pending_explain": false,
+   "source": "العربي الجديد",
+   "image": "",
+   "url": "https://www.alaraby.co.uk/economy/%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D8%AC%D9%88%D8%B1%D9%86%D8%A7%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AA%D8%AA%D8%AE%D8%A7%D8%B1%D8%AC-%D9%85%D9%86%C2%A0%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA",
+   "published": "2026-12-23T14:31:47+02:00",
    "breaking": false
   },
   {
@@ -1617,7 +1587,7 @@
   "weather": {
    "title": "حالة الطقس غدا في القاهرة والمحافظات.. والأرصاد تحذر: شبورة كثيفة وأمطار ورياح",
    "khulasa": "تشهد حالة الطقس غدا الاثنين ، استمرار الانخفاض التدريجي في درجات الحرارة على أغلب أنحاء الجمهورية، وفقا لتوقعات الهيئة العامة للأرصاد الجوية، حيث يسود طقس معتدل",
-   "dalala": "القاهرة عند 19° / 10° (تحديث 02:50) — الرقم المنشور في تاب أرقام.",
+   "dalala": "القاهرة عند 19° / 10° (تحديث 03:40) — الرقم المنشور في تاب أرقام.",
    "summary": "تشهد حالة الطقس غدا الاثنين 28 ديسمبر 2026، استمرار الانخفاض التدريجي في درجات الحرارة على أغلب أنحاء الجمهورية، وفقا لتوقعات الهيئة العامة للأرصاد الجوية، حيث يسود طقس معتدل...",
    "source": "المصري اليوم",
    "url": "https://www.almasryalyoum.com/news/details/4450028",
