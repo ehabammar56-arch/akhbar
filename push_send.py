@@ -11,6 +11,7 @@
 import json, os, re, sys, datetime
 
 VAULT = '/home/sandbox/.vault/vapid-nabd'
+EDITION_TS = ''          # وقت إصدار news.json اللي الدورة شغالة عليه (يتحسب في كل تشغيل)
 PRIV = os.path.join(VAULT, 'private.pem')
 SUBS = os.path.join(VAULT, 'subs.json')
 SENT = os.path.join(VAULT, 'sent.json')
@@ -158,7 +159,7 @@ def build_notice(head, it, extra_src='', url='', urgent=True):
 def log_push(title, body, url='', skipped_reason='', deduped=''):
     items = load(PUSHLOG, [])
     rec = {'ts': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
-           'title': title, 'body': body, 'url': url}
+           'ed': EDITION_TS, 'title': title, 'body': body, 'url': url}
     if skipped_reason:
         rec['skipped'] = skipped_reason
     if deduped:
@@ -575,6 +576,7 @@ def main():
         import time as _t
         news = load(os.path.join(HERE, 'news.json'), {})
         _gen = news.get('generated_at') or '?'
+        globals()['EDITION_TS'] = _gen
         _age = None
         try:
             _g = datetime.datetime.fromisoformat(_gen)
