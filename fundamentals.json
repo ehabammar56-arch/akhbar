@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T13:48:31.692117+02:00",
+ "generated_at": "2026-12-28T13:52:47.347016+02:00",
  "source": "tradingview.com scanner (EGX, delayed 15m)",
  "columns": [
   "close",
@@ -21,23 +21,23 @@
  ],
  "items": {
   "ACAP": {
-   "close": 6.5,
-   "change": 0,
+   "close": 6.48,
+   "change": -0.30769230769230116,
    "market_cap_basic": 4782438839,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 731259770,
    "price_52_week_high": 10.55,
    "price_52_week_low": 5.1,
-   "volume": 232493,
+   "volume": 232494,
    "high": 6.54,
    "low": 6.42,
-   "Value.Traded": 1511204.5,
+   "Value.Traded": 1506561.12,
    "beta_1_year": 0.8008716,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 467953.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 467953.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ABUK": {
    "close": 70,
@@ -48,34 +48,34 @@
    "total_shares_outstanding": 1261880000,
    "price_52_week_high": 96.29,
    "price_52_week_low": 48.9,
-   "volume": 158643,
+   "volume": 159684,
    "high": 70.25,
    "low": 69.81,
-   "Value.Traded": 11105010,
+   "Value.Traded": 11177880,
    "beta_1_year": 0.39008057,
    "dividends_yield": 6.477960850584425,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 507077.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 507181.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ADIB": {
-   "close": 45.52,
-   "change": -0.35026269702275964,
+   "close": 45.7,
+   "change": 0.04378283712785273,
    "market_cap_basic": 68639997482.00001,
-   "price_earnings_ttm": 4.156014900299467,
+   "price_earnings_ttm": 4.172449054123147,
    "earnings_per_share_basic_ttm": 10.9528,
    "total_shares_outstanding": 1500000000,
    "price_52_week_high": 55.65,
    "price_52_week_low": 27.95,
-   "volume": 417839,
-   "high": 45.68,
+   "volume": 461843,
+   "high": 45.7,
    "low": 45.23,
-   "Value.Traded": 19020031.28,
+   "Value.Traded": 21106225.1,
    "beta_1_year": 1.1648498,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 646084.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 650484.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ACTF": {
    "close": 1.94,
@@ -86,15 +86,15 @@
    "total_shares_outstanding": 1142571300,
    "price_52_week_high": 3.25,
    "price_52_week_low": 1.89,
-   "volume": 826399,
+   "volume": 827998,
    "high": 1.95,
    "low": 1.93,
-   "Value.Traded": 1603214.06,
+   "Value.Traded": 1606316.1199999999,
    "beta_1_year": 0.5874212,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2333444.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2333604.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "APPC": {
    "close": 1.28,
@@ -113,7 +113,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 19390.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AJWA": {
    "close": 309,
@@ -124,53 +124,53 @@
    "total_shares_outstanding": 20095300,
    "price_52_week_high": 327.7,
    "price_52_week_low": 92.55,
-   "volume": 101209,
+   "volume": 101315,
    "high": 312.8,
    "low": 305.12,
-   "Value.Traded": 31273581,
+   "Value.Traded": 31306335,
    "beta_1_year": 0.4974748,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 46771,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 46781.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SAUD": {
-   "close": 23,
-   "change": 0,
+   "close": 23.01,
+   "change": 0.04347826086957201,
    "market_cap_basic": 16796913466.999998,
-   "price_earnings_ttm": 4.976093117846866,
+   "price_earnings_ttm": 4.978256636593756,
    "earnings_per_share_basic_ttm": 4.6221,
    "total_shares_outstanding": 727139000,
    "price_52_week_high": 26.35,
    "price_52_week_low": 15.1,
-   "volume": 298264,
+   "volume": 303105,
    "high": 23.09,
    "low": 22.92,
-   "Value.Traded": 6860072,
+   "Value.Traded": 6974446.050000001,
    "beta_1_year": 0.859533,
    "dividends_yield": 4.761904761904763,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1272196.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1272681,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FNAR": {
-   "close": 9.11,
-   "change": -1.193058568329731,
+   "close": 9.19,
+   "change": -0.32537960954448086,
    "market_cap_basic": 147039993,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": -0.0124,
    "total_shares_outstanding": 16000000,
    "price_52_week_high": 16.37,
    "price_52_week_low": 5.3,
-   "volume": 41022,
+   "volume": 41031,
    "high": 9.25,
    "low": 9.08,
-   "Value.Traded": 373710.42,
+   "Value.Traded": 377074.88999999996,
    "beta_1_year": 1.2372916,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 100572.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 100573.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "KRDI": {
    "close": 0.326,
@@ -181,34 +181,34 @@
    "total_shares_outstanding": 3900000000,
    "price_52_week_high": 0.499,
    "price_52_week_low": 0.31,
-   "volume": 44943762,
+   "volume": 44954762,
    "high": 0.33,
    "low": 0.32,
-   "Value.Traded": 14651666.412,
+   "Value.Traded": 14655252.412,
    "beta_1_year": 0.5402945,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 45649943.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 45651043.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AMPI": {
-   "close": 2.85,
-   "change": -0.6968641114982584,
+   "close": 2.84,
+   "change": -1.0452961672473953,
    "market_cap_basic": 85582713,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 29924000,
    "price_52_week_high": 3.17,
    "price_52_week_low": 2.12,
-   "volume": 73627,
+   "volume": 79429,
    "high": 2.85,
    "low": 2.82,
-   "Value.Traded": 209836.95,
+   "Value.Traded": 225578.36,
    "beta_1_year": 0.16964374,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 225117.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 225697.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ATLC": {
    "close": 5.02,
@@ -227,26 +227,26 @@
    "dividends_yield": 6.930319999999999,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1034256.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AFDI": {
-   "close": 46.6,
-   "change": -1.3965298349555577,
+   "close": 46.8,
+   "change": -0.9733389758781229,
    "market_cap_basic": 859860008,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 18000000,
    "price_52_week_high": 69.89,
    "price_52_week_low": 29.72,
-   "volume": 24551,
+   "volume": 24774,
    "high": 47.98,
    "low": 46.35,
-   "Value.Traded": 1144076.6,
+   "Value.Traded": 1159423.2,
    "beta_1_year": 0.88948137,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 54899.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 54921.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "APPF": {
    "close": 100,
@@ -265,7 +265,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ALEX": {
    "close": 19.5,
@@ -284,7 +284,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1461.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AXPH": {
    "close": 1211.99,
@@ -295,15 +295,15 @@
    "total_shares_outstanding": 5000000,
    "price_52_week_high": 1987,
    "price_52_week_low": 701.66,
-   "volume": 988,
+   "volume": 1005,
    "high": 1215.25,
    "low": 1205,
-   "Value.Traded": 1197446.12,
+   "Value.Traded": 1218049.95,
    "beta_1_year": 0.16588485,
    "dividends_yield": 6.570787919606409,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1194.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1196.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ACFR": {
    "close": 10,
@@ -322,45 +322,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ALCN": {
-   "close": 29,
-   "change": -0.3436426116838536,
+   "close": 29.09,
+   "change": -0.034364261168390246,
    "market_cap_basic": 87299548020,
-   "price_earnings_ttm": 13.405445384366477,
+   "price_earnings_ttm": 13.447048490731753,
    "earnings_per_share_basic_ttm": 2.1633,
    "total_shares_outstanding": 2979510000,
    "price_52_week_high": 36.18,
    "price_52_week_low": 21.01,
-   "volume": 120465,
+   "volume": 122473,
    "high": 29.19,
    "low": 28.8,
-   "Value.Traded": 3493485,
+   "Value.Traded": 3562739.57,
    "beta_1_year": 0.20722952,
    "dividends_yield": 6.765392491467577,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 109766.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 109967.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AFMC": {
-   "close": 119.01,
-   "change": -0.8415264122646151,
+   "close": 118.9,
+   "change": -0.9331778036993754,
    "market_cap_basic": 3962801408,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 32891800.000000004,
    "price_52_week_high": 300,
    "price_52_week_low": 51.3,
-   "volume": 15716,
+   "volume": 15895,
    "high": 120.93,
    "low": 118.19,
-   "Value.Traded": 1870361.1600000001,
+   "Value.Traded": 1889915.5,
    "beta_1_year": 1.0419606,
    "dividends_yield": 0.49800796812749004,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 64915,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 64932.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ALXD": {
    "close": 5,
@@ -379,7 +379,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AMOC": {
    "close": 11.35,
@@ -390,34 +390,34 @@
    "total_shares_outstanding": 1291500000,
    "price_52_week_high": 15.15,
    "price_52_week_low": 6.79,
-   "volume": 2578894,
+   "volume": 2623103,
    "high": 11.4,
    "low": 11.21,
-   "Value.Traded": 29270446.9,
+   "Value.Traded": 29772219.05,
    "beta_1_year": -0.045108672,
    "dividends_yield": 7.272727272727273,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3186372.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3190793,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AMES": {
-   "close": 32.27,
-   "change": -0.40123456790122053,
+   "close": 32.2,
+   "change": -0.6172839506172708,
    "market_cap_basic": 7997818139,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 244582000,
    "price_52_week_high": 173.78,
    "price_52_week_low": 20.7456938,
-   "volume": 379578,
+   "volume": 388111,
    "high": 32.5,
    "low": 32.05,
-   "Value.Traded": 12248982.06,
+   "Value.Traded": 12497174.200000001,
    "beta_1_year": 0.830088,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1276576.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1277429.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SPIN": {
    "close": 15.7,
@@ -436,7 +436,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 157219.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ANCC": {
    "close": 10,
@@ -455,7 +455,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NBCC": {
    "close": 5,
@@ -474,7 +474,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AMER": {
    "close": 3.77,
@@ -485,15 +485,15 @@
    "total_shares_outstanding": 902790000,
    "price_52_week_high": 8.47,
    "price_52_week_low": 1.69,
-   "volume": 12956103,
+   "volume": 12961439,
    "high": 3.83,
    "low": 3.74,
-   "Value.Traded": 48844508.31,
+   "Value.Traded": 48864625.03,
    "beta_1_year": 1.5114665,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 19680652.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 19681186.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ALUM": {
    "close": 18.77,
@@ -512,45 +512,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 68262.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CERA": {
-   "close": 0.936,
-   "change": 1.7391304347826102,
+   "close": 0.933,
+   "change": 1.4130434782608707,
    "market_cap_basic": 988640620,
-   "price_earnings_ttm": 29.433962264150942,
+   "price_earnings_ttm": 29.339622641509433,
    "earnings_per_share_basic_ttm": 0.0318,
    "total_shares_outstanding": 1078130000,
    "price_52_week_high": 2.08,
    "price_52_week_low": 0.9,
-   "volume": 9964777,
+   "volume": 10664523,
    "high": 0.948,
    "low": 0.906,
-   "Value.Traded": 9327031.272,
+   "Value.Traded": 9949999.959,
    "beta_1_year": 1.221522,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 8584055.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 8654030,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ACAMD": {
-   "close": 1.64,
-   "change": 1.2345679012345552,
+   "close": 1.65,
+   "change": 1.8518518518518396,
    "market_cap_basic": 2131767766,
-   "price_earnings_ttm": 12.085482682387621,
+   "price_earnings_ttm": 12.159174649963154,
    "earnings_per_share_basic_ttm": 0.1357,
    "total_shares_outstanding": 1324080000,
    "price_52_week_high": 2.6,
    "price_52_week_low": 1.57,
-   "volume": 23661779,
+   "volume": 25897998,
    "high": 1.67,
    "low": 1.61,
-   "Value.Traded": 38805317.559999995,
+   "Value.Traded": 42731696.699999996,
    "beta_1_year": 1.0321546,
    "dividends_yield": 0,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 50769794.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 50993416.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ACGC": {
    "close": 13.45,
@@ -569,7 +569,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 274151.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ADPC": {
    "close": 2.95,
@@ -588,7 +588,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 830812.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ARAB": {
    "close": 0.285,
@@ -599,26 +599,26 @@
    "total_shares_outstanding": 23903000000,
    "price_52_week_high": 0.318,
    "price_52_week_low": 0.14049908,
-   "volume": 336918903,
+   "volume": 342851766,
    "high": 0.289,
    "low": 0.281,
-   "Value.Traded": 96021887.35499999,
+   "Value.Traded": 97712753.30999999,
    "beta_1_year": 0.48454726,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 837311246.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 837904532.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ADRI": {
-   "close": 10.2,
-   "change": -1.2584704743465709,
+   "close": 10.25,
+   "change": -0.7744433688286552,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 11.30768056,
    "price_52_week_low": 3.07691988,
-   "volume": 386651,
+   "volume": 386653,
    "high": 10.35,
    "low": 10.2,
    "Value.Traded": 3943840.1999999997,
@@ -626,26 +626,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 2252968.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AMIA": {
-   "close": 14.2,
-   "change": 0,
+   "close": 14.14,
+   "change": -0.42253521126759663,
    "market_cap_basic": 7250101807,
-   "price_earnings_ttm": 17.325524646168862,
+   "price_earnings_ttm": 17.252318204001952,
    "earnings_per_share_basic_ttm": 0.8196,
    "total_shares_outstanding": 510571000,
    "price_52_week_high": 22.4,
    "price_52_week_low": 3.87,
-   "volume": 259692,
+   "volume": 281571,
    "high": 14.3,
    "low": 14.13,
-   "Value.Traded": 3687626.4,
+   "Value.Traded": 3981413.94,
    "beta_1_year": 0.91765344,
    "dividends_yield": 0.7042253521126761,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 416996.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 419184.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ADCI": {
    "close": 210.01,
@@ -664,7 +664,7 @@
    "dividends_yield": 4.7614512903533,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 6326.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "APSW": {
    "close": 7.38,
@@ -683,7 +683,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 57456.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RREI": {
    "close": 2.53,
@@ -694,53 +694,53 @@
    "total_shares_outstanding": 246400000,
    "price_52_week_high": 5.09,
    "price_52_week_low": 1.96,
-   "volume": 563965,
+   "volume": 615565,
    "high": 2.58,
    "low": 2.52,
-   "Value.Traded": 1426831.45,
+   "Value.Traded": 1557379.45,
    "beta_1_year": 1.443566,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2510279.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2515439.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AIDC": {
-   "close": 0.513,
-   "change": -1.1560693641618507,
+   "close": 0.515,
+   "change": -0.7707129094412338,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 0.87,
    "price_52_week_low": 0.365,
-   "volume": 12474376,
+   "volume": 12502818,
    "high": 0.525,
    "low": 0.513,
-   "Value.Traded": 6399354.888,
+   "Value.Traded": 6438951.2700000005,
    "beta_1_year": 0.5526738,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 22031224.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 22034068.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ARCC": {
-   "close": 55.17,
-   "change": 0.6017505470459487,
+   "close": 55.18,
+   "change": 0.6199854121079436,
    "market_cap_basic": 20617708740,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 374867000,
    "price_52_week_high": 91.72,
    "price_52_week_low": 45,
-   "volume": 259231,
+   "volume": 264011,
    "high": 55.24,
    "low": 54.7,
-   "Value.Traded": 14301774.27,
+   "Value.Traded": 14568126.98,
    "beta_1_year": 0.62324125,
    "dividends_yield": 0,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 689559.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 690037.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DOMT": {
    "close": 23,
@@ -751,34 +751,34 @@
    "total_shares_outstanding": 282609000,
    "price_52_week_high": 32,
    "price_52_week_low": 20.27,
-   "volume": 466244,
+   "volume": 479842,
    "high": 24.6,
    "low": 22.7,
-   "Value.Traded": 10723612,
+   "Value.Traded": 11036366,
    "beta_1_year": 0.56392676,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 210842.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 212202.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AMII": {
-   "close": 8.16,
-   "change": -0.48780487804877015,
+   "close": 8.15,
+   "change": -0.6097560975609627,
    "market_cap_basic": 618277931,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 74942800,
    "price_52_week_high": 17.25,
    "price_52_week_low": 5.08,
-   "volume": 737332,
+   "volume": 763262,
    "high": 8.28,
    "low": 8.08,
-   "Value.Traded": 6016629.12,
+   "Value.Traded": 6220585.3,
    "beta_1_year": 0.48194015,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2620279.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2622872.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ASCM": {
    "close": 47.6,
@@ -789,15 +789,15 @@
    "total_shares_outstanding": 55000000,
    "price_52_week_high": 73.73,
    "price_52_week_low": 37,
-   "volume": 124613,
+   "volume": 125133,
    "high": 48.75,
    "low": 47.51,
-   "Value.Traded": 5931578.8,
+   "Value.Traded": 5956330.8,
    "beta_1_year": 0.94631565,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 375851.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 375903.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ASPI": {
    "close": 0.31,
@@ -808,15 +808,15 @@
    "total_shares_outstanding": 3900000000,
    "price_52_week_high": 0.585,
    "price_52_week_low": 0.21257216,
-   "volume": 8745634,
+   "volume": 8988138,
    "high": 0.313,
    "low": 0.306,
-   "Value.Traded": 2711146.54,
+   "Value.Traded": 2786322.78,
    "beta_1_year": 0.6846934,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 22707114.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 22731364.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AIFI": {
    "close": 2.84,
@@ -835,26 +835,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 5987659.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BINV": {
-   "close": 48.95,
-   "change": -1.210898082744691,
+   "close": 49.78,
+   "change": 0.4641775983854773,
    "market_cap_basic": 10878833519,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 218363000,
    "price_52_week_high": 72.99,
    "price_52_week_low": 34.7,
-   "volume": 27755,
+   "volume": 28205,
    "high": 49.96,
    "low": 48.5,
-   "Value.Traded": 1358607.25,
+   "Value.Traded": 1404044.9000000001,
    "beta_1_year": 0.8630593,
    "dividends_yield": 3.2999197109594545,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 18695.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 18740.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BQDC": {
    "close": 5.29,
@@ -865,15 +865,15 @@
    "total_shares_outstanding": null,
    "price_52_week_high": 5.91,
    "price_52_week_low": 5.01,
-   "volume": 2675086,
+   "volume": 2726282,
    "high": 5.29,
    "low": 5.24,
-   "Value.Traded": 14151204.94,
+   "Value.Traded": 14422031.78,
    "beta_1_year": 1.1415327,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 5355231.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 5360351,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BTFH": {
    "close": 2.05,
@@ -884,15 +884,15 @@
    "total_shares_outstanding": 10718100000,
    "price_52_week_high": 3.61,
    "price_52_week_low": 2.01,
-   "volume": 16039931,
+   "volume": 16107709,
    "high": 2.06,
    "low": 2.04,
-   "Value.Traded": 32881858.549999997,
+   "Value.Traded": 33020803.449999996,
    "beta_1_year": 0.6712629,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 33268279,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 33275056.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BONY": {
    "close": 4.1,
@@ -903,53 +903,53 @@
    "total_shares_outstanding": 1912340500,
    "price_52_week_high": 5.4090855,
    "price_52_week_low": 3.1363605,
-   "volume": 5795368,
+   "volume": 5797128,
    "high": 4.2,
    "low": 4.08,
-   "Value.Traded": 23697983.52,
+   "Value.Traded": 23768224.799999997,
    "beta_1_year": 0.5369115,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 5839954.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 5840254.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CAED": {
-   "close": 89.45,
-   "change": -1.443367122080214,
+   "close": 90,
+   "change": -0.8373732921992123,
    "market_cap_basic": 1089239960,
-   "price_earnings_ttm": 102.76884191176471,
+   "price_earnings_ttm": 103.40073529411765,
    "earnings_per_share_basic_ttm": 0.8704,
    "total_shares_outstanding": 12000000,
    "price_52_week_high": 185.7,
    "price_52_week_low": 51.5,
-   "volume": 13149,
+   "volume": 14119,
    "high": 91,
    "low": 89.02,
-   "Value.Traded": 1176178.05,
+   "Value.Traded": 1270710,
    "beta_1_year": 0.9427322,
    "dividends_yield": 1.6525283684036576,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 42719.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 42816.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CIRA": {
-   "close": 37.95,
-   "change": 2.098466505246169,
+   "close": 37.94,
+   "change": 2.0715630885122303,
    "market_cap_basic": 21423369832,
-   "price_earnings_ttm": 20.660932055749132,
+   "price_earnings_ttm": 20.655487804878046,
    "earnings_per_share_basic_ttm": 1.8368,
    "total_shares_outstanding": 582790000,
    "price_52_week_high": 41.74,
    "price_52_week_low": 16,
-   "volume": 97581,
+   "volume": 107410,
    "high": 37.97,
    "low": 37.04,
-   "Value.Traded": 3703198.95,
+   "Value.Traded": 4075135.4,
    "beta_1_year": 0.50647247,
    "dividends_yield": 1.4562023939064201,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 144818.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 145801.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "COSG": {
    "close": 1.78,
@@ -960,53 +960,53 @@
    "total_shares_outstanding": 624000000,
    "price_52_week_high": 2,
    "price_52_week_low": 1.11,
-   "volume": 71700429,
+   "volume": 72173561,
    "high": 1.83,
    "low": 1.74,
-   "Value.Traded": 127626763.62,
+   "Value.Traded": 128468938.58,
    "beta_1_year": 1.0722969,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 45797496.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 45844809.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "POUL": {
-   "close": 6.27,
-   "change": -0.7911392405063402,
+   "close": 6.26,
+   "change": -0.9493670886076028,
    "market_cap_basic": 11272913647,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 1789350000,
    "price_52_week_high": 12.43,
    "price_52_week_low": 5.91,
-   "volume": 2770904,
+   "volume": 2790285,
    "high": 6.35,
    "low": 6.22,
-   "Value.Traded": 17373568.08,
+   "Value.Traded": 17467184.099999998,
    "beta_1_year": 0.6738821,
    "dividends_yield": 35.3968253968254,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 4417474.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 4419413,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CSAG": {
-   "close": 34.78,
-   "change": 0.5202312138728316,
+   "close": 34.76,
+   "change": 0.46242774566473005,
    "market_cap_basic": 10493999863,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 300000000,
    "price_52_week_high": 44.45,
    "price_52_week_low": 25.7,
-   "volume": 4213,
+   "volume": 4215,
    "high": 34.97,
    "low": 34.42,
-   "Value.Traded": 146528.14,
+   "Value.Traded": 146513.4,
    "beta_1_year": 0.7947246,
    "dividends_yield": 9.046455117209835,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 59952.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 59952.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CPME": {
    "close": 35.41,
@@ -1025,45 +1025,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 321562.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CICH": {
-   "close": 10.17,
-   "change": 0.5934718100890257,
+   "close": 10.1,
+   "change": -0.09891196834816803,
    "market_cap_basic": 10180000305,
-   "price_earnings_ttm": 6.082535885167465,
+   "price_earnings_ttm": 6.04066985645933,
    "earnings_per_share_basic_ttm": 1.672,
    "total_shares_outstanding": 1000000000,
    "price_52_week_high": 13.99,
    "price_52_week_low": 8.1,
-   "volume": 16686,
+   "volume": 18648,
    "high": 10.19,
    "low": 9.96,
-   "Value.Traded": 169696.62,
+   "Value.Traded": 188344.8,
    "beta_1_year": 1.1463724,
    "dividends_yield": 5.599214145383104,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 73894.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 74090.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CLHO": {
-   "close": 13.5,
-   "change": 3.6866359447004644,
+   "close": 13.4,
+   "change": 2.9185867895545377,
    "market_cap_basic": 18920122511,
-   "price_earnings_ttm": 41.39834406623735,
+   "price_earnings_ttm": 41.091689665746706,
    "earnings_per_share_basic_ttm": 0.3262,
    "total_shares_outstanding": 1467810000,
    "price_52_week_high": 19.72,
    "price_52_week_low": 11.4,
-   "volume": 2965489,
+   "volume": 3003420,
    "high": 13.52,
    "low": 12.85,
-   "Value.Traded": 40034101.5,
+   "Value.Traded": 40245828,
    "beta_1_year": 0.38580817,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1515423.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1519217,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "COMI": {
    "close": 127,
@@ -1074,15 +1074,15 @@
    "total_shares_outstanding": 3405140000,
    "price_52_week_high": 145.01,
    "price_52_week_low": 98.3,
-   "volume": 838022,
+   "volume": 856476,
    "high": 127.61,
    "low": 126.8,
-   "Value.Traded": 106428794,
+   "Value.Traded": 108772452,
    "beta_1_year": 1.1785451,
    "dividends_yield": 4.6966731898238745,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2255395.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2257241.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CFGH": {
    "close": 0.106,
@@ -1101,7 +1101,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 16884,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CNFN": {
    "close": 3.94,
@@ -1120,7 +1120,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 695337.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "COPR": {
    "close": 0.441,
@@ -1131,34 +1131,34 @@
    "total_shares_outstanding": 1576640000,
    "price_52_week_high": 0.576,
    "price_52_week_low": 0.274,
-   "volume": 16400154,
+   "volume": 16576231,
    "high": 0.441,
    "low": 0.433,
-   "Value.Traded": 7232467.914,
+   "Value.Traded": 7310117.871,
    "beta_1_year": -0.014475722,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 48904767.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 48922375.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CRST": {
-   "close": 0.775,
-   "change": -3.366583541147135,
+   "close": 0.776,
+   "change": -3.2418952618453893,
    "market_cap_basic": 910356794,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 1122510000,
    "price_52_week_high": 4.09,
    "price_52_week_low": 0.504,
-   "volume": 107971660,
+   "volume": 108984115,
    "high": 0.803,
    "low": 0.77,
-   "Value.Traded": 83678036.5,
+   "Value.Traded": 84571673.24000001,
    "beta_1_year": 1.3106105,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 234019808.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 234121054.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CIEB": {
    "close": 23.05,
@@ -1177,7 +1177,7 @@
    "dividends_yield": 14.441061331013486,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 395744.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DCCC": {
    "close": 10,
@@ -1196,7 +1196,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DCRC": {
    "close": 55,
@@ -1215,26 +1215,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 315.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DTPP": {
-   "close": 53.33,
-   "change": -0.9104422147900446,
+   "close": 53.6,
+   "change": -0.4087699739873632,
    "market_cap_basic": 1184512004,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 22400000,
    "price_52_week_high": 95,
    "price_52_week_low": 22.5,
-   "volume": 124401,
+   "volume": 129014,
    "high": 53.99,
    "low": 53.02,
-   "Value.Traded": 6634305.33,
+   "Value.Traded": 6915150.4,
    "beta_1_year": 0.4283253,
    "dividends_yield": 18.910741301059,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 253664.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 254125.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DEIN": {
    "close": 8.66,
@@ -1253,26 +1253,26 @@
    "dividends_yield": 28.3486143187067,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 378.03802428200004,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SUGR": {
-   "close": 58.01,
-   "change": 1.6471000525670192,
+   "close": 58.19,
+   "change": 1.9625021902926185,
    "market_cap_basic": 8318587348.999999,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": -4.9146,
    "total_shares_outstanding": 142198000,
    "price_52_week_high": 64.44,
    "price_52_week_low": 43.5,
-   "volume": 267157,
+   "volume": 268386,
    "high": 58.5,
    "low": 56.7,
-   "Value.Traded": 15497777.57,
+   "Value.Traded": 15617381.34,
    "beta_1_year": 0.7703509,
    "dividends_yield": 5.982905982905983,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 377302.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 377425.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DAPH": {
    "close": 77.5,
@@ -1283,15 +1283,15 @@
    "total_shares_outstanding": 23522400,
    "price_52_week_high": 157,
    "price_52_week_low": 62.22,
-   "volume": 23061,
+   "volume": 23561,
    "high": 77.9,
    "low": 77,
-   "Value.Traded": 1787227.5,
+   "Value.Traded": 1825977.5,
    "beta_1_year": 1.3165905,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 139788,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 139838,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DSCW": {
    "close": 1.38,
@@ -1302,15 +1302,15 @@
    "total_shares_outstanding": 2679970000,
    "price_52_week_high": 2.21,
    "price_52_week_low": 1.23,
-   "volume": 2953418,
+   "volume": 2953790,
    "high": 1.38,
    "low": 1.36,
-   "Value.Traded": 4075716.84,
+   "Value.Traded": 4076230.1999999997,
    "beta_1_year": 0.885688,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 5817157.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 5817194.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "DGTZ": {
    "close": 1.7,
@@ -1329,26 +1329,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 45476.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EFIH": {
-   "close": 24.78,
-   "change": 1.1841567986933552,
+   "close": 24.81,
+   "change": 1.306655777868519,
    "market_cap_basic": 86850489831,
-   "price_earnings_ttm": 35.907839443558906,
+   "price_earnings_ttm": 35.95131140414432,
    "earnings_per_share_basic_ttm": 0.6901,
    "total_shares_outstanding": 3612749000,
    "price_52_week_high": 26.18,
    "price_52_week_low": 16.69,
-   "volume": 759585,
-   "high": 24.8,
+   "volume": 859775,
+   "high": 24.89,
    "low": 24.2,
-   "Value.Traded": 18822516.3,
+   "Value.Traded": 21331017.75,
    "beta_1_year": 1.3227196,
    "dividends_yield": 0.967820299500832,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 562382.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 572401.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EDFM": {
    "close": 355.99,
@@ -1367,64 +1367,64 @@
    "dividends_yield": 6.964564296857589,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 681.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EAST": {
-   "close": 32.58,
-   "change": 0.6176652254477941,
+   "close": 32.56,
+   "change": 0.5558987029030256,
    "market_cap_basic": 99000000000,
-   "price_earnings_ttm": 8.26882566432324,
+   "price_earnings_ttm": 8.263749651024085,
    "earnings_per_share_basic_ttm": 3.9401,
    "total_shares_outstanding": 3000000000,
    "price_52_week_high": 42.8,
    "price_52_week_low": 27.01,
-   "volume": 2177223,
+   "volume": 2184349,
    "high": 32.6,
    "low": 32.02,
-   "Value.Traded": 70933925.34,
+   "Value.Traded": 71122403.44,
    "beta_1_year": 0.6048473,
    "dividends_yield": 8.787878787878787,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 848548.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 849261.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EFID": {
-   "close": 22.56,
-   "change": 1.8510158013544027,
+   "close": 22.6,
+   "change": 2.0316027088036246,
    "market_cap_basic": 46373066539,
-   "price_earnings_ttm": 13.576457844376241,
+   "price_earnings_ttm": 13.600529578142867,
    "earnings_per_share_basic_ttm": 1.6617,
    "total_shares_outstanding": 2094540000,
    "price_52_week_high": 23.29334533,
    "price_52_week_low": 16.01,
-   "volume": 886253,
+   "volume": 892299,
    "high": 22.74,
    "low": 21.84,
-   "Value.Traded": 19993867.68,
+   "Value.Traded": 20165957.400000002,
    "beta_1_year": 0.79182655,
    "dividends_yield": 2.6013730803974706,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 640855.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 641460.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "HRHO": {
-   "close": 24.7,
-   "change": -1.2000000000000028,
+   "close": 24.73,
+   "change": -1.0799999999999983,
    "market_cap_basic": 36629629339,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 1435890000,
    "price_52_week_high": 31.5,
    "price_52_week_low": 21.87,
-   "volume": 676013,
+   "volume": 774541,
    "high": 25.02,
-   "low": 24.67,
-   "Value.Traded": 16697521.1,
+   "low": 24.63,
+   "Value.Traded": 19154398.93,
    "beta_1_year": 1.0339857,
    "dividends_yield": 1.0897687181497453,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1620562.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1630415.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGAL": {
    "close": 279,
@@ -1435,34 +1435,34 @@
    "total_shares_outstanding": 412500000,
    "price_52_week_high": 395,
    "price_52_week_low": 212,
-   "volume": 35640,
+   "volume": 36138,
    "high": 280.7,
    "low": 278,
-   "Value.Traded": 9943560,
+   "Value.Traded": 10082502,
    "beta_1_year": 0.14240867,
    "dividends_yield": 5.788921451572055,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 101815.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 101865.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EPCO": {
-   "close": 8.28,
-   "change": -1.1933174224343843,
+   "close": 8.3,
+   "change": -0.9546539379474948,
    "market_cap_basic": 358439401,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 42570000,
    "price_52_week_high": 13.65,
    "price_52_week_low": 6.02,
-   "volume": 76244,
+   "volume": 76337,
    "high": 8.45,
    "low": 8.2,
-   "Value.Traded": 631300.32,
+   "Value.Traded": 633597.1000000001,
    "beta_1_year": 1.8570557,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 220830.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 220839.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGAS": {
    "close": 45.23,
@@ -1481,7 +1481,7 @@
    "dividends_yield": 0,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 37027.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EASB": {
    "close": 4.51,
@@ -1492,15 +1492,15 @@
    "total_shares_outstanding": 125000000,
    "price_52_week_high": 8.136,
    "price_52_week_low": 2.12,
-   "volume": 123060,
+   "volume": 127812,
    "high": 4.61,
    "low": 4.51,
-   "Value.Traded": 555000.6,
+   "Value.Traded": 576432.12,
    "beta_1_year": 1.5501525,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1385550.725,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1386025.925,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGCH": {
    "close": 9.48,
@@ -1511,15 +1511,15 @@
    "total_shares_outstanding": 1986580000,
    "price_52_week_high": 15.37,
    "price_52_week_low": 9.1,
-   "volume": 897539,
+   "volume": 899977,
    "high": 9.65,
    "low": 9.45,
-   "Value.Traded": 8508669.72,
+   "Value.Traded": 8531781.96,
    "beta_1_year": 0.7683057,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1259245.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1259489.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SIEG": {
    "close": 10,
@@ -1538,7 +1538,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EFAC": {
    "close": 10,
@@ -1557,26 +1557,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EFIC": {
-   "close": 142.9,
-   "change": 0.12612107623318863,
+   "close": 142.02,
+   "change": -0.4904708520179293,
    "market_cap_basic": 14238000488,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 100000000,
    "price_52_week_high": 260,
    "price_52_week_low": 121,
-   "volume": 26616,
+   "volume": 27202,
    "high": 143.23,
    "low": 140.05,
-   "Value.Traded": 3803426.4000000004,
+   "Value.Traded": 3863228.0400000005,
    "beta_1_year": 0.74517095,
    "dividends_yield": 1.4046916701783958,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 32929.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 32988,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGTS": {
    "close": 12.47,
@@ -1587,15 +1587,15 @@
    "total_shares_outstanding": 1050000000,
    "price_52_week_high": 22.69,
    "price_52_week_low": 6.68,
-   "volume": 928380,
+   "volume": 928859,
    "high": 12.85,
    "low": 12.42,
-   "Value.Traded": 11576898.600000001,
+   "Value.Traded": 11582871.73,
    "beta_1_year": 1.453205,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2422099.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2422147,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGBE": {
    "close": 0.5,
@@ -1614,26 +1614,26 @@
    "dividends_yield": 2.9686178861788615,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 165282.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PHAR": {
-   "close": 95,
-   "change": 0.635593220338977,
+   "close": 94.9,
+   "change": 0.5296610169491525,
    "market_cap_basic": 15994670022,
-   "price_earnings_ttm": 14.71476588033023,
+   "price_earnings_ttm": 14.699276653087779,
    "earnings_per_share_basic_ttm": 6.4561,
    "total_shares_outstanding": 168756000,
    "price_52_week_high": 178.99,
    "price_52_week_low": 72.11,
-   "volume": 172106,
+   "volume": 184820,
    "high": 95.1,
    "low": 94.2,
-   "Value.Traded": 16350070,
+   "Value.Traded": 17539418,
    "beta_1_year": 0.8302314,
    "dividends_yield": 3.6927621861152145,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 125401.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 126673.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EITP": {
    "close": 7.5,
@@ -1652,26 +1652,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 401.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "IRON": {
-   "close": 24.2,
-   "change": 3.595890410958904,
+   "close": 24.15,
+   "change": 3.3818493150684894,
    "market_cap_basic": 22751355676,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 976872000,
    "price_52_week_high": 38.94,
    "price_52_week_low": 22.51,
-   "volume": 339937,
+   "volume": 340437,
    "high": 24.67,
    "low": 23.23,
-   "Value.Traded": 8226475.399999999,
+   "Value.Traded": 8221553.55,
    "beta_1_year": 1.0836905,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 147441.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 147491.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ELAB": {
    "close": 0.1,
@@ -1690,26 +1690,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MPRC": {
-   "close": 29.62,
-   "change": -0.36999663639421265,
+   "close": 29.61,
+   "change": -0.4036326942482374,
    "market_cap_basic": 6839999914,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 225000000,
    "price_52_week_high": 44.238572,
    "price_52_week_low": 20.26934,
-   "volume": 55578,
+   "volume": 56578,
    "high": 29.99,
    "low": 29.57,
-   "Value.Traded": 1646220.36,
+   "Value.Traded": 1675274.58,
    "beta_1_year": 0.6774602,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 369594.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 369694.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MOED": {
    "close": 0.445,
@@ -1720,15 +1720,15 @@
    "total_shares_outstanding": 1005000000,
    "price_52_week_high": 0.982,
    "price_52_week_low": 0.387,
-   "volume": 7157923,
+   "volume": 7170370,
    "high": 0.449,
    "low": 0.441,
-   "Value.Traded": 3185275.735,
+   "Value.Traded": 3190814.65,
    "beta_1_year": 1.0987158,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 12381596.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 12382841.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AREH": {
    "close": 1.14,
@@ -1739,15 +1739,15 @@
    "total_shares_outstanding": 400000000,
    "price_52_week_high": 1.76,
    "price_52_week_low": 0.88,
-   "volume": 6548482,
+   "volume": 6553482,
    "high": 1.16,
    "low": 1.12,
-   "Value.Traded": 7465269.4799999995,
+   "Value.Traded": 7470969.4799999995,
    "beta_1_year": 0.9229288,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 13567462,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 13567962,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGSA": {
    "close": 8.92,
@@ -1766,26 +1766,26 @@
    "dividends_yield": 7.286995515695067,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 97.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ETRS": {
-   "close": 11.47,
-   "change": -0.4340277777777685,
+   "close": 11.46,
+   "change": -0.5208333333333223,
    "market_cap_basic": 2573425776,
-   "price_earnings_ttm": 14.185011130348752,
+   "price_earnings_ttm": 14.172644076181054,
    "earnings_per_share_basic_ttm": 0.8086,
    "total_shares_outstanding": 224950000,
    "price_52_week_high": 11.79,
    "price_52_week_low": 6.37,
-   "volume": 144492,
+   "volume": 184492,
    "high": 11.55,
    "low": 11.45,
-   "Value.Traded": 1657323.24,
+   "Value.Traded": 2114278.3200000003,
    "beta_1_year": 0.4430103,
    "dividends_yield": 3.059440559440559,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2855626.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2859626.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EHDR": {
    "close": 1.96,
@@ -1804,7 +1804,7 @@
    "dividends_yield": 5.076142131979696,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 2469272.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EPPK": {
    "close": 9.78,
@@ -1823,7 +1823,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 116037.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EEII": {
    "close": 1.9,
@@ -1834,15 +1834,15 @@
    "total_shares_outstanding": 268000000,
    "price_52_week_high": 2.8427355,
    "price_52_week_low": 1.32605738,
-   "volume": 2011298,
+   "volume": 2072419,
    "high": 1.92,
    "low": 1.88,
-   "Value.Traded": 3821466.1999999997,
+   "Value.Traded": 3937596.0999999996,
    "beta_1_year": 1.1591922,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3446444.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3452557,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EALR": {
    "close": 275.9,
@@ -1861,7 +1861,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 4640.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BIDI": {
    "close": 2.12,
@@ -1880,7 +1880,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 808128.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "IRAX": {
    "close": 1250,
@@ -1899,7 +1899,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 23.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ECAP": {
    "close": 26,
@@ -1910,15 +1910,15 @@
    "total_shares_outstanding": 53342500,
    "price_52_week_high": 43.5,
    "price_52_week_low": 23.51,
-   "volume": 62475,
+   "volume": 64475,
    "high": 26.79,
    "low": 26,
-   "Value.Traded": 1624350,
+   "Value.Traded": 1676350,
    "beta_1_year": 0.67308664,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 67777.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 67977.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "KWIN": {
    "close": 64,
@@ -1937,7 +1937,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 62572.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ELKA": {
    "close": 1.35,
@@ -1948,15 +1948,15 @@
    "total_shares_outstanding": 1856760000,
    "price_52_week_high": 2.25,
    "price_52_week_low": 0.96,
-   "volume": 1113316,
+   "volume": 1114078,
    "high": 1.36,
    "low": 1.34,
-   "Value.Traded": 1502976.6,
+   "Value.Traded": 1504005.3,
    "beta_1_year": 1.180717,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 4431428.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 4431504.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MMHC": {
    "close": 10,
@@ -1975,26 +1975,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "KABO": {
-   "close": 8.8,
-   "change": -3.4028540065861557,
+   "close": 8.85,
+   "change": -2.8540065861690427,
    "market_cap_basic": 4845072646,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 564694000,
    "price_52_week_high": 10.17,
    "price_52_week_low": 5.01,
-   "volume": 2022042,
+   "volume": 2033917,
    "high": 9.13,
    "low": 8.72,
-   "Value.Traded": 17793969.6,
+   "Value.Traded": 18000165.45,
    "beta_1_year": 1.161688,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3927137.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3928324.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ELNA": {
    "close": 39.22,
@@ -2013,7 +2013,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 495.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NMIN": {
    "close": 10,
@@ -2032,26 +2032,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OBRI": {
-   "close": 22.1,
-   "change": -0.9412819363514,
+   "close": 22.32,
+   "change": 0.04482294935007425,
    "market_cap_basic": 898399963,
-   "price_earnings_ttm": 11.364220702421967,
+   "price_earnings_ttm": 11.477348691314855,
    "earnings_per_share_basic_ttm": 1.9447,
    "total_shares_outstanding": 40000000,
    "price_52_week_high": 44.39,
    "price_52_week_low": 18.11,
-   "volume": 71629,
+   "volume": 71657,
    "high": 22.57,
    "low": 22.03,
-   "Value.Traded": 1583000.9000000001,
+   "Value.Traded": 1599384.24,
    "beta_1_year": 0.8856735,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 222235.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 222238.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EOSB": {
    "close": 1.58,
@@ -2070,26 +2070,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 6308.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SWDY": {
-   "close": 110.5,
-   "change": -0.45045045045045046,
+   "close": 110.99,
+   "change": -0.009009009009013618,
    "market_cap_basic": 237447086004,
-   "price_earnings_ttm": 13.214700008371302,
+   "price_earnings_ttm": 13.27329913058037,
    "earnings_per_share_basic_ttm": 8.3619,
    "total_shares_outstanding": 2139360000.0000002,
    "price_52_week_high": 139.7,
    "price_52_week_low": 62.03,
-   "volume": 273819,
+   "volume": 278957,
    "high": 111.69,
    "low": 110.04,
-   "Value.Traded": 30256999.5,
+   "Value.Traded": 30961437.43,
    "beta_1_year": 0.57731324,
    "dividends_yield": 1.666816830345076,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 5637890.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 5638404.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SPHT": {
    "close": 1.42,
@@ -2108,7 +2108,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1456.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "KNGC": {
    "close": 10,
@@ -2127,26 +2127,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NIPH": {
-   "close": 211.9,
-   "change": -1.7343721016508908,
+   "close": 211.78,
+   "change": -1.7900204043776595,
    "market_cap_basic": 10901000214,
-   "price_earnings_ttm": 34.038520231956696,
+   "price_earnings_ttm": 34.019244052495466,
    "earnings_per_share_basic_ttm": 6.2253,
    "total_shares_outstanding": 50000000,
    "price_52_week_high": 516.96,
    "price_52_week_low": 87,
-   "volume": 115980,
+   "volume": 116096,
    "high": 216.47,
    "low": 210.8,
-   "Value.Traded": 24576162,
+   "Value.Traded": 24586810.88,
    "beta_1_year": 1.323717,
    "dividends_yield": 0.22933675809558757,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 274548.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 274560.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UEGC": {
    "close": 1.39,
@@ -2157,34 +2157,34 @@
    "total_shares_outstanding": 730066000,
    "price_52_week_high": 2.87,
    "price_52_week_low": 1.19,
-   "volume": 5324902,
+   "volume": 5339902,
    "high": 1.4,
    "low": 1.37,
-   "Value.Traded": 7401613.779999999,
+   "Value.Traded": 7422463.779999999,
    "beta_1_year": 0.92904973,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 10216961.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 10218461.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ELSH": {
-   "close": 10.44,
-   "change": 0,
+   "close": 10.46,
+   "change": 0.19157088122606658,
    "market_cap_basic": 2438906250,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 226875000,
    "price_52_week_high": 15.59,
    "price_52_week_low": 6.32,
-   "volume": 1362359,
+   "volume": 1721918,
    "high": 10.51,
    "low": 10.17,
-   "Value.Traded": 14223027.959999999,
+   "Value.Traded": 18011262.28,
    "beta_1_year": 0.80540997,
    "dividends_yield": 0.46511627906976744,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2410663.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2446619.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BIGP": {
    "close": 0.199,
@@ -2203,26 +2203,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 975811.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ELEC": {
-   "close": 1.59,
-   "change": -1.8518518518518534,
+   "close": 1.58,
+   "change": -2.469135802469138,
    "market_cap_basic": 5135987281,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 3313540000,
    "price_52_week_high": 3.36,
    "price_52_week_low": 1.34,
-   "volume": 19356840,
+   "volume": 19370955,
    "high": 1.64,
    "low": 1.58,
-   "Value.Traded": 30777375.6,
+   "Value.Traded": 30606108.900000002,
    "beta_1_year": 0.57958174,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 18381634.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 18383045.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NFCI": {
    "close": 10,
@@ -2241,45 +2241,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ELWA": {
-   "close": 0.969,
-   "change": -1.424211597151578,
+   "close": 0.955,
+   "change": -2.848423194303156,
    "market_cap_basic": 173991995,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 182000000,
    "price_52_week_high": 2.22,
    "price_52_week_low": 0.91,
-   "volume": 410711,
+   "volume": 410712,
    "high": 0.981,
    "low": 0.952,
-   "Value.Traded": 397978.959,
+   "Value.Traded": 392229.95999999996,
    "beta_1_year": 0.12888041,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 344577,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 344577.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EMFD": {
-   "close": 11.71,
-   "change": -1.7617449664429452,
+   "close": 11.75,
+   "change": -1.4261744966442946,
    "market_cap_basic": 65090808727,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 5446930000,
    "price_52_week_high": 15.3,
    "price_52_week_low": 8.2,
-   "volume": 976469,
+   "volume": 1059852,
    "high": 12.04,
    "low": 11.7,
-   "Value.Traded": 11434451.99,
+   "Value.Traded": 12453261,
    "beta_1_year": 0.9374591,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1215540.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1223878.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ENPI": {
    "close": 0.125,
@@ -2298,102 +2298,102 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EXPA": {
-   "close": 13.19,
-   "change": -0.15140045420137282,
+   "close": 13.17,
+   "change": -0.3028009084027322,
    "market_cap_basic": 23778000069,
-   "price_earnings_ttm": 3.6214375926637747,
+   "price_earnings_ttm": 3.615946406018341,
    "earnings_per_share_basic_ttm": 3.6422,
    "total_shares_outstanding": 1800000000,
    "price_52_week_high": 16.99998705,
    "price_52_week_low": 10.95554721,
-   "volume": 38730,
+   "volume": 38806,
    "high": 13.22,
    "low": 13.1,
-   "Value.Traded": 510848.69999999995,
+   "Value.Traded": 511075.02,
    "beta_1_year": 0.6539967,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 685217.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 685224.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ZEOT": {
-   "close": 12.92,
-   "change": -1.071975497702914,
+   "close": 12.96,
+   "change": -0.7656967840735042,
    "market_cap_basic": 2615999985,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 200000000,
    "price_52_week_high": 14.99,
    "price_52_week_low": 6.06,
-   "volume": 419509,
+   "volume": 420009,
    "high": 13.14,
    "low": 12.61,
-   "Value.Traded": 5420056.28,
+   "Value.Traded": 5443316.640000001,
    "beta_1_year": 1.0669175,
    "dividends_yield": 1.3761467889908257,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1200336.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1200386.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FAIT": {
-   "close": 48.04,
-   "change": -0.10397171969225256,
+   "close": 48.47,
+   "change": 0.7901850696610427,
    "market_cap_basic": 33482633598,
-   "price_earnings_ttm": 4.234763138872728,
+   "price_earnings_ttm": 4.272667971298108,
    "earnings_per_share_basic_ttm": 11.3442,
    "total_shares_outstanding": 225911000,
    "price_52_week_high": 50.93,
    "price_52_week_low": 26.01,
-   "volume": 30141,
+   "volume": 30142,
    "high": 48.5,
    "low": 47.51,
-   "Value.Traded": 1447973.64,
+   "Value.Traded": 1460982.74,
    "beta_1_year": 0.32122457,
    "dividends_yield": 3.9726041666666663,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 32163.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 32163.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FWRY": {
-   "close": 17.71,
-   "change": -0.16910935738442834,
+   "close": 17.73,
+   "change": -0.056369785794802764,
    "market_cap_basic": 61249285457,
-   "price_earnings_ttm": 17.023935403249062,
+   "price_earnings_ttm": 17.043160626742285,
    "earnings_per_share_basic_ttm": 1.0403,
    "total_shares_outstanding": 3406520000,
    "price_52_week_high": 21.66,
    "price_52_week_low": 14.92,
-   "volume": 1215669,
+   "volume": 1220898,
    "high": 17.84,
    "low": 17.64,
-   "Value.Traded": 21529497.990000002,
+   "Value.Traded": 21646521.54,
    "beta_1_year": 1.2575558,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1943798.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1944321.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FERC": {
-   "close": 56.06,
-   "change": -0.6204573657152886,
+   "close": 56.38,
+   "change": -0.0531820599184436,
    "market_cap_basic": 22652000427,
-   "price_earnings_ttm": 17.12278558338424,
+   "price_earnings_ttm": 17.22052535125229,
    "earnings_per_share_basic_ttm": 3.274,
    "total_shares_outstanding": 400000000,
    "price_52_week_high": 88.77,
    "price_52_week_low": 50.6,
-   "volume": 7306,
+   "volume": 7307,
    "high": 56.98,
    "low": 55.99,
-   "Value.Traded": 409574.36000000004,
+   "Value.Traded": 411968.66000000003,
    "beta_1_year": 0.7003347,
    "dividends_yield": 2.4266113367473072,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 73324.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 73324.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FIRE": {
    "close": 4.11,
@@ -2412,7 +2412,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 41166,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FTNS": {
    "close": 0.796,
@@ -2431,7 +2431,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 265808.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GTEX": {
    "close": 0.04,
@@ -2450,7 +2450,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 36655.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GDWA": {
    "close": 0.498,
@@ -2469,45 +2469,45 @@
    "dividends_yield": 4.008016032064128,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 6904958.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GBCO": {
-   "close": 19.08,
-   "change": 0.6329113924050498,
+   "close": 19.09,
+   "change": 0.6856540084388133,
    "market_cap_basic": 20353125000,
-   "price_earnings_ttm": 8.205745742301737,
+   "price_earnings_ttm": 8.210046447617408,
    "earnings_per_share_basic_ttm": 2.3252,
    "total_shares_outstanding": 1085500000,
    "price_52_week_high": 34.2,
    "price_52_week_low": 17.85,
-   "volume": 2487437,
+   "volume": 2499615,
    "high": 19.25,
    "low": 18.72,
-   "Value.Traded": 47460297.95999999,
+   "Value.Traded": 47717650.35,
    "beta_1_year": 1.1049441,
    "dividends_yield": 1.8666666666666665,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3141446.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3142664.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PRCL": {
-   "close": 17.3,
-   "change": 0.28985507246377223,
+   "close": 17.26,
+   "change": 0.057971014492762686,
    "market_cap_basic": 869819084,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 50365900,
    "price_52_week_high": 38.25,
    "price_52_week_low": 13.8,
-   "volume": 297698,
+   "volume": 306944,
    "high": 17.41,
    "low": 17.16,
-   "Value.Traded": 5150175.4,
+   "Value.Traded": 5297853.44,
    "beta_1_year": 1.2193278,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 506201.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 507126.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "AALR": {
    "close": 205.84,
@@ -2526,26 +2526,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 10569.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GSSC": {
-   "close": 224.15,
-   "change": -1.255506607929513,
+   "close": 224.21,
+   "change": -1.2290748898678379,
    "market_cap_basic": 3957624893,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 17500000,
    "price_52_week_high": 333.9,
    "price_52_week_low": 205.05,
-   "volume": 310,
+   "volume": 696,
    "high": 227,
    "low": 222.02,
-   "Value.Traded": 69486.5,
+   "Value.Traded": 156050.16,
    "beta_1_year": 0.70343703,
    "dividends_yield": 1.8792836612867565,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1213.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1252.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGWA": {
    "close": 5,
@@ -2564,7 +2564,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GEOS": {
    "close": 1,
@@ -2583,45 +2583,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GIHD": {
-   "close": 52.82,
-   "change": 4.428627916172404,
+   "close": 53.98,
+   "change": 6.722024515618818,
    "market_cap_basic": 283387506,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 5625000,
    "price_52_week_high": 79.9,
    "price_52_week_low": 31.3,
-   "volume": 369370,
-   "high": 53.87,
+   "volume": 428339,
+   "high": 54,
    "low": 50.5,
-   "Value.Traded": 19510123.4,
+   "Value.Traded": 23121739.22,
    "beta_1_year": 1.6029826,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 205558.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 211455.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GGCC": {
-   "close": 0.481,
-   "change": -1.2320328542094467,
+   "close": 0.486,
+   "change": -0.20533880903490778,
    "market_cap_basic": 1049574014,
-   "price_earnings_ttm": 7.758064516129032,
+   "price_earnings_ttm": 7.838709677419355,
    "earnings_per_share_basic_ttm": 0.062,
    "total_shares_outstanding": 2164070000,
    "price_52_week_high": 1.31,
    "price_52_week_low": 0.30333306,
-   "volume": 8288448,
+   "volume": 9195202,
    "high": 0.487,
    "low": 0.48,
-   "Value.Traded": 3986743.488,
+   "Value.Traded": 4468868.172,
    "beta_1_year": 1.1723781,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 13304328.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 13395003.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "BIOC": {
    "close": 311.25,
@@ -2632,15 +2632,15 @@
    "total_shares_outstanding": 83514200,
    "price_52_week_high": 609,
    "price_52_week_low": 55.1,
-   "volume": 45364,
+   "volume": 45572,
    "high": 316,
    "low": 310.01,
-   "Value.Traded": 14119545,
+   "Value.Traded": 14184285,
    "beta_1_year": 0.9505667,
    "dividends_yield": 0.23603461841070023,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 126600.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 126621.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GTHE": {
    "close": 3.42,
@@ -2659,7 +2659,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 10325.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GMCI": {
    "close": 1.53,
@@ -2678,7 +2678,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 140938.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GGRN": {
    "close": 0.895,
@@ -2697,7 +2697,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 3586382,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GPPL": {
    "close": 1.4,
@@ -2716,26 +2716,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 660.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GTWL": {
-   "close": 38.2,
-   "change": -2.001026167265249,
+   "close": 38.3,
+   "change": -1.744484350949204,
    "market_cap_basic": 1988956691,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 49998900,
    "price_52_week_high": 85.89981684,
    "price_52_week_low": 12.64471263,
-   "volume": 477029,
+   "volume": 506278,
    "high": 39.4,
    "low": 38.05,
-   "Value.Traded": 18222507.8,
+   "Value.Traded": 19390447.4,
    "beta_1_year": 0.98017955,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 688535.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 691460.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GOUR": {
    "close": 12.56,
@@ -2754,7 +2754,7 @@
    "dividends_yield": 1.6698537336412622,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 413359.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GPIM": {
    "close": 1.65,
@@ -2773,7 +2773,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 3790143.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GRCA": {
    "close": 30.29,
@@ -2792,7 +2792,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 167944.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "GROV": {
    "close": 1,
@@ -2811,26 +2811,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CCRS": {
-   "close": 2.21,
-   "change": -0.45045045045046084,
+   "close": 2.22,
+   "change": 0,
    "market_cap_basic": 462000010,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 210000000,
    "price_52_week_high": 3.15,
    "price_52_week_low": 1.2,
-   "volume": 1339334,
+   "volume": 1391977,
    "high": 2.26,
    "low": 2.2,
-   "Value.Traded": 2959928.14,
+   "Value.Traded": 3090188.9400000004,
    "beta_1_year": 1.2891802,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 6828443.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 6833707.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "HDST": {
    "close": 0.1,
@@ -2849,64 +2849,64 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "HBCO": {
-   "close": 8.3,
-   "change": -1.7751479289940661,
+   "close": 8.34,
+   "change": -1.3017751479289874,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 11.87244924,
    "price_52_week_low": 1.78790064,
-   "volume": 128240,
+   "volume": 128461,
    "high": 8.45,
    "low": 8.2,
-   "Value.Traded": 1064392,
+   "Value.Traded": 1071364.74,
    "beta_1_year": null,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 406718.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 406740.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "HELI": {
-   "close": 6.3,
-   "change": 0.4784688995215351,
+   "close": 6.35,
+   "change": 1.2759170653907508,
    "market_cap_basic": 25393321212,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 4005260000,
    "price_52_week_high": 8.77,
    "price_52_week_low": 3.25,
-   "volume": 3939755,
+   "volume": 4140700,
    "high": 6.38,
    "low": 6.24,
-   "Value.Traded": 24820456.5,
+   "Value.Traded": 26293445,
    "beta_1_year": 0.76235485,
    "dividends_yield": 7.035299684542587,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 5030644.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 5050739.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "HDBK": {
-   "close": 97.3,
-   "change": 0.1750231648306411,
+   "close": 97.39,
+   "change": 0.26768248738804196,
    "market_cap_basic": 103072197632,
-   "price_earnings_ttm": 5.1958177138402055,
+   "price_earnings_ttm": 5.200623711725567,
    "earnings_per_share_basic_ttm": 18.7266,
    "total_shares_outstanding": 1062599999.9999999,
    "price_52_week_high": 124,
    "price_52_week_low": 44,
-   "volume": 30997,
+   "volume": 31163,
    "high": 97.9,
    "low": 96.5,
-   "Value.Traded": 3016008.1,
+   "Value.Traded": 3034964.57,
    "beta_1_year": 0.34353396,
    "dividends_yield": 4.123711340206185,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 190564.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 190581.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ISPH": {
    "close": 9.54,
@@ -2917,15 +2917,15 @@
    "total_shares_outstanding": 1120000000,
    "price_52_week_high": 16.93,
    "price_52_week_low": 9.02,
-   "volume": 589103,
+   "volume": 601640,
    "high": 9.63,
    "low": 9.51,
-   "Value.Traded": 5620042.619999999,
+   "Value.Traded": 5739645.6,
    "beta_1_year": 1.3522879,
    "dividends_yield": 2.739810326659642,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2030158.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2031412,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "IEEC": {
    "close": 0.63,
@@ -2936,15 +2936,15 @@
    "total_shares_outstanding": 1458000000,
    "price_52_week_high": 1.29,
    "price_52_week_low": 0.367,
-   "volume": 19330415,
+   "volume": 19452173,
    "high": 0.641,
    "low": 0.621,
-   "Value.Traded": 12178161.45,
+   "Value.Traded": 12254868.99,
    "beta_1_year": 0.99745303,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 40550535.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 40562711.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ENGC": {
    "close": 34.19,
@@ -2963,83 +2963,83 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 111670,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "INEG": {
-   "close": 0.322,
-   "change": -0.30959752321981454,
+   "close": 0.323,
+   "change": 0,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 0.52229429,
    "price_52_week_low": 0.22016529,
-   "volume": 12196672,
+   "volume": 12317820,
    "high": 0.333,
    "low": 0.321,
-   "Value.Traded": 3927328.384,
+   "Value.Traded": 3978655.8600000003,
    "beta_1_year": null,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 19896944.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 19909059.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "IFAP": {
-   "close": 16.66,
-   "change": 1.4616321559074203,
+   "close": 16.65,
+   "change": 1.4007308160779346,
    "market_cap_basic": 8100827849,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 497288000,
    "price_52_week_high": 23.5,
    "price_52_week_low": 15.12,
-   "volume": 297754,
+   "volume": 311775,
    "high": 16.68,
    "low": 16.32,
-   "Value.Traded": 4960581.64,
+   "Value.Traded": 5191053.75,
    "beta_1_year": 0.7547032,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 228803.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 230205.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "IBCT": {
-   "close": 10.3,
-   "change": 0,
+   "close": 10.27,
+   "change": -0.2912621359223411,
    "market_cap_basic": 249485002,
-   "price_earnings_ttm": 9.838571019199543,
+   "price_earnings_ttm": 9.809914987104786,
    "earnings_per_share_basic_ttm": 1.0469,
    "total_shares_outstanding": 24340000,
    "price_52_week_high": 16.09,
    "price_52_week_low": 8.91,
-   "volume": 78875,
+   "volume": 79775,
    "high": 10.7,
    "low": 10,
-   "Value.Traded": 812412.5,
+   "Value.Traded": 819289.25,
    "beta_1_year": 0.64919525,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 23869.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 23959.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ICFC": {
-   "close": 29.25,
-   "change": 1.987447698744771,
+   "close": 29,
+   "change": 1.115760111576012,
    "market_cap_basic": 3400488142,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 116775000,
    "price_52_week_high": 31,
    "price_52_week_low": 13.5,
-   "volume": 371961,
+   "volume": 426121,
    "high": 29.4,
    "low": 28.31,
-   "Value.Traded": 10879859.25,
+   "Value.Traded": 12357509,
    "beta_1_year": 0.61014247,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 549183.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 554599.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ICLE": {
    "close": 15.76,
@@ -3058,45 +3058,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 62.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ICID": {
-   "close": 21.69,
-   "change": -1.7217942908926098,
+   "close": 21.67,
+   "change": -1.812415043044851,
    "market_cap_basic": 1875000000,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 100000000,
    "price_52_week_high": 22.89,
    "price_52_week_low": 3.45,
-   "volume": 1375291,
+   "volume": 1416581,
    "high": 22.89,
    "low": 21.1,
-   "Value.Traded": 29830061.790000003,
+   "Value.Traded": 30697310.270000003,
    "beta_1_year": 0.09936649,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 529124.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 533253.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ISMQ": {
-   "close": 6.6,
-   "change": 0.30395136778114856,
+   "close": 6.57,
+   "change": -0.15197568389057428,
    "market_cap_basic": 6486431632,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 976872250,
    "price_52_week_high": 10.18,
    "price_52_week_low": 5.96,
-   "volume": 319360,
+   "volume": 319860,
    "high": 6.61,
    "low": 6.52,
-   "Value.Traded": 2107776,
+   "Value.Traded": 2101480.2,
    "beta_1_year": 0.6650982,
    "dividends_yield": 5.271069277108434,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1007914.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1007964.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "IDRE": {
    "close": 38,
@@ -3115,7 +3115,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 31421.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ISMA": {
    "close": 19.4,
@@ -3134,7 +3134,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 113296,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "INFI": {
    "close": 139.03,
@@ -3153,45 +3153,45 @@
    "dividends_yield": 0.7086167800453514,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 217596.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "JUFO": {
-   "close": 20.42,
-   "change": -1.8269230769230722,
+   "close": 20.49,
+   "change": -1.4903846153846263,
    "market_cap_basic": 29727808353,
-   "price_earnings_ttm": 11.235213204951858,
+   "price_earnings_ttm": 11.27372764786795,
    "earnings_per_share_basic_ttm": 1.8175,
    "total_shares_outstanding": 1470950000,
    "price_52_week_high": 28.8,
    "price_52_week_low": 19.04,
-   "volume": 620834,
+   "volume": 626559,
    "high": 20.97,
    "low": 20.38,
-   "Value.Traded": 12677430.280000001,
+   "Value.Traded": 12838193.909999998,
    "beta_1_year": 1.0352468,
    "dividends_yield": 1.5833745670460166,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 919109,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 919681.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "KZPC": {
-   "close": 9.7,
-   "change": 0.6224066390041361,
+   "close": 9.65,
+   "change": 0.10373443983402268,
    "market_cap_basic": 2794640457,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 288107000,
    "price_52_week_high": 16.74,
    "price_52_week_low": 7.33332996,
-   "volume": 1222662,
+   "volume": 1232036,
    "high": 9.84,
    "low": 9.48,
-   "Value.Traded": 11859821.399999999,
+   "Value.Traded": 11889147.4,
    "beta_1_year": 0.46283394,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 850088.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 851026.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CPCI": {
    "close": 465.98,
@@ -3210,45 +3210,45 @@
    "dividends_yield": 4.735052300804958,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 7921.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "KORA": {
-   "close": 1.65,
-   "change": -0.6024096385542175,
+   "close": 1.66,
+   "change": 0,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 4.30751842,
    "price_52_week_low": 1.51,
-   "volume": 11845453,
+   "volume": 11845613,
    "high": 1.67,
    "low": 1.65,
-   "Value.Traded": 19544997.45,
+   "Value.Traded": 19663717.58,
    "beta_1_year": 3.229069,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 21735280.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 21735296.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "LCSW": {
-   "close": 30.35,
-   "change": -2.4115755627009645,
+   "close": 30.5,
+   "change": -1.929260450160776,
    "market_cap_basic": 2573333342,
-   "price_earnings_ttm": 30.313623651618055,
+   "price_earnings_ttm": 30.463443867359167,
    "earnings_per_share_basic_ttm": 1.0012,
    "total_shares_outstanding": 83333300,
    "price_52_week_high": 44.38,
    "price_52_week_low": 22.82,
-   "volume": 458095,
+   "volume": 483334,
    "high": 31.12,
    "low": 30.3,
-   "Value.Traded": 13903183.25,
+   "Value.Traded": 14741687,
    "beta_1_year": 0.7048528,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 931971.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 934495,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "LUTS": {
    "close": 0.5,
@@ -3259,15 +3259,15 @@
    "total_shares_outstanding": null,
    "price_52_week_high": 1.265,
    "price_52_week_low": 0.2317127,
-   "volume": 18497640,
+   "volume": 18572665,
    "high": 0.504,
    "low": 0.498,
-   "Value.Traded": 9248820,
+   "Value.Traded": 9286332.5,
    "beta_1_year": 0.42873302,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 50490265.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 50497768.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MCRO": {
    "close": 1.2,
@@ -3278,15 +3278,15 @@
    "total_shares_outstanding": 3421240000,
    "price_52_week_high": 1.81,
    "price_52_week_low": 1.02,
-   "volume": 3878288,
+   "volume": 3880206,
    "high": 1.22,
    "low": 1.2,
-   "Value.Traded": 4653945.6,
+   "Value.Traded": 4656247.2,
    "beta_1_year": 1.0539029,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 16123527.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 16123719.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MASR": {
    "close": 6.06,
@@ -3297,15 +3297,15 @@
    "total_shares_outstanding": 2135000000,
    "price_52_week_high": 8.95,
    "price_52_week_low": 3.9744,
-   "volume": 1622762,
+   "volume": 1657255,
    "high": 6.1,
    "low": 6.04,
-   "Value.Traded": 9833937.719999999,
+   "Value.Traded": 10042965.299999999,
    "beta_1_year": 1.1862477,
    "dividends_yield": 2.454991816693944,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3163381.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3166831.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MPCO": {
    "close": 2.15,
@@ -3316,167 +3316,167 @@
    "total_shares_outstanding": 1000000000,
    "price_52_week_high": 3.02,
    "price_52_week_low": 1.37,
-   "volume": 4947957,
+   "volume": 5106593,
    "high": 2.17,
    "low": 2.14,
-   "Value.Traded": 10638107.549999999,
+   "Value.Traded": 10979174.95,
    "beta_1_year": 0.98119307,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 22543670.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 22559534,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MOIL": {
-   "close": 0.683,
-   "change": 0.5891016200294555,
+   "close": 0.685,
+   "change": 0.8836524300441833,
    "market_cap_basic": 17527948116.0864,
-   "price_earnings_ttm": 3.416708354177089,
+   "price_earnings_ttm": 3.4267133566783397,
    "earnings_per_share_basic_ttm": 10.6047745602,
    "total_shares_outstanding": 470256000,
    "price_52_week_high": 0.719,
    "price_52_week_low": 0.38,
-   "volume": 643129,
+   "volume": 663129,
    "high": 0.685,
    "low": 0.679,
-   "Value.Traded": 24148274.10342993,
+   "Value.Traded": 24972147.54839327,
    "beta_1_year": 0.30445957,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 268729.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 270729.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MMAT": {
-   "close": 6.03,
-   "change": -5.0393700787401485,
+   "close": 6.01,
+   "change": -5.354330708661415,
    "market_cap_basic": 314499998,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 50000000,
    "price_52_week_high": 6.4,
    "price_52_week_low": 2.92,
-   "volume": 87510,
+   "volume": 89892,
    "high": 6.29,
    "low": 5.95,
-   "Value.Traded": 527685.3,
+   "Value.Traded": 540250.9199999999,
    "beta_1_year": -0.031936422,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 221184.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 221422.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MAAL": {
-   "close": 5.78,
-   "change": -0.3448275862068892,
+   "close": 5.79,
+   "change": -0.1724137931034446,
    "market_cap_basic": 1242627922,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 213877000,
    "price_52_week_high": 12.25,
    "price_52_week_low": 3.35,
-   "volume": 502630,
+   "volume": 527475,
    "high": 5.81,
    "low": 5.75,
-   "Value.Traded": 2905201.4,
+   "Value.Traded": 3054080.25,
    "beta_1_year": 0.65653193,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2392251.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2394735.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MBEG": {
-   "close": 5.58,
-   "change": -1.413427561837457,
+   "close": 5.56,
+   "change": -1.7667844522968292,
    "market_cap_basic": 1156527504,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 202544000,
    "price_52_week_high": 8.1,
    "price_52_week_low": 3.32,
-   "volume": 778933,
+   "volume": 798653,
    "high": 5.68,
    "low": 5.54,
-   "Value.Traded": 4346446.14,
+   "Value.Traded": 4440510.68,
    "beta_1_year": 1.220825,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3707000.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3708972.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MEPA": {
-   "close": 1.33,
-   "change": 0.7575757575757582,
+   "close": 1.31,
+   "change": -0.7575757575757582,
    "market_cap_basic": 871150028,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 655000000,
    "price_52_week_high": 2.25,
    "price_52_week_low": 1.14,
-   "volume": 1683830,
+   "volume": 1687589,
    "high": 1.33,
    "low": 1.31,
-   "Value.Traded": 2239493.9,
+   "Value.Traded": 2210741.5900000003,
    "beta_1_year": 1.2818493,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 6095239.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 6095615.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MPCI": {
-   "close": 293.35,
-   "change": -1.2289562289562213,
+   "close": 293.4,
+   "change": -1.2121212121212197,
    "market_cap_basic": 6881647278,
-   "price_earnings_ttm": 12.876619728201707,
+   "price_earnings_ttm": 12.878814481862554,
    "earnings_per_share_basic_ttm": 22.7816,
    "total_shares_outstanding": 22750000,
    "price_52_week_high": 490.86,
    "price_52_week_low": 130,
-   "volume": 173651,
+   "volume": 173695,
    "high": 299.8,
    "low": 292.55,
-   "Value.Traded": 50940520.85,
+   "Value.Traded": 50962112.99999999,
    "beta_1_year": 0.8244739,
    "dividends_yield": 5.785315217031968,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 230544.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 230548.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MENA": {
-   "close": 6.3,
-   "change": -2.9275808936825944,
+   "close": 6.4,
+   "change": -1.3867488443759608,
    "market_cap_basic": 1538621702,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 241922000,
    "price_52_week_high": 7.9,
    "price_52_week_low": 4.05,
-   "volume": 54160,
+   "volume": 54868,
    "high": 6.49,
    "low": 6.3,
-   "Value.Traded": 341208,
+   "Value.Traded": 351155.2,
    "beta_1_year": 0.4910751,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 943485,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 943555.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "WCDF": {
-   "close": 491.98,
-   "change": 0.03660024400162806,
+   "close": 491.97,
+   "change": 0.03456689711265065,
    "market_cap_basic": 3660374908,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 7500000,
    "price_52_week_high": 796,
    "price_52_week_low": 432.5,
-   "volume": 1173,
+   "volume": 1183,
    "high": 493,
    "low": 486,
-   "Value.Traded": 577092.54,
+   "Value.Traded": 582000.51,
    "beta_1_year": 0.64139825,
    "dividends_yield": 7.786087491035755,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1273.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1274.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MEGM": {
    "close": 12.54,
@@ -3495,7 +3495,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 198160,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CEFM": {
    "close": 112.17,
@@ -3514,7 +3514,7 @@
    "dividends_yield": 4.393673110720562,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 4143.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MIPH": {
    "close": 758,
@@ -3533,7 +3533,7 @@
    "dividends_yield": 0.33333333333333337,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 375.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MBSC": {
    "close": 315,
@@ -3544,34 +3544,34 @@
    "total_shares_outstanding": 52565000,
    "price_52_week_high": 470,
    "price_52_week_low": 222.66,
-   "volume": 21513,
+   "volume": 21540,
    "high": 318.75,
    "low": 311.15,
-   "Value.Traded": 6776595,
+   "Value.Traded": 6785100,
    "beta_1_year": 0.941637,
    "dividends_yield": 6.349206349206349,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 47045.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 47047.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MCQE": {
-   "close": 167.77,
-   "change": 0.7809214873550858,
+   "close": 167.75,
+   "change": 0.76890731062654,
    "market_cap_basic": 15827519531,
-   "price_earnings_ttm": 6.305270239289835,
+   "price_earnings_ttm": 6.304518582826905,
    "earnings_per_share_basic_ttm": 26.6079,
    "total_shares_outstanding": 96000000,
    "price_52_week_high": 292.32,
    "price_52_week_low": 144,
-   "volume": 54956,
+   "volume": 55228,
    "high": 170.49,
    "low": 166.47,
-   "Value.Traded": 9219968.120000001,
+   "Value.Traded": 9264497,
    "beta_1_year": 1.2297888,
    "dividends_yield": 6.065384848668648,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 59884.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 59911.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MICH": {
    "close": 41.3,
@@ -3582,15 +3582,15 @@
    "total_shares_outstanding": 109688000,
    "price_52_week_high": 53.9,
    "price_52_week_low": 26.5,
-   "volume": 37523,
+   "volume": 37524,
    "high": 41.87,
    "low": 41,
-   "Value.Traded": 1549699.9,
+   "Value.Traded": 1549741.2,
    "beta_1_year": 0.30235627,
    "dividends_yield": 7.833212822366835,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 132984.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 132984.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MFSC": {
    "close": 32,
@@ -3609,7 +3609,7 @@
    "dividends_yield": 8.99394221808015,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 13221.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MFPC": {
    "close": 35.87,
@@ -3620,34 +3620,34 @@
    "total_shares_outstanding": 2868140000,
    "price_52_week_high": 52,
    "price_52_week_low": 28.71,
-   "volume": 222062,
+   "volume": 222375,
    "high": 36.08,
    "low": 35.7,
-   "Value.Traded": 7965363.9399999995,
+   "Value.Traded": 7976591.249999999,
    "beta_1_year": 0.20942448,
    "dividends_yield": 10.853210250757785,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1021908.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1021939.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MHOT": {
-   "close": 16,
-   "change": 6.030483764082175,
+   "close": 16.14,
+   "change": 6.958250497017897,
    "market_cap_basic": 12093840363,
-   "price_earnings_ttm": 12.470771628994544,
+   "price_earnings_ttm": 12.579890880748248,
    "earnings_per_share_basic_ttm": 1.283,
    "total_shares_outstanding": 792000000,
    "price_52_week_high": 21.4,
    "price_52_week_low": 11.03,
-   "volume": 835059,
+   "volume": 847446,
    "high": 16.3,
    "low": 15.09,
-   "Value.Traded": 13360944,
+   "Value.Traded": 13677778.440000001,
    "beta_1_year": 0.2002806,
    "dividends_yield": 7.858546168958743,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 316952.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 318191.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MISR": {
    "close": 5.51,
@@ -3666,26 +3666,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MLIC": {
-   "close": 11.2,
-   "change": -0.6211180124223628,
+   "close": 11.25,
+   "change": -0.17746228926352772,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 13.24,
    "price_52_week_low": 9.88,
-   "volume": 4015322,
+   "volume": 4025340,
    "high": 11.27,
    "low": 11.02,
-   "Value.Traded": 44971606.4,
+   "Value.Traded": 45285075,
    "beta_1_year": 9.281102,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 7528011.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 7529013.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ATQA": {
    "close": 9.28,
@@ -3696,15 +3696,15 @@
    "total_shares_outstanding": 1200000000,
    "price_52_week_high": 13.7,
    "price_52_week_low": 7.75,
-   "volume": 1059162,
+   "volume": 1069996,
    "high": 9.37,
    "low": 9.17,
-   "Value.Traded": 9829023.36,
+   "Value.Traded": 9900440.12,
    "beta_1_year": 1.2163236,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1568472.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1569472.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MOSC": {
    "close": 260,
@@ -3723,7 +3723,7 @@
    "dividends_yield": 0,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 12121.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MITR": {
    "close": 6,
@@ -3742,26 +3742,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MTIE": {
-   "close": 6.45,
-   "change": -0.46296296296296674,
+   "close": 6.46,
+   "change": -0.30864197530864906,
    "market_cap_basic": 14705886322,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 2265930000,
    "price_52_week_high": 10.399996,
    "price_52_week_low": 5.833331,
-   "volume": 426298,
+   "volume": 427798,
    "high": 6.49,
    "low": 6.43,
-   "Value.Traded": 2749622.1,
+   "Value.Traded": 2763575.08,
    "beta_1_year": 0.94253,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1481767.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1481917.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "WATP": {
    "close": 35.02,
@@ -3780,7 +3780,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1828.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SMPP": {
    "close": 100,
@@ -3799,26 +3799,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 60.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MOIN": {
-   "close": 26.13,
-   "change": -1.47058823529412,
+   "close": 26.14,
+   "change": -1.4328808446455468,
    "market_cap_basic": 7001800079,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 260000000,
    "price_52_week_high": 45.99,
    "price_52_week_low": 17.24256891,
-   "volume": 90465,
+   "volume": 91121,
    "high": 26.75,
    "low": 26.06,
-   "Value.Traded": 2363850.4499999997,
+   "Value.Traded": 2381902.94,
    "beta_1_year": 0.88974243,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 309157.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 309223.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NAHO": {
    "close": 0.125,
@@ -3837,45 +3837,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 299631.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NARE": {
-   "close": 12.55,
-   "change": -2.5621118012422364,
+   "close": 12.6,
+   "change": -2.1739130434782696,
    "market_cap_basic": 1653020874,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 127745000,
    "price_52_week_high": 21.85,
    "price_52_week_low": 6.64,
-   "volume": 51177,
+   "volume": 53677,
    "high": 12.86,
    "low": 12.35,
-   "Value.Traded": 642271.3500000001,
+   "Value.Traded": 676330.2,
    "beta_1_year": 1.1015807,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 248471.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 248721.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NCCW": {
-   "close": 5.36,
-   "change": -0.3717472118959029,
+   "close": 5.35,
+   "change": -0.5576208178438709,
    "market_cap_basic": 1373399952,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 252000000,
    "price_52_week_high": 8.85,
    "price_52_week_low": 3.48333198,
-   "volume": 1082497,
+   "volume": 1083798,
    "high": 5.38,
    "low": 5.3,
-   "Value.Traded": 5802183.92,
+   "Value.Traded": 5798319.3,
    "beta_1_year": 0.6406161,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2307444.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2307574.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NAMI": {
    "close": 5,
@@ -3894,7 +3894,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NBKE": {
    "close": 34,
@@ -3913,7 +3913,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 659.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NDRL": {
    "close": 4.69,
@@ -3932,7 +3932,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 44.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NHPS": {
    "close": 56.3,
@@ -3943,15 +3943,15 @@
    "total_shares_outstanding": 16000000,
    "price_52_week_high": 104,
    "price_52_week_low": 50,
-   "volume": 76126,
+   "volume": 76487,
    "high": 57.6,
    "low": 56.03,
-   "Value.Traded": 4285893.8,
+   "Value.Traded": 4306218.1,
    "beta_1_year": 0.63214314,
    "dividends_yield": 6.278026905829597,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 68393.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 68429.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NAPR": {
    "close": 41.39,
@@ -3970,7 +3970,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 23405.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NCGC": {
    "close": 50,
@@ -3989,7 +3989,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 207.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "MILS": {
    "close": 124.35,
@@ -4008,7 +4008,7 @@
    "dividends_yield": 1.7921146953405016,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 17992,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NEDA": {
    "close": 2.31,
@@ -4027,45 +4027,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 32596.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "NINH": {
-   "close": 13.79,
-   "change": 0.8778346744696358,
+   "close": 13.74,
+   "change": 0.5120702267739596,
    "market_cap_basic": 3959999943,
-   "price_earnings_ttm": 23.321495010992724,
+   "price_earnings_ttm": 23.236935565702687,
    "earnings_per_share_basic_ttm": 0.5913,
    "total_shares_outstanding": 300000000,
    "price_52_week_high": 26.46,
    "price_52_week_low": 6.61466136,
-   "volume": 708061,
+   "volume": 710408,
    "high": 13.88,
    "low": 13.5,
-   "Value.Traded": 9764161.19,
+   "Value.Traded": 9761005.92,
    "beta_1_year": 1.1798173,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 798034,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 798268.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OFH": {
-   "close": 0.738,
-   "change": 3.9436619718309895,
+   "close": 0.737,
+   "change": 3.802816901408454,
    "market_cap_basic": 3072892079,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 4626699000,
    "price_52_week_high": 1.18,
    "price_52_week_low": 0.483,
-   "volume": 84280276,
+   "volume": 84303319,
    "high": 0.749,
    "low": 0.71,
-   "Value.Traded": 62198843.688,
+   "Value.Traded": 62131546.103,
    "beta_1_year": 1.087723,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 28755357.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 28757661.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OLFI": {
    "close": 19.5,
@@ -4076,34 +4076,34 @@
    "total_shares_outstanding": 400000000,
    "price_52_week_high": 26.52,
    "price_52_week_low": 17.86,
-   "volume": 92685,
+   "volume": 92835,
    "high": 19.85,
    "low": 19.4,
-   "Value.Traded": 1807357.5,
+   "Value.Traded": 1810282.5,
    "beta_1_year": 0.48207825,
    "dividends_yield": 9.278897136797456,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 197725.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 197740.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OCPH": {
-   "close": 173.4,
-   "change": -0.3448275862068933,
+   "close": 174.15,
+   "change": 0.0862068965517274,
    "market_cap_basic": 4230719971.0000005,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 24000000,
    "price_52_week_high": 341.99,
    "price_52_week_low": 82.5,
-   "volume": 1038,
+   "volume": 1049,
    "high": 174.8,
    "low": 172.8,
-   "Value.Traded": 179989.2,
+   "Value.Traded": 182683.35,
    "beta_1_year": 1.0753361,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 12293.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 12294.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ODIN": {
    "close": 1.98,
@@ -4114,15 +4114,15 @@
    "total_shares_outstanding": 600000000,
    "price_52_week_high": 3.92,
    "price_52_week_low": 1.63,
-   "volume": 1234141,
+   "volume": 1234215,
    "high": 2.04,
    "low": 1.98,
-   "Value.Traded": 2443599.18,
+   "Value.Traded": 2443745.7,
    "beta_1_year": 0.6708622,
    "dividends_yield": 3.787878787878788,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1925082.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1925089.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OCAP": {
    "close": 1,
@@ -4141,45 +4141,45 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ORAS": {
-   "close": 744,
-   "change": 0.8130081300813009,
+   "close": 743.1,
+   "change": 0.6910569105691088,
    "market_cap_basic": 86757556619.78009,
-   "price_earnings_ttm": 5.538626209524214,
+   "price_earnings_ttm": 5.531926258464305,
    "earnings_per_share_basic_ttm": 134.32933941644566,
    "total_shares_outstanding": 116761375,
    "price_52_week_high": 925,
    "price_52_week_low": 395,
-   "volume": 126605,
+   "volume": 128234,
    "high": 748.04,
    "low": 730.5,
-   "Value.Traded": 94194120,
+   "Value.Traded": 95290685.4,
    "beta_1_year": 0.71415883,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 424287.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 424450.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ORHD": {
-   "close": 10.16,
-   "change": -0.3921568627450897,
+   "close": 10.21,
+   "change": 0.09803921568628984,
    "market_cap_basic": 37340834523,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": 1.5937,
    "total_shares_outstanding": 3650130000,
    "price_52_week_high": 13.62715244,
    "price_52_week_low": 6.87551782,
-   "volume": 2187915,
-   "high": 10.2,
+   "volume": 2209733,
+   "high": 10.21,
    "low": 10.06,
-   "Value.Traded": 22229216.4,
+   "Value.Traded": 22561373.930000003,
    "beta_1_year": 1.0418301,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3514321.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3516503.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OIH": {
    "close": 1.55,
@@ -4190,53 +4190,53 @@
    "total_shares_outstanding": 5245690000,
    "price_52_week_high": 2.19,
    "price_52_week_low": 1.13,
-   "volume": 42704218,
+   "volume": 43033392,
    "high": 1.55,
    "low": 1.51,
-   "Value.Traded": 66191537.9,
+   "Value.Traded": 66701757.6,
    "beta_1_year": 0.8344822,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 21238157,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 21271074.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ORWE": {
-   "close": 23.17,
-   "change": -0.6432246998284673,
+   "close": 23.24,
+   "change": -0.3430531732418604,
    "market_cap_basic": 15470394526,
-   "price_earnings_ttm": 4.863049637947319,
+   "price_earnings_ttm": 4.877741630811208,
    "earnings_per_share_basic_ttm": 4.7645,
    "total_shares_outstanding": 665107000,
    "price_52_week_high": 29.41,
    "price_52_week_low": 21.01,
-   "volume": 112283,
+   "volume": 117587,
    "high": 23.39,
    "low": 23.04,
-   "Value.Traded": 2601597.1100000003,
+   "Value.Traded": 2732721.88,
    "beta_1_year": 0.8029984,
    "dividends_yield": 6.44883920894239,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 463881.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 464411.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EBSC": {
-   "close": 1.55,
-   "change": -0.6410256410256416,
+   "close": 1.56,
+   "change": 0,
    "market_cap_basic": 820581777,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 522664000,
    "price_52_week_high": 2.43,
    "price_52_week_low": 1.2,
-   "volume": 599819,
+   "volume": 656849,
    "high": 1.57,
    "low": 1.55,
-   "Value.Traded": 929719.4500000001,
+   "Value.Traded": 1024684.4400000001,
    "beta_1_year": 0.7374132,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1293352.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1299055.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PACH": {
    "close": 51.22,
@@ -4255,26 +4255,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 268.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PHDC": {
-   "close": 11.02,
-   "change": -1.1659192825112177,
+   "close": 11.06,
+   "change": -0.8071748878923753,
    "market_cap_basic": 31973842821,
-   "price_earnings_ttm": 7.714385719285963,
+   "price_earnings_ttm": 7.742387119355968,
    "earnings_per_share_basic_ttm": 1.4285,
    "total_shares_outstanding": 2859910000,
    "price_52_week_high": 16.43,
    "price_52_week_low": 7.99,
-   "volume": 2337601,
+   "volume": 2469186,
    "high": 11.17,
    "low": 10.98,
-   "Value.Traded": 25760363.02,
+   "Value.Traded": 27309197.16,
    "beta_1_year": 1.2462374,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 4146668.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 4159827.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PMSC": {
    "close": 10,
@@ -4293,26 +4293,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PRDC": {
-   "close": 6.36,
-   "change": -1.0886469673405816,
+   "close": 6.38,
+   "change": -0.7776049766718479,
    "market_cap_basic": 6472548415,
-   "price_earnings_ttm": 10.812648758925537,
+   "price_earnings_ttm": 10.846650799047943,
    "earnings_per_share_basic_ttm": 0.5882,
    "total_shares_outstanding": 1002670591,
    "price_52_week_high": 10.4,
    "price_52_week_low": 3.7,
-   "volume": 558723,
+   "volume": 563493,
    "high": 6.44,
    "low": 6.33,
-   "Value.Traded": 3553478.2800000003,
+   "Value.Traded": 3595085.34,
    "beta_1_year": 1.4096334,
    "dividends_yield": 1.5649452269170578,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1189194.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1189671.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "POCO": {
    "close": 5,
@@ -4331,7 +4331,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PHGC": {
    "close": 0.08,
@@ -4342,15 +4342,15 @@
    "total_shares_outstanding": null,
    "price_52_week_high": 0.098,
    "price_52_week_low": 0.074,
-   "volume": 286221752,
+   "volume": 286249027,
    "high": 0.08,
    "low": 0.076,
-   "Value.Traded": 22897740.16,
+   "Value.Traded": 22899922.16,
    "beta_1_year": 0.16321535,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 71470353.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 71473081,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PRMH": {
    "close": 2.05,
@@ -4361,15 +4361,15 @@
    "total_shares_outstanding": 350000000,
    "price_52_week_high": 3.02,
    "price_52_week_low": 1.32,
-   "volume": 751889,
+   "volume": 754228,
    "high": 2.05,
    "low": 2,
-   "Value.Traded": 1541372.45,
+   "Value.Traded": 1546167.4,
    "beta_1_year": 1.639055,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1293457.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1293691.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "PHTV": {
    "close": 325.06,
@@ -4388,140 +4388,140 @@
    "dividends_yield": 1.1940298507462688,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1248.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CCAP": {
-   "close": 5.84,
-   "change": -0.680272108843538,
+   "close": 5.83,
+   "change": -0.8503401360544187,
    "market_cap_basic": 21993811987,
-   "price_earnings_ttm": 8.869987849331713,
+   "price_earnings_ttm": 8.85479951397327,
    "earnings_per_share_basic_ttm": 0.6584,
    "total_shares_outstanding": 3805160000,
    "price_52_week_high": 7.20776925,
    "price_52_week_low": 2.92446375,
-   "volume": 55976829,
+   "volume": 56836289,
    "high": 5.94,
    "low": 5.81,
-   "Value.Traded": 326904681.36,
+   "Value.Traded": 331355564.87,
    "beta_1_year": -0.17148976,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 55236091.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 55322037.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "QNBE": {
-   "close": 55.6,
-   "change": -0.7142857142857117,
+   "close": 55.89,
+   "change": -0.1964285714285704,
    "market_cap_basic": 121510467545,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 2154820000,
    "price_52_week_high": 64,
    "price_52_week_low": 38.75,
-   "volume": 70220,
+   "volume": 74163,
    "high": 56.47,
    "low": 54.51,
-   "Value.Traded": 3904232,
+   "Value.Traded": 4144970.07,
    "beta_1_year": 0.6131777,
    "dividends_yield": 0,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 117031.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 117425.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RAKT": {
-   "close": 21.6,
-   "change": 1.6470588235294186,
+   "close": 21.26,
+   "change": 0.04705882352941912,
    "market_cap_basic": 670500011,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 30000000,
    "price_52_week_high": 26.45,
    "price_52_week_low": 19.2,
-   "volume": 1432,
+   "volume": 1452,
    "high": 22.35,
-   "low": 21.4,
-   "Value.Traded": 30931.2,
+   "low": 21.26,
+   "Value.Traded": 30869.520000000004,
    "beta_1_year": 0.58281416,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2975.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2977.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RACC": {
-   "close": 8.24,
-   "change": -0.6031363088057773,
+   "close": 8.2,
+   "change": -1.0856453558504207,
    "market_cap_basic": 1631498754,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 199206000,
    "price_52_week_high": 12.02,
    "price_52_week_low": 6.1,
-   "volume": 128923,
+   "volume": 130286,
    "high": 8.29,
    "low": 8.2,
-   "Value.Traded": 1062325.52,
+   "Value.Traded": 1068345.2,
    "beta_1_year": 1.0320483,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 293984.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 294120.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RAYA": {
-   "close": 6.07,
-   "change": 3.056027164685919,
+   "close": 6.12,
+   "change": 3.9049235993208904,
    "market_cap_basic": 25430909483,
-   "price_earnings_ttm": 12.51030502885408,
+   "price_earnings_ttm": 12.613355317394888,
    "earnings_per_share_basic_ttm": 0.4852,
    "total_shares_outstanding": 4281300000,
    "price_52_week_high": 8.49,
    "price_52_week_low": 3.33,
-   "volume": 10129965,
-   "high": 6.1,
+   "volume": 10685626,
+   "high": 6.15,
    "low": 5.8,
-   "Value.Traded": 61488887.550000004,
+   "Value.Traded": 65396031.120000005,
    "beta_1_year": 0.8403588,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 4123348.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 4178914.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RKAZ": {
-   "close": 3.56,
-   "change": 1.4245014245014322,
+   "close": 3.53,
+   "change": 0.5698005698005704,
    "market_cap_basic": 69600000,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": -0.0706,
    "total_shares_outstanding": 20000000,
    "price_52_week_high": 6.14,
    "price_52_week_low": 2.26,
-   "volume": 212624,
+   "volume": 220673,
    "high": 3.59,
    "low": 3.48,
-   "Value.Traded": 756941.4400000001,
+   "Value.Traded": 778975.69,
    "beta_1_year": -0.065283366,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 150611.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 151416.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RTVC": {
-   "close": 2.61,
-   "change": 2.3529411764705905,
+   "close": 2.55,
+   "change": 0,
    "market_cap_basic": 661418136,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 246798000,
    "price_52_week_high": 4.58,
    "price_52_week_low": 2.43,
-   "volume": 3455444,
+   "volume": 3458444,
    "high": 2.65,
    "low": 2.43,
-   "Value.Traded": 9018708.84,
+   "Value.Traded": 8819032.2,
    "beta_1_year": 0.6004892,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 414938.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 415238.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RMTV": {
    "close": 100,
@@ -4540,7 +4540,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ROTO": {
    "close": 29.9,
@@ -4551,53 +4551,53 @@
    "total_shares_outstanding": 17311800,
    "price_52_week_high": 53.6,
    "price_52_week_low": 25,
-   "volume": 34216,
+   "volume": 35865,
    "high": 30.28,
    "low": 29.75,
-   "Value.Traded": 1023058.3999999999,
+   "Value.Traded": 1072363.5,
    "beta_1_year": 1.1201742,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 91728.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 91893,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RUBX": {
-   "close": 7.23,
-   "change": 4.02877697841727,
+   "close": 7.27,
+   "change": 4.604316546762581,
    "market_cap_basic": 799598002,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 111520000,
    "price_52_week_high": 12.52969289,
    "price_52_week_low": 5.15816291,
-   "volume": 7552213,
+   "volume": 7648071,
    "high": 7.45,
    "low": 6.73,
-   "Value.Traded": 54602499.99,
+   "Value.Traded": 55601476.169999994,
    "beta_1_year": 0.34532002,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 6600965.626002222,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 6610551.426002222,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SIPC": {
-   "close": 4.27,
-   "change": -0.23364485981309988,
+   "close": 4.25,
+   "change": -0.7009345794392582,
    "market_cap_basic": 1065000057,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": -0.0156,
    "total_shares_outstanding": 250000000,
    "price_52_week_high": 7.28,
    "price_52_week_low": 2.8,
-   "volume": 1216914,
+   "volume": 1242577,
    "high": 4.3,
    "low": 4.22,
-   "Value.Traded": 5196222.779999999,
+   "Value.Traded": 5280952.25,
    "beta_1_year": 1.4877723,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2514092.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2516659,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SMFR": {
    "close": 206,
@@ -4616,7 +4616,7 @@
    "dividends_yield": 1.843041138023837,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 9134.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SEIG": {
    "close": 206.2,
@@ -4635,7 +4635,7 @@
    "dividends_yield": 0.9729992702505472,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 6395,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SNFC": {
    "close": 12.98,
@@ -4646,53 +4646,53 @@
    "total_shares_outstanding": 163927000,
    "price_52_week_high": 13.59,
    "price_52_week_low": 9.2,
-   "volume": 1515791,
+   "volume": 1517385,
    "high": 13.57,
    "low": 12.85,
-   "Value.Traded": 19674967.18,
+   "Value.Traded": 19695657.3,
    "beta_1_year": 0.07620285,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1848803,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1848962.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SDTI": {
-   "close": 86.5,
-   "change": 1.1577593263945676,
+   "close": 87.39,
+   "change": 2.19857326628464,
    "market_cap_basic": 4540324384,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 52985500,
    "price_52_week_high": 97.96,
    "price_52_week_low": 24.06,
-   "volume": 86719,
+   "volume": 88940,
    "high": 88.2,
    "low": 84.5,
-   "Value.Traded": 7501193.5,
+   "Value.Traded": 7772466.6,
    "beta_1_year": 0.2957135,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 147557,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 147779.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SKPC": {
-   "close": 14.6,
-   "change": -0.6802721088435351,
+   "close": 14.59,
+   "change": -0.7482993197278873,
    "market_cap_basic": 16443000000,
-   "price_earnings_ttm": 18.807162179569755,
+   "price_earnings_ttm": 18.79428056163854,
    "earnings_per_share_basic_ttm": 0.7763,
    "total_shares_outstanding": 1134000000,
    "price_52_week_high": 19.94,
    "price_52_week_low": 13.85,
-   "volume": 757709,
+   "volume": 776812,
    "high": 14.75,
    "low": 14.57,
-   "Value.Traded": 11062551.4,
+   "Value.Traded": 11333687.08,
    "beta_1_year": 0.082502455,
    "dividends_yield": 3.4482758620689653,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 697040.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 698951.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SCEM": {
    "close": 80.6,
@@ -4703,15 +4703,15 @@
    "total_shares_outstanding": 260812000,
    "price_52_week_high": 113,
    "price_52_week_low": 53,
-   "volume": 138405,
+   "volume": 140107,
    "high": 81.85,
    "low": 80.2,
-   "Value.Traded": 11155443,
+   "Value.Traded": 11292624.2,
    "beta_1_year": 1.0168556,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 459425.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 459595.6,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SINA": {
    "close": 15,
@@ -4730,26 +4730,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "OCDI": {
-   "close": 23.05,
-   "change": -0.21645021645021953,
+   "close": 23.07,
+   "change": -0.1298701298701348,
    "market_cap_basic": 29924502791,
-   "price_earnings_ttm": 8.686967664129043,
+   "price_earnings_ttm": 8.694505163186856,
    "earnings_per_share_basic_ttm": 2.6534,
    "total_shares_outstanding": 1289290000,
    "price_52_week_high": 36.97,
    "price_52_week_low": 16.3,
-   "volume": 889824,
+   "volume": 891086,
    "high": 23.2,
    "low": 22.7,
-   "Value.Traded": 20510443.2,
+   "Value.Traded": 20557354.02,
    "beta_1_year": 0.9913643,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 795540.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 795666.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SAIB": {
    "close": 3.63,
@@ -4768,7 +4768,7 @@
    "dividends_yield": 9.900990099009901,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 36953.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SNFI": {
    "close": 8.8,
@@ -4787,7 +4787,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1827.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SCFM": {
    "close": 182,
@@ -4798,34 +4798,34 @@
    "total_shares_outstanding": 6000000,
    "price_52_week_high": 325,
    "price_52_week_low": 153.02,
-   "volume": 2436,
+   "volume": 2597,
    "high": 184.6,
    "low": 180.55,
-   "Value.Traded": 443352,
+   "Value.Traded": 472654,
    "beta_1_year": 0.9449843,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 6418,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 6434.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SVCE": {
-   "close": 8.6,
-   "change": -1.9384264538198397,
+   "close": 8.65,
+   "change": -1.3683010262257609,
    "market_cap_basic": 8179075496,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 964514000,
    "price_52_week_high": 13.39,
    "price_52_week_low": 5.47908361,
-   "volume": 3866813,
+   "volume": 3867797,
    "high": 8.87,
    "low": 8.58,
-   "Value.Traded": 33254591.799999997,
+   "Value.Traded": 33456444.05,
    "beta_1_year": 0.89961743,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 4394922.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 4395020.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SPRK": {
    "close": 10,
@@ -4844,7 +4844,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SPMD": {
    "close": 0.312,
@@ -4855,15 +4855,15 @@
    "total_shares_outstanding": 1663720000,
    "price_52_week_high": 0.622,
    "price_52_week_low": 0.3,
-   "volume": 7180078,
+   "volume": 7254802,
    "high": 0.314,
    "low": 0.31,
-   "Value.Traded": 2240184.336,
+   "Value.Traded": 2263498.224,
    "beta_1_year": 0.8223286,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 14855659.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 14863131.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "YAYT": {
    "close": 10,
@@ -4882,7 +4882,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SCTS": {
    "close": 468.7,
@@ -4901,26 +4901,26 @@
    "dividends_yield": 4.018991295656157,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 3657.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CANA": {
-   "close": 30.19,
-   "change": -0.033112582781450364,
+   "close": 30.23,
+   "change": 0.09933774834437463,
    "market_cap_basic": 45314998627,
-   "price_earnings_ttm": 7.3861134217350894,
+   "price_earnings_ttm": 7.395899593873857,
    "earnings_per_share_basic_ttm": 4.0874,
    "total_shares_outstanding": 1500000000,
    "price_52_week_high": 34.89,
    "price_52_week_low": 15.64331746,
-   "volume": 363554,
+   "volume": 385625,
    "high": 30.3,
    "low": 30.1,
-   "Value.Traded": 10975695.26,
+   "Value.Traded": 11657443.75,
    "beta_1_year": 0.51967454,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 757735.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 759942.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "SUCE": {
    "close": 119.97,
@@ -4939,64 +4939,64 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 6193.3,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TALM": {
-   "close": 19.55,
-   "change": 0.25641025641026005,
+   "close": 19.53,
+   "change": 0.15384615384615968,
    "market_cap_basic": 14526596274,
-   "price_earnings_ttm": 23.39636189564385,
+   "price_earnings_ttm": 23.372426998563906,
    "earnings_per_share_basic_ttm": 0.8356,
    "total_shares_outstanding": 734037000,
    "price_52_week_high": 25.7,
    "price_52_week_low": 13.61,
-   "volume": 217606,
+   "volume": 225106,
    "high": 19.6,
    "low": 19.36,
-   "Value.Traded": 4254197.3,
+   "Value.Traded": 4396320.180000001,
    "beta_1_year": 0.2782959,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 211916.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 212666.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TMGH": {
-   "close": 85.7,
-   "change": -0.11655011655010994,
+   "close": 85.68,
+   "change": -0.1398601398601286,
    "market_cap_basic": 175258612710,
-   "price_earnings_ttm": 11.305024601949688,
+   "price_earnings_ttm": 11.30238632316277,
    "earnings_per_share_basic_ttm": 7.5807,
    "total_shares_outstanding": 2060650000,
    "price_52_week_high": 103.87,
    "price_52_week_low": 73.73,
-   "volume": 796189,
+   "volume": 796226,
    "high": 86,
    "low": 85.1,
-   "Value.Traded": 68233397.3,
+   "Value.Traded": 68220643.68,
    "beta_1_year": 1.167748,
    "dividends_yield": 0.3527336860670194,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1543752.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1543755.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TANM": {
-   "close": 6.06,
-   "change": 2.3648648648648596,
+   "close": 6.08,
+   "change": 2.7027027027027053,
    "market_cap_basic": 873000000,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 145500000,
    "price_52_week_high": 8.5,
    "price_52_week_low": 4.1,
-   "volume": 2825879,
+   "volume": 2839493,
    "high": 6.18,
    "low": 5.85,
-   "Value.Traded": 17124826.74,
+   "Value.Traded": 17264117.44,
    "beta_1_year": 0.9381299,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1563373.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1564735.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TAQA": {
    "close": 13.3,
@@ -5007,72 +5007,72 @@
    "total_shares_outstanding": 1352353800,
    "price_52_week_high": 18.3,
    "price_52_week_low": 11.6,
-   "volume": 1943218,
-   "high": 13.32,
+   "volume": 2141041,
+   "high": 13.37,
    "low": 13.03,
-   "Value.Traded": 25844799.400000002,
+   "Value.Traded": 28475845.3,
    "beta_1_year": 0.07943483,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1105062.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1124844.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TWSA": {
-   "close": 8.6,
-   "change": 1.8957345971564,
+   "close": 8.59,
+   "change": 1.7772511848341277,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 10.14,
    "price_52_week_low": 1.83945824,
-   "volume": 1675605,
+   "volume": 1679601,
    "high": 8.85,
    "low": 8.44,
-   "Value.Traded": 14410203,
+   "Value.Traded": 14427772.59,
    "beta_1_year": 0.99821585,
    "dividends_yield": 0.8432978723404255,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 3611109.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 3611509.3,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ETEL": {
-   "close": 143.65,
-   "change": 0.44049783247097984,
+   "close": 143.6,
+   "change": 0.4055376870367669,
    "market_cap_basic": 247269339685,
-   "price_earnings_ttm": 8.182481003429066,
+   "price_earnings_ttm": 8.179632941819797,
    "earnings_per_share_basic_ttm": 17.5558,
    "total_shares_outstanding": 1707070000,
    "price_52_week_high": 156,
    "price_52_week_low": 63.02,
-   "volume": 484465,
+   "volume": 490791,
    "high": 144.2,
    "low": 143.02,
-   "Value.Traded": 69593397.25,
+   "Value.Traded": 70477587.6,
    "beta_1_year": 1.1964397,
    "dividends_yield": 1.0355540214014498,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 1400307.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 1400939.7,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "RMDA": {
-   "close": 4.97,
-   "change": 0.40404040404039543,
+   "close": 4.96,
+   "change": 0.20202020202019771,
    "market_cap_basic": 10062445657,
-   "price_earnings_ttm": 26.72043010752688,
+   "price_earnings_ttm": 26.666666666666668,
    "earnings_per_share_basic_ttm": 0.1869,
    "total_shares_outstanding": 2032820000,
    "price_52_week_high": 7.39,
    "price_52_week_low": 3.06,
-   "volume": 616321,
+   "volume": 616413,
    "high": 5,
    "low": 4.93,
-   "Value.Traded": 3063115.3699999996,
+   "Value.Traded": 3057408.48,
    "beta_1_year": 0.8295146,
    "dividends_yield": 0.606060606060606,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 2598567,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 2598576.2,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TORA": {
    "close": 54.9,
@@ -5091,7 +5091,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 7203.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TOUR": {
    "close": 10,
@@ -5110,7 +5110,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 0,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TRTO": {
    "close": 0.059,
@@ -5129,7 +5129,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 61750,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "TYCN": {
    "close": 12.19,
@@ -5148,7 +5148,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 936268.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "VALU": {
    "close": 8.63,
@@ -5167,26 +5167,26 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 635869.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UPMS": {
-   "close": 9,
-   "change": 0,
+   "close": 8.9,
+   "change": -1.1111111111111072,
    "market_cap_basic": null,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": null,
    "price_52_week_high": 13.61,
    "price_52_week_low": 6.83,
-   "volume": 6814,
+   "volume": 10814,
    "high": 9,
-   "low": 8.99,
-   "Value.Traded": 61326,
+   "low": 8.9,
+   "Value.Traded": 96244.6,
    "beta_1_year": null,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 14162.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 14562.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UBEE": {
    "close": 14.27,
@@ -5205,7 +5205,7 @@
    "dividends_yield": 5.222841225626741,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 28313.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UNIT": {
    "close": 16.56,
@@ -5224,26 +5224,26 @@
    "dividends_yield": 0.751653638003608,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 136332.2,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UNIP": {
-   "close": 0.307,
-   "change": -0.32467532467532495,
+   "close": 0.308,
+   "change": 0,
    "market_cap_basic": 710347144,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 2291440000,
    "price_52_week_high": 0.436,
    "price_52_week_low": 0.242,
-   "volume": 1724304,
+   "volume": 3796258,
    "high": 0.309,
    "low": 0.305,
-   "Value.Traded": 529361.328,
+   "Value.Traded": 1169247.464,
    "beta_1_year": 0.86333567,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 11505951.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 11713147.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UEFM": {
    "close": 393,
@@ -5254,15 +5254,15 @@
    "total_shares_outstanding": 7000000,
    "price_52_week_high": 625,
    "price_52_week_low": 393,
-   "volume": 4881,
+   "volume": 4915,
    "high": 411.3,
    "low": 393,
-   "Value.Traded": 1918233,
+   "Value.Traded": 1931595,
    "beta_1_year": 0.6582672,
    "dividends_yield": 4.357825929064277,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 4160.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 4163.5,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "UTOP": {
    "close": 78.91,
@@ -5281,45 +5281,45 @@
    "dividends_yield": 2.5163563160543534,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 2671.9,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "VLMR": {
-   "close": 0.626,
-   "change": 0.16000000000000014,
+   "close": 0.628,
+   "change": 0.48000000000000037,
    "market_cap_basic": 28547290090.62929,
-   "price_earnings_ttm": 6.702355460385439,
+   "price_earnings_ttm": 6.7237687366167025,
    "earnings_per_share_basic_ttm": 5.2091466431999995,
    "total_shares_outstanding": 830840000,
    "price_52_week_high": 0.737,
    "price_52_week_low": 0.615,
-   "volume": 3346,
+   "volume": 3347,
    "high": 0.628,
    "low": 0.625,
-   "Value.Traded": 115150.96178955601,
+   "Value.Traded": 115553.38070007601,
    "beta_1_year": 0.2865722,
    "dividends_yield": 7.199999999999999,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 55702.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 55702.9,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "VERT": {
-   "close": 3.75,
-   "change": 0.5361930294906171,
+   "close": 3.73,
+   "change": 0,
    "market_cap_basic": 96098400,
-   "price_earnings_ttm": 61.27450980392157,
+   "price_earnings_ttm": 60.947712418300654,
    "earnings_per_share_basic_ttm": 0.0612,
    "total_shares_outstanding": 25694800,
    "price_52_week_high": 10.57,
    "price_52_week_low": 2.91,
-   "volume": 224404,
-   "high": 3.75,
+   "volume": 302007,
+   "high": 3.76,
    "low": 3.6,
-   "Value.Traded": 841515,
+   "Value.Traded": 1126486.11,
    "beta_1_year": 0.66607535,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 521356.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 529116.8,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "WKOL": {
    "close": 159,
@@ -5338,26 +5338,26 @@
    "dividends_yield": 6.891569292624701,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 7623,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "ZMID": {
-   "close": 6.26,
-   "change": -0.15948963317384032,
+   "close": 6.28,
+   "change": 0.15948963317385448,
    "market_cap_basic": 6300000191,
-   "price_earnings_ttm": 11.609792284866469,
+   "price_earnings_ttm": 11.646884272997033,
    "earnings_per_share_basic_ttm": 0.5392,
    "total_shares_outstanding": 1000000000,
    "price_52_week_high": 9.95,
    "price_52_week_low": 4.72,
-   "volume": 6569046,
-   "high": 6.3,
+   "volume": 7147020,
+   "high": 6.31,
    "low": 6.19,
-   "Value.Traded": 41122227.96,
+   "Value.Traded": 44883285.6,
    "beta_1_year": 0.8497409,
    "dividends_yield": 3.968253968253968,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 11567798.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 11625596,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "CID": {
    "close": 10,
@@ -5376,7 +5376,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EEP": {
    "close": 1,
@@ -5395,7 +5395,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGOTH": {
    "close": 100,
@@ -5414,7 +5414,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "LKGP": {
    "close": 2.2,
@@ -5433,7 +5433,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 390437.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "VLMRA": {
    "close": 24.3,
@@ -5444,34 +5444,34 @@
    "total_shares_outstanding": 830840000,
    "price_52_week_high": 35.3,
    "price_52_week_low": 22.7,
-   "volume": 221928,
+   "volume": 221964,
    "high": 24.55,
    "low": 24.2,
-   "Value.Traded": 5392850.4,
+   "Value.Traded": 5393725.2,
    "beta_1_year": 0.38654825,
    "dividends_yield": 9.969572368421051,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 946644.8,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 946648.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGREF": {
-   "close": 22.1,
-   "change": -0.31574199368516137,
+   "close": 22.13,
+   "change": -0.18042399639153223,
    "market_cap_basic": 396441950,
    "price_earnings_ttm": null,
    "earnings_per_share_basic_ttm": null,
    "total_shares_outstanding": 18003700,
    "price_52_week_high": 41.56,
    "price_52_week_low": 10.5,
-   "volume": 61081,
+   "volume": 61111,
    "high": 22.4,
    "low": 21.86,
-   "Value.Traded": 1349890.1,
+   "Value.Traded": 1352386.43,
    "beta_1_year": 0.9101665,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 655811.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 655814.1,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "FAITA": {
    "close": 1.03,
@@ -5490,7 +5490,7 @@
    "dividends_yield": 3.9215686274509802,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 41455.1,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS3E071C013-EGP": {
    "close": 81.5,
@@ -5509,7 +5509,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 577.6,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS48271C018-EGP": {
    "close": 0.12,
@@ -5528,7 +5528,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 197622.4,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS65861C014": {
    "close": 5,
@@ -5547,7 +5547,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS65621C012": {
    "close": 5,
@@ -5566,7 +5566,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS3I0S1C019": {
    "close": 8.55,
@@ -5577,15 +5577,15 @@
    "total_shares_outstanding": 115172000,
    "price_52_week_high": 10.91183367,
    "price_52_week_low": 4.86414638,
-   "volume": 242716,
+   "volume": 245443,
    "high": 8.65,
    "low": 8.52,
-   "Value.Traded": 2075221.8000000003,
+   "Value.Traded": 2098537.6500000004,
    "beta_1_year": 0.14041713,
    "dividends_yield": null,
    "dividend_yield_recent": null,
-   "average_volume_10d_calc": 621944.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "average_volume_10d_calc": 622217.4,
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS30AJ1C016-EGP": {
    "close": 14,
@@ -5604,7 +5604,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 1855.5,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS659O1C015": {
    "close": 0.8,
@@ -5623,7 +5623,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": 12817.7,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS65101C015": {
    "close": 5,
@@ -5642,7 +5642,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   },
   "EGS72L31C011": {
    "close": 0.1,
@@ -5661,7 +5661,7 @@
    "dividends_yield": null,
    "dividend_yield_recent": null,
    "average_volume_10d_calc": null,
-   "ts": "2026-12-28T13:48:31.692117+02:00"
+   "ts": "2026-12-28T13:52:47.347016+02:00"
   }
  }
 }
