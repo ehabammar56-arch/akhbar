@@ -1766,6 +1766,30 @@ def main():
     except Exception as e:
         print("week pool skip", e, file=sys.stderr)
     hl_n = update_highlights()
+    # دفع فوري بعد النشر (قرار ٢٨/١٢ ٢:٠١ص): الفجوة بين الإصدار والإشعار تبقى ثواني مش ١٠ دقايق.
+    # في Actions مفيش مفاتيح VAPID (في الڤولت بالساندبوكس) → skipped:no_keys، والوايك بيمسكها.
+    _pp = "skipped:no_keys"
+    try:
+        if os.path.exists("/home/sandbox/.vault/vapid-nabd/private.pem"):
+            import subprocess as _sp2
+            _r = _sp2.run([sys.executable, os.path.join(HERE, "push_send.py"), "--breaking"],
+                          timeout=100, capture_output=True, text=True)
+            _pp = "ok" if _r.returncode == 0 else ("failed:rc=%d" % _r.returncode)
+            _tail = [l for l in (_r.stdout or "").strip().split("\n") if l.startswith("AUDIT")]
+            if _tail:
+                print("post_publish_push AUDIT:", _tail[-1], file=sys.stderr)
+        else:
+            _pp = "skipped:no_keys"
+    except Exception as _e:
+        _pp = "failed:%s" % str(_e)[:40]
+    try:
+        payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
+        payload["post_publish_push"] = _pp
+        json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+    except Exception as _e:
+        print("post_publish_push write skip", _e, file=sys.stderr)
+    print("post_publish_push: %s" % _pp, file=sys.stderr)
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "sport", "markets", "stocks")},
           "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n, "| digest", dg_n)
 
