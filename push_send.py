@@ -674,6 +674,7 @@ def main():
 
         # بند واحد لكل واقعة عبر التابات: نفس الخبر في تابين يتبعت مرة واحدة ويذكر التابين
         _merged = []
+        _merged_away = set()
         _dry_pre = '--dry' in args
         for _it in cands:
             _hit = None
@@ -690,6 +691,7 @@ def main():
                 if _tg and _tg not in _hit['tabs']:
                     _hit['tabs'].append(_tg)
                 # كل بند لازم يبقى له سطر: المدمج بيتسجل متخطى بسبب واضح
+                _merged_away.add(_it.get('url') or '')
                 if not _dry_pre:
                     log_push('(متخطى) ' + (_it.get('title') or '')[:80],
                              'متخطى: نفس واقعة بند تاني في نفس الدورة (اتدمج في: %s)' % ((_hit.get('title') or '')[:60]),
@@ -767,7 +769,7 @@ def main():
         MAX_BREAK_AGE_MIN = 180      # سقف الإرسال (خبر عادي) — بعد كده مايتبعتش
         URGENT_AGE_MIN = 60          # فوق كده ميبقاش «عاجل»، يبقى خبر عادي
         NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
-        _processed = set()
+        _processed = set(_merged_away)
         for it in cands:
             url = it['url']
             _processed.add(url)
