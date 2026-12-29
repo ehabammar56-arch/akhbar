@@ -1,0 +1,43 @@
+name: أرقام نبض — نبض مستقل كل ٥ دقايق
+# (٢٩/١٢ — قرار الأب) المصدر التاني المستقل عن الوايكات: كرون كل ٥ دقايق في ساعات الجلسة
+# يكتب numbers.json و world.json ويعمل commit واحد. لو الوايك اتأخر، الكرون بيلحق — والعكس.
+# تحويل التوقيت: الجلسة ١٠:٠٠–١٤:٣٠ القاهرة = ٠٨:٠٠–١٢:٣٠ UTC. القاهرة UTC+2 شتاءً (مفيش توقيت صيفي في مصر من ٢٠١٥ إلا ٢٠٢٣–٢٠٢٤ واتلغى).
+# الأيام ٠–٤ = الأحد–الخميس.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 8-11 * * 0-4"
+    - cron: "0-30/5 12 * * 0-4"
+permissions:
+  contents: write
+concurrency:
+  group: nabd-numbers
+  cancel-in-progress: true
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: الأرقام
+        run: python3 numbers.py
+      - name: commit
+        run: |
+          git config user.name "akhbar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in numbers.json world.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -m "أرقام تلقائي $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "push ok (attempt $i)"; exit 0; fi
+            echo "push rejected — retry $i"
+            git pull --rebase --autostash || true
+            sleep 10
+          done
+          echo "::error::push فشل ٥ مرات"
+          exit 1
