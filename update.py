@@ -1524,28 +1524,50 @@ def main():
         curated = json.load(open(cp, encoding="utf-8"))
 
     cands = []
+    # (٢٩/١٢ — قرار الأب) ٣ إعادات بتباعد أسّي على 503/429 بدل ما المصدر يفشل من أول موجة،
+    # والاستعلامات بتتوزّع على دفعات صغيرة بينها وقفة بدل ما ١٥ مصدر يضربوا جوجل في ٤٠ ثانية.
+    _RETRY_DELAYS = (2, 6, 12)
+    def _transient(msg):
+        m = (msg or "").lower()
+        return ("503" in m) or ("429" in m) or ("timed out" in m) or ("timeout" in m) or ("empty feed" in m)
+
     def one_query(spec):
         q, tab = spec
         u = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote(q)
-        try:
-            _its = parse_rss(get(u, timeout=9))
-        except Exception as e:
-            return [("__err__", (q, str(e)[:60]))]
-        if not _its:
-            # جوجل بترد 200 بجسم فاضي/صفحة تهدئة وقت الـ429 — من غير الاستثناء ده الدورة بتطلع رقيقة في صمت
-            return [("__err__", (q, "empty feed"))]
-        return [(tab, it) for it in _its[:10]]
+        _last = "empty feed"
+        for _try in range(len(_RETRY_DELAYS) + 1):
+            try:
+                _its = parse_rss(get(u, timeout=9))
+            except Exception as e:
+                _its = None
+                _last = str(e)[:60]
+            if _its:
+                return [(tab, it) for it in _its[:10]]
+            if _its is not None:
+                # جوجل بترد 200 بجسم فاضي/صفحة تهدئة وقت الـ429 — من غير الاستثناء ده الدورة بتطلع رقيقة في صمت
+                _last = _last if _last and _last != "empty feed" else "empty feed"
+            if _try >= len(_RETRY_DELAYS):
+                break
+            if not _transient(_last):
+                break
+            time.sleep(_RETRY_DELAYS[_try])
+        return [("__err__", (q, _last))]
 
     _failed = []
     from concurrent.futures import ThreadPoolExecutor as _TPE
-    with _TPE(max_workers=4) as ex:
-        for chunk in ex.map(one_query, QUERIES):
-            for tab, it in chunk:
-                if tab == "__err__":
-                    print("q fail", it[0], it[1], file=sys.stderr)
-                    _failed.append(it[0])
-                    continue
-                it["tab"] = tab; it["google"] = True; cands.append(it)
+    _QBATCH = 3
+    _qbatches = [QUERIES[i:i + _QBATCH] for i in range(0, len(QUERIES), _QBATCH)]
+    for _bi, _qb in enumerate(_qbatches):
+        if _bi:
+            time.sleep(2)          # وقفة بين الدفعات — السبب الجذري لموجة الـ503
+        with _TPE(max_workers=2) as ex:
+            for chunk in ex.map(one_query, _qb):
+                for tab, it in chunk:
+                    if tab == "__err__":
+                        print("q fail", it[0], it[1], file=sys.stderr)
+                        _failed.append(it[0])
+                        continue
+                    it["tab"] = tab; it["google"] = True; cands.append(it)
 
     # fallback 1: إعادة محاولة واحدة للاستعلامات اللي فشلت (429/تهدئة جوجل) بعد وقفة قصيرة
     if _failed and len(_failed) < len(QUERIES):
