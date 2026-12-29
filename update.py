@@ -1527,8 +1527,6 @@ def main():
     # (٢٩/١٢ — قرار الأب) ٣ إعادات بتباعد أسّي على 503/429 بدل ما المصدر يفشل من أول موجة،
     # والاستعلامات بتتوزّع على دفعات صغيرة بينها وقفة بدل ما ١٥ مصدر يضربوا جوجل في ٤٠ ثانية.
     _RETRY_DELAYS = (2, 6, 12)
-    _Q_T0 = time.time()
-    _Q_BUDGET = 150.0   # سقف زمني لمرحلة الاستعلامات كلها — الإعادات ما تعلّقش الـrun
     def _transient(msg):
         m = (msg or "").lower()
         return ("503" in m) or ("429" in m) or ("timed out" in m) or ("timeout" in m) or ("empty feed" in m)
@@ -1551,8 +1549,6 @@ def main():
             if _try >= len(_RETRY_DELAYS):
                 break
             if not _transient(_last):
-                break
-            if (time.time() - _Q_T0) > _Q_BUDGET:
                 break
             time.sleep(_RETRY_DELAYS[_try])
         return [("__err__", (q, _last))]
