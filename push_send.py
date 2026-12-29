@@ -772,6 +772,21 @@ def main():
         URGENT_AGE_MIN = 60          # فوق كده ميبقاش «عاجل»، يبقى خبر عادي
         NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
         CYCLE_CAP = 3                # (٢٩/١٢) أقصى عدد إشعارات في الدورة — مش ضرب نار
+        DAILY_CAP = 15               # (٢٩/١٢) سقف اليوم كله — الزيادة تتأجل لبكرة الصبح
+        # كام إشعار اتبعت فعليًا في آخر ٢٤ ساعة؟ (السطور المعلّمة skipped/deduped مش إرسال)
+        _sent_24h = 0
+        try:
+            _cut = datetime.datetime.now().astimezone() - datetime.timedelta(hours=24)
+            for _r in load(PUSHLOG, []):
+                if _r.get('skipped') or _r.get('deduped'):
+                    continue
+                try:
+                    if datetime.datetime.fromisoformat(_r.get('ts', '')) >= _cut:
+                        _sent_24h += 1
+                except Exception:
+                    pass
+        except Exception:
+            _sent_24h = 0
         _processed = set(_merged_away)
         for it in cands:
             url = it['url']
@@ -977,6 +992,11 @@ def main():
             if _bad:
                 print('  REFUSE |', it.get('source'), '|', title[:60], '|', _bad, flush=True)
                 log_push('(مرفوض) ' + title[:80], 'مرفوض: ' + _bad, url, skipped_reason='مرفوض — ' + _bad)
+                continue
+            if _sent_24h + sent_now >= DAILY_CAP:
+                _deferred += 1
+                log_push('(مؤجل) ' + title[:80], 'اتأجل: سقف اليوم (%d إشعار في ٢٤ ساعة)' % DAILY_CAP, url,
+                         skipped_reason='مؤجل — سقف اليوم')
                 continue
             tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
             link = APP + '?a=' + urllib.parse.quote(url, safe='')
