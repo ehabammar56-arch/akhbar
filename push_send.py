@@ -149,9 +149,10 @@ def build_notice(head, it, extra_src='', url='', urgent=True):
     tail = (' · تاب ' + ' و'.join(tnames)) if tnames else ''
     sentence = _one_sentence(it)
     if not sentence:
-        # مفيش خلاصة من المصدر → مفيش إشعار. «المصدر · التاب» مش محتوى،
-        # والبند يتأجل دورة لحد ما explain_auto يكتب الخلاصة (قرار الأب ٢٦/١٢).
-        return ('عاجل: ' + head if urgent else head), ''
+        # (٢٩/١٢ — قرار الأب) مفيش خلاصة → جسم من العنوان + المصدر، مش شطب.
+        # «التفاصيل في المصدر» لسه ممنوعة: ده عنوان الخبر نفسه + اسم المصدر.
+        body = head + (' — ' + src if src else '') + tail
+        return ('عاجل: ' + head if urgent else head), body
     body = sentence + (' — ' + src if src else '') + tail
     return ('عاجل: ' + head if urgent else head), body
 
@@ -762,13 +763,15 @@ def main():
                 print('SAFEGUARD: نسخة مش في مجلد اللايف (%s) — الإرسال متوقف، شغال dry.' % HERE, flush=True)
             DRY = True
         sent_now, skipped, deduped = 0, 0, 0
+        _CYCLE_T0 = datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
         _normal_sent = 0
         _urgent_sent = 0
         _deferred = 0
         chosen = []          # (rank, title, body, url, item) — واحد لكل واقعة في الدورة دي
-        MAX_BREAK_AGE_MIN = 180      # سقف الإرسال (خبر عادي) — بعد كده مايتبعتش
+        MAX_BREAK_AGE_MIN = 7 * 24 * 60   # (٢٩/١٢ — قرار الأب) الحد هو الأسبوع اللي إيهاب طلبه، مش ٣ ساعات
         URGENT_AGE_MIN = 60          # فوق كده ميبقاش «عاجل»، يبقى خبر عادي
         NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
+        CYCLE_CAP = 3                # (٢٩/١٢) أقصى عدد إشعارات في الدورة — مش ضرب نار
         _processed = set(_merged_away)
         for it in cands:
             url = it['url']
@@ -797,15 +800,6 @@ def main():
                 _age_seen = None
             if _age_seen is not None and (_age is None or _age_seen < _age):
                 _age = _age_seen          # القرار يتأثر بعمر الخبر الحقيقي أو تأخير تصنيفنا — الأقرب منهما
-            # سقف صلب: خبر عمره أكتر من 3 ساعات من النشر مايتبعتش عاجل مهما كان
-            if _age_pub is not None and _age_pub > 180:
-                skipped += 1
-                if DRY:
-                    print('  TOOOLD |', it.get('source'), '|', head[:60], '| عمره %.0f دقيقة' % _age_pub)
-                else:
-                    log_push('(متخطى) ' + head[:80], 'متخطى: خبر أقدم من 3 ساعات (%.0f دقيقة)' % _age_pub, url,
-                             skipped_reason='أقدم من 3 ساعات')
-                continue
             if _age_pub is not None and _age_pub > MAX_BREAK_AGE_MIN:
                 skipped += 1
                 if DRY:
@@ -942,8 +936,8 @@ def main():
 
         chosen.sort(key=lambda x: x[0])
         if DRY:
-            print('DRY RUN — هيتبعت %d من %d مرشح (اتمنع %d)' % (len(chosen[:6]), len(cands), deduped))
-            for rank, title, body, url, it in chosen[:6]:
+            print('DRY RUN — هيتبعت %d من %d مرشح (اتمنع %d)' % (len(chosen[:CYCLE_CAP]), len(cands), deduped))
+            for rank, title, body, url, it in chosen[:CYCLE_CAP]:
                 _bad = ''
                 _src_live = _live_urls.get(url)
                 _src_local = _local_urls.get(url)
@@ -962,11 +956,11 @@ def main():
                 print('  SEND |', it.get('source'), '|', title[:70])
                 print('       |', body[:110])
             return
-        for rank, title, body, url, it in chosen[6:]:
+        for rank, title, body, url, it in chosen[CYCLE_CAP:]:
             _deferred += 1
-            log_push('(مؤجل) ' + title[:80], 'اتأجل للدورة الجاية: ترتيب المصدر %d خارج أول 6' % rank, url,
-                     skipped_reason='مؤجل — خارج أول 6')
-        for rank, title, body, url, it in chosen[:6]:
+            log_push('(مؤجل) ' + title[:80], 'اتأجل للدورة الجاية: ترتيب المصدر %d خارج أول %d' % (rank, CYCLE_CAP), url,
+                     skipped_reason='مؤجل — خارج أول %d' % CYCLE_CAP)
+        for rank, title, body, url, it in chosen[:CYCLE_CAP]:
             # ممنوع إرسال بند مش في إصدار اللايف، أو من غير مصدر حقيقي، أو بلينك وهمي
             _bad = ''
             _src_live = _live_urls.get(url)
@@ -1000,6 +994,21 @@ def main():
                          skipped_reason='فشل الإرسال')
         save(SENT, sent[-800:])
         print('breaking sent %d | deduped %d | skipped %d | candidates %d' % (sent_now, deduped, skipped, len(cands)))
+        # (٢٩/١٢ — طلب الأب) سطر واحد: SENT مقابل المتخطي وأسباب الشطب
+        try:
+            _rows = load(PUSHLOG, [])
+            _cyc = [r for r in _rows if (r.get('ts') or '') >= _CYCLE_T0]
+            _reasons = {}
+            for _r in _cyc:
+                if _r.get('skipped'):
+                    _reasons[_r['skipped']] = _reasons.get(_r['skipped'], 0) + 1
+            _sum = sum(_reasons.values())
+            if skipped > _sum:
+                _reasons['أخرى (سطرها متكتم)'] = skipped - _sum
+            _rs = ' · '.join('%s=%d' % (k, v) for k, v in sorted(_reasons.items(), key=lambda x: -x[1])) or 'لا شيء'
+            print('SKIPREASONS sent=%d skipped=%d deduped=%d | %s' % (sent_now, skipped, deduped, _rs), flush=True)
+        except Exception as _e:
+            print('SKIPREASONS fail', str(_e)[:60], flush=True)
         # قاعدة الأب (٢٨/١٢ ١:٥٩ص): كل بند عاجل في الإصدار لازم سطر.
         _ed_breaking = [i for i in (news.get('items') or []) if i.get('breaking') and i.get('url')]
         _unproc = [i for i in _ed_breaking if (i.get('url') or '') not in _processed]
