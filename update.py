@@ -1662,6 +1662,14 @@ def main():
                 head = k[:22]
                 if len(head) >= 14 and any(b.startswith(head) or k.startswith(b[:22]) for b in keys):
                     it["breaking"] = True
+            # (٣٠/١٢) فيد العاجل عند اليوم السابع بيحط تشكيل الفرق والمواعيد،
+            # فطلع إشعار «عاجل: تشكيل مانشستر يونايتد». دي حشو رياضي مش عاجل:
+            # بنشيلها من العاجل بس، والخبر نفسه بيفضل في التاب عادي.
+            _FILLER = ("تشكيل", "التشكيل", "قائمة الفريق", "موعد مباراة", "بث مباشر",
+                       "نتيجة مباراة", "ملخص مباراة", "ترتيب الدوري", "هدافي")
+            for it in items:
+                if it.get("breaking") and it.get("tab") == "sport" and any(w in (it.get("title") or "") for w in _FILLER):
+                    it["breaking"] = False
             print("breaking flagged", sum(1 for i in items if i.get("breaking")), file=sys.stderr)
     except Exception as e:
         print("breaking match fail", e, file=sys.stderr)
