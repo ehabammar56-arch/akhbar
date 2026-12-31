@@ -1210,6 +1210,25 @@ EXPLAIN_FLOOR = 62
 FALLBACK_PREFIX = "التفاصيل في المصدر"
 
 
+
+def ensure_explains(payload):
+    """(٣١/١٢) ممنوع ننشر بند من غير «نفهم إيه» أو بجملة مقطوعة من أولها."""
+    fixed = 0
+    for it in (payload.get("items") or []):
+        kh = (it.get("khulasa") or "").strip()
+        frag = bool(re.match(r'^[\)\]\»"\.,،؛]', kh)) or bool(
+            re.match(r'^\d+(?:[.,]\d+)?\s*(?:في|من|على|درجات|كم|كيلو|متر|%|شخص|قتيل|مصاب|عام|سنة|جنيه|دولار)', kh))
+        if kh and not frag:
+            continue
+        alt = (it.get("summary") or "").strip()
+        first = re.split(r'(?<=[.!؟])\s+', re.sub(r"\s+", " ", alt))[0] if alt else ""
+        if len(first) >= 25 and not re.match(r'^[\)\]\»"\.,،؛]', first):
+            it["khulasa"] = first
+        else:
+            it["khulasa"] = explain_fallback(it.get("source"))
+        fixed += 1
+    return fixed
+
 def explain_fallback(src):
     return "%s — %s." % (FALLBACK_PREFIX, src or "المصدر")
 
@@ -1851,6 +1870,9 @@ def main():
     try:
         payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
         payload["post_publish_push"] = _pp
+        _fx2 = ensure_explains(payload)
+        if _fx2:
+            print("explain fixed (final write)", _fx2, file=sys.stderr)
         json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
     except Exception as _e:
