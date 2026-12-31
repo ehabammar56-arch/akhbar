@@ -3699,8 +3699,8 @@
       var slb = document.getElementById('stocks-list');
       if (slb) { slb.innerHTML = ''; slb.hidden = true; }
     }
-    if (activeTab === 'books') { renderBooks(); return; }
-    if (activeTab === 'info') { renderInfo(); return; }
+    if (activeTab === 'books') { renderInfoBlocksOff(); renderBooks(); return; }
+    if (activeTab === 'info') { renderInfoBlocksOff(); renderInfo(); return; }
     renderBreaking();
     if (activeTab === 'stocks') {
       renderStocksTab();
@@ -4181,6 +4181,16 @@
   }
 
   /* ===== تاب الطقس ===== */
+  /* (٣١/١٢) تابات «معلومات/كتب» مالهاش أخبار: لازم نطفي بلوكات الأخبار
+     وإلا «أهم الأخبار» بتاعة التاب اللي قبله (زي الطقس) تفضل معلّقة جواها */
+  function renderInfoBlocksOff() {
+    try { hideNewsBlocks(); } catch (e) {}
+    if (top3El) { top3El.innerHTML = ''; top3El.hidden = true; }
+    if (breakingEl) { breakingEl.innerHTML = ''; breakingEl.hidden = true; }
+    if (marketsEl) { marketsEl.hidden = true; }
+    if (feedEl) { feedEl.innerHTML = ''; }
+  }
+
   function hideNewsBlocks() {
     if (breakingEl) { breakingEl.hidden = true; }
     top3El.hidden = true; marketsEl.hidden = true; updatedEl.hidden = true;
