@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T05:39:38.800498+02:00",
+ "generated_at": "2026-12-31T05:39:29.574336+02:00",
  "items": [
   {
    "label": "الدولار",
@@ -406,12 +406,22 @@
   },
   {
    "label": "EGX33 الشريعة",
-   "short": "مصدر مقفول",
-   "at": "05:39",
-   "time": "تحديث 05:39",
-   "source": "foudalens.com/ar/indices/EGX_SHARIAH — رجّع 403 (HTTP Error 403: Forbidden)",
+   "short": "FoudaLens",
+   "at": "30 ديسمبر",
+   "time": "تحديث 30 ديسمبر",
+   "source": "foudalens.com/ar/indices/EGX_SHARIAH (آخر جلسة)",
    "group": "بورصة ونفط",
-   "value": "—",
+   "value": "6,172 (+1.07%)",
+   "fact": "مؤشر EGX33 بيضم الأسهم المتوافقة مع ضوابط الشريعة الإسلامية، وبيستبعد البنوك التقليدية وبعض الأنشطة."
+  },
+  {
+   "label": "EGX33 الشريعة",
+   "short": "FoudaLens",
+   "at": "30 ديسمبر",
+   "time": "تحديث 30 ديسمبر",
+   "source": "foudalens.com/ar/indices/EGX_SHARIAH (آخر جلسة)",
+   "group": "بورصة ونفط",
+   "value": "6,172 (+1.07%)",
    "fact": "مؤشر EGX33 بيضم الأسهم المتوافقة مع ضوابط الشريعة الإسلامية، وبيستبعد البنوك التقليدية وبعض الأنشطة."
   },
   {
