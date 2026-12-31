@@ -1,0 +1,123 @@
+# -*- coding: utf-8 -*-
+"""سياسة الإشعارات (قرار إيهاب ٣١/١٢ ١١:٢٦ص):
+- «عاجل» = واقعة صلبة، وممنوع: ملخصات الأسعار اليومية · المقالات التلخيصية · إعلانات السياسات
+  من غير قرار محدد · «عام سعيد/توقعات».
+- حد أقصى: إشعار عادي واحد كل ٣٠ دقيقة، و٦ في اليوم. أكتر من حدث = إشعار واحد مجمّع.
+- الأولوية عند التزاحم: مصر > عالم > أسواق.
+- العاجل الحقيقي مستثنى من الحد الأقصى، وممنوع يتكرر.
+"""
+import json, os, re, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(HERE, '.notify_log.jsonl')
+NORMAL_GAP_MIN = 30
+NORMAL_DAILY_CAP = 6
+
+HARD = ('انفجار', 'حريق', 'وفاة', 'توفي', 'مصرع', 'حادث', 'القبض', 'ضبط', 'حكم', 'حبس',
+        'قرار جمهوري', 'قرار وزاري', 'تعويم', 'إيقاف', 'انقطاع', 'إخلاء', 'قتلى', 'مقتل',
+        'استقالة', 'إقالة', 'سيول', 'زلزال', 'غرق', 'اشتعال', 'تصادم', 'انهيار', 'إصابة',
+        'مصابين', 'غلق', 'توقف')
+
+PRICE_DAILY = re.compile(r'(سعر|أسعار)\s+(الدولار|الذهب|اليورو|الفضة|السلع|العملات|الجرام|عيار)'
+                         r'|(الدولار|الذهب|الفضة|السلع)\s+(اليوم|الآن|الخميس|الجمعة|السبت|الأحد|الإثنين|الثلاثاء|الأربعاء)')
+ROUNDUP = re.compile(r'مفاجآت|أبرز أحداث|حصاد|تعرف على|أهم أحداث|أبرز ما حدث|ملخص|في سطور|بالأرقام|أقوى لحظات|أفضل لاعب')
+POLICY = re.compile(r'خطة حكومية|توجه حكومي|دراسة|استعدادات|تعكف|تدرس|تعتزم|مقترح|مشروع قانون')
+DECISION = re.compile(r'قرار|موافقة|إقرار|تعويم|إحالة|تصديق|توقيع|إطلاق|افتتاح')
+HOLIDAY = re.compile(r'عام سعيد|توقعات|استعدادات العام|العام الجديد|حصاد العام')
+
+
+def _t(x):
+    return re.sub(r'\s+', ' ', (x or '')).strip()
+
+
+def urgency(title, body=''):
+    """'urgent' لو واقعة صلبة، 'normal' لو خبر عادي، None لو مينفعش يتبعت كإشعار."""
+    t = _t(title)
+    if HOLIDAY.search(t):
+        return None
+    if POLICY.search(t) and not DECISION.search(t):
+        return None
+    if PRICE_DAILY.search(t):
+        return None
+    if ROUNDUP.search(t) and not any(k in t for k in HARD):
+        return None
+    if POLICY.search(t) and not DECISION.search(t):
+        return None
+    if any(k in t for k in HARD):
+        return 'urgent'
+    return 'normal'
+
+
+def blocked_reason(title):
+    t = _t(title)
+    if HOLIDAY.search(t):
+        return 'عام سعيد/توقعات'
+    if POLICY.search(t) and not DECISION.search(t):
+        return 'إعلان سياسة بدون قرار'
+    if PRICE_DAILY.search(t):
+        return 'ملخص أسعار يومي'
+    if ROUNDUP.search(t) and not any(k in t for k in HARD):
+        return 'مقال تلخيصي'
+    if POLICY.search(t) and not DECISION.search(t):
+        return 'إعلان سياسة بدون قرار'
+    return ''
+
+
+def _log_rows():
+    rows = []
+    try:
+        for line in open(LOG, encoding='utf-8'):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return rows
+
+
+def normal_send_allowed(now=None):
+    """هل مسموح بإشعار عادي دلوقتي؟ (فاصل ٣٠ دقيقة + ٦ في اليوم)"""
+    now = now or datetime.datetime.now().astimezone()
+    rows = [r for r in _log_rows() if r.get('result') == 'sent']
+    today = now.date()
+    n_today = 0
+    last = None
+    for r in rows:
+        try:
+            ts = datetime.datetime.fromisoformat(r['ts'])
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=now.tzinfo)
+        except Exception:
+            continue
+        if ts.date() == today:
+            n_today += 1
+        if last is None or ts > last:
+            last = ts
+    if n_today >= NORMAL_DAILY_CAP:
+        return False, 'السقف اليومي %d' % NORMAL_DAILY_CAP
+    if last and (now - last).total_seconds() < NORMAL_GAP_MIN * 60:
+        mins = int((now - last).total_seconds() / 60)
+        return False, 'آخر إشعار قبل %d دقيقة (الفاصل %d)' % (mins, NORMAL_GAP_MIN)
+    return True, ''
+
+
+PRIORITY = {'egypt': 0, 'world': 1, 'markets': 2, 'stocks': 3, 'sport': 4, 'global': 5, 'weather': 6}
+
+
+def priority_of(it):
+    return PRIORITY.get((it or {}).get('tab') or '', 9)
+
+
+def batch_title(items, limit=3):
+    """عنوان مجمّع: «٣ أخبار عاجلة: …»."""
+    heads = [_t((i.get('title') or ''))[:70] for i in items[:limit]]
+    if len(heads) == 1:
+        return heads[0]
+    n = len(items[:limit])
+    words = ['خبرين', '٣ أخبار', '٤ أخبار', '٥ أخبار']
+    label = words[min(n, 5) - 2] if n >= 2 else 'خبر'
+    return '%s عاجلة: %s' % (label, ' · '.join(heads))
