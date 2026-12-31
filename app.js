@@ -2854,7 +2854,8 @@
     d.id = 'subtoast';
     d.textContent = 'الإشعارات اتفعلت ✓';
     d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:80px;z-index:9999;background:#0f2b2f;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)';
-    document.body.appendChild(d);
+    var host = document.getElementById('feed') || document.body;
+    host.insertBefore(d, host.firstChild);
     setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2000);
     try { paintPushStatus(); } catch (e) {}
     /* كود التفعيل مش بيظهر تلقائيًا. متاح بس من سطر صغير في الإعدادات لو احتجناه */
@@ -5987,10 +5988,16 @@
   function paintInstallBanner() {
     var old = document.getElementById('instbanner');
     var ctx = notifyCtx();
-    if (ctx.standalone || sessionStorage.getItem('nabd.instbanner.off') === '1') { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    /* (٣١/١٢) يظهر بس لو مش standalone ومفيش اشتراك مسجّل — وبيختفي أول ما يتسجل */
+    var reg = null;
+    try { reg = localStorage.getItem('nabd.push.registered'); } catch (e) {}
+    if (ctx.standalone || reg || sessionStorage.getItem('nabd.instbanner.off') === '1') {
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
     if (old) return;
     var d = document.createElement('div'); d.id = 'instbanner';
-    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:58px;z-index:9990;background:#0f2b2f;color:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.6;box-shadow:0 6px 20px rgba(0,0,0,.28);display:flex;gap:8px;align-items:flex-start';
+    d.style.cssText = 'position:relative;margin:8px 10px 10px;background:#0f2b2f;color:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.6;display:flex;gap:8px;align-items:flex-start';
     var tx = document.createElement('div');
     tx.innerHTML = '<b>عشان الإشعارات توصلك:</b> ضيف «نبض» للشاشة الرئيسية وافتحه من الأيقونة.<br><span style="opacity:.8">مشاركة ← إضافة إلى الشاشة الرئيسية ← افتح من الأيقونة ← دوس «الإشعارات».</span>';
     var x = document.createElement('button');
