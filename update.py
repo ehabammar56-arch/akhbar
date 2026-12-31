@@ -1720,34 +1720,15 @@ def final_gates():
     none = sum(1 for i in items if not i.get("details") and not i.get("background"))
     print("GATES: نص %d · متكرر-شرح %d · مخالف-شرح %d · تكرار-صفحات %d · تفاصيل %d/%d · بدون محتوى %d · عاجل %d"
           % (n_clean, n_tri, len(viol), left, det, len(items), none, len(brk)), file=sys.stderr)
-    # (٣١/١٢ — قرار الأب) الجمدان أسوأ من بند ناقص: لو اللي منشور عدّى ١٥ دقيقة، البوابات بتتحول لتحذير
-    _prev = os.path.join(HERE, ".news_prev.json")
-    try:
-        _age_min = (time.time() - os.path.getmtime(_prev)) / 60.0
-    except Exception:
-        _age_min = 999
-    _stale = _age_min > 15
-    if _stale:
-        print("GATES: النسخة المنشورة عمرها %.0f دقيقة — البوابات تحذير مش منع" % _age_min, file=sys.stderr)
     if viol:
-        if _stale:
-            print("GATES WARN: تكرار شرح في %d بند — بننشر برضه" % len(viol), file=sys.stderr)
-        else:
-            return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
+        return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
     if left:
-        if _stale:
-            print("GATES WARN: تكرار بين الصفحات %d — بننشر برضه" % left, file=sys.stderr)
-        else:
-            return "تكرار بين الصفحات %d" % left
+        return "تكرار بين الصفحات %d" % left
     # (٣١/١٢ — قرار الأب) بوابة نسبة: ≥٧٥٪ من البنود عندها تفاصيل، وحد أدنى مطلق ٥٥
     ratio = (det / len(items)) if items else 0
     if det < 55 or ratio < 0.75:
-        if _stale:
-            print("GATES WARN: التفاصيل %d/%d (%.0f%%) تحت الشرط — بننشر برضه عشان مفيش جمدان"
-                  % (det, len(items), ratio * 100), file=sys.stderr)
-        else:
-            return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
-    if none and not _stale:
+        return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
+    if none:
         return "%d بند بدون محتوى" % none
     return ""
 
