@@ -5937,8 +5937,9 @@
     var a = document.createElement('a');
     a.id = 'sub-code-link'; a.href = '#'; a.textContent = 'كود التفعيل (للمراجعة)';
     a.style.cssText = 'display:inline-block;margin-top:4px;font-size:.7rem;opacity:.55;color:inherit;text-decoration:underline';
-    a.addEventListener('click', function (ev) { ev.preventDefault(); showSubCodeFromSettings(); });
-    host.appendChild(a);
+    a.addEventListener('click', function (ev) { ev.preventDefault(); });
+    /* (٣١/١٢) الكود مش بيتعرض للمستخدم خالص */
+    return;
   })();
   ['btn-notify-test', 'btn-notify-test-2'].forEach(function (id) {
     var b = document.getElementById(id);
@@ -6078,9 +6079,8 @@
     fetch('./index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).catch(function () { return ''; }).then(function (t) {
       var m = /<meta name="site-version" content="([^"]+)"/.exec(t || '');
       if (!m || !RUN_VERSION || m[1] === RUN_VERSION) return;
-      var ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
-      if (ctl) { try { ctl.postMessage('SKIP_WAITING'); } catch (e) {} }
-      reloadOnce('v:' + m[1]);
+      /* (٣١/١٢) مفيش reload تلقائي ولا SKIP_WAITING — بس نعلّم إن فيه نسخة جديدة */
+      try { document.documentElement.setAttribute('data-fresh', '1'); } catch (e) {}
     }).catch(function () {});
   }
   window.__nabdCheckFresh = checkFresh;
@@ -6102,16 +6102,13 @@
       navigator.serviceWorker.addEventListener('message', function (e) {
         if (e.data && e.data.type === 'NABD_UPDATED') {
           try { window.__nabdSW && window.__nabdSW.update(); } catch (err) {}
-          if (!hadCtl) return;
-          reloadOnce('sw:' + (e.data.shell || ''));
+          /* (٣١/١٢) ممنوع reload تلقائي — التحديث يتطبق في الفتحة الجاية */
+          try { document.documentElement.setAttribute('data-fresh', '1'); } catch (err) {}
         }
       });
       var reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (!hadCtl) return;
-        if (reloaded) return;
-        reloaded = true;
-        reloadOnce('ctl:' + RUN_VERSION);
+        /* (٣١/١٢) مفيش reload في وش المستخدم */
       });
     });
   }
