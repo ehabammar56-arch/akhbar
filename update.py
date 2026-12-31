@@ -120,6 +120,20 @@ def is_breaking(title, summary, hours, tab=""):
     return serious
 
 
+# (٣٠/١٢) حشو رياضي بيدخل فيد العاجل: تشكيل الفرق، مواعيد، بث مباشر.
+# ده مش عاجل، وطلع منه إشعار «عاجل: تشكيل مانشستر يونايتد» ٢٠:٣٤.
+_BRK_FILLER = ("تشكيل", "التشكيل", "قائمة الفريق", "موعد مباراة", "بث مباشر",
+               "نتيجة مباراة", "ملخص مباراة", "ترتيب الدوري", "هدافي")
+_BRK_REAL = ("حكومة", "وزارة", "مجلس", "انتخابات", "برلمان", "الوزراء")
+
+
+def _brk_filler(title):
+    t = title or ""
+    if any(k in t for k in _BRK_REAL):
+        return False
+    return any(w in t for w in _BRK_FILLER)
+
+
 def _brk_key(t):
     """مفتاح مقارنة عناوين العاجل: حروف وأرقام من غير تشكيل ولا ترقيم."""
     t = re.sub(r"[\u064B-\u0652\u0640]", "", t or "")
@@ -1665,10 +1679,8 @@ def main():
             # (٣٠/١٢) فيد العاجل عند اليوم السابع بيحط تشكيل الفرق والمواعيد،
             # فطلع إشعار «عاجل: تشكيل مانشستر يونايتد». دي حشو رياضي مش عاجل:
             # بنشيلها من العاجل بس، والخبر نفسه بيفضل في التاب عادي.
-            _FILLER = ("تشكيل", "التشكيل", "قائمة الفريق", "موعد مباراة", "بث مباشر",
-                       "نتيجة مباراة", "ملخص مباراة", "ترتيب الدوري", "هدافي")
             for it in items:
-                if it.get("breaking") and it.get("tab") == "sport" and any(w in (it.get("title") or "") for w in _FILLER):
+                if it.get("breaking") and _brk_filler(it.get("title") or ""):
                     it["breaking"] = False
             print("breaking flagged", sum(1 for i in items if i.get("breaking")), file=sys.stderr)
     except Exception as e:
@@ -1760,6 +1772,8 @@ def main():
         print("classify skip", _e, file=sys.stderr)
     # توحيد تاب العاجل مع تاب البند في items — بعد classify، لأنه هو اللي بيحسم التاب النهائي.
     # (٢٧/١٢ — «إسرائيل على حافة الانفجار»: items=world وbreaking=egypt، فطلع في شريط عاجل تاب مصر.)
+    payload["breaking"] = [b for b in (payload.get("breaking") or [])
+                           if not _brk_filler(b.get("title") or "")]
     for _b in (payload.get("breaking") or []):
         _u = (_b.get("url") or "").split("#")[0]
         _tabs = []
@@ -1824,6 +1838,17 @@ def main():
     except Exception as _e:
         print("post_publish_push write skip", _e, file=sys.stderr)
     print("post_publish_push: %s" % _pp, file=sys.stderr)
+    # (٣١/١٢) إشعارات المهم + تنبيه الماتشات قبلها (مواصفات إيهاب ٣:٢٢ص)
+    try:
+        if os.path.exists("/home/sandbox/.vault/vapid-nabd/private.pem"):
+            import subprocess as _sp3
+            _nh = _sp3.run([sys.executable, os.path.join(HERE, "notify_hub.py")],
+                           timeout=60, capture_output=True, text=True)
+            for _l in (_nh.stdout or "").strip().split("\n")[-4:]:
+                if _l:
+                    print("notify_hub:", _l, file=sys.stderr)
+    except Exception as _e:
+        print("notify_hub skip", str(_e)[:60], file=sys.stderr)
     print("items", len(items), {t: sum(1 for i in items if i["tab"] == t) for t in ("egypt", "world", "sport", "markets", "stocks")},
           "| sources", len({i["source"] for i in items}), "| breaking", len(breaking), "| archive", arch_n, "| highlights", hl_n, "| digest", dg_n)
 
