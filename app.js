@@ -5054,6 +5054,11 @@
     c.tabIndex = 0;
     var body = el('div', 'ibody');
     var h4 = el('h4', 'ititle', tp.title);
+    if (tp.seq) {
+      var _sq = el('span', 'iseq', String(tp.seq));
+      _sq.style.cssText = 'display:inline-block;min-width:22px;margin-inline-end:6px;font-size:11px;font-weight:700;color:#0f766e;opacity:.85';
+      h4.insertBefore(_sq, h4.firstChild);
+    }
     if (isRead(tp.id)) h4.appendChild(el('span', 'itick', '✓ قريت'));
     body.appendChild(h4);
     c.appendChild(body);
