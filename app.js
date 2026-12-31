@@ -4561,6 +4561,15 @@
     var head = el('div', 'bk-head');
     head.appendChild(el('h2', 'bk-h', 'كتب'));
     head.appendChild(el('p', 'bk-sub', 'دليل قراءة: افتح القسم اللي تحبه، وكل قسم متقسم بتخصصاته بترتيب القراءة.'));
+    var totalEl = el('p', 'bk-total', '');
+    totalEl.style.cssText = 'margin:2px 0 10px;font-size:.78rem;color:var(--muted)';
+    head.appendChild(totalEl);
+    function paintTotal() {
+      var a = booksDocs.ar ? booksDocs.ar.books.length : 0;
+      var e = booksDocs.en ? booksDocs.en.books.length : 0;
+      if (!a && !e) return;
+      totalEl.textContent = (a + e) + ' كتاب · ' + a + ' عربي · ' + e + ' إنجليزي';
+    }
     page.appendChild(head);
     feedEl.appendChild(page);
 
@@ -4689,6 +4698,7 @@
       loadBooks(l).then(function () {
         var cx = countEls[l];
         if (cx && booksDocs[l]) cx.textContent = booksDocs[l].books.length + (l === 'en' ? ' books' : ' كتاب');
+        paintTotal();
       });
     });
   }

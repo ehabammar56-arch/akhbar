@@ -1,130 +1,56 @@
 {
- "generated_at": "2026-12-20T18:34:16+02:00",
+ "generated_at": "2026-12-31T07:33:05.091893+02:00",
  "lang": "en",
  "categories": [
-  "Self-development",
-  "Money and economics",
   "Investing",
-  "Science",
+  "Personal finance and saving",
+  "Money and economics",
+  "Egypt history",
   "History",
+  "Science",
+  "Self-development",
   "Philosophy",
   "Psychology",
   "Thinking and decisions",
   "Health and sleep",
   "Technology",
   "Literature",
-  "Practical skills"
+  "Practical skills",
+  "Young adult"
  ],
  "books": [
   {
-   "cat": "Self-development",
-   "title": "Atomic Habits",
-   "author": "James Clear",
-   "year": 2018,
-   "why": "The clearest practical system for building small habits that stick, without relying on motivation.",
-   "level": "Beginner",
-   "start": true,
-   "slug": "atomic-habits",
-   "url": "https://www.goodreads.com/book/show/40121378-atomic-habits"
-  },
-  {
-   "cat": "Self-development",
-   "title": "How to Win Friends and Influence People",
-   "author": "Dale Carnegie",
-   "year": 1936,
-   "why": "Old but still the simplest guide to listening, remembering names and handling people without friction.",
-   "level": "Beginner",
-   "start": false,
-   "slug": "how-to-win-friends-and-influence-people",
-   "url": "https://www.goodreads.com/book/show/1435493"
-  },
-  {
-   "cat": "Self-development",
-   "title": "The 7 Habits of Highly Effective People",
-   "author": "Stephen R. Covey",
-   "year": 1989,
-   "why": "A structure for priorities and long-term direction that still holds up decades later.",
-   "level": "Beginner",
-   "start": false,
-   "slug": "the-7-habits-of-highly-effective-people",
-   "url": "https://www.goodreads.com/book/show/2249"
-  },
-  {
-   "cat": "Self-development",
-   "title": "Mindset",
-   "author": "Carol S. Dweck",
-   "year": 2006,
-   "why": "Explains why some people improve after failure and others stop, and how to shift toward the first group.",
-   "level": "Beginner",
-   "start": false,
-   "slug": "mindset",
-   "url": "https://www.goodreads.com/book/show/40745.Mindset"
-  },
-  {
-   "cat": "Self-development",
-   "title": "Deep Work",
-   "author": "Cal Newport",
-   "year": 2016,
-   "why": "A case and a method for protecting focused hours in a day built around interruptions.",
+   "cat": "Investing",
+   "title": "Common Stocks and Uncommon Profits",
+   "author": "Philip Fisher",
+   "why": "The other half of value investing: how to judge a business by its people, research and margins, not by its price chart.",
    "level": "Intermediate",
-   "start": false,
-   "slug": "deep-work",
-   "url": "https://www.goodreads.com/book/show/25744928-deep-work"
+   "slug": "common-stocks-and-uncommon-profits-1",
+   "url": "https://www.goodreads.com/search?q=Common%20Stocks%20and%20Uncommon%20Profits%20Philip%20Fisher",
+   "order": 1,
+   "year": 1958
   },
   {
-   "cat": "Money and economics",
-   "title": "The Psychology of Money",
-   "author": "Morgan Housel",
-   "year": 2020,
-   "why": "Short chapters on why smart people still make bad money decisions, and what behaviour matters more than math.",
+   "cat": "Investing",
+   "title": "One Up on Wall Street",
+   "author": "Peter Lynch",
+   "why": "Finding ideas in everyday life, and why the investor often knows a company before Wall Street does.",
    "level": "Beginner",
-   "start": true,
-   "slug": "the-psychology-of-money",
-   "url": "https://www.goodreads.com/book/show/41881472-the-psychology-of-money"
+   "slug": "one-up-on-wall-street-1",
+   "url": "https://www.goodreads.com/search?q=One%20Up%20on%20Wall%20Street%20Peter%20Lynch",
+   "order": 2,
+   "year": 1989
   },
   {
-   "cat": "Money and economics",
-   "title": "The Millionaire Next Door",
-   "author": "Thomas J. Stanley and William D. Danko",
-   "year": 1996,
-   "why": "Research on how ordinary earners actually build wealth, and how much of it is spending discipline.",
+   "cat": "Investing",
+   "title": "The Little Book of Common Sense Investing",
+   "author": "John C. Bogle",
+   "why": "The case for low-cost index funds, written by the man who created the first one.",
    "level": "Beginner",
-   "start": false,
-   "slug": "the-millionaire-next-door",
-   "url": "https://www.goodreads.com/book/show/483459"
-  },
-  {
-   "cat": "Money and economics",
-   "title": "The Ascent of Money",
-   "author": "Niall Ferguson",
-   "year": 2008,
-   "why": "A history of finance from bills of exchange to mortgages, useful for seeing why the system looks the way it does.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "the-ascent-of-money",
-   "url": "https://www.goodreads.com/book/show/8187358-the-ascent-of-money"
-  },
-  {
-   "cat": "Money and economics",
-   "title": "Poor Economics",
-   "author": "Abhijit V. Banerjee and Esther Duflo",
-   "year": 2011,
-   "why": "Field evidence on what actually helps people escape poverty, and why good intentions often fail.",
-   "level": "Advanced",
-   "start": false,
-   "slug": "poor-economics",
-   "url": "https://www.goodreads.com/book/show/10245602-poor-economics"
-  },
-  {
-   "cat": "Money and economics",
-   "title": "The Richest Man in Babylon",
-   "author": "George S. Clason",
-   "year": 1926,
-   "why": "Parables that put saving and compounding into plain language; a light first read on money discipline.",
-   "level": "Beginner",
-   "start": false,
-   "slug": "the-richest-man-in-babylon",
-   "url": "https://www.goodreads.com/book/show/1052-the-richest-man-in-babylon"
+   "slug": "the-little-book-of-common-sense-investing-1",
+   "url": "https://www.goodreads.com/search?q=The%20Little%20Book%20of%20Common%20Sense%20Investing%20John%20C.%20Bogle",
+   "order": 3,
+   "year": 2007
   },
   {
    "cat": "Investing",
@@ -136,17 +62,6 @@
    "start": true,
    "slug": "the-little-book-of-common-sense-investing",
    "url": "https://www.goodreads.com/book/show/171127.The_Little_Book_of_Common_Sense_Investing"
-  },
-  {
-   "cat": "Investing",
-   "title": "The Intelligent Investor",
-   "author": "Benjamin Graham",
-   "year": 1949,
-   "why": "The classic on margin of safety and Mr Market; dense, but the foundation of value investing.",
-   "level": "Advanced",
-   "start": false,
-   "slug": "the-intelligent-investor",
-   "url": "https://www.goodreads.com/en/book/show/106835"
   },
   {
    "cat": "Investing",
@@ -180,6 +95,270 @@
    "start": false,
    "slug": "one-up-on-wall-street",
    "url": "https://www.goodreads.com/book/show/762462.One_Up_On_Wall_Street"
+  },
+  {
+   "cat": "Investing",
+   "title": "The Intelligent Investor",
+   "author": "Benjamin Graham",
+   "year": 1949,
+   "why": "The classic on margin of safety and Mr Market; dense, but the foundation of value investing.",
+   "level": "Advanced",
+   "start": false,
+   "slug": "the-intelligent-investor",
+   "url": "https://www.goodreads.com/en/book/show/106835"
+  },
+  {
+   "cat": "Personal finance and saving",
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "why": "Money outcomes come from behaviour, not from intelligence: patience, margins of safety and time.",
+   "level": "Beginner",
+   "slug": "the-psychology-of-money-1",
+   "url": "https://www.goodreads.com/search?q=The%20Psychology%20of%20Money%20Morgan%20Housel",
+   "order": 4,
+   "year": 2020
+  },
+  {
+   "cat": "Personal finance and saving",
+   "title": "I Will Teach You to Be Rich",
+   "author": "Ramit Sethi",
+   "why": "A blunt system for automating savings and investing instead of tracking every pound.",
+   "level": "Beginner",
+   "slug": "i-will-teach-you-to-be-rich-1",
+   "url": "https://www.goodreads.com/search?q=I%20Will%20Teach%20You%20to%20Be%20Rich%20Ramit%20Sethi",
+   "order": 5,
+   "year": 2009
+  },
+  {
+   "cat": "Personal finance and saving",
+   "title": "Your Money or Your Life",
+   "author": "Vicki Robin and Joe Dominguez",
+   "why": "A budget seen as life energy: what each purchase really costs in hours of your life.",
+   "level": "Intermediate",
+   "slug": "your-money-or-your-life-1",
+   "url": "https://www.goodreads.com/search?q=Your%20Money%20or%20Your%20Life%20Vicki%20Robin%20and%20Joe%20Dominguez",
+   "order": 6,
+   "year": 1992
+  },
+  {
+   "cat": "Money and economics",
+   "title": "Economics in One Lesson",
+   "author": "Henry Hazlitt",
+   "why": "One rule: look at the effect on everybody, not just on one group, before judging any policy.",
+   "level": "Intermediate",
+   "slug": "economics-in-one-lesson-1",
+   "url": "https://www.goodreads.com/search?q=Economics%20in%20One%20Lesson%20Henry%20Hazlitt",
+   "order": 7,
+   "year": 1946
+  },
+  {
+   "cat": "Money and economics",
+   "title": "Freakonomics",
+   "author": "Steven Levitt and Stephen Dubner",
+   "why": "Economics as an incentive machine: how hidden motives explain everyday behaviour.",
+   "level": "Beginner",
+   "slug": "freakonomics-1",
+   "url": "https://www.goodreads.com/search?q=Freakonomics%20Steven%20Levitt%20and%20Stephen%20Dubner",
+   "order": 8,
+   "year": 2005
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "year": 2020,
+   "why": "Short chapters on why smart people still make bad money decisions, and what behaviour matters more than math.",
+   "level": "Beginner",
+   "start": true,
+   "slug": "the-psychology-of-money",
+   "url": "https://www.goodreads.com/book/show/41881472-the-psychology-of-money"
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Millionaire Next Door",
+   "author": "Thomas J. Stanley and William D. Danko",
+   "year": 1996,
+   "why": "Research on how ordinary earners actually build wealth, and how much of it is spending discipline.",
+   "level": "Beginner",
+   "start": false,
+   "slug": "the-millionaire-next-door",
+   "url": "https://www.goodreads.com/book/show/483459"
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Richest Man in Babylon",
+   "author": "George S. Clason",
+   "year": 1926,
+   "why": "Parables that put saving and compounding into plain language; a light first read on money discipline.",
+   "level": "Beginner",
+   "start": false,
+   "slug": "the-richest-man-in-babylon",
+   "url": "https://www.goodreads.com/book/show/1052-the-richest-man-in-babylon"
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The Ascent of Money",
+   "author": "Niall Ferguson",
+   "year": 2008,
+   "why": "A history of finance from bills of exchange to mortgages, useful for seeing why the system looks the way it does.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "the-ascent-of-money",
+   "url": "https://www.goodreads.com/book/show/8187358-the-ascent-of-money"
+  },
+  {
+   "cat": "Money and economics",
+   "title": "Poor Economics",
+   "author": "Abhijit V. Banerjee and Esther Duflo",
+   "year": 2011,
+   "why": "Field evidence on what actually helps people escape poverty, and why good intentions often fail.",
+   "level": "Advanced",
+   "start": false,
+   "slug": "poor-economics",
+   "url": "https://www.goodreads.com/book/show/10245602-poor-economics"
+  },
+  {
+   "cat": "Egypt history",
+   "title": "The Rise and Fall of Ancient Egypt",
+   "author": "Toby Wilkinson",
+   "why": "Three thousand years of Egyptian power, from the first dynasties to the last pharaoh.",
+   "level": "Intermediate",
+   "slug": "the-rise-and-fall-of-ancient-egypt-1",
+   "url": "https://www.goodreads.com/search?q=The%20Rise%20and%20Fall%20of%20Ancient%20Egypt%20Toby%20Wilkinson",
+   "order": 9,
+   "year": 2010
+  },
+  {
+   "cat": "Egypt history",
+   "title": "Egypt: A Short History",
+   "author": "Robert L. Tignor",
+   "why": "A compact modern history that connects Ottoman Egypt to Nasser, Sadat and after.",
+   "level": "Beginner",
+   "slug": "egypt-a-short-history-1",
+   "url": "https://www.goodreads.com/search?q=Egypt%3A%20A%20Short%20History%20Robert%20L.%20Tignor",
+   "order": 10,
+   "year": 2010
+  },
+  {
+   "cat": "Egypt history",
+   "title": "Cleopatra: A Life",
+   "author": "Stacy Schiff",
+   "why": "Cleopatra as a ruler and a politician, using the ancient evidence instead of the legend.",
+   "level": "Advanced",
+   "slug": "cleopatra-a-life-1",
+   "url": "https://www.goodreads.com/search?q=Cleopatra%3A%20A%20Life%20Stacy%20Schiff",
+   "order": 11,
+   "year": 2010
+  },
+  {
+   "cat": "History",
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "why": "How shared stories about money, nations and gods let strangers cooperate at scale.",
+   "level": "Beginner",
+   "slug": "sapiens-1",
+   "url": "https://www.goodreads.com/search?q=Sapiens%20Yuval%20Noah%20Harari",
+   "order": 12,
+   "year": 2011
+  },
+  {
+   "cat": "History",
+   "title": "Guns, Germs, and Steel",
+   "author": "Jared Diamond",
+   "why": "Why some societies ended up with the technology and the power, and it is geography more than genius.",
+   "level": "Intermediate",
+   "slug": "guns-germs-and-steel-1",
+   "url": "https://www.goodreads.com/search?q=Guns%2C%20Germs%2C%20and%20Steel%20Jared%20Diamond",
+   "order": 13,
+   "year": 1997
+  },
+  {
+   "cat": "History",
+   "title": "The Silk Roads",
+   "author": "Peter Frankopan",
+   "why": "World history told from the middle, where the trade routes ran, not from Europe.",
+   "level": "Intermediate",
+   "slug": "the-silk-roads-1",
+   "url": "https://www.goodreads.com/search?q=The%20Silk%20Roads%20Peter%20Frankopan",
+   "order": 14,
+   "year": 2015
+  },
+  {
+   "cat": "History",
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "year": 2011,
+   "why": "A fast, opinionated sweep of human history; good for orientation, then check the claims elsewhere.",
+   "level": "Beginner",
+   "start": true,
+   "slug": "sapiens",
+   "url": "https://www.goodreads.com/book/show/23692271-sapien"
+  },
+  {
+   "cat": "History",
+   "title": "Guns, Germs, and Steel",
+   "author": "Jared Diamond",
+   "year": 1997,
+   "why": "A big argument about why some societies expanded faster than others, and where that argument strains.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "guns-germs-and-steel",
+   "url": "https://www.goodreads.com/book/show/1842.Guns_Germs_and_Steel"
+  },
+  {
+   "cat": "History",
+   "title": "The Silk Roads",
+   "author": "Peter Frankopan",
+   "year": 2015,
+   "why": "A world history told from the middle, which rebalances the usual Europe-first framing.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "the-silk-roads",
+   "url": "https://www.goodreads.com/book/show/25812847-the-silk-roads"
+  },
+  {
+   "cat": "History",
+   "title": "1491",
+   "author": "Charles C. Mann",
+   "year": 2005,
+   "why": "The Americas before Columbus, and how much of what is taught about them is out of date.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "1491",
+   "url": "https://www.goodreads.com/book/show/39020.1491"
+  },
+  {
+   "cat": "History",
+   "title": "Postwar",
+   "author": "Tony Judt",
+   "year": 2005,
+   "why": "Europe from 1945 to the 2000s, dense but the standard single-volume account.",
+   "level": "Advanced",
+   "start": false,
+   "slug": "postwar",
+   "url": "https://www.goodreads.com/book/show/29658.Postwar"
+  },
+  {
+   "cat": "Science",
+   "title": "Cosmos",
+   "author": "Carl Sagan",
+   "why": "The universe explained with the history of the people who figured it out.",
+   "level": "Beginner",
+   "slug": "cosmos-1",
+   "url": "https://www.goodreads.com/search?q=Cosmos%20Carl%20Sagan",
+   "order": 15,
+   "year": 1980
+  },
+  {
+   "cat": "Science",
+   "title": "The Selfish Gene",
+   "author": "Richard Dawkins",
+   "why": "Evolution seen from the point of view of the gene, and what that changes about how we read behaviour.",
+   "level": "Advanced",
+   "slug": "the-selfish-gene-1",
+   "url": "https://www.goodreads.com/search?q=The%20Selfish%20Gene%20Richard%20Dawkins",
+   "order": 16,
+   "year": 1976
   },
   {
    "cat": "Science",
@@ -237,59 +416,81 @@
    "url": "https://www.goodreads.com/book/show/17910054-the-sixth-extinction"
   },
   {
-   "cat": "History",
-   "title": "Sapiens",
-   "author": "Yuval Noah Harari",
-   "year": 2011,
-   "why": "A fast, opinionated sweep of human history; good for orientation, then check the claims elsewhere.",
+   "cat": "Self-development",
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "why": "Concentration is a skill that is being trained out of us, and it is the one that pays.",
+   "level": "Beginner",
+   "slug": "deep-work-1",
+   "url": "https://www.goodreads.com/search?q=Deep%20Work%20Cal%20Newport",
+   "order": 17,
+   "year": 2016
+  },
+  {
+   "cat": "Self-development",
+   "title": "Mindset",
+   "author": "Carol Dweck",
+   "why": "A fixed versus a growing view of ability, and how that single belief changes results.",
+   "level": "Beginner",
+   "slug": "mindset-1",
+   "url": "https://www.goodreads.com/search?q=Mindset%20Carol%20Dweck",
+   "order": 18,
+   "year": 2006
+  },
+  {
+   "cat": "Self-development",
+   "title": "Atomic Habits",
+   "author": "James Clear",
+   "year": 2018,
+   "why": "The clearest practical system for building small habits that stick, without relying on motivation.",
    "level": "Beginner",
    "start": true,
-   "slug": "sapiens",
-   "url": "https://www.goodreads.com/book/show/23692271-sapien"
+   "slug": "atomic-habits",
+   "url": "https://www.goodreads.com/book/show/40121378-atomic-habits"
   },
   {
-   "cat": "History",
-   "title": "Guns, Germs, and Steel",
-   "author": "Jared Diamond",
-   "year": 1997,
-   "why": "A big argument about why some societies expanded faster than others, and where that argument strains.",
+   "cat": "Self-development",
+   "title": "How to Win Friends and Influence People",
+   "author": "Dale Carnegie",
+   "year": 1936,
+   "why": "Old but still the simplest guide to listening, remembering names and handling people without friction.",
+   "level": "Beginner",
+   "start": false,
+   "slug": "how-to-win-friends-and-influence-people",
+   "url": "https://www.goodreads.com/book/show/1435493"
+  },
+  {
+   "cat": "Self-development",
+   "title": "The 7 Habits of Highly Effective People",
+   "author": "Stephen R. Covey",
+   "year": 1989,
+   "why": "A structure for priorities and long-term direction that still holds up decades later.",
+   "level": "Beginner",
+   "start": false,
+   "slug": "the-7-habits-of-highly-effective-people",
+   "url": "https://www.goodreads.com/book/show/2249"
+  },
+  {
+   "cat": "Self-development",
+   "title": "Mindset",
+   "author": "Carol S. Dweck",
+   "year": 2006,
+   "why": "Explains why some people improve after failure and others stop, and how to shift toward the first group.",
+   "level": "Beginner",
+   "start": false,
+   "slug": "mindset",
+   "url": "https://www.goodreads.com/book/show/40745.Mindset"
+  },
+  {
+   "cat": "Self-development",
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "year": 2016,
+   "why": "A case and a method for protecting focused hours in a day built around interruptions.",
    "level": "Intermediate",
    "start": false,
-   "slug": "guns-germs-and-steel",
-   "url": "https://www.goodreads.com/book/show/1842.Guns_Germs_and_Steel"
-  },
-  {
-   "cat": "History",
-   "title": "The Silk Roads",
-   "author": "Peter Frankopan",
-   "year": 2015,
-   "why": "A world history told from the middle, which rebalances the usual Europe-first framing.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "the-silk-roads",
-   "url": "https://www.goodreads.com/book/show/25812847-the-silk-roads"
-  },
-  {
-   "cat": "History",
-   "title": "Postwar",
-   "author": "Tony Judt",
-   "year": 2005,
-   "why": "Europe from 1945 to the 2000s, dense but the standard single-volume account.",
-   "level": "Advanced",
-   "start": false,
-   "slug": "postwar",
-   "url": "https://www.goodreads.com/book/show/29658.Postwar"
-  },
-  {
-   "cat": "History",
-   "title": "1491",
-   "author": "Charles C. Mann",
-   "year": 2005,
-   "why": "The Americas before Columbus, and how much of what is taught about them is out of date.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "1491",
-   "url": "https://www.goodreads.com/book/show/39020.1491"
+   "slug": "deep-work",
+   "url": "https://www.goodreads.com/book/show/25744928-deep-work"
   },
   {
    "cat": "Philosophy",
@@ -349,17 +550,6 @@
   },
   {
    "cat": "Psychology",
-   "title": "Thinking, Fast and Slow",
-   "author": "Daniel Kahneman",
-   "year": 2011,
-   "why": "The reference on how judgment goes wrong, from the researcher who mapped most of the biases.",
-   "level": "Intermediate",
-   "start": true,
-   "slug": "thinking-fast-and-slow",
-   "url": "https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow"
-  },
-  {
-   "cat": "Psychology",
    "title": "Man's Search for Meaning",
    "author": "Viktor E. Frankl",
    "year": 1946,
@@ -379,6 +569,17 @@
    "start": false,
    "slug": "influence",
    "url": "https://www.goodreads.com/book/show/28815.Influence"
+  },
+  {
+   "cat": "Psychology",
+   "title": "Thinking, Fast and Slow",
+   "author": "Daniel Kahneman",
+   "year": 2011,
+   "why": "The reference on how judgment goes wrong, from the researcher who mapped most of the biases.",
+   "level": "Intermediate",
+   "start": true,
+   "slug": "thinking-fast-and-slow",
+   "url": "https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow"
   },
   {
    "cat": "Psychology",
@@ -415,17 +616,6 @@
   },
   {
    "cat": "Thinking and decisions",
-   "title": "The Scout Mindset",
-   "author": "Julia Galef",
-   "year": 2021,
-   "why": "Separates wanting to be right from wanting to see clearly, with habits for telling the two apart.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "the-scout-mindset",
-   "url": "https://www.goodreads.com/book/show/42041926-the-scout-mindset"
-  },
-  {
-   "cat": "Thinking and decisions",
    "title": "Decisive",
    "author": "Chip Heath and Dan Heath",
    "year": 2013,
@@ -434,6 +624,17 @@
    "start": false,
    "slug": "decisive",
    "url": "https://www.goodreads.com/book/show/15798078-decisive"
+  },
+  {
+   "cat": "Thinking and decisions",
+   "title": "The Scout Mindset",
+   "author": "Julia Galef",
+   "year": 2021,
+   "why": "Separates wanting to be right from wanting to see clearly, with habits for telling the two apart.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "the-scout-mindset",
+   "url": "https://www.goodreads.com/book/show/42041926-the-scout-mindset"
   },
   {
    "cat": "Thinking and decisions",
@@ -514,17 +715,6 @@
   },
   {
    "cat": "Technology",
-   "title": "Algorithms to Live By",
-   "author": "Brian Christian and Tom Griffiths",
-   "year": 2016,
-   "why": "Computer science ideas applied to everyday decisions like stopping, sorting and scheduling.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "algorithms-to-live-by",
-   "url": "https://www.goodreads.com/book/show/25666050-algorithms-to-live-by"
-  },
-  {
-   "cat": "Technology",
    "title": "The Phoenix Project",
    "author": "Gene Kim, Kevin Behr and George Spafford",
    "year": 2013,
@@ -533,6 +723,17 @@
    "start": false,
    "slug": "the-phoenix-project",
    "url": "https://www.goodreads.com/book/show/17255186-the-phoenix-project"
+  },
+  {
+   "cat": "Technology",
+   "title": "Algorithms to Live By",
+   "author": "Brian Christian and Tom Griffiths",
+   "year": 2016,
+   "why": "Computer science ideas applied to everyday decisions like stopping, sorting and scheduling.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "algorithms-to-live-by",
+   "url": "https://www.goodreads.com/book/show/25666050-algorithms-to-live-by"
   },
   {
    "cat": "Technology",
@@ -558,17 +759,6 @@
   },
   {
    "cat": "Literature",
-   "title": "One Hundred Years of Solitude",
-   "author": "Gabriel Garcia Marquez",
-   "year": 1967,
-   "why": "The landmark of magical realism, and a portrait of a family and a continent repeating itself.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "one-hundred-years-of-solitude",
-   "url": "https://www.goodreads.com/book/show/320.One_Hundred_Years_of_Solitude"
-  },
-  {
-   "cat": "Literature",
    "title": "Things Fall Apart",
    "author": "Chinua Achebe",
    "year": 1958,
@@ -588,6 +778,17 @@
    "start": false,
    "slug": "the-old-man-and-the-sea",
    "url": "https://www.goodreads.com/book/show/2165.The_Old_Man_and_the_Sea"
+  },
+  {
+   "cat": "Literature",
+   "title": "One Hundred Years of Solitude",
+   "author": "Gabriel Garcia Marquez",
+   "year": 1967,
+   "why": "The landmark of magical realism, and a portrait of a family and a continent repeating itself.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "one-hundred-years-of-solitude",
+   "url": "https://www.goodreads.com/book/show/320.One_Hundred_Years_of_Solitude"
   },
   {
    "cat": "Literature",
@@ -613,17 +814,6 @@
   },
   {
    "cat": "Practical skills",
-   "title": "Make It Stick",
-   "author": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel",
-   "year": 2014,
-   "why": "What learning research says actually works: retrieval, spacing, and why rereading fails.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "make-it-stick",
-   "url": "https://www.goodreads.com/book/show/18770267-make-it-stick"
-  },
-  {
-   "cat": "Practical skills",
    "title": "The Elements of Style",
    "author": "William Strunk Jr. and E. B. White",
    "year": 1959,
@@ -633,6 +823,17 @@
    "slug": "the-elements-of-style",
    "url": "https://www.goodreads.com/book/show/227655876-the-elements-of-style",
    "free": "https://www.gutenberg.org/ebooks/37134"
+  },
+  {
+   "cat": "Practical skills",
+   "title": "Make It Stick",
+   "author": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel",
+   "year": 2014,
+   "why": "What learning research says actually works: retrieval, spacing, and why rereading fails.",
+   "level": "Intermediate",
+   "start": false,
+   "slug": "make-it-stick",
+   "url": "https://www.goodreads.com/book/show/18770267-make-it-stick"
   },
   {
    "cat": "Practical skills",
@@ -655,6 +856,28 @@
    "start": false,
    "slug": "so-good-they-cant-ignore-you",
    "url": "https://www.goodreads.com/book/show/13525945-so-good-they-can-t-ignore-you"
+  },
+  {
+   "cat": "Young adult",
+   "title": "The Diary of a Young Girl",
+   "author": "Anne Frank",
+   "why": "A teenager writing through fear and hiding: the clearest window into what war does to a young life.",
+   "level": "Beginner",
+   "slug": "the-diary-of-a-young-girl-1",
+   "url": "https://www.goodreads.com/search?q=The%20Diary%20of%20a%20Young%20Girl%20Anne%20Frank",
+   "order": 19,
+   "year": 1947
+  },
+  {
+   "cat": "Young adult",
+   "title": "The Giver",
+   "author": "Lois Lowry",
+   "why": "A society with no pain and no choice: the shortest way to make a young reader ask who pays for order.",
+   "level": "Intermediate",
+   "slug": "the-giver-1",
+   "url": "https://www.goodreads.com/search?q=The%20Giver%20Lois%20Lowry",
+   "order": 20,
+   "year": 1993
   }
  ]
 }
