@@ -1765,6 +1765,18 @@ def final_gates():
             return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
     if none and not _stale:
         return "%d بند بدون محتوى" % none
+    # (٣١/١٢ — طلب الأب) تاب فاضي مش مقبول — بعد الدمج كمان
+    _tc7 = {}
+    for _i in items:
+        _tc7[_i.get("tab")] = _tc7.get(_i.get("tab"), 0) + 1
+    _zero = [t for t in ("egypt", "world", "sport", "markets", "stocks", "weather", "global")
+             if not _tc7.get(t)]
+    print("GATES TABS: " + " · ".join("%s %d" % (t, _tc7.get(t, 0)) for t in
+          ("egypt", "world", "sport", "markets", "stocks", "weather", "global")), file=sys.stderr)
+    if _zero and not _stale:
+        return "تاب فاضي: %s" % " · ".join(_zero)
+    if _zero:
+        print("GATES WARN: تابات فاضية %s — بننشر برضه (اللايف قديم)" % _zero, file=sys.stderr)
     return ""
 
 
@@ -1817,10 +1829,21 @@ def main():
     _sel = [q for _i, q in enumerate(_ALL_QUERIES) if _i % QUERY_ROTATION == _rot]
     _bo_skipped = [q for q in _sel if _bo.get(q[0])]
     _sel = [q for q in _sel if not _bo.get(q[0])]
-    if _direct_n >= 60:
-        print("GOOGLE SKIP: الفيدات المباشرة جابت %d بند — مش محتاجين جوجل نيوز الدورة دي"
+    # (٣١/١٢ — طلب الأب) التابات السبعة كلها لازم يبقى فيها بنود: لو تاب ناقص، استعلاماته
+    # بتشتغل مهما كانت الدورة، حتى لو الفيدات المباشرة غرقانة.
+    _TABS7 = ("egypt", "world", "sport", "markets", "stocks", "weather", "global")
+    _tabc = {}
+    for _c in cands:
+        _tabc[_c.get("tab")] = _tabc.get(_c.get("tab"), 0) + 1
+    _thin = [t for t in _TABS7 if _tabc.get(t, 0) < 8]
+    if _direct_n >= 60 and not _thin:
+        print("GOOGLE SKIP: الفيدات المباشرة جابت %d بند وكل التابات مليانة — مش محتاجين جوجل نيوز"
               % _direct_n, file=sys.stderr)
         _sel = []
+    elif _thin:
+        _sel = [q for _i, q in enumerate(_ALL_QUERIES)
+                if (_i % QUERY_ROTATION == _rot) or (q[1] in _thin)]
+        print("GOOGLE THIN: تابات ناقصة %s — استعلاماتها بتشتغل (بدون دوران)" % _thin, file=sys.stderr)
     QUERIES[:] = _sel
     print("QUERIES: دورة %d/%d · %d استعلام من %d · متخطّى بـbackoff %d"
           % (_rot + 1, QUERY_ROTATION, len(_sel), len(_ALL_QUERIES), len(_bo_skipped)),
@@ -2160,6 +2183,31 @@ def main():
     # وإشعار بيبدأوا في نص الكلام («6.1 درجات … USGS).»).
     # (٣١/١٢) نضمن إن اللي بيتكتب هو نفس اللي اتصلّح (الـgate بيبدّل items بقايمة جديدة)
     payload["items"] = items
+    # (٣١/١٢ — طلب الأب) أي تاب من السبعة بينزل لصفر: بندمج بنود النسخة السابقة لنفس التاب
+    try:
+        _cnt = {}
+        for _i in items:
+            _cnt[_i.get("tab")] = _cnt.get(_i.get("tab"), 0) + 1
+        _empty = [t for t in ("egypt", "world", "sport", "markets", "stocks", "weather", "global")
+                  if not _cnt.get(t)]
+        if _empty:
+            _prevp = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
+            _urls = {(i.get("url") or "").split("#")[0] for i in items}
+            _added = {}
+            for _p in (_prevp.get("items") or []):
+                _t = _p.get("tab")
+                if _t not in _empty:
+                    continue
+                _u = (_p.get("url") or "").split("#")[0]
+                if _u in _urls:
+                    continue
+                items.append(_p)
+                _urls.add(_u)
+                _added[_t] = _added.get(_t, 0) + 1
+            payload["items"] = items
+            print("TAB MERGE: %s → %s" % (_empty, _added), file=sys.stderr)
+    except Exception as _e:
+        print("TAB MERGE skip", _e, file=sys.stderr)
     _fx = ensure_explains(payload)
     if _fx:
         print("explain fixed (frag/empty)", _fx, file=sys.stderr)
