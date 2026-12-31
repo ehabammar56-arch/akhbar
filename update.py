@@ -1661,6 +1661,21 @@ def final_gates():
     d["items"] = items
     _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+    # ٥.٥) احتياطي: ملخص المصدر الطويل يملى مكان التفاصيل الناقصة (محتوى حقيقي مش مخترع)
+    _fill = 0
+    for it in items:
+        if (it.get("details") or "").strip():
+            continue
+        sm = (it.get("summary") or "").strip()
+        if len(sm) >= 80:
+            it["details"] = sm
+            it["details_source"] = it.get("source") or ""
+            _fill += 1
+    if _fill:
+        print("GATES: تفاصيل من الملخص %d" % _fill, file=sys.stderr)
+    d["items"] = items
+    _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
     # ٦) التكرار بين النهاردة/الأسبوع/أمس
     try:
         r = _cd.run()
@@ -1973,7 +1988,7 @@ def main():
     try:
         import subprocess as _sp
         _sp.run([sys.executable, os.path.join(HERE, 'details.py')], timeout=170,
-                env=dict(os.environ, DETAILS_BUDGET='130', DETAILS_MAX='120'),
+                env=dict(os.environ, DETAILS_BUDGET='45', DETAILS_MAX='80'),
                 stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
         payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
         items = payload.get("items", items)
