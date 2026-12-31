@@ -45,7 +45,7 @@ self.addEventListener('install', function (e) {
       return Promise.all(ASSETS.map(function (u) {
         return c.add(u).catch(function () { return null; });
       }));
-    })  /* (٣١/١٢) مفيش skipWaiting: التحديث يتطبق في الفتحة الجاية */
+    }).then(function () { return self.skipWaiting(); })  /* (٣١/١٢) بيتفعّل فورًا لكن مفيش reload في وش المستخدم */
   );
 });
 
