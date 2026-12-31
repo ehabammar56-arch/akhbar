@@ -147,16 +147,18 @@ def main():
     ps = _ps()
     subs = ps.subs()
     if not subs:
-        print('notify_hub: مفيش اشتراكات')
+        print('notify_hub: ran · مفيش اشتراكات · candidates 0 · breaking 0 · sent 0 · skipped 0 · held 0')
         return
     rows = []
     n_sent = sent_today()
     jobs = []
+    _n_cand = 0
     for kind, key, title, body, m in match_reminders(now):
         jobs.append((kind, key, title, body, m.get('url') or ''))
     for kind, key, title, it, age in important_news(now):
         body = (it.get('khulasa') or it.get('summary') or '')[:180]
         jobs.append((kind, key, title, body, it.get('url') or ''))
+    _n_cand = len(jobs)
     # (٣١/١٢ — قرار إيهاب) استثناءات + فاصل ٣٠ دقيقة + سقف ٦/يوم للإشعارات العادية
     try:
         import notify_policy as NP
@@ -201,6 +203,25 @@ def main():
         else:
             rows.append(log_line(kind, title, 'failed', err, url))
     json.dump(store, open(SENT, 'w', encoding='utf-8'), ensure_ascii=False)
+    # (٣١/١٢ — طلب الأب) أي بند عاجل لازم يسيب سطر في اللوج. السكوت التام = عطل مش قرار.
+    _brk = []
+    try:
+        _d = json.load(open(os.path.join(HERE, 'news.json'), encoding='utf-8'))
+        _brk = [i for i in (_d.get('items') or []) if i.get('breaking') and i.get('url')]
+        _logged = {(r.get('url') or '') for r in _read_log()}
+        for _b in _brk:
+            _u = _b.get('url') or ''
+            if _u in _logged:
+                continue
+            rows.append(log_line('عاجل', _b.get('title') or '', 'seen',
+                                 'مسجّل هنا — إرسال العاجل من push_send', _u))
+    except Exception as _e:
+        print('notify_hub breaking log skip', _e)
+    _sent = sum(1 for r in rows if r.get('result') == 'sent')
+    _skip = sum(1 for r in rows if r.get('result') == 'skipped')
+    _held = sum(1 for r in rows if r.get('result') == 'held')
+    print('notify_hub: ran · candidates %d · breaking %d · sent %d · skipped %d · held %d'
+          % (_n_cand + _sent + _skip + _held, len(_brk), _sent, _skip, _held))
     if rows:
         for r in rows:
             print('%-8s %-7s %-4s %s' % (r['ts'][11:16], r['kind'], r['result'], r['title'][:60]))
