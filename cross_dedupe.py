@@ -49,7 +49,10 @@ def same_story(a, b):
 
 
 def _sort_key(it):
-    return (1 if it.get('breaking') else 0, it.get('published') or '')
+    # (٣١/١٢) عند التكرار نمسك النسخة اللي فيها تفاصيل حقيقية الأول، بعدين العاجل، بعدين الأحدث
+    return (1 if (it.get('details') or '').strip() else 0,
+            1 if it.get('breaking') else 0,
+            it.get('published') or '')
 
 
 def dedupe_list(items):
