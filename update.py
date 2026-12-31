@@ -1720,15 +1720,45 @@ def final_gates():
     none = sum(1 for i in items if not i.get("details") and not i.get("background"))
     print("GATES: نص %d · متكرر-شرح %d · مخالف-شرح %d · تكرار-صفحات %d · تفاصيل %d/%d · بدون محتوى %d · عاجل %d"
           % (n_clean, n_tri, len(viol), left, det, len(items), none, len(brk)), file=sys.stderr)
+    # (٣١/١٢ — قرار الأب) الجمدان أسوأ من بند ناقص: لو اللي منشور عدّى ١٥ دقيقة، البوابات بتتحول لتحذير
+    _prev = os.path.join(HERE, ".news_prev.json")
+    try:
+        _age_min = (time.time() - os.path.getmtime(_prev)) / 60.0
+    except Exception:
+        _age_min = 999
+    # (٣١/١٢) العمر الحقيقي = generated_at بتاع النسخة المنشورة، مش وقت الـcheckout.
+    # الـcheckout بيكتب news.json جديد كل run، فmtime كان بيخلي العمر صفر والبوابات صارمة
+    # حتى واللايف واقف من ساعة.
+    try:
+        _pg = json.load(open(_prev, encoding="utf-8")).get("generated_at") or ""
+        _pdt = datetime.datetime.fromisoformat(_pg)
+        if _pdt.tzinfo is None:
+            _pdt = _pdt.replace(tzinfo=NOW.tzinfo)
+        _age_min = (NOW - _pdt).total_seconds() / 60.0
+    except Exception:
+        pass
+    _stale = _age_min > 15
+    if _stale:
+        print("GATES: النسخة المنشورة عمرها %.0f دقيقة — البوابات تحذير مش منع" % _age_min, file=sys.stderr)
     if viol:
-        return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
+        if _stale:
+            print("GATES WARN: تكرار شرح في %d بند — بننشر برضه" % len(viol), file=sys.stderr)
+        else:
+            return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
     if left:
-        return "تكرار بين الصفحات %d" % left
+        if _stale:
+            print("GATES WARN: تكرار بين الصفحات %d — بننشر برضه" % left, file=sys.stderr)
+        else:
+            return "تكرار بين الصفحات %d" % left
     # (٣١/١٢ — قرار الأب) بوابة نسبة: ≥٧٥٪ من البنود عندها تفاصيل، وحد أدنى مطلق ٥٥
     ratio = (det / len(items)) if items else 0
     if det < 55 or ratio < 0.75:
-        return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
-    if none:
+        if _stale:
+            print("GATES WARN: التفاصيل %d/%d (%.0f%%) تحت الشرط — بننشر برضه عشان مفيش جمدان"
+                  % (det, len(items), ratio * 100), file=sys.stderr)
+        else:
+            return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
+    if none and not _stale:
         return "%d بند بدون محتوى" % none
     return ""
 
@@ -1996,8 +2026,43 @@ def main():
         sys.exit(2)
     _srcs = _pre_gate_srcs
     if _srcs < 30 or _pre_gate_n < 60:
-        print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف" % (_pre_gate_n, _srcs), file=sys.stderr)
-        sys.exit(2)
+        # (٣١/١٢ — طلب الأب) سقف عمر اللايف ١٥ دقيقة: لو اللي منشور عدّى السقف، أي حاجة
+        # بتمنع النشر تتلغى. بندمج الجديد مع بنود النسخة المنشورة (بتفاصيلها وخلفيتها)
+        # وبننشر، وبنسجّل تحذير. الجمدان أسوأ من نشرة أنحف.
+        _merged = 0
+        _live_age = 999.0
+        try:
+            _lp = os.path.join(HERE, "news.json")
+            _lprev = json.load(open(_lp, encoding="utf-8"))
+            _lg = _lprev.get("generated_at") or ""
+            _ldt = datetime.datetime.fromisoformat(_lg)
+            if _ldt.tzinfo is None:
+                _ldt = _ldt.replace(tzinfo=NOW.tzinfo)
+            _live_age = (NOW - _ldt).total_seconds() / 60.0
+        except Exception:
+            _lprev = {}
+        if _live_age > 15:
+            _seen = set()
+            for _i in items:
+                _seen.add((_i.get("url") or "").split("#")[0])
+                _seen.add(re.sub(r"\s+", " ", (_i.get("title") or "")).strip())
+            for _pi in (_lprev.get("items") or []):
+                _u = (_pi.get("url") or "").split("#")[0]
+                _t = re.sub(r"\s+", " ", (_pi.get("title") or "")).strip()
+                if not _u or _u in _seen or (_t and _t in _seen):
+                    continue
+                items.append(_pi)
+                _seen.add(_u)
+                if _t:
+                    _seen.add(_t)
+                _merged += 1
+            payload["items"] = items
+            print("THROTTLED WARN: items %d sources %d — اللايف عمره %.0f دقيقة، دمجنا %d بند قديم وبننشر (سقف الـ١٥ دقيقة)"
+                  % (_pre_gate_n, _srcs, _live_age, _merged), file=sys.stderr)
+        else:
+            print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف (عمرها %.0f دقيقة)"
+                  % (_pre_gate_n, _srcs, _live_age), file=sys.stderr)
+            sys.exit(2)
     print("explain: real %d | filled %d | fallback numbers %d · timeout3h %d · floor %d · reinject %d | deferred %d | published %d" % (
         _explain_stats["real"], _explain_stats["filled"], _explain_stats["numbers"], _explain_stats["timeout"],
         _explain_stats["floor"], _explain_stats["reinject"], _explain_stats["deferred"], len(items)), file=sys.stderr)
