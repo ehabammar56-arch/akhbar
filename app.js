@@ -2845,6 +2845,26 @@
   function alertsOf(sym) {
     return (alerts || []).filter(function (a) { return a.sym === sym; });
   }
+  /* (٣١/١٢) ممنوع يظهر كود التفعيل للمستخدم: سطر صغير بيختفي لوحده */
+  function showSubSheet(sub) {
+    try { localStorage.setItem('nabd.push.registered', JSON.stringify({at: new Date().toISOString(), dm: 'standalone', ua: navigator.userAgent})); } catch (e) {}
+    var old = document.getElementById('subtoast');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement('div');
+    d.id = 'subtoast';
+    d.textContent = 'الإشعارات اتفعلت ✓';
+    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:80px;z-index:9999;background:#0f2b2f;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2000);
+    try { paintPushStatus(); } catch (e) {}
+    /* كود التفعيل مش بيظهر تلقائيًا. متاح بس من سطر صغير في الإعدادات لو احتجناه */
+    window.__nabdSub = sub;
+  }
+  function showSubCodeFromSettings() {
+    var sub = window.__nabdSub;
+    if (!sub) { doSubscribe().then(function (x) { showSubCode(x); }).catch(function () {}); return; }
+    showSubCode(sub);
+  }
   function askNotify() {
     try {
       if (typeof Notification === 'undefined') return;
@@ -5820,7 +5840,7 @@
         });
     });
   }
-  function showSubSheet(sub) {
+  function showSubCode(sub) {
     var old = document.getElementById('subsheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var wrap = el('div', 'stats-overlay'); wrap.id = 'subsheet';
@@ -5910,6 +5930,16 @@
     }).then(function () { notifyHint('اتبعت إشعار تجربة ✓ لو مش شايفه، الإشعارات مقفولة من إعدادات الجهاز.'); })
       .catch(function () { notifyHint('مش قادرين نبعت إشعار تجربة — الإذن أو الـService Worker مش جاهز.'); });
   }
+  /* سطر صغير في الإعدادات: كود التفعيل للمراجعة بس (مش بيظهر لوحده) */
+  (function () {
+    var host = document.getElementById('push-status');
+    if (!host || document.getElementById('sub-code-link')) return;
+    var a = document.createElement('a');
+    a.id = 'sub-code-link'; a.href = '#'; a.textContent = 'كود التفعيل (للمراجعة)';
+    a.style.cssText = 'display:inline-block;margin-top:4px;font-size:.7rem;opacity:.55;color:inherit;text-decoration:underline';
+    a.addEventListener('click', function (ev) { ev.preventDefault(); showSubCodeFromSettings(); });
+    host.appendChild(a);
+  })();
   ['btn-notify-test', 'btn-notify-test-2'].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', testNotify);
