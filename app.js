@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   var FIX_URL = 'fixtures.json', fixtures = null, numDoc = null, egFix = null;
+  /* (٣١/١٢) الداتا تتقرا من raw مش من Pages: Pages بيكاش ١٠ دقايق وخلّى إيهاب يشوف نسخة قديمة */
+  var DATA_BASE = 'https://raw.githubusercontent.com/ehabammar56-arch/akhbar/main/';
   var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
       WEATHER_URL = 'weather.json', WORLD_URL = 'world.json', INFO_URL = 'info.json';
   var RAIL_MAX = 12;
@@ -596,7 +598,7 @@
     else if (item.khulasa && _addsInfo(item.khulasa, item.title)) _line = item.khulasa;
     else if (_sum && _sum !== (item.title || '').trim()) _line = _sum;
     else if (item.khulasa) _line = item.khulasa;
-    if (!_line) _line = 'التفاصيل في المصدر — ' + (item.source || 'المصدر');
+    if (!_line) _line = (item.khulasa || item.summary || '').trim();
     if (_line) {
       var sp = el('p', 'summary', _line); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
       if (_line.length > 150) {
@@ -1526,7 +1528,7 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) loadNumbers(); });
   }
   function loadNumbers() {
-    return fetch('numbers.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'numbers.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(renderNumbers)
       .catch(function () { /* keep the last numbers on screen; never hide the bar on a failed refresh */ });
@@ -1660,7 +1662,7 @@
   /* أداء المؤشرات لفترات (البند ٥) — محسوب من سلسلة المؤشر نفسه */
   function loadIndexPerf() {
     if (indexPerf) return Promise.resolve(indexPerf);
-    return fetch('index_perf.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'index_perf.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { indexPerf = d; return d; })
       .catch(function () { return null; });
@@ -1716,7 +1718,7 @@
   /* الدعوم والمقاومات والوقف — محسوبة من نفس سلسلة الشموع (البند ٤) */
   function loadSupports() {
     if (supportsDoc) return Promise.resolve(supportsDoc);
-    return fetch('supports.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'supports.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { supportsDoc = d; return d; })
       .catch(function () { return null; });
@@ -1727,7 +1729,7 @@
 
   function loadMarket() {
     if (marketDoc) return Promise.resolve(marketDoc);
-    return fetch('market.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'market.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { marketDoc = d; try { checkAlerts(); } catch (e) {} return d; })
       .catch(function () { return null; });
@@ -2197,7 +2199,7 @@
     if (archiveP) return archiveP;
     if (archiveOffline && (Date.now() - archiveFailAt) < 15000) return Promise.resolve([]);
     archiveLoading = true; paintMoreState();
-    archiveP = fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
+    archiveP = fetch(DATA_BASE + 'archive.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { fixTitles(d); archive = (d && d.items) || []; archiveOffline = false; return archive; })
       .catch(function () { archive = null; archiveOffline = true; archiveFailAt = Date.now(); return []; })
@@ -2588,7 +2590,7 @@
   var chartCache = {};
   function loadChart(sym) {
     if (chartCache[sym]) return Promise.resolve(chartCache[sym]);
-    return fetch('charts/' + sym + '.json?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'charts/' + sym + '.json?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { chartCache[sym] = d; return d; })
       .catch(function () { return null; });
@@ -5536,7 +5538,7 @@
 
   function loadEg() {
     if (egFix) return Promise.resolve(egFix);
-    return fetch('egfixtures.json?b=969&t=' + Date.now(), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'egfixtures.json?b=969&t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP'); return r.json(); })
       .then(function (d) { egFix = d; if (activeTab === 'sport' && view === 'feed') render(); })
       .catch(function () {});
@@ -6046,7 +6048,7 @@
   }
   /* متابعة تنبيهات السعر وانت فاتح التطبيق: تحديث الأرقام كل ٥ دقايق وفحص التنبيهات */
   function refreshMarket() {
-    return fetch('market.json?t=' + Date.now(), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'market.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d) { marketDoc = d; } return d; })
       .catch(function () { return null; });
