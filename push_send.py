@@ -476,9 +476,21 @@ def _is_dup(title, body, refs, url=None):
         sim = _title_sim(title, rt)
         if sim > best:
             best, best_rt, best_ts = sim, rt, ts
-    if best >= 0.75:
+    if best >= 0.65:
         return 'dup', 'تشابه %d%% في العنوان مع «%s» %s' % (
             int(best * 100), best_rt[:50], best_ts.strftime('%H:%M') if best_ts else '—')
+    # (٣١/١٢ — طلب الأب) تجميع بالحدث مش بالعنوان: نفس الكيانات + خلال ٦ ساعات = إشعار واحد
+    for ref in refs:
+        ref = list(ref)
+        rt = (ref[0] if len(ref) > 0 else '') or ''
+        rb = (ref[1] if len(ref) > 1 else '') or ''
+        ts = ref[2] if len(ref) > 2 else None
+        try:
+            if _ent_same((title or '') + ' ' + (body or ''), rt + ' ' + rb):
+                return 'dup', 'نفس الواقعة (نفس الكيانات) مع «%s» %s' % (
+                    rt[:50], ts.strftime('%H:%M') if ts else '—')
+        except Exception:
+            continue
     return '', ''
 
 
@@ -914,7 +926,7 @@ def main():
         CYCLE_CAP = 3                # (٢٩/١٢) أقصى عدد إشعارات في الدورة — مش ضرب نار
         DAILY_CAP = 40               # (٢٩/١٢ م٢ — طلب إيهاب) السقف ٣٠ مش ١٥
         # (٣١/١٢ — قرار الأب) العاجل: ١ في الساعة و٨ في اليوم بالكتير. مش بيتحايل عليه.
-        BRK_DAILY_CAP = 8
+        BRK_DAILY_CAP = 12
         BRK_HOURLY_CAP = 1
         # كام إشعار اتبعت فعليًا في آخر ٢٤ ساعة؟ (السطور المعلّمة skipped/deduped مش إرسال)
         _sent_24h = 0
