@@ -157,7 +157,12 @@ def build_notice(head, it, extra_src='', url='', urgent=True):
     return ('عاجل: ' + head if urgent else head), body
 
 
+_REASON_COUNTS = {}   # (٢٩/١٢ م٢) عدّاد أسباب الشطب في الدورة — في الذاكرة، مش من pushlog
+
+
 def log_push(title, body, url='', skipped_reason='', deduped=''):
+    if skipped_reason:
+        _REASON_COUNTS[skipped_reason] = _REASON_COUNTS.get(skipped_reason, 0) + 1
     items = load(PUSHLOG, [])
     rec = {'ts': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
            'ed': EDITION_TS, 'title': title, 'body': body, 'url': url}
@@ -166,7 +171,7 @@ def log_push(title, body, url='', skipped_reason='', deduped=''):
     if deduped:
         rec['deduped'] = deduped
     items.append(rec)
-    items = items[-200:]
+    items = items[-600:]   # (٢٩/١٢ م٢) ٦٠٠ سطر = يوم كامل، عشان كشف اليوم يبقى كامل
     save(PUSHLOG, items)
     # الملف لازم يبقى في الموقع المنشور عشان المراجع يقراه
     try:
@@ -673,6 +678,40 @@ def main():
 
         sent = load(SENT, [])
 
+        # (٢٩/١٢ م٢ — طلب الأب) البنود اللي اتأجلت (سقف اليوم / سقف الدورة) بترجع للمرشحين
+        # طول ما عمرها ≤ ٦٠ دقيقة. قبل كده كانت بتخرج من الإصدار فتضيع خالص.
+        try:
+            _def_urls = []
+            _cutd = datetime.datetime.now().astimezone() - datetime.timedelta(minutes=90)
+            for _r in load(PUSHLOG, []):
+                if not (_r.get('skipped') or '').startswith('مؤجل'):
+                    continue
+                try:
+                    if datetime.datetime.fromisoformat(_r.get('ts') or '') < _cutd:
+                        continue
+                except Exception:
+                    continue
+                if _r.get('url'):
+                    _def_urls.append(_r['url'])
+            _have2 = set(_canon(_c.get('url') or '') for _c in cands)
+            _back = 0
+            for _u in dict.fromkeys(_def_urls):
+                if _canon(_u) in _have2:
+                    continue
+                _it2 = pool.get(_u.split('#')[0])
+                if not _it2:
+                    continue
+                _am2 = _age_of(_it2)
+                if _am2 is not None and _am2 > 60:
+                    continue
+                cands.append(_it2)
+                _have2.add(_canon(_u))
+                _back += 1
+            if _back:
+                print('deferred back in: %d بند كان متأجل ورجع للمرشحين' % _back, flush=True)
+        except Exception as _e:
+            print('deferred merge skipped:', str(_e)[:60], flush=True)
+
         # بند واحد لكل واقعة عبر التابات: نفس الخبر في تابين يتبعت مرة واحدة ويذكر التابين
         _merged = []
         _merged_away = set()
@@ -772,6 +811,21 @@ def main():
         URGENT_AGE_MIN = 60          # فوق كده ميبقاش «عاجل»، يبقى خبر عادي
         NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
         CYCLE_CAP = 3                # (٢٩/١٢) أقصى عدد إشعارات في الدورة — مش ضرب نار
+        DAILY_CAP = 40               # (٢٩/١٢ م٢ — طلب إيهاب) السقف ٣٠ مش ١٥
+        # كام إشعار اتبعت فعليًا في آخر ٢٤ ساعة؟ (السطور المعلّمة skipped/deduped مش إرسال)
+        _sent_24h = 0
+        try:
+            _cut = datetime.datetime.now().astimezone() - datetime.timedelta(hours=24)
+            for _r in load(PUSHLOG, []):
+                if _r.get('skipped') or _r.get('deduped'):
+                    continue
+                try:
+                    if datetime.datetime.fromisoformat(_r.get('ts', '')) >= _cut:
+                        _sent_24h += 1
+                except Exception:
+                    pass
+        except Exception:
+            _sent_24h = 0
         _processed = set(_merged_away)
         for it in cands:
             url = it['url']
@@ -810,7 +864,9 @@ def main():
                 continue
             # العاجل بجد: عمره من النشر ≤ 60 دقيقة. اللي دخل عندنا متأخر بيتبعت «خبر» مش «عاجل»
             _urgent = _age_pub is None or _age_pub <= URGENT_AGE_MIN
-            if not _urgent and _normal_sent >= NORMAL_CAP:
+            # (٣٠/١٢ — طلب الأب) بند breaking مبيتسجّنش «خبر عادي» لما يكبر عن ٦٠ دقيقة:
+            # كان بيتحوّل لخبر عادي ويتزنق ورا سقف الخبر العادي، فوصلت إشعارات بعد ٧٣ و٢٠٠ دقيقة.
+            if (not _urgent) and _normal_sent >= NORMAL_CAP and not it.get('breaking'):
                 skipped += 1
                 if DRY:
                     print('  NORMALCAP |', it.get('source'), '|', head[:60])
@@ -841,6 +897,8 @@ def main():
                     if _fresh:
                         log_push('(متخطى) ' + head[:80], 'متخطى: البند اتعالج في دورة سابقة', url,
                                  skipped_reason='سبق التعامل مع البند')
+                    else:
+                        _REASON_COUNTS['سبق التعامل (متكرر)'] = _REASON_COUNTS.get('سبق التعامل (متكرر)', 0) + 1
                         _hl[url] = datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
                         try:
                             save(HANDLED, dict(list(_hl.items())[-2000:]))
@@ -978,6 +1036,13 @@ def main():
                 print('  REFUSE |', it.get('source'), '|', title[:60], '|', _bad, flush=True)
                 log_push('(مرفوض) ' + title[:80], 'مرفوض: ' + _bad, url, skipped_reason='مرفوض — ' + _bad)
                 continue
+            # (٢٩/١٢ م٢ — طلب إيهاب) بند breaking بيعدّي السقف اليومي: حالات نادرة
+            # ومش هي اللي بتبوّظ الإشعارات. سقف الدورة (٣) لسه شغال.
+            if (not it.get('breaking')) and _sent_24h + sent_now >= DAILY_CAP:
+                _deferred += 1
+                log_push('(مؤجل) ' + title[:80], 'اتأجل: سقف اليوم (%d إشعار في ٢٤ ساعة)' % DAILY_CAP, url,
+                         skipped_reason='مؤجل — سقف اليوم')
+                continue
             tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
             link = APP + '?a=' + urllib.parse.quote(url, safe='')
             _ok = broadcast({'title': title[:120], 'body': body[:220], 'url': link, 'tag': tag})
@@ -996,12 +1061,7 @@ def main():
         print('breaking sent %d | deduped %d | skipped %d | candidates %d' % (sent_now, deduped, skipped, len(cands)))
         # (٢٩/١٢ — طلب الأب) سطر واحد: SENT مقابل المتخطي وأسباب الشطب
         try:
-            _rows = load(PUSHLOG, [])
-            _cyc = [r for r in _rows if (r.get('ts') or '') >= _CYCLE_T0]
-            _reasons = {}
-            for _r in _cyc:
-                if _r.get('skipped'):
-                    _reasons[_r['skipped']] = _reasons.get(_r['skipped'], 0) + 1
+            _reasons = dict(_REASON_COUNTS)
             _sum = sum(_reasons.values())
             if skipped > _sum:
                 _reasons['أخرى (سطرها متكتم)'] = skipped - _sum
@@ -1009,6 +1069,97 @@ def main():
             print('SKIPREASONS sent=%d skipped=%d deduped=%d | %s' % (sent_now, skipped, deduped, _rs), flush=True)
         except Exception as _e:
             print('SKIPREASONS fail', str(_e)[:60], flush=True)
+        # (٣٠/١٢ — طلب الأب) سجل إصدارات: كل إصدار بنسجّل فيه بنود breaking بتاعته،
+        # عشان التدقيق يبص على «أي بند كان breaking في أي إصدار النهاردة» مش الإصدار الحالي بس.
+        try:
+            _EDL = os.path.join(HERE, '.editions_log.jsonl')
+            _ed_ts = EDITION_TS
+            _seen_ed = set()
+            if os.path.exists(_EDL):
+                with open(_EDL, encoding='utf-8') as _f:
+                    for _ln in _f.readlines()[-400:]:
+                        try:
+                            _d = json.loads(_ln)
+                        except Exception:
+                            continue
+                        if _d.get('edition') == _ed_ts:
+                            for _b in (_d.get('breaking') or []):
+                                _seen_ed.add(_b.get('url') or '')
+            _new_brk = [{'url': _x.get('url') or '', 'title': _x.get('title') or '',
+                         'published': _x.get('published') or ''}
+                        for _x in (news.get('items') or [])
+                        if _x.get('breaking') and _x.get('url') and _x.get('url') not in _seen_ed]
+            if _new_brk:
+                with open(_EDL, 'a', encoding='utf-8') as _f:
+                    _f.write(json.dumps({'edition': _ed_ts,
+                                         'logged_at': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
+                                         'breaking': _new_brk}, ensure_ascii=False) + '\n')
+        except Exception as _e:
+            print('editions log skipped:', str(_e)[:60], flush=True)
+
+        # (٢٩/١٢ م٢ — طلب الأب) تغطية كاملة: أي بند عاجل موجود في الإصدار (المحلي أو اللايف
+        # أو الأرشيف) ومفيش له سطر خالص في pushlog، يتكتب له سطر «مرصود» مرة واحدة.
+        # كده مفيش خبر عاجل يختفي من غير أثر، حتى لو دخل الإصدار بعد آخر دورة.
+        try:
+            _cover = {}
+            _cut7 = datetime.datetime.now().astimezone() - datetime.timedelta(days=7)
+            # كل إصدار النهاردة من السجل — حتى لو البند خرج بعدها أو اتشال منه flag الـbreaking
+            try:
+                _EDL2 = os.path.join(HERE, '.editions_log.jsonl')
+                if os.path.exists(_EDL2):
+                    with open(_EDL2, encoding='utf-8') as _f2:
+                        for _ln2 in _f2.readlines()[-600:]:
+                            try:
+                                _d2 = json.loads(_ln2)
+                            except Exception:
+                                continue
+                            for _b2 in (_d2.get('breaking') or []):
+                                if _b2.get('url'):
+                                    _cover.setdefault(_b2['url'], {'url': _b2['url'],
+                                                                   'title': _b2.get('title') or '',
+                                                                   'published': _b2.get('published') or ''})
+            except Exception:
+                pass
+            for _nm in ('news.json', 'archive.json'):
+                _dd = load(os.path.join(HERE, _nm), {})
+                for _x in (_dd.get('items') or []):
+                    if not (_x.get('breaking') and _x.get('url')):
+                        continue
+                    try:
+                        _p = datetime.datetime.fromisoformat((_x.get('published') or '').replace('Z', '+00:00'))
+                    except Exception:
+                        continue
+                    if _p.astimezone() < _cut7:
+                        continue
+                    _cover.setdefault(_x['url'], _x)
+            for _x in (_lv_all or []):
+                if _x.get('breaking') and _x.get('url'):
+                    _cover.setdefault(_x['url'], _x)
+            _rows0 = load(PUSHLOG, [])
+            _logged = {(_r.get('url') or '') for _r in _rows0}
+            _new = []
+            for _u, _x in _cover.items():
+                if _u in _logged:
+                    continue
+                _am = _age_of(_x)
+                _new.append({'ts': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
+                             'ed': EDITION_TS,
+                             'title': '(مرصود) ' + (_x.get('title') or '')[:80],
+                             'body': 'مرصود: بند عاجل في الإصدار ومفيش له سطر — عمره %s دقيقة؛ السبب: دخل الإصدار بعد آخر دورة' %
+                                     (('%.0f' % _am) if _am is not None else '؟'),
+                             'url': _u, 'skipped': 'مرصود — لسه مااتنظرش'})
+                _REASON_COUNTS['مرصود — لسه مااتنظرش'] = _REASON_COUNTS.get('مرصود — لسه مااتنظرش', 0) + 1
+            if _new:
+                save(PUSHLOG, (_rows0 + _new)[-600:])
+                try:
+                    import subprocess as _sp2
+                    _sp2.run(['python3', '/downloads/push_repo.py', 'pushlog.json'],
+                             cwd='/tmp', check=False, capture_output=True, timeout=60)
+                except Exception:
+                    pass
+                print('COVERAGE: %d بند عاجل كان من غير سطر — اتكتب له سطر «مرصود»' % len(_new), flush=True)
+        except Exception as _e:
+            print('COVERAGE fail', str(_e)[:60], flush=True)
         # قاعدة الأب (٢٨/١٢ ١:٥٩ص): كل بند عاجل في الإصدار لازم سطر.
         _ed_breaking = [i for i in (news.get('items') or []) if i.get('breaking') and i.get('url')]
         _unproc = [i for i in _ed_breaking if (i.get('url') or '') not in _processed]

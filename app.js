@@ -577,9 +577,26 @@
     h.appendChild(a); head.appendChild(h); cbody.appendChild(head);
 
     // راس الخبر هو الخلاصة: السطرين («نفهم إيه»/«الدلالة ليك») في شيت الكتاب بس
-    if (item.summary && item.summary.trim() !== (item.title || '').trim()) {
-      var sp = el('p', 'summary', item.summary); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
-      if (item.summary.length > 150) {
+    function _cwSet(t) {
+      return (String(t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[^\u0621-\u064Aa-zA-Z0-9 ]+/g, ' ')
+        .split(/\s+/).filter(function (w) { return w.length > 1 && !_STOP[w]; }));
+    }
+    function _addsInfo(line, title) {
+      var L = _cwSet(line); if (L.length < 6) return false;
+      var T = {}; _cwSet(title).forEach(function (w) { T[w] = 1; });
+      var extra = 0; L.forEach(function (w) { if (!T[w]) extra++; });
+      return extra >= 2;
+    }
+    var _sum = (item.summary || '').trim();
+    var _line = '';
+    if (_sum && _sum !== (item.title || '').trim() && _addsInfo(_sum, item.title)) _line = _sum;
+    else if (item.khulasa && _addsInfo(item.khulasa, item.title)) _line = item.khulasa;
+    else if (_sum && _sum !== (item.title || '').trim()) _line = _sum;
+    else if (item.khulasa) _line = item.khulasa;
+    if (!_line) _line = 'التفاصيل في المصدر — ' + (item.source || 'المصدر');
+    if (_line) {
+      var sp = el('p', 'summary', _line); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
+      if (_line.length > 150) {
         sp.classList.add('is-clamped');
         var mb = el('button', 'more-btn', 'المزيد');
         mb.type = 'button';
@@ -852,20 +869,56 @@
     var u = String(it.url || '').split('#')[0];
     return u ? ('u:' + u) : ('t:' + nrmKey(it.title));
   }
-  function sigKey(t) {
-    var w = nrmKey(t).split(' ').filter(function (x) { return x.length > 3; });
-    if (w.length < 3) return '';
-    var longs = w.slice().sort(function (a, b) { return b.length - a.length; }).slice(0, 4).sort();
-    var tail = w.slice(-6).join(' ');
-    return 's:' + longs.join(' ') + '|' + tail;
+  var _STOP = { 'في':1,'من':1,'على':1,'عن':1,'الى':1,'إلى':1,'مع':1,'بعد':1,'قبل':1,'بين':1,'أن':1,'ان':1,'إن':1,'هذا':1,'هذه':1,'التي':1,'الذي':1,'كما':1,'قد':1,'لا':1,'ما':1,'و':1,'او':1,'أو':1,'the':1,'of':1,'in':1,'to':1,'and':1,'a':1,'an':1,'for':1,'on':1,'at':1,'is':1,'as':1,'by':1,'with':1 };
+  function _words(t) {
+    return nrmKey(t).split(' ').filter(function (x) { return x.length > 1 && !_STOP[x]; });
   }
+  function titleSim(a, b) {
+    var A = _words(a), B = _words(b);
+    if (!A.length || !B.length) return 0;
+    var sa = {}, sb = {}, inter = 0;
+    A.forEach(function (w) { sa[w] = 1; });
+    B.forEach(function (w) { sb[w] = 1; });
+    var ua = Object.keys(sa), ub = Object.keys(sb);
+    ua.forEach(function (w) { if (sb[w]) inter++; });
+    if (inter < 3) return 0;
+    var uni = ua.length + ub.length - inter;
+    var jac = uni ? inter / uni : 0;
+    var cont = inter / Math.min(ua.length, ub.length);
+    return Math.max(jac, cont * 0.95);
+  }
+  var SAME_STORY_SIM = 0.6;
+  var FEED_SAME_SIM = 0.78;
+  function _tick(t) { var m = String(t || '').match(/\(([A-Z]{3,6})\)/); return m ? m[1] : ''; }
+  /* بصمة الواقعة بالكيانات: أسماء مميزة مشتركة (٤ حروف+) — مش صياغة العنوان */
+  var _GEN = { 'مصر':1,'اليوم':1,'أمس':1,'غدا':1,'عام':1,'خلال':1,'حول':1,'ضد':1,'بشأن':1,'مصادر':1,'أعلن':1,'أعلنت':1,'قال':1,'قالت':1,'أكد':1,'أكدت':1,'وزير':1,'رئيس':1 };
+  function _names(t) {
+    var out = {};
+    _words(t).forEach(function (w) { if (w.length >= 4 && !_GEN[w]) out[w] = 1; });
+    return out;
+  }
+  function entSame(a, b) {
+    var A = _names(a), B = _names(b), n = 0;
+    for (var k in A) { if (B[k]) n++; }
+    return n >= 3;
+  }
+  function sameTitle(a, b, thr) {
+    var ta = _tick(a), tb = _tick(b);
+    if (ta && tb && ta !== tb) return false;
+    if (entSame(a, b)) return true;
+    return titleSim(a, b) >= (thr || SAME_STORY_SIM);
+  }
+  function sigKey(t) { return ''; }
   function shownAbove() {
     var seen = {};
+    var titles = [];
+    seen.__titles = titles;
     function add(it) {
       if (!it) return;
       var k = storyKey(it); if (k) seen[k] = 1;
       var t = nrmKey(it.title); if (t) seen['t:' + t] = 1;
-      var g = sigKey(it.title); if (g) seen[g] = 1;
+      if (it.title) titles.push(String(it.title));
+      if (it.summary) titles.push(String(it.summary));
     }
     top3Items().forEach(add);
     var _m = (data && data.breaking_manual) || [];
@@ -877,7 +930,11 @@
     if (!it) return false;
     var k = storyKey(it); if (k && seen[k]) return true;
     var t = nrmKey(it.title); if (t && seen['t:' + t]) return true;
-    var g = sigKey(it.title); return !!(g && seen[g]);
+    var list = (seen && seen.__titles) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (sameTitle(it.title, list[i], SAME_STORY_SIM)) return true;
+    }
+    return false;
   }
   function top3Items() {
     if (!data || !data.items) return [];
@@ -892,14 +949,24 @@
     }
     urls.forEach(function (u) {
       var it = byUrl[u];
-      if (!it || have[it.url] || !langOK(it)) return;
+      if (!it || have[it.url] || !langOK(it) || it.tab !== activeTab) return;
       var k = topicKey(it);
       if (usedTopic[k]) return;
       out.push(it); have[it.url] = 1; usedTopic[k] = 1;
     });
+    /* أهم الأخبار: الخبر مرة واحدة — لو كارتين لنفس الواقعة نمسك الأعلى ترتيب */
+    function _dupTop(it) {
+      for (var q = 0; q < out.length; q++) { if (sameTitle(it.title, out[q].title, SAME_STORY_SIM)) return true; }
+      return false;
+    }
+    out = out.filter(function (it, idx) {
+      for (var q = 0; q < idx; q++) { if (sameTitle(it.title, out[q].title, SAME_STORY_SIM)) return false; }
+      return true;
+    });
     if (out.length < 5) {
       data.items.filter(function (i) { return i.tab === activeTab && langOK(i); }).forEach(function (i) {
         if (out.length >= 5 || have[i.url]) return;
+        if (_dupTop(i)) return;
         var k = topicKey(i);
         if (usedTopic[k]) return;
         out.push(i); have[i.url] = 1; usedTopic[k] = 1;
@@ -968,20 +1035,21 @@
     return names.join(' و');
   }
   function brkPick(all) {
-    var mine = [], rest = [];
-    all.forEach(function (b) { (brkTabs(b).indexOf(activeTab) >= 0 ? mine : rest).push(b); });
-    return mine.concat(rest).slice(0, 5);
+    /* عاجل التاب من التاب بس — ممنوع نملّي من تابات تانية (طلب إيهاب ٢٢/١٢) */
+    return all.filter(function (b) { return brkTabs(b).indexOf(activeTab) >= 0; }).slice(0, 5);
   }
 
   function renderBreaking() {
     var manual = (data && data.breaking_manual) || [];
     var list = manual.length ? manual.slice(0, 5) : brkPick(((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }));
     var _t3 = {};
-    top3Items().forEach(function (i) { var k = storyKey(i); if (k) _t3[k] = 1; var t = nrmKey(i.title); if (t) _t3['t:' + t] = 1; var g = sigKey(i.title); if (g) _t3[g] = 1; });
+    var _t3t = [];
+    top3Items().forEach(function (i) { var k = storyKey(i); if (k) _t3[k] = 1; var t = nrmKey(i.title); if (t) _t3['t:' + t] = 1; if (i.title) _t3t.push(String(i.title)); });
     list = list.filter(function (b) {
       var k = storyKey(b); if (k && _t3[k]) return false;
       var t = nrmKey(b.title); if (t && _t3['t:' + t]) return false;
-      var g = sigKey(b.title); return !(g && _t3[g]);
+      for (var _i = 0; _i < _t3t.length; _i++) { if (sameTitle(b.title, _t3t[_i], SAME_STORY_SIM)) return false; }
+      return true;
     });
     if (!list.length || view !== 'feed') { breakingEl.hidden = true; return; }
     breakingEl.innerHTML = '';
@@ -1376,6 +1444,10 @@
   }
   function renderNumbers(n) {
     NUMS_AT = (n && n.generated_at) || NUMS_AT;
+    /* لو الهيدر اترسم قبل ما الأرقام توصل، نعيد رسمه عشان «الأسعار متأخرة» تظهر فورًا */
+    try {
+      if (updatedEl && !updatedEl.hidden) showUpdated((data && data.generated_at) || NEWS_AT || NUMS_AT);
+    } catch (e) {}
     numDoc = n || numDoc;
     var box = document.getElementById('nums');
     if (!box) return;
@@ -1735,6 +1807,11 @@
     if (view === 'feed') {
       var seenAbove = shownAbove();
       newsItems = newsItems.filter(function (i) { return !hiddenAbove(i, seenAbove); });
+      var _fseen = [];
+      newsItems = newsItems.filter(function (i) {
+        for (var _j = 0; _j < _fseen.length; _j++) { if (sameTitle(i.title, _fseen[_j], FEED_SAME_SIM)) return false; }
+        _fseen.push(i.title); return true;
+      });
     }
     if (newsItems.length) {
       var nfrag = document.createDocumentFragment();
@@ -2156,14 +2233,18 @@
     back.setAttribute('aria-label', 'رجوع');
     back.addEventListener('click', closeYesterday);
     head.appendChild(back);
-    head.appendChild(el('h2', 'ypage-title', 'ملخص أمس'));
+    head.appendChild(el('h2', 'ypage-title', 'ملخص أمس — ' + (BRK_TAB_AR[activeTab] || '')));
     wrap.appendChild(head);
 
     var body = el('div', 'ypage-body');
 
-    var hs = (highlights && highlights.items) || [];
+    var hs = [];
+    if (highlights) {
+      if (highlights.by_tab && highlights.by_tab[activeTab]) hs = highlights.by_tab[activeTab];
+      else hs = (highlights.items || []).filter(function (h) { return h.tab === activeTab; });
+    }
     if (hs.length) {
-      body.appendChild(el('h3', 'ypage-sub', 'أهم الأسبوع'));
+      body.appendChild(el('h3', 'ypage-sub', 'أهم الأسبوع — ' + (BRK_TAB_AR[activeTab] || '')));
       var rail = el('div', 'drail');
       hs.slice(0, 12).forEach(function (h) {
         var c = { title: h.title, khulasa: h.khulasa, dalala: h.dalala, day: dayLabel(h.published), url: h.url, source: h.source, published: h.published };
@@ -2191,11 +2272,16 @@
       body.appendChild(rail);
     }
 
-    if (digest && digest.items && digest.items.length) {
-      body.appendChild(el('h3', 'ypage-sub', 'أخبار أمس — ' + arDate(digest.date + 'T12:00:00')));
+    var dgItems = [];
+    if (digest) {
+      if (digest.by_tab && digest.by_tab[activeTab]) dgItems = digest.by_tab[activeTab];
+      else dgItems = (digest.items || []).filter(function (i) { return i.tab === activeTab; });
+    }
+    if (dgItems.length) {
+      body.appendChild(el('h3', 'ypage-sub', (dgItems[0] && dgItems[0].label) ? dgItems[0].label : ('أخبار أمس — ' + arDate(digest.date + 'T12:00:00'))));
       body.appendChild(el('p', 'ypage-note', 'الترتيب: أهمية المصدر + إن كان عاجل + حداثة الخبر'));
       var ol = el('ol', 'dg-list ypage-list');
-      digest.items.forEach(function (it, i) {
+      dgItems.forEach(function (it, i) {
         var li = document.createElement('li');
         li.appendChild(el('span', 'dg-n', String(i + 1)));
         var body = el('div', 'dg-body');
@@ -2211,7 +2297,7 @@
       });
       body.appendChild(ol);
     } else {
-      body.appendChild(el('p', 'ypage-note', 'مفيش أخبار مسجلة من أمس لحد دلوقتي.'));
+      body.appendChild(el('p', 'ypage-note', 'مفيش أخبار مسجلة من أمس في التاب ده لحد دلوقتي.'));
     }
     wrap.appendChild(body);
     var bar = el('div', 'ypage-bar');
@@ -2493,6 +2579,21 @@
   function extraOf(sym) {
     return (extrasDoc && extrasDoc.items && extrasDoc.items[sym]) || null;
   }
+  /* عمر قراءة الحقلين (عائد التوزيع وعدد الصفقات): الرقم بيبان بتاريخه عشان ما يبقاش قديم شكله طازة */
+  function extraAge(iso) {
+    if (!iso) return '';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      var mins = Math.round((Date.now() - d.getTime()) / 60000);
+      if (mins < 0) mins = 0;
+      if (mins < 60) return 'آخر تحديث ' + arDigits((d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes());
+      var hrs = Math.round(mins / 60);
+      if (hrs < 24) return 'آخر تحديث ' + arDigits(hrs) + ' ساعة';
+      var days = Math.round(hrs / 24);
+      return 'آخر تحديث ' + arDigits((d.getDate() < 10 ? '0' : '') + d.getDate()) + '/' + arDigits((d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1));
+    } catch (e) { return ''; }
+  }
 
   /* أحداث الشركات القادمة من تقويم FoudaLens (مبني على إفصاحات البورصة) */
   function loadCorpActions() {
@@ -2601,7 +2702,7 @@
       foot.appendChild(el('span', 'ch-hi', 'أعلى ' + fmtNum(hi, 2) + ' ج'));
       foot.appendChild(el('span', 'ch-lo', 'أدنى ' + fmtNum(lo, 2) + ' ج'));
       host.appendChild(foot);
-      host.appendChild(el('p', 'src-note', 'شموع يابانية (جسم = الفتح والإغلاق، فتيل = أعلى وأدنى) من TradingView، متأخر ١٥ د — ' + c.length + ' جلسة، ومفيش أرقام محسوبة.'));
+      host.appendChild(el('p', 'src-note', 'شموع يابانية (جسم = الإغلاق السابق والإغلاق الحالي، فتيل = أعلى وأدنى) من TradingView، متأخر ١٥ د — ' + c.length + ' جلسة، ومفيش أرقام محسوبة.'));
     }
     ranges.forEach(function (r, i) {
       var b = el('button', 'ch-tab' + (i === cur ? ' on' : ''), r[0]);
@@ -2862,8 +2963,13 @@
       addFact(facts1, 'متوسط حجم ١٠ أيام', dd.average_volume_10d_calc != null ? fmtNum(Math.round(dd.average_volume_10d_calc), 0) : '');
       addFact(facts1, 'بيتا (سنة)', dd.beta_1_year != null ? Number(dd.beta_1_year).toFixed(2) : '');
       var ex1 = extraOf(sym);
-      addFact(facts1, 'عائد التوزيع', (ex1 && ex1.dy != null) ? Number(ex1.dy).toFixed(2) + '%' : (dd.dividend_yield_recent != null ? (Number(dd.dividend_yield_recent) * 100).toFixed(2) + '%' : ''));
-      addFact(facts1, 'عدد الصفقات', (ex1 && ex1.trades != null) ? fmtNum(ex1.trades, 0) : '');
+      var tvDy = (dd.dividends_yield != null) ? Number(dd.dividends_yield)
+                : (dd.dividend_yield_recent != null ? Number(dd.dividend_yield_recent) * 100 : null);
+      var exDy = (ex1 && ex1.dy != null) ? Number(ex1.dy).toFixed(2) + '%' : '';
+      var exTr = (ex1 && ex1.trades != null) ? fmtNum(ex1.trades, 0) : '';
+      var exAge = (ex1 && ex1.at && (exDy || exTr)) ? extraAge(ex1.at) : '';
+      addFact(facts1, 'عائد التوزيع' + (!(tvDy != null) && exDy && exAge ? ' · ' + exAge : ''), (tvDy != null) ? tvDy.toFixed(2) + '%' : exDy);
+      addFact(facts1, 'عدد الصفقات' + (exTr && exAge ? ' · ' + exAge : ''), exTr);
       /* الدعوم والوقف: سهم في محفظة إيهاب → وقفه المعتمد من ملفه هو الحاكم. غيره → وقف محسوب بقاعدة الملف */
       var sup = supOf(sym);
       var supBasis = sup ? String(sup.basis || '').replace(/[0-9]/g, function (dg) { return '٠١٢٣٤٥٦٧٨٩'[+dg]; }) : '';
@@ -2883,7 +2989,7 @@
       }
       numsB.appendChild(facts1);
       numsB.appendChild(el('p', 'src-note', supNote));
-      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين. عائد التوزيع وعدد الصفقات من مباشر — قراءة ' + ((extrasDoc && extrasDoc.generated_at) ? fmtAt(extrasDoc.generated_at) : '—') + ' (بيتجمعوا على دفعات، فالسهم ممكن يبان «—» لحد ما دوره يجي).'));
+      numsB.appendChild(el('p', 'src-note', 'الأساس: ربحية السهم على آخر ١٢ شهر من TradingView، والمكرر محسوب عليه. المواقع اللي بتستخدم آخر سنة مالية أو عدد أسهم مختلف بتطلع رقماً مختلفاً لنفس السهم — الأساس مكتوب هنا عشان المقارنة تبقى واضحة. الأسعار والتغير والتداول: TradingView (متأخر ١٥ د) — قراءة ' + (f && f.generated_at ? fmtAt(f.generated_at) : '—') + '. التغير ومكرر الربحية محسوبين عندنا من أرقام ظاهرة في نفس البلوك. «—» يعني المصدر مش بينشر الرقم، ومفيش تخمين. عائد التوزيع من TradingView (نسبة سنوية على آخر ١٢ شهر)، وعدد الصفقات من مباشر وكل رقم مكتوب جنبه وقت قراءته — مباشر بيتجمع على دفعات، فالسهم ممكن يبان «—» أو بتاريخ أقدم لحد ما دوره يجي.'));
       card.appendChild(numsB);
       card.appendChild(eventsBlock(sym));
 
@@ -3390,6 +3496,23 @@
       wrapS.appendChild(rail);
       return wrapS;
     }
+    if (tab === 'markets' || tab === 'stocks') {
+      if (!numDoc || !numDoc.items) return null;
+      var want = (tab === 'markets') ? ['عملات', 'ذهب وفضة', 'بورصة ونفط'] : ['بورصة ونفط', 'عملات'];
+      var put = 0;
+      numDoc.items.forEach(function (it) {
+        if (want.indexOf(it.group) < 0) return;
+        var c = liveBox(it.group === 'عملات' ? 'fx' : 'gold');
+        c.appendChild(el('div', 'lb-top', it.label || ''));
+        var val = it.value != null ? String(it.value) : ((it.buy != null ? it.buy : '') + (it.sell != null ? ' / ' + it.sell : ''));
+        c.appendChild(el('div', 'lb-val', val || '—'));
+        if (it.time || it.at) c.appendChild(el('div', 'lb-sub', it.time || ('تحديث ' + it.at)));
+        c.appendChild(el('div', 'lb-src', 'مصدر: ' + (it.source || '') + (it.at ? ' · ' + it.at : '')));
+        rail.appendChild(c);
+        put++;
+      });
+      return put ? rail : null;
+    }
     if (tab === 'global') {
       if (!worldDoc || !worldDoc.regions) return null;
       var want = ['أمريكا', 'أوروبا', 'الخليج', 'آسيا'];
@@ -3415,12 +3538,8 @@
     }
     if (tab === 'weather') {
       if (!weatherDoc || !weatherDoc.places) return null;
-      var names = ['كفر الشيخ', 'القاهرة'];
-      var list = [];
-      names.forEach(function (n) {
-        var pl = weatherDoc.places.filter(function (x) { return x.name === n; })[0];
-        if (pl) list.push(pl);
-      });
+      // (٣١/١٢) الشريط لازم يلف على الـ27 محافظة كلها، مش محافظتين بس
+      var list = weatherDoc.places.slice();
       if (!list.length) return null;
       list.forEach(function (pl) {
         var c = liveBox('weather');
@@ -3442,17 +3561,26 @@
     if (!mn) return;
     var dg = document.getElementById('digest-card');
     if (dg && dg.parentNode === mn && activeTab === 'info') dg.hidden = true;
+    /* ترتيب أعلى التاب (طلب إيهاب ٢٢/١٢): عاجل ← أهم الأخبار ← ملخص أمس ← المربعات المثبتة ← باقي الأخبار */
     var seq = [];
+    var bk = document.getElementById('breaking');
+    /* شريط التابات فوق، وعاجل أول حاجة جوه المحتوى (تحت التابات مباشرة) */
+    if (bk && bk.parentNode && bk.parentNode !== mn) { mn.insertBefore(bk, mn.firstChild); }
+    if (bk && bk.parentNode === mn) seq.push(bk);
+    ['top3'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e && e.parentNode === mn) seq.push(e);
+    });
     var ix = mn.querySelector(':scope > .idx-row');
-    /* «ملخص أمس» الأول، وبعده المربعات — في كل التابات */
-    if (dg && dg.parentNode === mn) seq.push(dg);
     if (ix) seq.push(ix);
     var st = mn.querySelector(':scope > .lstrip') || mn.querySelector(':scope > .lstrip-wrap');
     if (st) seq.push(st);
-    ['markets', 'wboxes', 'stocks-top', 'top3', 'updated', 'search-stocks', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
+    ['markets', 'wboxes', 'stocks-top', 'search-stocks', 'updated', 'feed', 'more-wrap', 'stocks-list', 'state'].forEach(function (id) {
       var e = document.getElementById(id);
-      if (e && e.parentNode === mn && e !== dg) seq.push(e);
+      if (e && e.parentNode === mn && e !== dg && seq.indexOf(e) === -1) seq.push(e);
     });
+    /* «ملخص أمس» آخر عنصر في التاب — بعد «باقي الأخبار» (طلب إيهاب ٢٢/١٢) */
+    if (dg && dg.parentNode === mn) seq.push(dg);
     seq.forEach(function (e) { mn.appendChild(e); });
   }
 
@@ -3487,6 +3615,44 @@
   var _curRaw = currentItems;
   currentItems = function () { return dedupeList(_curRaw().filter(langOK)); };
 
+  /* (٣١/١٢) تاب الطقس كان من غير أي محافظة — إيهاب طلب 27 محافظة بدرجاتها */
+  function renderWeatherGrid() {
+    var old = document.getElementById('wxgrid');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (activeTab !== 'weather' || !weatherDoc || !weatherDoc.places) return;
+    var box = document.createElement('section');
+    box.id = 'wxgrid';
+    box.style.cssText = 'margin:10px 0 14px;padding:12px;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.06)';
+    var h = document.createElement('div');
+    h.textContent = 'الطقس في ' + weatherDoc.places.length + ' محافظة';
+    h.style.cssText = 'font-weight:700;margin-bottom:8px;font-size:15px';
+    box.appendChild(h);
+    var g = document.createElement('div');
+    g.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
+    weatherDoc.places.forEach(function (pl) {
+      var c = document.createElement('div');
+      c.style.cssText = 'padding:7px 8px;border-radius:10px;background:rgba(0,0,0,.03);font-size:12px;line-height:1.5';
+      var n = document.createElement('div');
+      n.textContent = pl.name || '';
+      n.style.cssText = 'font-weight:600';
+      var t = document.createElement('div');
+      t.textContent = (pl.temp == null ? '—' : pl.temp + '°') + ' · ' + (pl.cond || '');
+      var mm = document.createElement('div');
+      mm.textContent = (pl.min == null ? '' : pl.min + '° / ') + (pl.max == null ? '' : pl.max + '°');
+      mm.style.cssText = 'opacity:.7';
+      c.appendChild(n); c.appendChild(t); c.appendChild(mm);
+      g.appendChild(c);
+    });
+    box.appendChild(g);
+    var src = document.createElement('div');
+    src.textContent = 'المصدر: ' + (weatherDoc.source || 'open-meteo.com') + (weatherDoc.generated_at ? ' · ' + String(weatherDoc.generated_at).slice(11, 16) : '');
+    src.style.cssText = 'margin-top:8px;font-size:11px;opacity:.65';
+    box.appendChild(src);
+    var mn = document.getElementById('main');
+    var t3 = document.getElementById('top3');
+    if (mn) mn.insertBefore(box, (t3 && t3.nextSibling) || mn.firstChild);
+  }
+
   function render() {
     feedEl.innerHTML = '';
     stateEl.hidden = true;
@@ -3520,13 +3686,15 @@
     // حاوية شريط الماتشات: لازم تتشال لما نغيّر التاب، وإلا تفضل فوق كل التابات
     var oldWrap = document.querySelector('#main > .lstrip-wrap');
     if (oldWrap && oldWrap.parentNode) oldWrap.parentNode.removeChild(oldWrap);
-    if (activeTab === 'sport' && view === 'feed') {
-      var sTop = liveStrip('sport');
+    var _stripTabs = ['sport', 'markets', 'stocks', 'global', 'weather'];
+    if (view === 'feed' && _stripTabs.indexOf(activeTab) >= 0) {
+      var sTop = liveStrip(activeTab);
       var mn = document.getElementById('main');
       var dg = document.getElementById('digest-card');
       if (sTop && mn) mn.insertBefore(sTop, (dg && dg.parentNode === mn) ? dg : mn.firstChild);
     }
     renderTop3();
+    try { renderWeatherGrid(); } catch (e) {}
     renderMarkets();
     renderStocksTop();
     renderSearchStocks();
@@ -3535,6 +3703,11 @@
     if (view === 'feed') {
       var seenAbove2 = shownAbove();
       items = items.filter(function (i) { return !hiddenAbove(i, seenAbove2); });
+      var _fseen2 = [];
+      items = items.filter(function (i) {
+        for (var _j = 0; _j < _fseen2.length; _j++) { if (sameTitle(i.title, _fseen2[_j], FEED_SAME_SIM)) return false; }
+        _fseen2.push(i.title); return true;
+      });
     }
     if (view === 'saved' && !items.length) {
       showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا، وهتلاقيه في الصفحة دي.', 'رجوع للأخبار', function () { view = 'feed'; render(); });
@@ -3878,19 +4051,32 @@
     if (isNaN(t)) return null;
     return (Date.now() - t) / 60000;
   }
+  /* وقت السوق: الأحد–الخميس ١٠:٠٠–١٦:٠٠ بتوقيت القاهرة.
+     جوه الوقت ده أي رقم أقدم من ١٥ دقيقة يتحوّل لـ«متأخر»، وبره الوقت ٢٥ دقيقة. */
+  function _marketHours() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+      var mins = (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10);
+      return wd >= 0 && wd <= 4 && mins >= 600 && mins < 960;
+    } catch (e) { return false; }
+  }
+  function _staleLimit() { return _marketHours() ? 15 : 25; }
   function showUpdated(iso) {
     if (!iso) { updatedEl.hidden = true; return; }
     updatedEl.innerHTML = '';
-    var stale = (_ageMin(iso) !== null && _ageMin(iso) > STALE_MIN);
+    var stale = (_ageMin(iso) !== null && _ageMin(iso) > _staleLimit());
     updatedEl.classList.toggle('stale', stale);
     updatedEl.appendChild(el('span', 'live'));
     var verEl = document.querySelector('meta[name=site-version]');
     updatedEl.appendChild(el('span', null, (window.__todayLine ? window.__todayLine + ' • ' : '') +
       (stale ? 'متأخر — آخر تحديث ' : 'آخر تحديث ') + clock(iso) + ' • '));
     if (verEl) updatedEl.appendChild(el('span', 'ver', verEl.content));
-    /* الأسعار: لو أقدم من ٢٠ دقيقة يبان عليها إنها متأخرة */
+    /* الأسعار: لو أقدم من الحد (١٥ دقيقة وقت السوق، ٢٥ بره) يبان عليها إنها متأخرة */
     var na = _ageMin(NUMS_AT);
-    if (na !== null && na > STALE_MIN) {
+    if (na !== null && na > _staleLimit()) {
       updatedEl.appendChild(el('span', 'stale-note', 'الأسعار متأخرة — آخر تحديث ' + clock(NUMS_AT)));
     }
     updatedEl.hidden = false;
@@ -3919,6 +4105,7 @@
 
   /* ===== تاب الطقس ===== */
   function hideNewsBlocks() {
+    if (breakingEl) { breakingEl.hidden = true; }
     top3El.hidden = true; marketsEl.hidden = true; updatedEl.hidden = true;
     var mw = document.getElementById('more-wrap'); if (mw) mw.hidden = true;
   }
