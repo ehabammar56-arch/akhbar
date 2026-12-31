@@ -4455,7 +4455,7 @@
   var BK_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function loadBooks(lang) {
     if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
-    return fetch('books-' + lang + '.json?t=' + Date.now(), { cache: 'no-store' })
+    return fetch(DATA_BASE + 'books-' + lang + '.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.books && d.books.length) booksDocs[lang] = d; return booksDocs[lang]; })
       .catch(function () { return null; });
@@ -4465,7 +4465,7 @@
     var L = lang === 'en' ? 'en' : 'ar';
     if (bookSums[L]) return Promise.resolve(bookSums[L]);
     if (bookSumsLoad[L]) return bookSumsLoad[L];
-    bookSumsLoad[L] = fetch('books-summaries-' + L + '.json?t=' + Date.now(), { cache: 'no-store' })
+    bookSumsLoad[L] = fetch(DATA_BASE + 'books-summaries-' + L + '.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { bookSums[L] = (d && d.summaries) || {}; return bookSums[L]; })
       .catch(function () { bookSums[L] = {}; return bookSums[L]; });
