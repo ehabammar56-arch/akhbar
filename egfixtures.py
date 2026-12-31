@@ -219,7 +219,12 @@ def enrich(matches):
 
 
 def main():
-    today = datetime.date.today()
+    # (١/١) التاريخ من توقيت القاهرة لحظة البناء — مش من ساعة السيرفر ولا من الكاش
+    try:
+        from zoneinfo import ZoneInfo as _ZI
+        today = datetime.datetime.now(_ZI("Africa/Cairo")).date()
+    except Exception:
+        today = datetime.date.today()
     doc = {'generated_at': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
            'source': 'btolat.com', 'league': 'الدوري المصري', 'today': [], 'matches': []}
     try:
@@ -338,9 +343,11 @@ def main():
         _live = (norm_team(_m.get('home')), norm_team(_m.get('away'))) in _live_keys
         _mins = None
         try:
-            _t = datetime.datetime.strptime((_m.get('time') or ''), '%H:%M').replace(
-                year=_now2.year, month=_now2.month, day=_now2.day)
-            _mins = (_now2 - _t).total_seconds() / 60.0
+            _t = datetime.datetime.strptime((_m.get('time') or ''), '%H:%M')
+            _d = _m.get('date') or _now2.date().isoformat()
+            _dt = datetime.datetime.strptime(_d, '%Y-%m-%d').replace(
+                hour=_t.hour, minute=_t.minute)
+            _mins = (_now2 - _dt).total_seconds() / 60.0
         except Exception:
             _mins = None
         # (٣١/١٢ — طلب الأب) أي ماتش عدّى انطلاقه ١٣٠ دقيقة ولسه «جارية» = انتهى،
@@ -362,6 +369,15 @@ def main():
         json.dump(_st, open(_stp, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception:
         pass
+    # (١/١ — طلب الأب) ممنوع الشريط يعرض ماتشات يوم فات بتاريخه
+    _d0 = doc.get('date') or ''
+    for _k in ('today', 'all'):
+        _before = len(doc.get(_k) or [])
+        doc[_k] = [m for m in (doc.get(_k) or [])
+                   if not (m.get('date') and _d0 and m.get('date') < _d0)]
+        if _before != len(doc[_k]):
+            print('egfixtures: شلت %d ماتش من يوم فات من %s' % (_before - len(doc[_k]), _k), file=sys.stderr)
+    doc['matches'] = [m for m in (doc.get('matches') or []) if (m.get('date') or '') >= _d0]
     json.dump(doc, open(prev_path, 'w', encoding='utf-8'), ensure_ascii=False)
     t = doc['today']
     print('egfixtures all', len(doc.get('all') or []), 'leagues', len({m['league'] for m in (doc.get('all') or [])}), '| eg today', len(t), '|', ' · '.join('%s %s × %s (%s)' % (m['time'], m['home'], m['away'], m.get('stadium') or m['league']) for m in t[:4]),
