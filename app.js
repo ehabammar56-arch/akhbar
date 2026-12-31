@@ -3501,8 +3501,18 @@
         var row = el('div', 'lb-match');
         row.appendChild(el('div', 'lb-main', teamEN(m.home) + ' × ' + teamEN(m.away)));
         var meta = el('div', 'lb-mrow');
-        var mv = el('span', 'lb-val', started ? sc.value : (m.time || ''));
-        mv.appendChild(matchDot(matchState(m)));
+        /* (٣١/١٢ — طلب الأب) «خانة الحالة» تبان نص مش نقطة بس:
+           جارية/انتهت + النتيجة من المصدر، ولو مفيش نتيجة يبان الوقت زي ما هو */
+        var _ms = matchState(m);
+        var _mtxt = (_ms === 'live' ? 'جارية' : (_ms === 'finished' ? 'انتهت' : ''));
+        var _val = started ? sc.value : (m.time || '');
+        if (!started && _mtxt) {
+          _val = (m.score && (_ms === 'live' || _ms === 'finished'))
+            ? (m.score + ' · ' + _mtxt)
+            : ((m.time || '') + (_mtxt ? ' · ' + _mtxt : ''));
+        }
+        var mv = el('span', 'lb-val', _val);
+        mv.appendChild(matchDot(_ms));
         meta.appendChild(mv);
         var sub;
         if (started) {
