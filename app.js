@@ -4087,10 +4087,50 @@
     if (na !== null && na > _staleLimit()) {
       updatedEl.appendChild(el('span', 'stale-note', 'الأسعار متأخرة — آخر تحديث ' + clock(NUMS_AT)));
     }
+    // (٣١/١٢) لو البيانات متأخرة: زرار تحديث واضح جنب السطر
+    if (stale) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'حدّث';
+      b.style.cssText = 'margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); try { location.reload(); } catch (e) {} });
+      updatedEl.appendChild(b);
+    }
     updatedEl.hidden = false;
   }
 
   try { window.__showUpdated = showUpdated; } catch (e) {}
+
+  /* (٣١/١٢) اسحب لتحت من أول الصفحة = تحديث */
+  (function pullToRefresh() {
+    var startY = null, pulled = 0, hint = null;
+    function mk() {
+      if (hint) return hint;
+      hint = document.createElement('div');
+      hint.style.cssText = 'position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(12,26,29,.9);color:#fff;z-index:9999;transition:height .15s';
+      hint.textContent = 'اسحب للتحديث';
+      document.body.appendChild(hint);
+      return hint;
+    }
+    window.addEventListener('touchstart', function (e) {
+      if (window.scrollY <= 0 && e.touches && e.touches.length === 1) { startY = e.touches[0].clientY; pulled = 0; }
+      else { startY = null; }
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (startY === null || !e.touches || e.touches.length !== 1) return;
+      pulled = e.touches[0].clientY - startY;
+      if (pulled > 0 && window.scrollY <= 0) {
+        var h = Math.min(56, pulled / 2);
+        mk().style.height = h + 'px';
+        hint.textContent = pulled > 90 ? 'سيب للتحديث' : 'اسحب للتحديث';
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', function () {
+      if (startY !== null && pulled > 90) { try { location.reload(); } catch (e) {} }
+      if (hint) hint.style.height = '0px';
+      startY = null; pulled = 0;
+    }, { passive: true });
+  })();
 
   function skeletons() {
     feedEl.innerHTML = '';
@@ -5831,7 +5871,7 @@
       // زائر جديد: مفيش controller قبل التسجيل. أي NABD_UPDATED/controllerchange بعد كده
       // مش لازم يعمل reload تاني — ده كان بيخلي أول فتح يحمّل الصفحة مرتين.
       var hadCtl = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('sw.js?v=' + ((document.querySelector('meta[name=site-version]') || {}).content || '0'), { updateViaCache: 'none' }).then(function (reg) {
         window.__nabdSW = reg;
         var chk = function () { if (!document.hidden) { try { reg.update(); } catch (e) {} checkFresh(); } };
         chk();

@@ -35,9 +35,9 @@ self.addEventListener('notificationclick', function (event) {
     if (clients.openWindow) return clients.openWindow(url);
   })());
 });
-var SHELL = 'nabd-shell-68d301da';
-var DATA = 'nabd-data-68d301da';
-var ASSETS = ['./', './index.html', './styles.37988374.css', './app.68d301da.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-05f4049c';
+var DATA = 'nabd-data-05f4049c';
+var ASSETS = ['./', './index.html', './styles.37988374.css', './app.05f4049c.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -61,6 +61,22 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+
+/* (٣١/١٢) شبكة أولًا بمهلة ٣ ثواني: لو الشبكة بطيئة نخدم الكاش فورًا
+   ونحدّثه في الخلفية — بدل ما التطبيق يفضل مستني ويبان «مفيش تحديث». */
+function netFirst(req, cacheName, ms) {
+  var timeout = new Promise(function (_, rej) { setTimeout(function () { rej(new Error('slow')); }, ms || 3000); });
+  var net = fetch(req, { cache: 'no-store' }).then(function (res) {
+    if (res && res.status === 200) {
+      var copy = res.clone();
+      caches.open(cacheName).then(function (c) { c.put(req, copy); });
+    }
+    return res;
+  });
+  return Promise.race([net, timeout]).catch(function () {
+    return caches.match(req).then(function (r) { return r || net; });
+  });
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -70,45 +86,17 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (url.pathname.indexOf('/news.json') !== -1) {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(DATA).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (r) { return r || caches.match('./news.json'); });
-      })
-    );
+    e.respondWith(netFirst(req, DATA, 3000));
     return;
   }
   var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (isDoc) {
-    e.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(SHELL).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (r) { return r || caches.match('./index.html'); });
-      })
-    );
+    e.respondWith(netFirst(req, SHELL, 3000));
     return;
   }
   var isJson = /\.json$/.test(url.pathname);
   if (isJson) {
-    e.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(DATA).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (r) { return r || fetch(req); });
-      })
-    );
+    e.respondWith(netFirst(req, DATA, 3000));
     return;
   }
   e.respondWith(
