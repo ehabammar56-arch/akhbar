@@ -3740,11 +3740,6 @@
         for (var _j = 0; _j < _fseen2.length; _j++) { if (sameTitle(i.title, _fseen2[_j], FEED_SAME_SIM)) return false; }
         _fseen2.push(i.title); return true;
       });
-      try { window.__DBG = {tab: activeTab, raw: (currentItems()||[]).length,
-        aboveTitles: (seenAbove2.__titles||[]).slice(0,12), aboveSums: (seenAbove2.__sums||[]).length,
-        aboveKeys: Object.keys(seenAbove2||{}).length, after: items.length,
-        afterTitles: items.map(function(i){return String(i.title).slice(0,50);}),
-        rawTitles: (currentItems()||[]).map(function(i){return String(i.title).slice(0,50);})}; } catch(e) {}
     }
     if (view === 'saved' && !items.length) {
       showState('مفيش محفوظات لسه', 'دوس على أيقونة الحفظ في أي خبر يتحفظ هنا، وهتلاقيه في الصفحة دي.', 'رجوع للأخبار', function () { view = 'feed'; render(); });
