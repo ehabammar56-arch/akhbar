@@ -592,7 +592,7 @@
       var extra = 0; L.forEach(function (w) { if (!T[w]) extra++; });
       return extra >= 2;
     }
-    var _sum = (item.details || item.summary || '').trim();
+    var _sum = (item.details || item.background || item.summary || '').trim();
     var _line = '';
     if (_sum && _sum !== (item.title || '').trim() && _addsInfo(_sum, item.title)) _line = _sum;
     else if (item.khulasa && _addsInfo(item.khulasa, item.title)) _line = item.khulasa;
@@ -2395,6 +2395,13 @@
       var dp = el('p', null, it.details);
       bd.appendChild(dp);
       card.appendChild(bd);
+    } else if (it.background) {
+      /* (٣١/١٢) مفيش متن من المصدر → «خلفية» معرفة عامة عن الموضوع، مش بلوك فاضي ومش إحالة */
+      var bb = el('div', 'block background');
+      bb.appendChild(el('span', 'lbl', 'خلفية'));
+      bb.appendChild(el('p', null, it.background));
+      if (it.background_source) bb.appendChild(el('span', 'src-line', 'المصدر: ' + it.background_source));
+      card.appendChild(bb);
     }
     if (it.khulasa) {
       var b1 = el('div', 'block explain');
