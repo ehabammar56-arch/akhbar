@@ -5740,7 +5740,7 @@
   function notifyState() {
     var ctx = notifyCtx();
     if (typeof window.Notification === 'undefined') return 'unsupported';
-    if (ctx.ios && !ctx.standalone) return 'ios-not-installed';
+    if (!ctx.standalone) return 'ios-not-installed';   /* (٣١/١٢) الاشتراك مسموح في وضع standalone بس، على أي جهاز */
     var perm = window.Notification.permission;
     if (perm === 'granted') return 'granted';
     if (perm === 'denied') return 'denied';
@@ -5753,10 +5753,10 @@
       notifyHint('المتصفح اللي فاتح بيه «نبض» مش بيدعم الإشعارات. افتح التطبيق من سفاري أو كروم (آيفون iOS 16.4 أو أحدث) وسيبك من المتصفحات اللي جوه تطبيقات تانية.');
       return;
     }
-    if (st === 'ios-not-installed') { notifyBtnLabel('ثبّت التطبيق الأول'); notifyHint(IOS_STEPS); return; }
-    if (st === 'granted') { notifyBtnLabel('الإشعارات مفعّلة ✓'); notifyHint('الإشعارات مفعّلة ✓ هيوصلك تنبيه على الموبايل أول ما ينزل خبر مهم.'); return; }
+    if (st === 'ios-not-installed') { notifyBtnLabel('الإشعارات: مش مسجّل — التطبيق مش مضاف للشاشة الرئيسية'); notifyHint('مش مسجّل (السبب: مش مضاف للشاشة الرئيسية). ' + IOS_STEPS); return; }
+    if (st === 'granted') { notifyBtnLabel('الإشعارات: مسجّل ✓'); notifyHint('مسجّل ✓ — الإذن ممنوح والاشتراك محفوظ على جهازك. جرّب زرار «جرّب إشعار» تحت.'); return; }
     if (st === 'denied') {
-      notifyBtnLabel('الإشعارات مقفولة من إعدادات الجهاز');
+      notifyBtnLabel('الإشعارات: مش مسجّل (الإذن مرفوض)');
       notifyHint('الجهاز رافض الإشعارات لـ«نبض». افتح إعدادات الآيفون ← الإشعارات ← نبض ← «اسمح بالإشعارات»، وبعدين ارجع افتح التطبيق ودوس الزرار.');
       return;
     }
@@ -5826,7 +5826,12 @@
     var btn = el('button', 'stats-close', 'انسخ الكود');
     btn.type = 'button';
     btn.disabled = true;
-    var payload = JSON.stringify(sub.toJSON());
+    var _sj = sub.toJSON();
+    _sj.ua = navigator.userAgent;                                    /* (٣١/١٢) بنسجل نوع الجهاز وقت الاشتراك */
+    _sj.dm = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true ? 'standalone' : 'browser';
+    _sj.at = new Date().toISOString();
+    _sj.ver = (document.querySelector('meta[name=site-version]') || {}).content || '';
+    var payload = JSON.stringify(_sj);
     var encrypted = '';
     enrollEncrypt(payload).then(function (c) {
       encrypted = 'NABD1:' + c;
@@ -5866,6 +5871,7 @@
         return;
       }
       doSubscribe().then(function (sub) {
+        try { localStorage.setItem('nabd.push.registered', JSON.stringify({at: new Date().toISOString(), dm: 'standalone', ua: navigator.userAgent})); } catch (e) {}
         notifyBtnLabel('الإشعارات مفعّلة ✓');
         notifyHint('الإشعارات مفعّلة ✓ — ابعت كود التفعيل مرة واحدة وهتلاقي التنبيهات شغالة.');
         showSubSheet(sub);
@@ -5884,6 +5890,39 @@
     if (st === 'granted') { doSubscribe().then(function (sub) { showSubSheet(sub); paintNotify(); }).catch(function () { ask(); }); return; }
     ask();
   }
+  /* (٣١/١٢) زرار «جرّب إشعار»: بيبعت إشعار محلي من الـSW — يتأكد إن الإذن والـSW شغالين على الجهاز */
+  function testNotify() {
+    swReady().then(function (reg) {
+      return reg.showNotification('نبض — تجربة', {
+        body: 'لو شفت الرسالة دي، الإشعارات شغالة على جهازك.',
+        icon: 'icon-192.png', badge: 'icon-192.png', tag: 'nabd-test'
+      });
+    }).then(function () { notifyHint('اتبعت إشعار تجربة ✓ لو مش شايفه، الإشعارات مقفولة من إعدادات الجهاز.'); })
+      .catch(function () { notifyHint('مش قادرين نبعت إشعار تجربة — الإذن أو الـService Worker مش جاهز.'); });
+  }
+  ['btn-notify-test', 'btn-notify-test-2'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', testNotify);
+  });
+  /* (٣١/١٢) بانر التثبيت: بيظهر بس لما التطبيق مفتوح في متصفح مش مضاف للشاشة الرئيسية */
+  function paintInstallBanner() {
+    var old = document.getElementById('instbanner');
+    var ctx = notifyCtx();
+    if (ctx.standalone || sessionStorage.getItem('nabd.instbanner.off') === '1') { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    if (old) return;
+    var d = document.createElement('div'); d.id = 'instbanner';
+    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:58px;z-index:9990;background:#0f2b2f;color:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.6;box-shadow:0 6px 20px rgba(0,0,0,.28);display:flex;gap:8px;align-items:flex-start';
+    var tx = document.createElement('div');
+    tx.innerHTML = '<b>عشان الإشعارات توصلك:</b> ضيف «نبض» للشاشة الرئيسية وافتحه من الأيقونة.<br><span style="opacity:.8">مشاركة ← إضافة إلى الشاشة الرئيسية ← افتح من الأيقونة ← دوس «الإشعارات».</span>';
+    var x = document.createElement('button');
+    x.type = 'button'; x.textContent = '×';
+    x.style.cssText = 'background:transparent;border:0;color:#fff;font-size:18px;line-height:1;padding:0 2px;cursor:pointer';
+    x.setAttribute('aria-label', 'إغلاق');
+    x.addEventListener('click', function () { try { sessionStorage.setItem('nabd.instbanner.off', '1'); } catch (e) {} if (d.parentNode) d.parentNode.removeChild(d); });
+    d.appendChild(tx); d.appendChild(x);
+    document.body.appendChild(d);
+  }
+  try { paintInstallBanner(); } catch (e) {}
   ['btn-notify', 'btn-notify-2'].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', askNotify);
