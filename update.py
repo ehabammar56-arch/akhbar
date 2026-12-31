@@ -1870,6 +1870,18 @@ def main():
     if _fx:
         print("explain fixed (frag/empty)", _fx, file=sys.stderr)
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # (٣١/١٢) التفاصيل لازم تتولد هنا كمان: الوركفلوه بيدفع news.json من غير ما يشغّل publish_all،
+    # فكان كل run بيرجّع التفاصيل لصفر ويمسح شغلنا.
+    try:
+        import subprocess as _sp
+        _sp.run([sys.executable, os.path.join(HERE, 'details.py')], timeout=170,
+                env=dict(os.environ, DETAILS_BUDGET='130', DETAILS_MAX='120'),
+                stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+        payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
+        items = payload.get("items", items)
+        print("details in update: %d/%d" % (sum(1 for i in items if i.get("details")), len(items)), file=sys.stderr)
+    except Exception as e:
+        print("details in update skip", e, file=sys.stderr)
     try:
         import subprocess
         subprocess.run([sys.executable, os.path.join(HERE, "img_fill.py")], timeout=90,
