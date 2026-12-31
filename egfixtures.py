@@ -284,6 +284,8 @@ def main():
         prev = json.load(open(prev_path, encoding='utf-8'))
     except Exception:
         prev = None
+    _RANK = {'لم تبدأ': 0, 'جارية': 1, 'انتهت': 2}
+    _live_keys = {(norm_team(m.get('home')), norm_team(m.get('away'))) for m in (doc.get('all') or [])}
     if prev and prev.get('date') == doc.get('date'):
         for key in ('today', 'all'):
             seen = {(norm_team(m.get('home')), norm_team(m.get('away'))) for m in (doc.get(key) or [])}
@@ -299,6 +301,11 @@ def main():
                     cur = _byk.get(k)
                     if cur is not None and not (cur.get('time') or '').strip() and (m.get('time') or '').strip():
                         cur['time'] = m['time']
+                    # (٣١/١٢ — طلب الأب) الحالة مبتنزلش لورا: انتهت > جارية > لم تبدأ
+                    if cur is not None and _RANK.get(m.get('state') or '', 0) > _RANK.get(cur.get('state') or '', 0):
+                        cur['state'] = m['state']
+                        if not (cur.get('score') or '').strip() and (m.get('score') or '').strip():
+                            cur['score'] = m['score']
             doc[key] = merged
     for key in ('today', 'all', 'matches'):
         _out, _seen = [], set()
@@ -310,6 +317,47 @@ def main():
             _out.append(m)
         if key in doc:
             doc[key] = _out
+    # (٣١/١٢ — طلب الأب) المصدر بيمسح الماتش لما يخلص: اللي عندنا في الكاش بيتقفل «انتهت»
+    # بالنتيجة اللي اتسجلت، ومبينزلش لـ«لم تبدأ» أبدًا. اللي المصدر لسه بيبعته — كلامه هو الحاكم.
+    _now2 = datetime.datetime.now()
+    _nowiso = _now2.isoformat(timespec='seconds')
+    _stp = os.path.join(HERE, '.eg_states.json')
+    try:
+        _st = json.load(open(_stp, encoding='utf-8'))
+    except Exception:
+        _st = {}
+    for _m in (doc.get('all') or []) + (doc.get('today') or []):
+        _k = norm_team(_m.get('home')) + '|' + norm_team(_m.get('away'))
+        _s = _m.get('state') or 'لم تبدأ'
+        _rec = _st.get(_k) or {}
+        if _rec.get('state') != _s:
+            _rec = {'state': _s, 'at': _nowiso}
+            _st[_k] = _rec
+        if (norm_team(_m.get('home')), norm_team(_m.get('away'))) in _live_keys:
+            continue                       # المصدر لسه بيقول حالته — منغيّرهاش
+        if _s == 'انتهت':
+            continue
+        _stuck = False
+        try:
+            _t = datetime.datetime.strptime((_m.get('time') or ''), '%H:%M').replace(
+                year=_now2.year, month=_now2.month, day=_now2.day)
+            _stuck = (_now2 - _t).total_seconds() > 150 * 60
+        except Exception:
+            _stuck = False
+        if not _stuck and _s == 'جارية':
+            try:
+                _stuck = (_now2 - datetime.datetime.fromisoformat(_rec['at'])).total_seconds() > 150 * 60
+            except Exception:
+                _stuck = False
+        if _stuck:
+            _m['state'] = 'انتهت'
+            _st[_k] = {'state': 'انتهت', 'at': _nowiso}
+            print('match closed: %s × %s (كانت %s · %s)' % (
+                _m.get('home'), _m.get('away'), _s, _m.get('score') or 'بدون نتيجة'), file=sys.stderr)
+    try:
+        json.dump(_st, open(_stp, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception:
+        pass
     json.dump(doc, open(prev_path, 'w', encoding='utf-8'), ensure_ascii=False)
     t = doc['today']
     print('egfixtures all', len(doc.get('all') or []), 'leagues', len({m['league'] for m in (doc.get('all') or [])}), '| eg today', len(t), '|', ' · '.join('%s %s × %s (%s)' % (m['time'], m['home'], m['away'], m.get('stadium') or m['league']) for m in t[:4]),
