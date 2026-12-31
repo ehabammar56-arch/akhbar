@@ -3513,6 +3513,7 @@
           _val = ((m.time || '') ? (m.time + ' · ') : '') + _mtxt + (_sc ? ' ' + _sc : '');
         }
         var mv = el('span', 'lb-val', _val);
+        if (_mtxt) { try { mv.classList.add('lb-sm'); } catch (e) {} }   /* حالة+نتيجة في سطر واحد */
         mv.appendChild(matchDot(_ms));
         meta.appendChild(mv);
         var sub;
