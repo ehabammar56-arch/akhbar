@@ -1200,12 +1200,12 @@ def main():
             if _NP is not None and _NP.urgency(head) != 'urgent':
                 log_push('(مؤجل) ' + title[:80],
                          'مش حدث عاجل — رايح أهم الأخبار والموجز الثابت', url,
-                         skipped_reason='مش حدث عاجل')
+                         skipped_reason='مرفوض — مش حدث عاجل')
                 continue
             if _quiet:
                 log_push('(مؤجل) ' + title[:80],
                          'ساعات هدوء ٢٣:٠٠–٠٧:٠٠ — هيتجمع لأول موعد بعد ٧ص', url,
-                         skipped_reason='ساعات هدوء')
+                         skipped_reason='محجوب — ساعات هدوء')
                 continue
             # (٣١/١٢ — طلب الأب) سقف العاجل ١٠/يوم: فوق كده مبيتبعتش — بيروح أهم الأخبار والمواعيد المجدولة
             if (_brk_hour + sent_now) >= BRK_HOURLY_CAP:
