@@ -705,6 +705,9 @@ def build_item(c, curated):
             "dalala": dl,
             "pending_explain": (not (kh and dl)),
             "source": norm_src(c["src"]) or "مصادر أخرى",
+            # (٣١/١٢ — طلب الأب) البند لازم يبقى له محتوى: لو نص المقال اتجاب، بنحطه
+            # في التفاصيل بدل ما البوابة ترمي البند (كان بيحصل مع بنود صفحات الأقسام).
+            "details": (clean(art_text)[:700] if art_text and len(clean(art_text)) > 120 else ""),
             "image": art_img,
             "url": url, "published": dt.isoformat(), "breaking": breaking}
 
