@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-31T15:46:47.397347+02:00",
+ "generated_at": "2026-12-31T16:46:39.258780+02:00",
  "source": "أسعار TradingView (متأخرة 15 د) + تصنيف قطاعات مباشر",
  "note": "التغير٪ محسوب عندنا من إغلاقين مسجلين. متوسط القطاع محسوب لأسهمه بعد استبعاد التحركات الاستثنائية (|التغير| > 25%).",
  "method": "change = (close - prev_close) / prev_close",
  "counts": {
-  "up": 135,
-  "down": 100,
+  "up": 132,
+  "down": 103,
   "flat": 62,
   "total": 297
  },
@@ -25,18 +25,18 @@
    "volume": 1703
   },
   {
+   "sym": "HBCO",
+   "name": "هيبكو للاستثمارات التجارية والتنمية العقارية",
+   "close": 9.75,
+   "change": 11.56,
+   "volume": 362375
+  },
+  {
    "sym": "NAPR",
    "name": "الوطنية للطباعة",
    "close": 45.15,
    "change": 10.58,
    "volume": 435406
-  },
-  {
-   "sym": "HBCO",
-   "name": "هيبكو للاستثمارات التجارية والتنمية العقارية",
-   "close": 9.63,
-   "change": 10.18,
-   "volume": 362375
   },
   {
    "sym": "ELWA",
@@ -63,39 +63,31 @@
  "sectors": [
   {
    "name": "سياحة وترفيه",
-   "change": 2.63,
+   "change": 2.32,
    "count": 18,
    "excluded": 0,
-   "up": 10,
-   "down": 2
+   "up": 8,
+   "down": 3
   },
   {
    "name": "خدمات تعليمية",
-   "change": 1.55,
+   "change": 1.73,
    "count": 5,
    "excluded": 0,
-   "up": 3,
-   "down": 2
+   "up": 4,
+   "down": 1
   },
   {
    "name": "أغذية ومشروبات ودخان",
-   "change": 1.53,
+   "change": 1.41,
    "count": 31,
    "excluded": 0,
-   "up": 22,
-   "down": 7
-  },
-  {
-   "name": "تكنولوجيا واتصالات وإعلام",
-   "change": 1.41,
-   "count": 9,
-   "excluded": 0,
-   "up": 6,
-   "down": 2
+   "up": 19,
+   "down": 10
   },
   {
    "name": "رعاية صحية وأدوية",
-   "change": 1.25,
+   "change": 1.27,
    "count": 20,
    "excluded": 0,
    "up": 10,
@@ -110,8 +102,16 @@
    "down": 2
   },
   {
+   "name": "تكنولوجيا واتصالات وإعلام",
+   "change": 0.91,
+   "count": 9,
+   "excluded": 0,
+   "up": 6,
+   "down": 2
+  },
+  {
    "name": "خدمات مالية غير بنكية",
-   "change": 0.86,
+   "change": 0.88,
    "count": 35,
    "excluded": 0,
    "up": 15,
@@ -119,26 +119,26 @@
   },
   {
    "name": "تجارة وتوزيع",
-   "change": 0.62,
+   "change": 0.72,
    "count": 7,
    "excluded": 0,
    "up": 4,
-   "down": 2
-  },
-  {
-   "name": "منسوجات وسلع معمرة",
-   "change": 0.51,
-   "count": 10,
-   "excluded": 0,
-   "up": 4,
-   "down": 4
+   "down": 1
   },
   {
    "name": "بنوك",
-   "change": 0.44,
+   "change": 0.49,
    "count": 15,
    "excluded": 0,
    "up": 9,
+   "down": 5
+  },
+  {
+   "name": "منسوجات وسلع معمرة",
+   "change": 0.46,
+   "count": 10,
+   "excluded": 0,
+   "up": 4,
    "down": 5
   },
   {
@@ -150,6 +150,14 @@
    "down": 3
   },
   {
+   "name": "مواد بناء",
+   "change": 0.18,
+   "count": 19,
+   "excluded": 0,
+   "up": 7,
+   "down": 8
+  },
+  {
    "name": "طاقة وخدمات مساندة",
    "change": 0.16,
    "count": 5,
@@ -159,27 +167,19 @@
   },
   {
    "name": "عقارات",
-   "change": 0.13,
+   "change": 0.11,
    "count": 36,
    "excluded": 0,
    "up": 15,
-   "down": 15
+   "down": 16
   },
   {
-   "name": "مواد بناء",
-   "change": 0.11,
-   "count": 19,
+   "name": "مقاولات وهندسة إنشاءات",
+   "change": -0.03,
+   "count": 15,
    "excluded": 0,
-   "up": 7,
+   "up": 5,
    "down": 8
-  },
-  {
-   "name": "شحن ونقل",
-   "change": -0.08,
-   "count": 6,
-   "excluded": 0,
-   "up": 1,
-   "down": 2
   },
   {
    "name": "موارد أساسية",
@@ -190,12 +190,12 @@
    "down": 8
   },
   {
-   "name": "مقاولات وهندسة إنشاءات",
-   "change": -0.14,
-   "count": 15,
+   "name": "شحن ونقل",
+   "change": -0.17,
+   "count": 6,
    "excluded": 0,
-   "up": 5,
-   "down": 8
+   "up": 1,
+   "down": 2
   }
  ],
  "changes": {
@@ -266,8 +266,8 @@
    "extra": false
   },
   "AFDI": {
-   "close": 47.51,
-   "chg": 0.72,
+   "close": 47.31,
+   "chg": 0.3,
    "prev": 47.17,
    "extra": false
   },
@@ -284,8 +284,8 @@
    "extra": false
   },
   "AXPH": {
-   "close": 1217.04,
-   "chg": 0.58,
+   "close": 1220,
+   "chg": 0.83,
    "prev": 1210,
    "extra": false
   },
@@ -302,8 +302,8 @@
    "extra": false
   },
   "AFMC": {
-   "close": 121.87,
-   "chg": 0.54,
+   "close": 122.4,
+   "chg": 0.98,
    "prev": 121.21,
    "extra": false
   },
@@ -350,8 +350,8 @@
    "extra": false
   },
   "ALUM": {
-   "close": 18.98,
-   "chg": 1.12,
+   "close": 19,
+   "chg": 1.23,
    "prev": 18.77,
    "extra": false
   },
@@ -404,8 +404,8 @@
    "extra": false
   },
   "APSW": {
-   "close": 7.47,
-   "chg": 0.0,
+   "close": 7.43,
+   "chg": -0.54,
    "prev": 7.47,
    "extra": false
   },
@@ -488,8 +488,8 @@
    "extra": false
   },
   "CIRA": {
-   "close": 38.73,
-   "chg": 2.73,
+   "close": 38.8,
+   "chg": 2.92,
    "prev": 37.7,
    "extra": false
   },
@@ -506,8 +506,8 @@
    "extra": false
   },
   "CSAG": {
-   "close": 34.42,
-   "chg": -0.2,
+   "close": 34.23,
+   "chg": -0.75,
    "prev": 34.49,
    "extra": false
   },
@@ -542,8 +542,8 @@
    "extra": false
   },
   "CNFN": {
-   "close": 3.98,
-   "chg": 0.51,
+   "close": 4,
+   "chg": 1.01,
    "prev": 3.96,
    "extra": false
   },
@@ -608,8 +608,8 @@
    "extra": false
   },
   "DGTZ": {
-   "close": 1.78,
-   "chg": 4.71,
+   "close": 1.7,
+   "chg": 0.0,
    "prev": 1.7,
    "extra": false
   },
@@ -620,8 +620,8 @@
    "extra": false
   },
   "EDFM": {
-   "close": 379.85,
-   "chg": 6.11,
+   "close": 365,
+   "chg": 1.96,
    "prev": 357.99,
    "extra": false
   },
@@ -698,8 +698,8 @@
    "extra": false
   },
   "EGBE": {
-   "close": 0.499,
-   "chg": 0.2,
+   "close": 0.502,
+   "chg": 0.8,
    "prev": 0.498,
    "extra": false
   },
@@ -776,8 +776,8 @@
    "extra": false
   },
   "EALR": {
-   "close": 277.54,
-   "chg": 0.91,
+   "close": 275.75,
+   "chg": 0.25,
    "prev": 275.05,
    "extra": false
   },
@@ -794,8 +794,8 @@
    "extra": false
   },
   "ECAP": {
-   "close": 26.14,
-   "chg": 1.08,
+   "close": 26.48,
+   "chg": 2.4,
    "prev": 25.86,
    "extra": false
   },
@@ -842,8 +842,8 @@
    "extra": false
   },
   "EOSB": {
-   "close": 1.61,
-   "chg": 1.9,
+   "close": 1.62,
+   "chg": 2.53,
    "prev": 1.58,
    "extra": false
   },
@@ -920,8 +920,8 @@
    "extra": false
   },
   "EXPA": {
-   "close": 13.27,
-   "chg": -0.3,
+   "close": 13.3,
+   "chg": -0.08,
    "prev": 13.31,
    "extra": false
   },
@@ -944,14 +944,14 @@
    "extra": false
   },
   "FERC": {
-   "close": 56.9,
-   "chg": 0.96,
+   "close": 56.75,
+   "chg": 0.69,
    "prev": 56.36,
    "extra": false
   },
   "FIRE": {
-   "close": 4.3,
-   "chg": 1.42,
+   "close": 4.25,
+   "chg": 0.24,
    "prev": 4.24,
    "extra": false
   },
@@ -1034,14 +1034,14 @@
    "extra": false
   },
   "GMCI": {
-   "close": 1.46,
-   "chg": -0.68,
+   "close": 1.47,
+   "chg": 0.0,
    "prev": 1.47,
    "extra": false
   },
   "GGRN": {
-   "close": 0.894,
-   "chg": -5.5,
+   "close": 0.909,
+   "chg": -3.91,
    "prev": 0.946,
    "extra": false
   },
@@ -1094,8 +1094,8 @@
    "extra": false
   },
   "HBCO": {
-   "close": 9.63,
-   "chg": 10.18,
+   "close": 9.75,
+   "chg": 11.56,
    "prev": 8.74,
    "extra": false
   },
@@ -1142,8 +1142,8 @@
    "extra": false
   },
   "IBCT": {
-   "close": 10.02,
-   "chg": -1.09,
+   "close": 10.25,
+   "chg": 1.18,
    "prev": 10.13,
    "extra": false
   },
@@ -1202,8 +1202,8 @@
    "extra": false
   },
   "CPCI": {
-   "close": 474.08,
-   "chg": 1.68,
+   "close": 475,
+   "chg": 1.88,
    "prev": 466.24,
    "extra": false
   },
@@ -1286,8 +1286,8 @@
    "extra": false
   },
   "WCDF": {
-   "close": 491.7,
-   "chg": 0.83,
+   "close": 493,
+   "chg": 1.1,
    "prev": 487.65,
    "extra": false
   },
@@ -1298,8 +1298,8 @@
    "extra": false
   },
   "CEFM": {
-   "close": 112.88,
-   "chg": 0.53,
+   "close": 112,
+   "chg": -0.26,
    "prev": 112.29,
    "extra": false
   },
@@ -1328,8 +1328,8 @@
    "extra": false
   },
   "MFSC": {
-   "close": 32.67,
-   "chg": 0.21,
+   "close": 32.66,
+   "chg": 0.18,
    "prev": 32.6,
    "extra": false
   },
@@ -1406,8 +1406,8 @@
    "extra": false
   },
   "NARE": {
-   "close": 12.64,
-   "chg": 0.64,
+   "close": 12.65,
+   "chg": 0.72,
    "prev": 12.56,
    "extra": false
   },
@@ -1454,14 +1454,14 @@
    "extra": false
   },
   "MILS": {
-   "close": 125.84,
-   "chg": 0.14,
+   "close": 125.16,
+   "chg": -0.4,
    "prev": 125.66,
    "extra": false
   },
   "NEDA": {
-   "close": 2.36,
-   "chg": 0.43,
+   "close": 2.33,
+   "chg": -0.85,
    "prev": 2.35,
    "extra": false
   },
@@ -1574,8 +1574,8 @@
    "extra": false
   },
   "PHTV": {
-   "close": 330.1,
-   "chg": 0.64,
+   "close": 324.01,
+   "chg": -1.22,
    "prev": 328,
    "extra": false
   },
@@ -1598,8 +1598,8 @@
    "extra": false
   },
   "RACC": {
-   "close": 8.24,
-   "chg": 0.0,
+   "close": 8.26,
+   "chg": 0.24,
    "prev": 8.24,
    "extra": false
   },
@@ -1616,8 +1616,8 @@
    "extra": false
   },
   "RTVC": {
-   "close": 2.51,
-   "chg": -3.09,
+   "close": 2.5,
+   "chg": -3.47,
    "prev": 2.59,
    "extra": false
   },
@@ -1646,8 +1646,8 @@
    "extra": false
   },
   "SMFR": {
-   "close": 210.99,
-   "chg": 3.08,
+   "close": 211,
+   "chg": 3.09,
    "prev": 204.68,
    "extra": false
   },
@@ -1736,8 +1736,8 @@
    "extra": false
   },
   "SCTS": {
-   "close": 466.76,
-   "chg": -0.67,
+   "close": 469.98,
+   "chg": 0.02,
    "prev": 469.89,
    "extra": false
   },
@@ -1808,8 +1808,8 @@
    "extra": false
   },
   "TRTO": {
-   "close": 0.06,
-   "chg": 3.45,
+   "close": 0.058,
+   "chg": 0.0,
    "prev": 0.058,
    "extra": false
   },
@@ -1826,8 +1826,8 @@
    "extra": false
   },
   "UPMS": {
-   "close": 9,
-   "chg": 0.0,
+   "close": 8.9,
+   "chg": -1.11,
    "prev": 9,
    "extra": false
   },
@@ -1850,8 +1850,8 @@
    "extra": false
   },
   "UEFM": {
-   "close": 407.01,
-   "chg": 2.78,
+   "close": 410.83,
+   "chg": 3.74,
    "prev": 396,
    "extra": false
   },
@@ -1868,14 +1868,14 @@
    "extra": false
   },
   "VERT": {
-   "close": 3.67,
-   "chg": -1.87,
+   "close": 3.72,
+   "chg": -0.53,
    "prev": 3.74,
    "extra": false
   },
   "WKOL": {
-   "close": 158.55,
-   "chg": 0.2,
+   "close": 160.2,
+   "chg": 1.25,
    "prev": 158.23,
    "extra": false
   },
