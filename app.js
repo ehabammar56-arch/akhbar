@@ -4193,7 +4193,7 @@
       }
     }, { passive: true });
     window.addEventListener('touchend', function () {
-      if (startY !== null && pulled > 90) { try { location.reload(); } catch (e) {} }
+      /* (٣١/١٢) اتشال: السحب لتحت مش بيعمل reload ولا بيعيد الافتتاحية */
       if (hint) hint.style.height = '0px';
       startY = null; pulled = 0;
     }, { passive: true });

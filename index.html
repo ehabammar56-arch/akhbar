@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="نبض">
 <meta name="description" content="أخبار مصر والعالم والأسواق والذهب — كل خبر بمصدره ووقته، وملخص بلغة سهلة تقولك إيه اللي حصل ونفهم إيه منه.">
 <meta name="site-built" content="2026-12-24T01:19:20+02:00">
-<meta name="site-version" content="v988">
+<meta name="site-version" content="v989">
 <title>نبض — أخبار مصر والعالم</title>
 <link rel="canonical" href="https://ehabammar56-arch.github.io/akhbar/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -140,6 +140,11 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   function i3show() {
     var el = document.getElementById('intro3');
     if (!el) return;
+    /* (٣١/١٢) الافتتاحية مرة واحدة في الجلسة — أول فتح جديد من الأيقونة يعرضها عادي */
+    try {
+      if (window.__i3forced !== true && sessionStorage.getItem('nabd.intro.done') === '1') return;
+      window.__i3forced = false;
+    } catch (e) {}
     el.classList.add('on'); el.classList.remove('out');
     i3t0 = Date.now();
     I3.pct = 0;
@@ -153,6 +158,7 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
     }, 120);
   }
   function i3done(cb) {
+    try { sessionStorage.setItem('nabd.intro.done', '1'); } catch (e) {}
     var el = document.getElementById('intro3');
     if (!el) { cb && cb(); return; }
     var waited = Date.now() - i3t0;
@@ -170,6 +176,7 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
     var el = document.getElementById('intro3');
     if (!el || el.classList.contains('on')) return;   // حماية من الدوس المتكرر
     document.documentElement.classList.remove('locked');
+    window.__i3forced = true;   /* (٣١/١٢) الدوس على «نبض» يعيد العرض الافتتاحي */
     i3show();
     i3done();
   }
@@ -366,6 +373,7 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+<style>html,body{overscroll-behavior-y:contain}body{overscroll-behavior:none}</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true">
@@ -569,6 +577,6 @@ html,body{margin:0;background:#f6f4ee;color:#0c1a1d}
   <button class="nums-tag" id="nums-tag" type="button" aria-label="أقسام الأرقام">أرقام</button>
   <div class="nums-view"><div class="nums-track" id="nums-track"></div></div>
 </div>
-<script src="app.58547b01.js"></script>
+<script src="app.159de622.js"></script>
 </body>
 </html>
