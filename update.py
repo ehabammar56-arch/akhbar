@@ -2012,6 +2012,11 @@ def main():
     breaking = merge_breaking([i for i in items if i.get("breaking")])
     breaking.sort(key=lambda i: i["published"], reverse=True)
     breaking = breaking[:12]
+    # (٣١/١٢ — طلب الأب) كل بند عاجل بيسيب سطر في لوج الـrun — السكوت التام = عطل
+    for _b in breaking:
+        print("BRK: %s · %s · %s · notify=push_send" % ((_b.get('title') or '')[:70],
+              _b.get('published'), _b.get('tab')), file=sys.stderr)
+    print("BRK total: %d بند عاجل في الإصدار" % len(breaking), file=sys.stderr)
     markets = []
     try:
         g = json.loads(get("https://api.gold-api.com/price/XAU"))
