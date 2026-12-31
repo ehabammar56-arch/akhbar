@@ -1698,6 +1698,13 @@ def final_gates():
         items = _fin.get("items") or items
     except Exception:
         pass
+    # (٣١/١٢ — قرار الأب) البند اللي لسه مفيش له تفاصيل ولا خلفية ميتنشرش أصلاً
+    _empty = [i for i in items if not i.get("details") and not i.get("background")]
+    if _empty:
+        items = [i for i in items if i.get("details") or i.get("background")]
+        d["items"] = items
+        _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("GATES: شلت %d بند بدون أي محتوى" % len(_empty), file=sys.stderr)
     det = sum(1 for i in items if i.get("details"))
     # (٣١/١٢ — قرار الأب) «بدون محتوى» = مفيش تفاصيل ولا خلفية (الشرح لوحده مش كفاية)
     none = sum(1 for i in items if not i.get("details") and not i.get("background"))
