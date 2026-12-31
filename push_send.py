@@ -223,13 +223,21 @@ def build_notice(head, it, extra_src='', url='', urgent=True):
     tabs = it.get('tabs') or ([it.get('tab')] if it.get('tab') else [])
     tnames = [TAB_AR[t] for t in tabs if t in TAB_AR]
     tail = (' · تاب ' + ' و'.join(tnames)) if tnames else ''
+    # (٣١/١٢) عنوان مقطوع بـ«..»: نقصّه عند آخر كلمة كاملة، وممنوع نكمّله من متن الخبر
+    truncated = bool(re.search(r'(\.\.|\u2026)\s*$', head))
+    if truncated:
+        head = re.sub(r'(\.\.|\u2026)+\s*$', '', head).strip()
+        head = re.sub(r'[\s،,؛;:\-]+$', '', head).strip()
     sentence = _one_sentence(it)
+    if truncated and sentence and len(head) < 25:
+        sentence = ''
     if not sentence:
         # (٢٩/١٢ — قرار الأب) مفيش خلاصة → جسم من العنوان + المصدر، مش شطب.
         # «التفاصيل في المصدر» لسه ممنوعة: ده عنوان الخبر نفسه + اسم المصدر.
         body = head + (' — ' + src if src else '') + tail
         return ('عاجل: ' + head if urgent else head), body
     body = _mag_note(head, sentence) + (' — ' + src if src else '') + tail
+    body = re.sub(r'\s*(\.\.|\u2026)+\s*', ' ', body).strip()   # (٣١/١٢) ممنوع «..» في آخر النص
     return ('عاجل: ' + head if urgent else head), body
 
 
@@ -521,9 +529,18 @@ SOFT_N = ['قبل راس', 'يكرم', 'كرم', 'احتفل', 'احتفال', '
 SOFT_RE = re.compile('|'.join(r'(?<!\w)%s(?!\w)' % re.escape(k) for k in SOFT_N))
 
 
+# (٣١/١٢) نشرات وتحليلات وتوقعات: مش أخبار عاجلة حتى لو فيها كلمة حدث
+NEWSLETTER_N = ['نشره', 'تحليل', 'توقعات', 'حصاد', 'ملخص الاسبوع', 'ابرز ما حدث', 'قراءه في',
+                'ماذا ينتظر', 'عام سعيد', 'استعدادات العام الجديد', 'مؤشرات العام', 'تقرير اسبوعي',
+                'الاسواق الاسبوعيه', 'افتتاحيه', 'المشهد الاقتصادي', 'في سطور', 'بالارقام']
+
+
 def soft_reason(head, body=''):
     """سبب تخطي الإشعار لو خبر لين، أو '' لو يستاهل يتبعت."""
     h = _nz(head)
+    # (٣١/١٢) نشرة/تحليل/توقعات: يتخطى إلا لو فيه واقعة صلبة صريحة
+    if not any(k in h for k in STRONG_N) and any(k in h for k in NEWSLETTER_N):
+        return 'نشرة/تحليل مش خبر عاجل'
     t = _nz((head or '') + ' ' + (body or ''))
     if not any(k in h for k in STRONG_N):
         m = SOFT_RE.search(h)
@@ -605,9 +622,17 @@ def main():
         if any(x.get('endpoint') == sub.get('endpoint') for x in items):
             print('already saved')
             return
-        items.append(sub)
+        # (٣١/١٢) لو الاشتراك الجديد من PWA مثبّت: اشتراكات المتصفح القديمة بتتشال
+        if (sub.get('dm') or '') == 'standalone':
+            keep = [sub] + [x for x in items if (x.get('dm') or '') == 'standalone']
+            dropped = len(items) + 1 - len(keep)
+            items = keep
+            if dropped > 0:
+                print('dropped %d old browser subscription(s)' % dropped)
+        else:
+            items.append(sub)
         save(SUBS, items)
-        print('decrypted + saved, total', len(items))
+        print('decrypted + saved, total', len(items), '| dm=%s | at=%s' % (sub.get('dm'), sub.get('at')))
         return
     if args[0] == '--add':
         sub = json.load(open(args[1], encoding='utf-8'))
@@ -1530,21 +1555,58 @@ def main():
             for it in (d.get('items') or []):
                 if it.get('url'):
                     pool.setdefault(it['url'].split('#')[0], it)
-        for raw in fresh[:3]:
+        # (٣١/١٢ — قرار إيهاب) سياسة الإشعارات: استثناءات + تجميع + فاصل ٣٠ دقيقة + سقف ٦/يوم
+        import notify_policy as NP
+        cands, blocked = [], []
+        for raw in fresh:
             url = raw['url']
             it = pool.get(url.split('#')[0]) or {}
             head = (it.get('title') or raw.get('title') or '').strip()
             if not head:
-                print('skip (no headline):', url[:60])
                 continue
-            title, body = build_notice(head, it, raw.get('source') or '', url)
-            tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
-            link = APP + '?a=' + urllib.parse.quote(url, safe='')
+            why = NP.blocked_reason(head)
+            lvl = NP.urgency(head)
+            if lvl is None:
+                blocked.append((head, why or 'مش عاجل'))
+                sent.append(url)          # يتعلم إنه اتشاف ومش هيتكرر
+                continue
+            cands.append((lvl, head, it, raw, url))
+        for head, why in blocked:
+            print('notify skip (%s): %s' % (why, head[:60]))
+        urgent = [c for c in cands if c[0] == 'urgent']
+        normal = [c for c in cands if c[0] == 'normal']
+        normal.sort(key=lambda c: NP.priority_of(c[2]))
+        if urgent:
+            batch = urgent[:3]
+            head = NP.batch_title([{'title': b[1]} for b in batch])
+            first = batch[0]
+            title, body = build_notice(first[1], first[2], first[3].get('source') or '', first[4])
+            if len(batch) > 1:
+                title = head[:120]
+                body = ' · '.join(b[1][:60] for b in batch)[:200]
+            tag = 'nabd-' + hashlib.sha1(('|'.join(b[4] for b in batch) + str(_t.time())).encode('utf-8')).hexdigest()[:12]
+            link = APP + '?a=' + urllib.parse.quote(first[4], safe='')
             if broadcast({'title': title, 'body': body, 'url': link, 'tag': tag}):
-                log_push(title, body, url)
-            sent.append(url)
+                for b in batch:
+                    log_push(b[1], body, b[4])
+                    sent.append(b[4])
+                print('breaking sent (urgent, %d مجمّع)' % len(batch))
+            else:
+                print('breaking urgent broadcast failed')
+        elif normal:
+            ok, why = NP.normal_send_allowed()
+            if not ok:
+                print('notify hold (%s): %s' % (why, normal[0][1][:60]))
+            else:
+                lvl, head, it, raw, url = normal[0]
+                title, body = build_notice(head, it, raw.get('source') or '', url)
+                tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
+                link = APP + '?a=' + urllib.parse.quote(url, safe='')
+                if broadcast({'title': title, 'body': body, 'url': link, 'tag': tag}):
+                    log_push(title, body, url)
+                    sent.append(url)
+                    print('breaking sent (normal 1)')
         save(SENT, sent[-500:])
-        print('breaking sent', len(fresh[:3]))
         return
     print(__doc__)
 
