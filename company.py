@@ -47,7 +47,9 @@ def call(url, tok=None, data=None, cap=REQ_CAP):
     def _do():
         h = dict(UA)
         if tok:
-            h["Authorization"] = "Bearer " + tok
+            # (٣١/١٢) المصدر غيّر الهيدر: بقى بيقرأ التوكن من `token` مش من Bearer.
+            # الـBearer بقى بيرجّع 403 Invalid Token — ده اللي أوقف التحديث من ١٦:١٢.
+            h["token"] = tok
         if data is not None:
             h["Content-Type"] = "application/json"
             req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=h, method="POST")
