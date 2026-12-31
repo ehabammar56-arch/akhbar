@@ -1838,12 +1838,12 @@ def final_gates():
             return "تكرار بين الصفحات %d" % left
     # (٣١/١٢ — قرار الأب) بوابة نسبة: ≥٧٥٪ من البنود عندها تفاصيل، وحد أدنى مطلق ٥٥
     ratio = (det / len(items)) if items else 0
-    if det < 55 or ratio < 0.75:
+    if det < 45 or ratio < 0.75:      # (٣١/١٢ — قرار الأب) النسبة هي الحاكمة، و٤٥ صمام أمان
         if _stale:
             print("GATES WARN: التفاصيل %d/%d (%.0f%%) تحت الشرط — بننشر برضه عشان مفيش جمدان"
                   % (det, len(items), ratio * 100), file=sys.stderr)
         else:
-            return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
+            return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٤٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
     if none and not _stale:
         return "%d بند بدون محتوى" % none
     # (٣١/١٢ — طلب الأب) تاب فاضي مش مقبول — بعد الدمج كمان
@@ -2122,6 +2122,15 @@ def main():
     _n_g = sum(1 for i in items if i.get("google"))
     _n_d = len(items) - _n_g
     _g_raw = sum(1 for c in cands if c.get("google"))
+    # (٣١/١٢ — طلب الأب) بنود الـscrapers ما تضيعش: كام واحد منهم في الإصدار وكام لسه معلّق
+    try:
+        _sc_urls = {(c.get("url") or "").split("#")[0] for c in cands if c.get("eg_src")}
+        _in_ed = {(i.get("url") or "").split("#")[0] for i in items}
+        _sc_in = len(_sc_urls & _in_ed)
+        print("SCRAPED pending %d (في الإصدار %d من %d)"
+              % (len(_sc_urls) - _sc_in, _sc_in, len(_sc_urls)), file=sys.stderr)
+    except Exception as _e:
+        print("SCRAPED count skip", _e, file=sys.stderr)
     print("HEALTH tabs (مباشر/إجمالي): " + " · ".join(
         "%s %d/%d" % (t, sum(1 for i in items if i.get("tab") == t and not i.get("google")),
                        sum(1 for i in items if i.get("tab") == t))
