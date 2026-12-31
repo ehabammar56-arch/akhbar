@@ -4071,7 +4071,7 @@
       return wd >= 0 && wd <= 4 && mins >= 600 && mins < 960;
     } catch (e) { return false; }
   }
-  function _staleLimit() { return _marketHours() ? 15 : 25; }
+  function _staleLimit() { return _marketHours() ? 20 : 180; }
   function showUpdated(iso) {
     if (!iso) { updatedEl.hidden = true; return; }
     updatedEl.innerHTML = '';
@@ -4093,7 +4093,7 @@
       b.type = 'button';
       b.textContent = 'حدّث';
       b.style.cssText = 'margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer';
-      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); try { location.reload(); } catch (e) {} });
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); try { if (refreshBtn) refreshBtn.click(); else location.reload(); } catch (e) { try { location.reload(); } catch (e2) {} } });
       updatedEl.appendChild(b);
     }
     updatedEl.hidden = false;
