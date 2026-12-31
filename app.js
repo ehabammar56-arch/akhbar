@@ -912,13 +912,15 @@
   function shownAbove() {
     var seen = {};
     var titles = [];
+    var sums = [];
     seen.__titles = titles;
+    seen.__sums = sums;                 /* (٣١/١٢) الملخصات في قايمة لوحدها: مقارنتها بالعنوان بالاحتواء كانت بتخفي تابات كاملة */
     function add(it) {
       if (!it) return;
       var k = storyKey(it); if (k) seen[k] = 1;
       var t = nrmKey(it.title); if (t) seen['t:' + t] = 1;
       if (it.title) titles.push(String(it.title));
-      if (it.summary) titles.push(String(it.summary));
+      if (it.summary) sums.push(String(it.summary));
     }
     top3Items().forEach(add);
     var _m = (data && data.breaking_manual) || [];
@@ -934,7 +936,25 @@
     for (var i = 0; i < list.length; i++) {
       if (sameTitle(it.title, list[i], SAME_STORY_SIM)) return true;
     }
+    /* (٣١/١٢) عنوان قصير جوه ملخص طويل كان بيتحسب «نفس الخبر» بالاحتواء ويختفي —
+       هنا نقارن بـJaccard بس، فالملخص الطويل مش هيبلع عنوان مستقل */
+    var sums = (seen && seen.__sums) || [];
+    for (var j = 0; j < sums.length; j++) {
+      if (_jacSim(it.title, sums[j]) >= SAME_STORY_SIM) return true;
+    }
     return false;
+  }
+  function _jacSim(a, b) {
+    var A = _words(a), B = _words(b);
+    if (A.length < 3 || B.length < 3) return 0;
+    var sa = {}, sb = {}, inter = 0;
+    A.forEach(function (w) { sa[w] = 1; });
+    B.forEach(function (w) { sb[w] = 1; });
+    var ua = Object.keys(sa), ub = Object.keys(sb);
+    ua.forEach(function (w) { if (sb[w]) inter++; });
+    if (inter < 3) return 0;
+    var uni = ua.length + ub.length - inter;
+    return uni ? inter / uni : 0;
   }
   function top3Items() {
     if (!data || !data.items) return [];
