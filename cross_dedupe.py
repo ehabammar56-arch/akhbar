@@ -51,6 +51,7 @@ def same_story(a, b):
 def _sort_key(it):
     # (٣١/١٢) عند التكرار نمسك النسخة اللي فيها تفاصيل حقيقية الأول، بعدين العاجل، بعدين الأحدث
     return (1 if (it.get('details') or '').strip() else 0,
+            0 if it.get('google') else 1,      # (٣١/١٢) الفيد المباشر يكسب على جوجل عند نفس الخبر
             1 if it.get('breaking') else 0,
             it.get('published') or '')
 
