@@ -70,6 +70,58 @@ def eg_club(name):
     return ''
 
 
+CARD_RE = re.compile(r"<li id='m_\d+' class=\"item ([^\"]+)\" title=\"مباراة (.+?) و (.+?) فى (.+?)\">(.*?)</li>", re.S)
+STATE_AR = {'Playing': 'جارية', 'Finished': 'انتهت', 'NotStarted': 'لم تبدأ'}
+
+
+def parse_cards(html):
+    """(٣١/١٢ — طلب الأب) الحالة والنتيجة من كارت الماتش نفسه:
+    class="item Playing|Finished|NotStarted" + team1Score/team2Score."""
+    out = []
+    for m in CARD_RE.finditer(html or ''):
+        cls, home, away, league, blk = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+        state = 'لم تبدأ'
+        for k, v in STATE_AR.items():
+            if k in cls:
+                state = v
+        s1 = re.search(r'class="team1Score">\s*(\d+)', blk)
+        s2 = re.search(r'class="team2Score">\s*(\d+)', blk)
+        score = ''
+        if s1 and s2 and state != 'لم تبدأ':
+            score = '%s - %s' % (s1.group(1), s2.group(1))
+        # الوقت من الكارت نفسه (05:10 م) والحالة من status-badge
+        tb = re.search(r'class="match-time">\s*([^<]*)<', blk)
+        tt = (tb.group(1) or '').strip() if tb else ''
+        time24 = ''
+        tm2 = re.match(r'(\d{1,2}):(\d{2})\s*([مص])', tt)
+        if tm2:
+            try:
+                time24 = to24(tm2.group(1), tm2.group(2), tm2.group(3))
+            except Exception:
+                time24 = ''
+        sb = re.search(r'class="status-badge">\s*([^<]*)<', blk)
+        st_text = (sb.group(1) or '').strip() if sb else ''
+        if state == 'لم تبدأ' and st_text and st_text not in ('لم تبدأ',):
+            state = st_text
+        out.append({'home': home.strip(), 'away': away.strip(), 'league': league.strip(),
+                    'state': state, 'score': score, 'time': time24})
+    return out
+
+
+def overlay_states(matches, cards):
+    idx = {(norm_team(c['home']), norm_team(c['away'])): c for c in cards}
+    n = 0
+    for m in matches:
+        c = idx.get((norm_team(m.get('home')), norm_team(m.get('away'))))
+        if not c:
+            continue
+        m['state'] = c['state']
+        if c.get('score'):
+            m['score'] = c['score']
+        n += 1
+    return n
+
+
 def parse_today(html):
     ls = lines_of(html)
     comp, out = '', []
@@ -171,7 +223,33 @@ def main():
     doc = {'generated_at': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
            'source': 'btolat.com', 'league': 'الدوري المصري', 'today': [], 'matches': []}
     try:
-        allm = parse_today(get(TODAY_URL))
+        _html = get(TODAY_URL)
+        _cards0 = parse_cards(_html)
+        if _cards0:
+            # (٣١/١٢ — طلب الأب) الكروت فيها الحالة والنتيجة والوقت — بنبني منها مباشرة
+            allm = [{'home': c['home'], 'away': c['away'], 'league': c['league'],
+                     'state': c['state'], 'score': c.get('score') or '', 'time': c.get('time') or '',
+                     'date': today.isoformat(),
+                     'eg': bool(eg_club(c['home']) or eg_club(c['away']))} for c in _cards0]
+        else:
+            allm = parse_today(_html)
+        # (٣١/١٢) الحالة والنتيجة من كروت الماتشات — كانت الحالة ثابتة «لم تبدأ» للكل
+        _cards = parse_cards(_html)
+        _n = overlay_states(allm, _cards)
+        print('egfixtures states: %d/%d ماتش اتقرأ منهم الحالة · %s' % (
+            _n, len(allm), ' · '.join('%s %s %s' % (c['home'], c['state'], c.get('score') or '') for c in _cards[:5])),
+            file=sys.stderr)
+        # أي ماتش عدّى وقته المعلن ١٥ دقيقة ولسه «لم تبدأ» = عيب لازم يبان
+        _now = datetime.datetime.now()
+        for m in allm:
+            try:
+                _t = datetime.datetime.strptime(m.get('time') or '', '%H:%M').replace(
+                    year=_now.year, month=_now.month, day=_now.day)
+                if (_now - _t).total_seconds() > 15 * 60 and m.get('state') == 'لم تبدأ':
+                    print('WARN match_state: %s × %s بدأت %s ومافيش حالة' % (m.get('home'), m.get('away'), m.get('time')),
+                          file=sys.stderr)
+            except Exception:
+                pass
         doc['all'] = allm
         doc['today'] = enrich([dict(m) for m in allm if m.get('eg')])
         doc['date'] = today.isoformat()
@@ -192,18 +270,24 @@ def main():
         prev = None
     if prev and prev.get('date') == doc.get('date'):
         for key in ('today', 'all'):
-            seen = {(norm_team(m.get('home')), norm_team(m.get('away')), m.get('time')) for m in (doc.get(key) or [])}
+            seen = {(norm_team(m.get('home')), norm_team(m.get('away'))) for m in (doc.get(key) or [])}
             merged = list(doc.get(key) or [])
+            _byk = {(norm_team(x.get('home')), norm_team(x.get('away'))): x for x in merged}
             for m in (prev.get(key) or []):
-                k = (norm_team(m.get('home')), norm_team(m.get('away')), m.get('time'))
+                k = (norm_team(m.get('home')), norm_team(m.get('away')))
                 if k not in seen:
                     seen.add(k)
                     merged.append(m)
+                else:
+                    # (٣١/١٢) الماتش الجاري المصدر مش بيبعت وقته — بنكمّل وقت النسخة السابقة
+                    cur = _byk.get(k)
+                    if cur is not None and not (cur.get('time') or '').strip() and (m.get('time') or '').strip():
+                        cur['time'] = m['time']
             doc[key] = merged
     for key in ('today', 'all', 'matches'):
         _out, _seen = [], set()
         for m in (doc.get(key) or []):
-            k = (norm_team(m.get('home')), norm_team(m.get('away')), m.get('time') or m.get('date'))
+            k = (norm_team(m.get('home')), norm_team(m.get('away')))
             if k in _seen:
                 continue
             _seen.add(k)
