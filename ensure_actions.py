@@ -96,6 +96,34 @@ def _sandbox_primary():
     return day == _d.datetime.now().astimezone().strftime("%Y-%m-%d")
 
 
+EG_MAX_MIN = 30.0
+
+
+def _eg_guard():
+    """(٣١/١٢ — طلب الأب) egfixtures.json مش بيتعمل في الوركفلوه خالص — بيتعمل بس جوه
+    publish_all.py، وده مش من خطوات update.yml. فبرّه دورات النشر بيفضل واقف ساعات.
+    الحاجز: لو عدّى ٣٠ دقيقة، بنبنيه هنا وبننشره، وبنكتب WARN."""
+    import subprocess
+    try:
+        a = _age_min("egfixtures.json")
+    except Exception as e:
+        print("eg guard fail", str(e)[:60])
+        return
+    if a is None or a <= EG_MAX_MIN:
+        return
+    print("WARN egfixtures عمره %.0f دقيقة (>%.0f) — إعادة بناء ونشر" % (a, EG_MAX_MIN), flush=True)
+    _log("WARN EG_STALE %.0f min — rebuild" % a)
+    try:
+        rc = subprocess.call([sys.executable, os.path.join(HERE, "egfixtures.py")],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=100)
+        print("egfixtures rebuild rc=%d" % rc, flush=True)
+        if rc == 0:
+            _rc2 = subprocess.call([sys.executable, os.path.join(HERE, "push_data.py")], timeout=115)
+            print("egfixtures push rc=%d" % _rc2, flush=True)
+    except Exception as e:
+        print("eg rebuild fail", str(e)[:80])
+
+
 def main():
     tok = None
     try:
@@ -103,6 +131,10 @@ def main():
     except Exception:
         print("no token — skip dispatch")
         return 0
+    try:
+        _eg_guard()
+    except Exception as _e:
+        print("eg guard skip", str(_e)[:60])
     if _sandbox_primary() and "--force" not in sys.argv:
         print("guard: الساندبوكس هو المصدر النهاردة (٣ runs معلّقة) — مفيش dispatch")
         return 0
