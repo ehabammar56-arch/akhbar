@@ -12,11 +12,12 @@ from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo("Africa/Cairo")
 BASE = "https://www.mubasher.info/api/v1/tadawuly"
+HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
       "Accept": "application/json", "Origin": "https://www.mubasher.info", "Referer": "https://www.mubasher.info/"}
 
 PREV_PATH = "/downloads/egynews/company.json"
-CYCLE_BUDGET = 95.0      # ثانية — بعدها مبيبدأش شركة جديدة
+CYCLE_BUDGET = 70.0      # ثانية — بعدها مبيبدأش شركة جديدة
 REQ_CAP = 12.0            # سقف لكل طلب
 BATCH = 35
 SAVE_EVERY = 5
@@ -101,6 +102,16 @@ def main():
     t0 = time.time()
     deadline = t0 + CYCLE_BUDGET
     allsyms = [i["sym"] for i in json.load(open("/downloads/egynews/stocks_list.json", encoding="utf-8"))["items"]]
+    # رموز اتأكد إن الـAPI مش عنده بروفايل ليها (شطب/إيقاف) — بتتشال من الدورة بدل ما تحجز مكان شركة حقيقية
+    km_path = os.path.join(HERE, ".missing_symbols.json")
+    try:
+        km = set(json.load(open(km_path, encoding="utf-8")))
+    except Exception:
+        km = set()
+    n_km = len([x for x in allsyms if x in km])
+    allsyms = [x for x in allsyms if x not in km]
+    if n_km:
+        print("skip %d رمز مالوش بروفايل" % n_km, file=sys.stderr)
     n_all = max(1, len(allsyms))
     cur_path = "/home/sandbox/.vault/company_cursor"
     try:
@@ -114,15 +125,37 @@ def main():
     except Exception:
         pass
 
-    tok = call(BASE + "/auth/tadawuly/guest-login", data={})["data"]["token"]
-    prof = call(BASE + "/lookup/companyProfiles?page=0&size=500", tok)["data"]
+    # (٣١/١٢) الـAPI بيرمي 403 على تسجيل الدخول لما يزعّل — بنعيد ٣ مرات
+    # وبعدها بنخرج من غير ما نلمس company.json (النسخة القديمة تفضل على اللايف).
+    tok = None
+    for _try in range(3):
+        try:
+            tok = call(BASE + "/auth/tadawuly/guest-login", data={})["data"]["token"]
+            break
+        except Exception as _e:
+            print("company login fail %d: %s" % (_try + 1, str(_e)[:60]), file=sys.stderr)
+            time.sleep(6 + _try * 6)
+    if not tok:
+        print("company: الدخول محجوب (403) — company.json القديم بيفضل مكانه", file=sys.stderr)
+        return 2
+    prof = None
+    for _try in range(3):
+        try:
+            prof = call(BASE + "/lookup/companyProfiles?page=0&size=500", tok)["data"]
+            break
+        except Exception as _e:
+            print("company profiles fail %d: %s" % (_try + 1, str(_e)[:60]), file=sys.stderr)
+            time.sleep(6 + _try * 6)
+    if not prof:
+        print("company: قائمة الشركات محجوبة (403) — company.json القديم بيفضل مكانه", file=sys.stderr)
+        return 2
     by_sym = {p["symbol"]: p for p in prof if p.get("symbol")}
     out, missing, fails, timeouts, done = {}, 0, 0, 0, 0
 
-    def one(s):
-        if time.time() > deadline:
+    def one(s, _map=None, _force=False):
+        if not _force and time.time() > deadline:
             return s, None, "deadline"
-        p = by_sym.get(s)
+        p = (_map or by_sym).get(s)
         if not p:
             return s, None, "missing"
         cid = p["id"]
@@ -168,10 +201,12 @@ def main():
         return s, {"name": p.get("companyName") or "", "id": cid,
                    "disclosures": items, "statements": stmts}, None
 
+    missing_syms = []
     with ThreadPoolExecutor(max_workers=3) as ex:
         for s, val, err in ex.map(one, syms):
             if err == "missing":
                 missing += 1
+                missing_syms.append(s)
             elif err == "deadline":
                 pass
             elif err == "timeout":
@@ -184,10 +219,55 @@ def main():
             if done % SAVE_EVERY == 0 and out:
                 _save(out)
 
+    # محاولة تانية: الـlookup بيرجع قايمة بروفايلات ناقصة أحيانًا — نعيد القراءة بعد وقفة قصيرة
+    missing2 = 0
+    if missing_syms:
+        merged = dict(by_sym)
+        left_syms = list(missing_syms)
+        for rnd in range(3):
+            if not left_syms or time.time() - t0 > 95:
+                break
+            time.sleep(6)
+            try:
+                prof2 = call(BASE + "/lookup/companyProfiles?page=0&size=500", tok)["data"]
+                by2 = {p["symbol"]: p for p in prof2 if p.get("symbol")}
+            except Exception:
+                by2 = {}
+            merged.update(by2)
+            retry = [x for x in left_syms if x in merged]
+            print("retry %d: missing %d/%d (profiles %d -> %d)" %
+                  (rnd + 1, len(retry), len(left_syms), len(by_sym), len(merged)), file=sys.stderr)
+            if retry:
+                with ThreadPoolExecutor(max_workers=3) as ex:
+                    for s2, val, err in ex.map(lambda x: one(x, merged, True), retry):
+                        if val and val.get("disclosures"):
+                            out[s2] = val
+            left_syms = [x for x in left_syms if x not in out]
+        missing2 = len(left_syms)
+        gone = [x for x in left_syms if x not in merged]
+        if gone:
+            try:
+                try:
+                    cur = set(json.load(open(km_path, encoding="utf-8")))
+                except Exception:
+                    cur = set()
+                cur.update(gone)
+                json.dump(sorted(cur), open(km_path, "w", encoding="utf-8"), ensure_ascii=False)
+            except Exception:
+                pass
+        if missing2:
+            left = sorted(x for x in missing_syms if x not in out)
+            try:
+                with open(os.path.join(HERE, ".findings.txt"), "a", encoding="utf-8") as f:
+                    f.write("[%s] company.py: missing=%d بعد المحاولتين — فضلوا على بياناتهم القديمة: %s\n" %
+                            (datetime.datetime.now(CAIRO).strftime("%Y-%m-%d %H:%M"), missing2, ",".join(left[:40])))
+            except Exception:
+                pass
+
     total = _save(out)
-    print("company.json %d companies, %d disclosures, missing=%d fails=%d timeouts=%d batch=%d/%.0fs" %
+    print("company.json %d companies, %d disclosures, missing=%d missing_after_retry=%d fails=%d timeouts=%d batch=%d/%.0fs" %
           (total, sum(len(v["disclosures"]) for v in _load_prev().values()),
-           missing, fails, timeouts, len(syms), time.time() - t0), file=sys.stderr)
+           missing, missing2, fails, timeouts, len(syms), time.time() - t0), file=sys.stderr)
 
 
 if __name__ == "__main__":
