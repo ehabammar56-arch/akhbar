@@ -2133,8 +2133,11 @@ def main():
         _sc_urls = {(c.get("url") or "").split("#")[0] for c in cands if c.get("eg_src")}
         _in_ed = {(i.get("url") or "").split("#")[0] for i in items}
         _sc_in = len(_sc_urls & _in_ed)
-        print("SCRAPED pending %d (في الإصدار %d من %d)"
-              % (len(_sc_urls) - _sc_in, _sc_in, len(_sc_urls)), file=sys.stderr)
+        _pool_urls = {(c.get("url") or "").split("#")[0] for c in pool if c.get("eg_src")}
+        _cands_urls = {(c.get("url") or "").split("#")[0] for c in cands if c.get("eg_src")}
+        print("SCRAPED pending %d (في الإصدار %d من %d) · في الـpool %d · في الـcands %d"
+              % (len(_sc_urls) - _sc_in, _sc_in, len(_sc_urls), len(_pool_urls), len(_cands_urls)),
+              file=sys.stderr)
     except Exception as _e:
         print("SCRAPED count skip", _e, file=sys.stderr)
     print("HEALTH tabs (مباشر/إجمالي): " + " · ".join(
