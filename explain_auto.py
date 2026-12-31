@@ -90,6 +90,14 @@ def cut_title_prefix(title, summ):
 
 
 def build_khulasa(it):
+    # (٣١/١٢ — طلب الأب) «نفهم إيه» = شرح المصطلح/الميكانيزم، مش نسخة من ملخص الخبر.
+    try:
+        import terms as _tm
+        _mech = _tm.explain(it.get('title'), it.get('summary'), it.get('details'))
+        if _mech:
+            return _mech
+    except Exception:
+        pass
     title = clean(it.get('title'))
     summ = clean(it.get('summary'))
     src = it.get('source') or 'المصدر'
