@@ -51,6 +51,12 @@ DIRECT = [
     ("https://www.vetogate.com/rss", "فيتو", "egypt", -2),
     ("https://madamasr.com/ar/feed/", "مدى مصر", "egypt", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=1", "اليوم السابع — حوادث", "egypt", 0),
+    # (٣١/١٢ — طلب إيهاب) فيدات حوادث مصرية إضافية: العاجل المصري لازم يتغذى من أكتر من مصدر
+    ("https://www.elbalad.news/rss.aspx?cat=1", "صدى البلد — كل الأخبار", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=6", "اليوم السابع — مصر", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=8", "اليوم السابع — حوادث ومحافظات", "egypt", 0),
+    ("https://www.almasryalyoum.com/rss/accidents", "المصري اليوم — حوادث", "egypt", 0),
+    ("https://www.vetogate.com/rss", "فيتو — حوادث", "egypt", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=298", "اليوم السابع رياضة", "sport", 0),
     ("https://arabic.rt.com/rss/sport/", "RT عربية رياضة", "sport", 0),
     ("https://www.france24.com/ar/sport/rss", "فرانس 24 رياضة", "sport", 0),
