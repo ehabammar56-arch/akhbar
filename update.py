@@ -693,6 +693,10 @@ def build_item(c, curated):
     summ = clean(dejunk_summary(summ, title))
     if is_dirty(title) or is_dirty(summ) or not title:
         return _drop("dirty")          # نص مكسور ما ينشرش
+    # (٣١/١٢ — طلب الأب) بند من غير أي محتوى (لا ملخص ولا نص مقال) مبياخدش مكان في التاب:
+    # كان بيتاخد وبعدين البوابة ترميه، فتاب مصر ينزل من ٢٠ لـ١٠.
+    if not summ and not (art_text or "").strip():
+        return _drop("empty")
     kh = clean(cur.get("khulasa") or "")
     dl = clean(cur.get("dalala") or "")
     if (kh or dl) and not explain_matches(title, kh, dl, summ):
