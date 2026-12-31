@@ -150,7 +150,7 @@ def content_gate():
         pass
     # (٣١/١٢) الأساس المُلزم هو رقم الأب: ٦٢ تفاصيل. الأساس المحفوظ بيسجّل الأعلى بس مش بيقفل النشر.
     # (٣١/١٢ — قرار الأب) نسبة ≥٧٥٪ وحد أدنى ٥٥ بدل الرقم الثابت ٦٢
-    need = max(55, int(round(total * 0.75)))
+    need = max(45, int(round(total * 0.75)))   # (٣١/١٢ — قرار الأب) النسبة هي الحاكمة، ٤٥ صمام أمان
     if det < need or none > 0:
         print('publish_all: PUBLISH GATE BLOCKED — details=%d (الأساس %d) · بدون محتوى=%d من %d' % (det, need, none, total), flush=True)
         return False
@@ -248,6 +248,15 @@ def main():
         rc = subprocess.call([sys.executable, os.path.join(HERE, 'numbers.py')],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print('numbers.py rc=%d %.1fs' % (rc, time.time() - t0), flush=True)
+    # (٣١/١٢ — طلب الأب) ماتشات مصر بتتجدد في كل دورة نشر — كانت بتتولد بس لما أشغّلها بإيدي
+    # فبقيت قديمة ٢٣٠ دقيقة والريبو بيكومّت النسخة القديمة.
+    try:
+        _t1 = time.time()
+        _rcf = subprocess.call([sys.executable, os.path.join(HERE, 'egfixtures.py')],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=70)
+        print('egfixtures.py rc=%d %.1fs' % (_rcf, time.time() - _t1), flush=True)
+    except Exception as _e:
+        print('egfixtures skip', str(_e)[:60], flush=True)
     # (٣١/١٢) بوابة النشر: أي بند فيه «التفاصيل في المصدر» أو «اقرأ الخبر» في أي حقل = مرفوض.
     # البوابة بتصلح الملخص من الخلفية/متن الخبر الأول، ولو مقدرتش بترفض البند من النشر.
     try:
