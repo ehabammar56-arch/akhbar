@@ -4525,6 +4525,7 @@
           chips.appendChild(el('span', 'bks-chip', _ar ? _rt : ('حوالي ' + _rt)));
         }
         if (en) chips.querySelectorAll('span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
+        if ((sm.words || 0) >= 700) chips.appendChild(el('span', 'bks-chip', 'ملخص كامل ✓ · ' + sm.words + ' كلمة'));
         if (chips.childNodes.length) body.appendChild(chips);
         if (sm.whoFor) body.appendChild(el('p', 'bks-who', sm.whoFor));
         (sm.sections || []).forEach(function (sec) {
@@ -4545,6 +4546,14 @@
             list.appendChild(row);
           });
           body.appendChild(list);
+        }
+        if ((sm.quotes || []).length) {
+          body.appendChild(el('h4', 'bks-h', 'اقتباسات'));
+          sm.quotes.forEach(function (q) {
+            var qq = el('p', 'bks-quote', '«' + q + '»');
+            qq.style.cssText = 'border-inline-start:3px solid var(--accent,#0f766e);padding-inline-start:10px;margin:6px 0;font-style:normal;opacity:.95';
+            body.appendChild(qq);
+          });
         }
         if (sm.take) {
           body.appendChild(el('h4', 'bks-h', 'الخلاصة'));
@@ -4584,11 +4593,23 @@
     var totalEl = el('p', 'bk-total', '');
     totalEl.style.cssText = 'margin:2px 0 10px;font-size:.78rem;color:var(--muted)';
     head.appendChild(totalEl);
+    function fullCount() {
+      var n = 0, tot = 0;
+      ['ar', 'en'].forEach(function (l) {
+        var doc = booksDocs[l]; if (!doc) return;
+        tot += doc.books.length;
+        var sums = bookSums[l] || {};
+        doc.books.forEach(function (b) { var s2 = sums[b.slug || b.title]; if (s2 && (s2.words || 0) >= 700) n++; });
+      });
+      return { n: n, tot: tot };
+    }
     function paintTotal() {
       var a = booksDocs.ar ? booksDocs.ar.books.length : 0;
       var e = booksDocs.en ? booksDocs.en.books.length : 0;
       if (!a && !e) return;
-      totalEl.textContent = (a + e) + ' كتاب · ' + a + ' عربي · ' + e + ' إنجليزي';
+      var f = fullCount();
+      totalEl.textContent = (a + e) + ' كتاب · ' + a + ' عربي · ' + e + ' إنجليزي' +
+        (f.tot ? ' · ملخصات كاملة: ' + f.n + ' من ' + f.tot : '');
     }
     page.appendChild(head);
     feedEl.appendChild(page);
@@ -4674,6 +4695,12 @@
             var meta = (b.author || '') + (b.year ? ' · ' + b.year : '');
             if (meta) card.appendChild(el('p', 'bk-meta', meta));
             if (b.why) card.appendChild(el('p', 'bk-why', b.why));
+            var _sm = (bookSums[lang] || {})[b.slug || b.title];
+            if (_sm && (_sm.words || 0) >= 700) {
+              var fb = el('span', 'bk-full', 'ملخص كامل ✓ · ' + _sm.words + ' كلمة');
+              fb.style.cssText = 'display:inline-block;margin:2px 0 4px;font-size:.68rem;font-weight:800;color:#0f766e';
+              card.appendChild(fb);
+            }
             if (b.level) card.appendChild(el('span', 'bk-lvl lvl-' + bookLevelKey(b.level), b.level));
             var acts = el('div', 'bk-acts');
             var bA = document.createElement('a');
@@ -4715,6 +4742,7 @@
       }
     });
     ['ar', 'en'].forEach(function (l) {
+      loadBookSums(l).then(function () { paintTotal(); });
       loadBooks(l).then(function () {
         var cx = countEls[l];
         if (cx && booksDocs[l]) cx.textContent = booksDocs[l].books.length + (l === 'en' ? ' books' : ' كتاب');
