@@ -3497,6 +3497,8 @@
       function pairKey(h, a) { return (h || '') + '×' + (a || ''); }
       function mRow(m, showLeague) {
         var sc = scores[pairKey(m.home, m.away)];
+        /* (٣١/١٢ — طلب الأب) صف مفيهوش وقت ولا حالة ولا نتيجة = صف مكسور، يتشال */
+        if (!sc && !String(m.time || '').trim() && !String(m.state || '').trim() && !String(m.score || '').trim()) return null;
         var started = !!(sc && sc.value && !sc.kickoff && !/مابدأش/.test(sc.state || '') && !/مابدأش/.test(sc.note || ''));
         var row = el('div', 'lb-match');
         row.appendChild(el('div', 'lb-main', teamEN(m.home) + ' × ' + teamEN(m.away)));
@@ -3505,11 +3507,10 @@
            جارية/انتهت + النتيجة من المصدر، ولو مفيش نتيجة يبان الوقت زي ما هو */
         var _ms = matchState(m);
         var _mtxt = (_ms === 'live' ? 'جارية' : (_ms === 'finished' ? 'انتهت' : ''));
+        var _sc = String(m.score || '').replace(/\s*-\s*/, '-');
         var _val = started ? sc.value : (m.time || '');
         if (!started && _mtxt) {
-          _val = (m.score && (_ms === 'live' || _ms === 'finished'))
-            ? (m.score + ' · ' + _mtxt)
-            : ((m.time || '') + (_mtxt ? ' · ' + _mtxt : ''));
+          _val = ((m.time || '') ? (m.time + ' · ') : '') + _mtxt + (_sc ? ' ' + _sc : '');
         }
         var mv = el('span', 'lb-val', _val);
         mv.appendChild(matchDot(_ms));
@@ -3548,7 +3549,8 @@
         c.appendChild(head);
         if (subtitle) c.appendChild(el('div', 'lb-sub lb-comp-sub', subtitle));
         var list = el('div', 'lb-matches');
-        items.forEach(function (m) { list.appendChild(mRow(m, !!badge)); });
+        items.forEach(function (m) { var _r = mRow(m, !!badge); if (_r) list.appendChild(_r); });
+        if (!list.children.length) return null;
         c.appendChild(list);
         return c;
       }
@@ -3582,14 +3584,17 @@
       }
       var nToday = egToday.length + groups.reduce(function (a, g) { return a + g.items.length; }, 0);
       head0.textContent = 'ماتشات ' + (dstr || 'النهاردة') + ' · ' + nToday + ' ماتش · بتوقيت القاهرة';
+      var _bx;
       if (egToday.length) {
-        rail.appendChild(mBox('الأندية المصرية', 'مصري', egToday));
+        _bx = mBox('الأندية المصرية', 'مصري', egToday);
+        if (_bx) rail.appendChild(_bx);
       } else if (egNext.length) {
         var near = egNext.slice(0, 3);
-        rail.appendChild(mBox('الدوري المصري', 'الجولة الجاية', near,
-          (egNext[0].round || '') + ' — أقرب ' + near.length + ' ماتشات'));
+        _bx = mBox('الدوري المصري', 'الجولة الجاية', near,
+          (egNext[0].round || '') + ' — أقرب ' + near.length + ' ماتشات');
+        if (_bx) rail.appendChild(_bx);
       }
-      groups.forEach(function (g) { rail.appendChild(mBox(g.league, '', g.items)); });
+      groups.forEach(function (g) { var _b = mBox(g.league, '', g.items); if (_b) rail.appendChild(_b); });
       if (!rail.children.length) return null;
       var wrapS = el('div', 'lstrip-wrap');
       wrapS.appendChild(head0);
