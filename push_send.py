@@ -1315,14 +1315,21 @@ def main():
             for _u, _x in _cover.items():
                 if _u in _logged:
                     continue
-                _am = _age_of(_x)
+                # (٣١/١٢ — طلب الأب) سطر واحد بسبب واحد واضح، ممنوع «مرصود» من غير سبب
+                if _quiet:
+                    _why1 = 'محجوب — ساعات هدوء'
+                elif _brk_today >= BRK_DAILY_CAP:
+                    _why1 = 'محجوب — سقف اليوم (%d)' % BRK_DAILY_CAP
+                elif _brk_hour >= BRK_HOURLY_CAP:
+                    _why1 = 'محجوب — سقف الساعة (%d)' % BRK_HOURLY_CAP
+                else:
+                    _why1 = 'مرفوض — مش حدث عاجل'
                 _new.append({'ts': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
                              'ed': EDITION_TS,
-                             'title': '(مرصود) ' + (_x.get('title') or '')[:80],
-                             'body': 'مرصود: بند عاجل في الإصدار ومفيش له سطر — عمره %s دقيقة؛ السبب: دخل الإصدار بعد آخر دورة' %
-                                     (('%.0f' % _am) if _am is not None else '؟'),
-                             'url': _u, 'skipped': 'مرصود — لسه مااتنظرش'})
-                _REASON_COUNTS['مرصود — لسه مااتنظرش'] = _REASON_COUNTS.get('مرصود — لسه مااتنظرش', 0) + 1
+                             'title': (_x.get('title') or '')[:80],
+                             'body': _why1,
+                             'url': _u, 'skipped': _why1})
+                _REASON_COUNTS[_why1] = _REASON_COUNTS.get(_why1, 0) + 1
             if _new:
                 save(PUSHLOG, (_rows0 + _new)[-600:])
                 try:
@@ -1331,7 +1338,7 @@ def main():
                              cwd='/tmp', check=False, capture_output=True, timeout=60)
                 except Exception:
                     pass
-                print('COVERAGE: %d بند عاجل كان من غير سطر — اتكتب له سطر «مرصود»' % len(_new), flush=True)
+                print('COVERAGE: %d بند عاجل كان من غير سطر — اتكتب له سبب واضح' % len(_new), flush=True)
         except Exception as _e:
             print('COVERAGE fail', str(_e)[:60], flush=True)
         # قاعدة الأب (٢٨/١٢ ١:٥٩ص): كل بند عاجل في الإصدار لازم سطر.
@@ -1393,6 +1400,10 @@ def main():
                 if _hh and any(_hh in t for t in _t2):
                     continue
                 _unlogged += 1
+            _cap_blocked = sum(v for k, v in _REASON_COUNTS.items() if k.startswith('محجوب — سقف'))
+            _rejected = sum(v for k, v in _REASON_COUNTS.items() if k.startswith('مرفوض'))
+            print('عاجل: شاف %d · بعت %d · محجوب بالسقف %d · مرفوض %d' %
+                  (len(cands), sent_now, _cap_blocked, _rejected), flush=True)
             print('AUDIT breaking=%d urgent=%d news=%d deferred=%d logged=%d missing=%d urgent_late=%d urgent_unlogged=%d' %
                   (len(cands), _urgent_sent, _normal_sent, _deferred, len(cands) - len(_miss), len(_miss),
                    _urgent_late, _unlogged))
