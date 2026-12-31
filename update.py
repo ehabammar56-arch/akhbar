@@ -1799,6 +1799,24 @@ def main():
     print("explain: real %d | filled %d | fallback numbers %d · timeout3h %d · floor %d · reinject %d | deferred %d | published %d" % (
         _explain_stats["real"], _explain_stats["filled"], _explain_stats["numbers"], _explain_stats["timeout"],
         _explain_stats["floor"], _explain_stats["reinject"], _explain_stats["deferred"], len(items)), file=sys.stderr)
+    # (٣١/١٢) ممنوع ننشر بند من غير «نفهم إيه» أو بجملة مقطوعة من أولها — كان بيطلع كارت
+    # وإشعار بيبدأوا في نص الكلام («6.1 درجات … USGS).»).
+    _fx = 0
+    for _it in (payload.get("items") or []):
+        _kh = (_it.get("khulasa") or "").strip()
+        _frag = bool(re.match(r'^[\)\]\»"\.,،؛]', _kh)) or bool(
+            re.match(r'^\d+(?:[.,]\d+)?\s*(?:في|من|على|درجات|كم|كيلو|متر|%|شخص|قتيل|مصاب|عام|سنة|جنيه|دولار)', _kh))
+        if _kh and not _frag:
+            continue
+        _alt = (_it.get("summary") or "").strip()
+        _first = re.split(r'(?<=[.!؟])\s+', re.sub(r"\s+", " ", _alt))[0] if _alt else ""
+        if len(_first) >= 25 and not re.match(r'^[\)\]\»"\.,،؛]', _first):
+            _it["khulasa"] = _first
+        else:
+            _it["khulasa"] = explain_fallback(_it.get("source"))
+        _fx += 1
+    if _fx:
+        print("explain fixed (frag/empty)", _fx, file=sys.stderr)
     json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     try:
         import subprocess
