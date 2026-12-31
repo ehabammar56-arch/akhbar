@@ -931,6 +931,8 @@ def main():
         except Exception:
             _sent_24h = 0
         # (٣١/١٢ — طلب الأب) كام «عاجل» اتبعت النهاردة؟ السقف ١٠.
+        # (٣١/١٢ — طلب الأب) عدّاد دائم: pushlog بيتقص عند ٦٠٠ سطر فالعدّاد كان بينزل لوحده.
+        _BRKCOUNT = os.path.join(HERE, '.brk_count.json')
         _brk_today = 0
         _brk_hour = 0
         _blocked_cap = 0
@@ -957,6 +959,12 @@ def main():
                         pass
         except Exception:
             _brk_today = 0
+        try:
+            _bc = json.load(open(_BRKCOUNT, encoding='utf-8'))
+            if (_bc.get('date') or '') == datetime.date.today().isoformat():
+                _brk_today = max(_brk_today, int(_bc.get('n') or 0))
+        except Exception:
+            pass
         _processed = set(_merged_away)
         for it in cands:
             url = it['url']
@@ -1198,6 +1206,13 @@ def main():
             if _ok:
                 log_push(title, body, url)
                 sent_now += 1
+                try:
+                    _n0 = _brk_today + sent_now
+                    json.dump({'date': datetime.date.today().isoformat(), 'n': _n0,
+                               'last': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()},
+                              open(_BRKCOUNT, 'w', encoding='utf-8'), ensure_ascii=False)
+                except Exception:
+                    pass
                 if title.startswith('عاجل:'):
                     _urgent_sent += 1
                 else:
