@@ -122,6 +122,54 @@ JUNK_BODY = re.compile(r'صورة أرشيفية|صور(?:ة)? أرشيف|تصو
                        r'جميع الحقوق محفوظة|\bA A\b|^وزارة الخارجية المصرية\s*-')
 
 
+def _balanced(t):
+    """يقفل أي قوس/علامة اتفتحت واتقفلت غلط (٣١/١٢ — إشعار جاوة طلع «USGS).» من غير فتح)."""
+    pairs = [('(', ')'), ('[', ']'), ('«', '»'), ('"', '"')]
+    out = t
+    for op, cl in pairs:
+        if out.count(cl) > out.count(op):
+            # قووس قافلة زيادة: نشيل الزيادة من الأول
+            extra = out.count(cl) - out.count(op)
+            for _ in range(extra):
+                i = out.find(cl)
+                if i < 0:
+                    break
+                out = (out[:i] + out[i + 1:]).strip()
+        elif out.count(op) > out.count(cl):
+            out = out + cl * (out.count(op) - out.count(cl))
+    return out
+
+
+def _starts_mid(t):
+    """جملة مقطوعة من أولها: بتبدأ برقم/قوس قافل/علامة، أو فيها قوس قافل من غير فتح."""
+    t = (t or '').strip()
+    if not t:
+        return True
+    if re.match(r'^[\d\)\]\»"\.,،؛]', t):
+        return True
+    return False
+
+
+def _cut_sentence(t, limit=140):
+    """قطع عند نهاية جملة أو فاصلة — مش في نص جملة ولا جوه قوس."""
+    t = re.sub(r'\s+', ' ', t).strip()
+    if len(t) <= limit:
+        return _balanced(t)
+    # أول جملة كاملة لو مش أطول من الحد
+    parts = re.split(r'(?<=[.!؟])\s+', t)
+    if parts and len(parts[0]) >= 25 and (len(parts[0]) <= limit or len(parts[0]) <= 180):
+        return _balanced(parts[0])
+    # أطول بند ينتهي بفاصلة/وقف قبل الحد
+    window = t[:limit]
+    cut = max(window.rfind('،'), window.rfind('؛'), window.rfind(':'))
+    if cut >= 60:
+        return _balanced(window[:cut].rstrip()) + '…'
+    cut2 = window.rfind(' ')
+    if cut2 >= 40:
+        return _balanced(window[:cut2].rstrip()) + '…'
+    return _balanced(t)
+
+
 def _one_sentence(it):
     for key in ('khulasa', 'summary'):
         t = re.sub(r'\s+', ' ', (it.get(key) or '')).strip()
@@ -129,12 +177,40 @@ def _one_sentence(it):
             continue   # «التفاصيل في المصدر» مش جسم حقيقي — إيهاب رفضه
         if JUNK_BODY.search(t):
             continue   # تعليق صورة/حقوق — مش محتوى
-        if len(t) >= 25:
-            cut = re.split(r'(?<=[.!؟])\s', t)[0]
-            if len(cut) > 140:
-                cut = cut[:140].rsplit(' ', 1)[0] + '…'
-            return cut
+        if len(t) < 25:
+            continue
+        if _starts_mid(t):
+            # (٣١/١٢) خلاصة مقطوعة من أولها → ناخد أول جملة من الملخص الكامل
+            alt = re.sub(r'\s+', ' ', (it.get('summary') or '')).strip()
+            if len(alt) >= 25 and not _starts_mid(alt):
+                t = alt
+            else:
+                continue
+        return _cut_sentence(t)
     return ''
+
+
+def _mag_note(title, body):
+    """رقمين متضادين في نفس الإشعار: لو العنوان فيه قوة زلزال والمتن فيه رقم تاني،
+    نكتب مصدر الرقم التاني صريح بدل ما يبانوا غلط (طلب الأب ٣١/١٢ ٥:١٩ص)."""
+    try:
+        mt = re.findall(r'بقوة\s*([0-9]+(?:[.,][0-9]+)?)', title or '')
+        mb = re.findall(r'بقوة\s*([0-9]+(?:[.,][0-9]+)?)', body or '')
+        if not mt or not mb:
+            return body
+        a = mt[0].replace('،', '.')
+        b = mb[0].replace('،', '.')
+        if a == b:
+            return body
+        # لو المتن أصلاً بينسب الرقم لجهة (USGS)، مفيش داعي نكرر — النسبة نفسها بتفرّق الرقمين
+        if 'USGS' in (body or ''):
+            return body
+        note = ' · (المصدر التاني سجّلها %s)' % b
+        if note in body:
+            return body
+        return body + note
+    except Exception:
+        return body
 
 
 def build_notice(head, it, extra_src='', url='', urgent=True):
@@ -153,7 +229,7 @@ def build_notice(head, it, extra_src='', url='', urgent=True):
         # «التفاصيل في المصدر» لسه ممنوعة: ده عنوان الخبر نفسه + اسم المصدر.
         body = head + (' — ' + src if src else '') + tail
         return ('عاجل: ' + head if urgent else head), body
-    body = sentence + (' — ' + src if src else '') + tail
+    body = _mag_note(head, sentence) + (' — ' + src if src else '') + tail
     return ('عاجل: ' + head if urgent else head), body
 
 

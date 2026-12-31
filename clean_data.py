@@ -2,6 +2,7 @@
 """تنظيف بيانات نبض: يفك الـentities، يشيل الوسوم، يمنع النص الإنجليزي وأي رسالة تقنية، ويوحّد أسماء المصادر."""
 import json, re, html, os, sys
 
+FRAG_FIXED = 0
 SOURCE_MAP = {
     "www.alghad.tv": "قناة الغد", "alghad.tv": "قناة الغد",
     "Euronews": "يورونيوز", "Reuters": "رويترز", "Goal.com": "جول",
@@ -23,6 +24,55 @@ JUNK = re.compile(
     r"(\bcopy (?:the )?link\b|\bgetty images\b|\bphoto\s*:\s*[A-Za-z]+|\bimage\s*:\s*[A-Za-z]+|"
     r"video ad feedback|\bread more\b|\badvertisement\b|\bsubscribe\b|\bsign in\b|\blog ?in\b|\bshare\b|"
     r"شارك الخبر|أضف تعليق|اقرأ أيضا|اقرأ أيضاً|تابعنا على|إعلان|نسخة للطباعة)", re.I)
+
+
+# (٣١/١٢) جملة مقطوعة من أولها: بتبدأ برقم أو قوس قافل. بند «جاوة» طلع «6.1 درجات …
+# USGS).» كخلاصة، فالكارت والإشعار كانوا بيبدأوا في نص الكلام. بنعيد بناءها من الملخص.
+_MID = re.compile(r'^[\)\]\»"\.,،؛]')
+_DIGIT_FRAG = re.compile(r'^\d+(?:[.,]\d+)?\s*(?:في|من|على|درجات|كم|كيلو|متر|%|بالمية|شخص|قتيل|مصاب|عام|سنة|جنيه|دولار)')
+
+def _balanced(t):
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    for op, cl in (('(', ')'), ('[', ']'), ('«', '»')):
+        if t.count(cl) > t.count(op):
+            for _ in range(t.count(cl) - t.count(op)):
+                i = t.find(cl)
+                if i < 0:
+                    break
+                t = (t[:i] + t[i + 1:]).strip()
+        elif t.count(op) > t.count(cl):
+            t = t + cl * (t.count(op) - t.count(cl))
+    return t
+
+def _is_frag(t):
+    t = (t or '').strip()
+    return bool(_MID.match(t) or _DIGIT_FRAG.match(t))
+
+FALLBACK_PREFIX = "التفاصيل في المصدر"
+
+def ensure_explain(it):
+    """(٣١/١٢) كل كارت لازم يبقى فيه سطر «نفهم إيه»: لو الخلاصة فاضية نكتب الاحتياطي المتفق عليه."""
+    if (it.get('khulasa') or '').strip():
+        return 0
+    it['khulasa'] = '%s — %s.' % (FALLBACK_PREFIX, it.get('source') or 'المصدر')
+    return 1
+
+def fix_fragment(it):
+    kh = it.get('khulasa') or ''
+    if kh and not _is_frag(kh):
+        it['khulasa'] = _balanced(kh)
+        return 0
+    sm = (it.get('summary') or '').strip()
+    first = ''
+    if sm and not _is_frag(sm):
+        first = re.split(r'(?<=[.!؟])\s+', re.sub(r'\s+', ' ', sm))[0]
+    if len(first) >= 25:
+        it['khulasa'] = _balanced(first)
+        return 1
+    # مفيش بديل سليم: نسيبها زي ما هي (جملة غريبة أهون من خانة فاضية — كل كارت لازم يبقى فيه «نفهم إيه»)
+    if kh:
+        it['khulasa'] = _balanced(kh)
+    return 0
 
 def clean_text(t):
     if not isinstance(t, str):
@@ -96,6 +146,12 @@ def clean_list(items):
         if c is None:
             dropped += 1
         else:
+            try:
+                global FRAG_FIXED
+                FRAG_FIXED += fix_fragment(c)
+                FRAG_FIXED += ensure_explain(c)
+            except Exception:
+                pass
             out.append(c)
     return out, dropped
 
