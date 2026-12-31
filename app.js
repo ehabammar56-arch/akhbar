@@ -3678,7 +3678,15 @@
     if (activeTab === 'books') { renderBooks(); return; }
     if (activeTab === 'info') { renderInfo(); return; }
     renderBreaking();
-    if (activeTab === 'stocks') { renderStocksTab(); return; }
+    if (activeTab === 'stocks') {
+      renderStocksTab();
+      try {
+        var stS = liveStrip('stocks');
+        var mnS = document.getElementById('main');
+        if (stS && mnS) mnS.insertBefore(stS, mnS.firstChild);
+      } catch (e) {}
+      return;
+    }
     if (activeTab === 'global') { renderWorld(); }
     if (view === 'saved') { renderSaved(); return; }
     var oldStrip = document.querySelector('#main > .lstrip');
