@@ -29,6 +29,11 @@ QUERIES = [
     ("الدوري المصري", "sport"), ("الأهلي والزمالك", "sport"), ("منتخب مصر كرة القدم", "sport"),
     ("الدوري الإنجليزي", "sport"), ("دوري أبطال أوروبا", "sport"),
 ]
+# (٣١/١٢ — طلب الأب) الاستعلامات بتتوزّع على ٤ دورات: كل run بيسأل ربع الاستعلامات بس،
+# بدل ٤١ استعلام كل ١٠ دقايق — ده اللي كان بيجيب ٥٠٣ من جوجل نيوز.
+QUERY_ROTATION = 4
+_ALL_QUERIES = list(QUERIES)
+
 DIRECT = [
     ("https://www.alborsaanews.com/feed", "جريدة البورصة", "markets", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=297", "اليوم السابع — اقتصاد وبورصة", "markets", 0),
@@ -689,7 +694,7 @@ def build_item(c, curated):
         print("explain mismatch dropped:", title[:50], file=sys.stderr)
         kh = ""
         dl = ""
-    return {"tab": c["tab"], "title": title,
+    return {"tab": c["tab"], "title": title, "google": bool(c.get("google")),
             "summary": summ,
             "khulasa": kh,
             "dalala": dl,
@@ -1770,9 +1775,59 @@ def main():
         curated = json.load(open(cp, encoding="utf-8"))
 
     cands = []
+    # (٣١/١٢ — طلب الأب) الفيدات المباشرة الأول وقبل جوجل نيوز: النشرة تبقى مستقلة عن جوجل.
+    def one_feed(spec):
+        u, src, tab, off = spec
+        try:
+            return [(src, tab, off, it) for it in parse_rss(get(u, timeout=10))]
+        except Exception as e:
+            return [("__err__", src, str(e)[:60], None)]
+
+    _feed_counts = {}
+    _direct_n = 0
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for chunk in ex.map(one_feed, DIRECT):
+            for src, tab, off, it in chunk:
+                if src == "__err__":
+                    print("feed fail", tab, off, file=sys.stderr)
+                    continue
+                it["tab"] = tab; it["google"] = False; it["src"] = src; it["off"] = off
+                cands.append(it)
+                _direct_n += 1
+                _feed_counts[src] = _feed_counts.get(src, 0) + 1
+    print("FEEDS direct: %d بند من %d فيد (شغال %d)"
+          % (_direct_n, len(DIRECT), len(_feed_counts)), file=sys.stderr)
+    if _feed_counts:
+        print("FEEDS per-source: " + " · ".join(
+            "%s %d" % (k, v) for k, v in sorted(_feed_counts.items(), key=lambda x: -x[1])),
+            file=sys.stderr)
+
+    # (٣١/١٢ — طلب الأب) توزيع الاستعلامات على ٤ دورات + backoff ٣٠ دقيقة لأي 429/503،
+    # وجوجل نيوز يتخطى تمامًا لو الفيدات المباشرة كفاية.
+    _bo = {}
+    try:
+        _bo = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8")).get("q_backoff") or {}
+    except Exception:
+        _bo = {}
+    _nowts = NOW.timestamp()
+    _bo = {k: v for k, v in _bo.items() if isinstance(v, (int, float)) and v > _nowts}
+    _bo_new = {}
+    _rot = int(_nowts // 600) % QUERY_ROTATION
+    _sel = [q for _i, q in enumerate(_ALL_QUERIES) if _i % QUERY_ROTATION == _rot]
+    _bo_skipped = [q for q in _sel if _bo.get(q[0])]
+    _sel = [q for q in _sel if not _bo.get(q[0])]
+    if _direct_n >= 60:
+        print("GOOGLE SKIP: الفيدات المباشرة جابت %d بند — مش محتاجين جوجل نيوز الدورة دي"
+              % _direct_n, file=sys.stderr)
+        _sel = []
+    QUERIES[:] = _sel
+    print("QUERIES: دورة %d/%d · %d استعلام من %d · متخطّى بـbackoff %d"
+          % (_rot + 1, QUERY_ROTATION, len(_sel), len(_ALL_QUERIES), len(_bo_skipped)),
+          file=sys.stderr)
     # (٢٩/١٢ — قرار الأب) ٣ إعادات بتباعد أسّي على 503/429 بدل ما المصدر يفشل من أول موجة،
     # والاستعلامات بتتوزّع على دفعات صغيرة بينها وقفة بدل ما ١٥ مصدر يضربوا جوجل في ٤٠ ثانية.
-    _RETRY_DELAYS = (2, 6, 12)
+    _RETRY_DELAYS = ()   # (٣١/١٢) محاولة واحدة: الفشل بيروح backoff ٣٠ دقيقة بدل ٤ محاولات ورا بعض
     _Q_T0 = time.time()
     _Q_BUDGET = 150.0   # سقف زمني لمرحلة الاستعلامات كلها — الإعادات ما تعلّقش الـrun
     def _transient(msg):
@@ -1815,7 +1870,10 @@ def main():
                 for tab, it in chunk:
                     if tab == "__err__":
                         print("q fail", it[0], it[1], file=sys.stderr)
-                        _failed.append(it[0])
+                        if _transient(it[1]):
+                            _bo_new[it[0]] = _nowts + 1800   # ٣٠ دقيقة برة الدورات
+                        else:
+                            _failed.append(it[0])
                         continue
                     it["tab"] = tab; it["google"] = True; cands.append(it)
 
@@ -1836,23 +1894,6 @@ def main():
         except Exception as _e:
             print("q retry skip", _e, file=sys.stderr)
 
-    # الفيدات المباشرة بالتوازي: 30 فيد ورا بعض كان بيخلي الدورة تتعدى الدقيقتين
-    def one_feed(spec):
-        u, src, tab, off = spec
-        try:
-            return [(src, tab, off, it) for it in parse_rss(get(u, timeout=10))]
-        except Exception as e:
-            return [("__err__", src, str(e)[:60], None)]
-
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for chunk in ex.map(one_feed, DIRECT):
-            for src, tab, off, it in chunk:
-                if src == "__err__":
-                    print("feed fail", tab, off, file=sys.stderr)
-                    continue
-                it["tab"] = tab; it["google"] = False; it["src"] = src; it["off"] = off
-                cands.append(it)
 
     # فلترة وتوحيد العناوين
     seen = set(); pool = []
@@ -1881,7 +1922,8 @@ def main():
             if not tab_ok(c, tab): continue
             by_src.setdefault(norm_src(c["src"]) or "مصادر أخرى", []).append(c)
         for k in by_src:
-            by_src[k].sort(key=score_of, reverse=True)
+            # (٣١/١٢) الفيدات المباشرة الأول — جوجل نيوز مكمّل بس
+            by_src[k].sort(key=lambda c: (1 if c.get("google") else 0, -score_of(c)))
         order = sorted(by_src, key=lambda k: score_of(by_src[k][0]), reverse=True)
         taken = {k: 0 for k in order}
         got = 0
@@ -1928,6 +1970,12 @@ def main():
     items.sort(key=lambda i: i["published"], reverse=True)
     _pre_gate_n = len(items)
     _pre_gate_srcs = len({i.get("source") for i in items})
+    _n_g = sum(1 for i in items if i.get("google"))
+    _n_d = len(items) - _n_g
+    _g_raw = sum(1 for c in cands if c.get("google"))
+    print("HEALTH: مباشر %d (%.0f%%) · جوجل %d · إجمالي %d · مصادر %d · فيدات شغالة %d/%d · جوجل خام %d بند من %d استعلام"
+          % (_n_d, (100.0 * _n_d / len(items)) if items else 0.0, _n_g, len(items), _pre_gate_srcs,
+             len(_feed_counts), len(DIRECT), _g_raw, len(QUERIES)), file=sys.stderr)
     items, _deferred_items, _explain_stats, _explain_log = apply_explain_gate(items)
     breaking = merge_breaking([i for i in items if i.get("breaking")])
     breaking.sort(key=lambda i: i["published"], reverse=True)
@@ -1964,6 +2012,8 @@ def main():
                "explain": _explain_stats, "explain_log": _explain_log,
                "deferred": _deferred_items,
                "items": items}
+    # (٣١/١٢) حالة الـbackoff بتتنقل للدورة الجاية جوه news.json (الوركفلوه بيكومّته).
+    payload["q_backoff"] = {k: v for k, v in dict(_bo, **_bo_new).items() if v > _nowts}
     clean_data.clean_news(payload)
     dg_n = build_digest()
     try:
