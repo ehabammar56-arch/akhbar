@@ -2071,7 +2071,7 @@ def main():
         _left.sort(key=lambda c: (1 if c.get("google") else 0, -score_of(c)))
         _added = 0
         for c in _left:
-            if len(items) >= 70:
+            if len(items) >= 80:
                 break
             if not tab_ok(c, c["tab"]):
                 continue
@@ -2321,8 +2321,8 @@ def main():
     # فكان كل run بيرجّع التفاصيل لصفر ويمسح شغلنا.
     try:
         import subprocess as _sp
-        _sp.run([sys.executable, os.path.join(HERE, 'details.py')], timeout=170,
-                env=dict(os.environ, DETAILS_BUDGET='45', DETAILS_MAX='80'),
+        _sp.run([sys.executable, os.path.join(HERE, 'details.py')], timeout=240,
+                env=dict(os.environ, DETAILS_BUDGET='90', DETAILS_MAX='95'),
                 stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
         payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
         items = payload.get("items", items)
