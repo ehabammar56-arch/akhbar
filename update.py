@@ -1684,6 +1684,12 @@ def final_gates():
         left = 0
         print("GATES cross_dedupe skip %s" % str(e)[:60], file=sys.stderr)
 
+    # (٣١/١٢) الأرقام بتتحسب من الملف النهائي بعد cross_dedupe، مش من قايمة قبل التنضيف
+    try:
+        _fin = _j.load(open(path, encoding="utf-8"))
+        items = _fin.get("items") or items
+    except Exception:
+        pass
     det = sum(1 for i in items if i.get("details"))
     none = sum(1 for i in items if not i.get("details") and not i.get("background")
                and not (i.get("khulasa") or "").strip())
