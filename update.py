@@ -2048,7 +2048,10 @@ def main():
             by_src[k].sort(key=lambda c: (1 if c.get("google") else 0, -score_of(c)))
         # (٣١/١٢ — طلب الأب) المصادر اللي فيها بنود مباشرة بتاخد الدور الأول،
         # فجوجل يبقى مكمّل فعلاً (كان بياخد نص البنود لأن أسماء ناشريه كتير).
-        order = sorted(by_src, key=lambda k: (0 if any(not c.get("google") for c in by_src[k]) else 1,
+        # (٣١/١٢) بنود صفحات الأقسام (scrapers) بتاخد أول الأدوار — كانت بتتزحم بره
+        # حصة التاب لأن المصادر المباشرة كتير.
+        order = sorted(by_src, key=lambda k: (0 if any(c.get("eg_src") for c in by_src[k])
+                                              else (1 if any(not c.get("google") for c in by_src[k]) else 2),
                                               -score_of(by_src[k][0])))
         taken = {k: 0 for k in order}
         got = 0
