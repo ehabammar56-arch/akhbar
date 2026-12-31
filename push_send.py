@@ -941,6 +941,7 @@ def main():
             import notify_policy as _NP
             _quiet = _NP.quiet_hours()
         except Exception:
+            _NP = None
             _quiet = False
         try:
             _today = datetime.datetime.now().astimezone().date().isoformat()
@@ -1181,6 +1182,13 @@ def main():
                 _deferred += 1
                 log_push('(مؤجل) ' + title[:80], 'اتأجل: سقف اليوم (%d إشعار في ٢٤ ساعة)' % DAILY_CAP, url,
                          skipped_reason='مؤجل — سقف اليوم')
+                continue
+            # (٣١/١٢ — قرار الأب) العاجل = حدث كبير بس. أي بند مش «حدث» بيروح أهم الأخبار
+            # والموجز الثابت، مش push.
+            if _NP is not None and _NP.urgency(head) != 'urgent':
+                log_push('(مؤجل) ' + title[:80],
+                         'مش حدث عاجل — رايح أهم الأخبار والموجز الثابت', url,
+                         skipped_reason='مش حدث عاجل')
                 continue
             if _quiet:
                 log_push('(مؤجل) ' + title[:80],
