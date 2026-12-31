@@ -26,9 +26,26 @@ def sents(t):
     parts = re.split(r'(?<=[.!؟])\s+|\n+', (t or '').strip())
     return [p.strip() for p in parts if len(p.strip()) > 12]
 
+def share(a, b):
+    """نسبة الكلمات المشتركة (بعد شيل الوقف) من أصغر الحقلين — مقياس الأب."""
+    A, B = toks(a), toks(b)
+    if not A or not B:
+        return 0.0
+    return len(A & B) / min(len(A), len(B))
+
+
+def grams(t, n=5):
+    w = norm(t).split()
+    return set(tuple(w[i:i + n]) for i in range(max(0, len(w) - n + 1)))
+
+
 def pair_score(a, b):
-    """أقصى تشابه بين أي جملة من a وأي جملة من b، مع كشف التطابق الحرفي."""
+    """أقصى تشابه بين أي جملة من a وأي جملة من b، مع كشف التطابق الحرفي.
+    (٣١/١٢ — طلب الأب) الحد ٣٥٪ كلمات مشتركة أو مقطع ٥ كلمات متتالية متطابق."""
     best, why = 0.0, ''
+    g = grams(a) & grams(b)
+    if g:
+        return 1.0, 'مقطع ٥ كلمات متطابق: ' + ' '.join(next(iter(g)))
     sa, sb = sents(a), sents(b)
     for x in sa:
         nx = norm(x)
@@ -40,12 +57,12 @@ def pair_score(a, b):
             if j > best:
                 best, why = j, 'تشابه %.0f%% — %s ⟷ %s' % (j * 100, x[:35], y[:35])
     # تشابه عام بين الحقلين
-    gj = jac(a, b)
-    if gj > best:
-        best, why = gj, 'تشابه عام %.0f%% بين الحقلين' % (gj * 100)
+    sh = share(a, b)
+    if sh > best:
+        best, why = sh, 'كلمات مشتركة %.0f%% بين الحقلين' % (sh * 100)
     return best, why
 
-def check_item(it, limit=0.7):
+def check_item(it, limit=0.35):
     det = it.get('details') or ''
     out = []
     for field, label in (('khulasa', 'نفهم إيه'), ('dalala', 'الدلالة ليك')):
@@ -57,7 +74,7 @@ def check_item(it, limit=0.7):
             out.append({'field': field, 'label': label, 'score': round(sc, 2), 'why': why})
     return out
 
-def audit(path='news.json', limit=0.7, verbose=True):
+def audit(path='news.json', limit=0.35, verbose=True):
     d = json.load(open(path, encoding='utf-8'))
     items = d.get('items') or []
     bad = []
