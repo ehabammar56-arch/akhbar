@@ -5400,7 +5400,7 @@
 
   function loadEg() {
     if (egFix) return Promise.resolve(egFix);
-    return fetch('egfixtures.json?t=' + Date.now(), { cache: 'no-store' })
+    return fetch('egfixtures.json?b=969&t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP'); return r.json(); })
       .then(function (d) { egFix = d; if (activeTab === 'sport' && view === 'feed') render(); })
       .catch(function () {});
