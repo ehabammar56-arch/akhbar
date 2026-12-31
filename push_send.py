@@ -913,7 +913,9 @@ def main():
         NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
         CYCLE_CAP = 3                # (٢٩/١٢) أقصى عدد إشعارات في الدورة — مش ضرب نار
         DAILY_CAP = 40               # (٢٩/١٢ م٢ — طلب إيهاب) السقف ٣٠ مش ١٥
-        BRK_DAILY_CAP = 10           # (٣١/١٢ — طلب الأب) العاجل ١٠ في اليوم بالكتير. مش بيتحايل عليه.
+        # (٣١/١٢ — قرار الأب) العاجل: ١ في الساعة و٨ في اليوم بالكتير. مش بيتحايل عليه.
+        BRK_DAILY_CAP = 8
+        BRK_HOURLY_CAP = 1
         # كام إشعار اتبعت فعليًا في آخر ٢٤ ساعة؟ (السطور المعلّمة skipped/deduped مش إرسال)
         _sent_24h = 0
         try:
@@ -930,6 +932,7 @@ def main():
             _sent_24h = 0
         # (٣١/١٢ — طلب الأب) كام «عاجل» اتبعت النهاردة؟ السقف ١٠.
         _brk_today = 0
+        _brk_hour = 0
         _blocked_cap = 0
         # (٣١/١٢ — طلب الأب) ساعات هدوء: ممنوع push من ٢٣:٠٠ لـ٠٧:٠٠
         try:
@@ -946,6 +949,12 @@ def main():
                 # بتسجل في .daily_log مش هنا)، فالسقف بيتحسب على الكل — مش على العنوان بس.
                 if (_r.get('ts') or '').startswith(_today):
                     _brk_today += 1
+                    try:
+                        if (datetime.datetime.now().astimezone()
+                                - datetime.datetime.fromisoformat(_r.get('ts'))).total_seconds() < 3600:
+                            _brk_hour += 1
+                    except Exception:
+                        pass
         except Exception:
             _brk_today = 0
         _processed = set(_merged_away)
@@ -1171,11 +1180,17 @@ def main():
                          skipped_reason='ساعات هدوء')
                 continue
             # (٣١/١٢ — طلب الأب) سقف العاجل ١٠/يوم: فوق كده مبيتبعتش — بيروح أهم الأخبار والمواعيد المجدولة
-            if (_brk_today + sent_now) >= BRK_DAILY_CAP:
+            if (_brk_hour + sent_now) >= BRK_HOURLY_CAP:
                 _blocked_cap += 1
                 log_push('(محجوب) ' + title[:80],
-                         'محجوب: سقف العاجل %d/يوم — بيروح أهم الأخبار والمواعيد المجدولة' % BRK_DAILY_CAP,
-                         url, skipped_reason='محجوب — سقف العاجل اليومي')
+                         'محجوب: سقف الساعة (%d عاجل/ساعة) — بيروح أهم الأخبار والمواعيد المجدولة' % BRK_HOURLY_CAP,
+                         url, skipped_reason='محجوب — سقف الساعة')
+                continue
+            if _brk_today >= BRK_DAILY_CAP:
+                _blocked_cap += 1
+                log_push('(محجوب) ' + title[:80],
+                         'محجوب: سقف اليوم (%d عاجل/يوم) — بيروح أهم الأخبار والمواعيد المجدولة' % BRK_DAILY_CAP,
+                         url, skipped_reason='محجوب — سقف اليوم')
                 continue
             tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
             link = APP + '?a=' + urllib.parse.quote(url, safe='')
@@ -1193,8 +1208,8 @@ def main():
                          skipped_reason='فشل الإرسال')
         save(SENT, sent[-800:])
         print('breaking sent %d | deduped %d | skipped %d | candidates %d' % (sent_now, deduped, skipped, len(cands)))
-        print('breaking candidates %d → sent %d (سقف %d/يوم) · محجوب بالسقف %d · النهاردة قبل الدورة %d'
-              % (len(cands), sent_now, BRK_DAILY_CAP, _blocked_cap, _brk_today), flush=True)
+        print('breaking candidates %d → sent %d (سقف %d/ساعة · %d/يوم) · محجوب بالسقف %d · النهاردة قبل الدورة %d · آخر ساعة %d'
+              % (len(cands), sent_now, BRK_HOURLY_CAP, BRK_DAILY_CAP, _blocked_cap, _brk_today, _brk_hour), flush=True)
         # (٢٩/١٢ — طلب الأب) سطر واحد: SENT مقابل المتخطي وأسباب الشطب
         try:
             _reasons = dict(_REASON_COUNTS)
