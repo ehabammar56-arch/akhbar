@@ -913,6 +913,7 @@ def main():
         NORMAL_CAP = 3               # أقصى عدد «خبر عادي» في الدورة الواحدة
         CYCLE_CAP = 3                # (٢٩/١٢) أقصى عدد إشعارات في الدورة — مش ضرب نار
         DAILY_CAP = 40               # (٢٩/١٢ م٢ — طلب إيهاب) السقف ٣٠ مش ١٥
+        BRK_DAILY_CAP = 10           # (٣١/١٢ — طلب الأب) العاجل ١٠ في اليوم بالكتير. مش بيتحايل عليه.
         # كام إشعار اتبعت فعليًا في آخر ٢٤ ساعة؟ (السطور المعلّمة skipped/deduped مش إرسال)
         _sent_24h = 0
         try:
@@ -927,6 +928,18 @@ def main():
                     pass
         except Exception:
             _sent_24h = 0
+        # (٣١/١٢ — طلب الأب) كام «عاجل» اتبعت النهاردة؟ السقف ١٠.
+        _brk_today = 0
+        _blocked_cap = 0
+        try:
+            _today = datetime.datetime.now().astimezone().date().isoformat()
+            for _r in load(PUSHLOG, []):
+                if _r.get('skipped') or _r.get('deduped'):
+                    continue
+                if (_r.get('ts') or '').startswith(_today) and (_r.get('title') or '').startswith('عاجل'):
+                    _brk_today += 1
+        except Exception:
+            _brk_today = 0
         _processed = set(_merged_away)
         for it in cands:
             url = it['url']
@@ -1144,6 +1157,13 @@ def main():
                 log_push('(مؤجل) ' + title[:80], 'اتأجل: سقف اليوم (%d إشعار في ٢٤ ساعة)' % DAILY_CAP, url,
                          skipped_reason='مؤجل — سقف اليوم')
                 continue
+            # (٣١/١٢ — طلب الأب) سقف العاجل ١٠/يوم: فوق كده مبيتبعتش — بيروح أهم الأخبار والمواعيد المجدولة
+            if head.startswith('عاجل') and (_brk_today + sent_now) >= BRK_DAILY_CAP:
+                _blocked_cap += 1
+                log_push('(محجوب) ' + title[:80],
+                         'محجوب: سقف العاجل %d/يوم — بيروح أهم الأخبار والمواعيد المجدولة' % BRK_DAILY_CAP,
+                         url, skipped_reason='محجوب — سقف العاجل اليومي')
+                continue
             tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
             link = APP + '?a=' + urllib.parse.quote(url, safe='')
             _ok = broadcast({'title': title[:120], 'body': body[:220], 'url': link, 'tag': tag})
@@ -1160,6 +1180,8 @@ def main():
                          skipped_reason='فشل الإرسال')
         save(SENT, sent[-800:])
         print('breaking sent %d | deduped %d | skipped %d | candidates %d' % (sent_now, deduped, skipped, len(cands)))
+        print('breaking candidates %d → sent %d (سقف %d/يوم) · محجوب بالسقف %d · النهاردة قبل الدورة %d'
+              % (len(cands), sent_now, BRK_DAILY_CAP, _blocked_cap, _brk_today), flush=True)
         # (٢٩/١٢ — طلب الأب) سطر واحد: SENT مقابل المتخطي وأسباب الشطب
         try:
             _reasons = dict(_REASON_COUNTS)
