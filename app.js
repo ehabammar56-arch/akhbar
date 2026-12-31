@@ -398,7 +398,13 @@
   function clock(iso) {
     var d = new Date(iso); if (isNaN(d.getTime())) return '';
     var h = d.getHours(), m = d.getMinutes();
-    return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+    var hm = (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+    // (٣١/١٢ — طلب إيهاب) أي خبر مش من النهاردة لازم يبان معاه التاريخ مش الوقت بس
+    var n = new Date();
+    if (d.getFullYear() !== n.getFullYear() || d.getMonth() !== n.getMonth() || d.getDate() !== n.getDate()) {
+      return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' · ' + hm;
+    }
+    return hm;
   }
   // تنظيف أي بقايا من المصدر: فواصل زيادة، فراغات، إنجليزي ملزوق
   var AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -1059,14 +1065,25 @@
     var names = brkTabs(b).map(function (t) { return BRK_TAB_AR[t] || ''; }).filter(function (x) { return !!x; });
     return names.join(' و');
   }
+  var BRK_WINDOW_MS = 6 * 3600 * 1000;   /* (٣١/١٢ — طلب إيهاب) «عاجل» = آخر ٦ ساعات بس */
+  function brkFresh(b) {
+    var t = new Date(b && b.published).getTime();
+    if (isNaN(t)) return false;
+    var age = Date.now() - t;
+    return age >= -600000 && age <= BRK_WINDOW_MS;
+  }
   function brkPick(all) {
     /* عاجل التاب من التاب بس — ممنوع نملّي من تابات تانية (طلب إيهاب ٢٢/١٢) */
-    return all.filter(function (b) { return brkTabs(b).indexOf(activeTab) >= 0; }).slice(0, 5);
+    return all.filter(function (b) { return brkTabs(b).indexOf(activeTab) >= 0 && brkFresh(b); }).slice(0, 5);
   }
 
   function renderBreaking() {
     var manual = (data && data.breaking_manual) || [];
-    var list = manual.length ? manual.slice(0, 5) : brkPick(((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }));
+    var autoList = brkPick(((data && data.breaking) || []).filter(function (b) { return (b.lang === 'en') === isEN(); }));
+    var list = manual.length ? manual.filter(function (b) { return brkTabs(b).indexOf(activeTab) >= 0; }).slice(0, 5) : autoList;
+    // (٣١/١٢) لو قايمة العاجل اليدوية ملهاش بند في التاب ده، منسيبش الشريط فاضي — نرجع للعاجل التلقائي
+    if (!list.length) list = autoList;
+    list = list.filter(brkFresh);   /* (٣١/١٢) مفيش عاجل قديم: لو مفيش حاجة في النافذة الشريط يختفي */
     var _t3 = {};
     var _t3t = [];
     top3Items().forEach(function (i) { var k = storyKey(i); if (k) _t3[k] = 1; var t = nrmKey(i.title); if (t) _t3['t:' + t] = 1; if (i.title) _t3t.push(String(i.title)); });
@@ -1436,15 +1453,24 @@
     return d;
   }
   function matchState(m) {
-    var day = (fixtures && fixtures.date) ? fixtures.date : '';
+    /* (٣١/١٢ — طلب الأب) حالة الماتش من المصدر الأول. قبل كده كانت بتتحسب من الساعة
+       لوحدها بتاريخ النهاردة، فماتشات الجولة الجاية (٤–٦ يناير) كانت بتطلع «جارية»
+       بعد ما وقت انطلاقها يعدّي النهاردة. */
+    var _st = String((m && m.state) || '');
+    var day = (m && m.date) || ((fixtures && fixtures.date) ? fixtures.date : '');
     var hm = String((m && m.time) || '').match(/(\d{1,2}):(\d{2})/);
-    if (!day || !hm) return 'upcoming';
-    var k = new Date(day + 'T' + (hm[1].length < 2 ? '0' + hm[1] : hm[1]) + ':' + hm[2] + ':00');
-    if (isNaN(k.getTime())) return 'upcoming';
-    var now = Date.now(), start = k.getTime(), end = start + 130 * 60000;
-    if (now < start) return 'upcoming';
-    if (now < end) return 'live';
-    return 'finished';
+    var byTime = 'upcoming';
+    if (day && hm) {
+      var k = new Date(day + 'T' + (hm[1].length < 2 ? '0' + hm[1] : hm[1]) + ':' + hm[2] + ':00');
+      if (!isNaN(k.getTime())) {
+        var now = Date.now(), start = k.getTime(), end = start + 130 * 60000;
+        byTime = now < start ? 'upcoming' : (now < end ? 'live' : 'finished');
+      }
+    }
+    if (_st.indexOf('انتهت') >= 0) return 'finished';
+    if (_st.indexOf('جارية') >= 0) return 'live';
+    if (_st.indexOf('لم تبدأ') >= 0) return byTime === 'live' ? 'live' : 'upcoming';
+    return byTime;
   }
   function fmtAt(iso) {
     if (!iso) return '';
