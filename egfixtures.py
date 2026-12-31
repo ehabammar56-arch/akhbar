@@ -55,8 +55,18 @@ ALIAS = {
 }
 
 
-def norm_team(n):
+# (١/١ — طلب الأب) المصدر بيسمّي فريق بتروجيت «منتخب السويس بتروجيت» (اسمين ملزوقين).
+# الدليل من نفس المصدر: رابط الفريق /team/8947/petrojet — يعني الفريق بتروجيت.
+TEAM_FIX = {'منتخب السويس بتروجيت': 'بتروجيت'}
+
+
+def fix_team(n):
     n = (n or '').strip()
+    return TEAM_FIX.get(n, n)
+
+
+def norm_team(n):
+    n = fix_team((n or '').strip())
     n = ALIAS.get(n, n)
     n = re.sub(r'[إأآٱ]', 'ا', n).replace('ة', 'ه').replace('ى', 'ي')
     n = re.sub(r'\s+', ' ', n)
@@ -103,7 +113,7 @@ def parse_cards(html):
         st_text = (sb.group(1) or '').strip() if sb else ''
         if state == 'لم تبدأ' and st_text and st_text not in ('لم تبدأ',):
             state = st_text
-        out.append({'home': home.strip(), 'away': away.strip(), 'league': league.strip(),
+        out.append({'home': fix_team(home), 'away': fix_team(away), 'league': league.strip(),
                     'state': state, 'score': score, 'time': time24})
     return out
 
