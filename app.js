@@ -34,6 +34,9 @@
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
+  /* (٣١/١٢) سجل القراءة اليومي: { 'YYYY-MM-DD': [ids] } — عشان «النهاردة/الأسبوع/السلسلة» تتحسب من الفتح الحقيقي */
+  var K_READDAY = 'akhbar.read.days.v1';
+  var readDays = readJSON(K_READDAY, {});
   var dailyDays = readJSON(K_DAILY, []);
   var dailyEl = document.getElementById('daily'), dailyPick = null;
   var K_LANG = 'akhbar.lang.v1';
@@ -4767,7 +4770,31 @@
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
 
-  function didToday() { return dailyDays.indexOf(dayKey()) >= 0; }
+  function _readIdsFor(k) { return (readDays && readDays[k]) || []; }
+  function todayReadCount() { return _readIdsFor(dayKey()).length; }
+  function weekReadCount() {
+    var seen = {}, n = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      _readIdsFor(dayKey(d)).forEach(function (id) { if (!seen[id]) { seen[id] = 1; n++; } });
+    }
+    return n;
+  }
+  function readStreak() {
+    var n = 0, d = new Date();
+    if (!_readIdsFor(dayKey(d)).length) d.setDate(d.getDate() - 1);
+    while (_readIdsFor(dayKey(d)).length) { n++; d.setDate(d.getDate() - 1); if (n > 400) break; }
+    return n;
+  }
+  function infoTotal() {
+    var total = 0;
+    if (infoDoc) infoDoc.sections.forEach(function (s) {
+      total += (s.topics || []).length;
+      (s.branches || []).forEach(function (b) { total += (b.topics || []).length; });
+    });
+    return total;
+  }
+  function didToday() { return todayReadCount() > 0 || dailyDays.indexOf(dayKey()) >= 0; }
 
   function markDailyDone() {
     if (didToday()) return;
@@ -4809,9 +4836,9 @@
     top.appendChild(el('span', 'achv-hint', didToday() ? 'شوفك بكرة' : 'اقرا معلومة اليوم'));
     c.appendChild(top);
     var row = el('div', 'achv-row');
-    [['النهارده', (didToday() ? 1 : 0) + ' من 1'],
-     ['الأسبوع ده', dayWord(weekDays())],
-     ['السلسلة', dayWord(streakDays())]].forEach(function (p) {
+    [['النهارده', todayReadCount() + ' من ' + infoTotal()],
+     ['الأسبوع ده', weekReadCount() + ' موضوع'],
+     ['السلسلة', dayWord(readStreak())]].forEach(function (p) {
       var b = el('div', 'achv-cell');
       b.appendChild(el('span', 'achv-v', p[1]));
       b.appendChild(el('span', 'achv-k', p[0]));
@@ -4823,8 +4850,25 @@
 
   function isRead(id) { return readTopics.indexOf(id) >= 0; }
 
+  function updateAchieve() {
+    var old = document.querySelector('.achv');
+    if (old && old.parentNode) old.parentNode.replaceChild(achieveCard(), old);
+    var cnt = document.getElementById('readcount');
+    if (cnt) cnt.textContent = readLine();
+  }
+
   function markRead(id) {
-    if (isRead(id)) return;
+    /* (٣١/١٢) كل فتح موضوع يتسجل في يومه — نفس الموضوع مرتين في يوم = قراءة واحدة لليوم */
+    try {
+      var k = dayKey();
+      if (!readDays) readDays = {};
+      if (!readDays[k]) readDays[k] = [];
+      if (readDays[k].indexOf(id) < 0) readDays[k].push(id);
+      var keys = Object.keys(readDays).sort();
+      if (keys.length > 60) keys.slice(0, keys.length - 60).forEach(function (x) { delete readDays[x]; });
+      writeJSON(K_READDAY, readDays);
+    } catch (e) {}
+    if (isRead(id)) { updateAchieve(); return; }
     readTopics.push(id);
     writeJSON(K_READ, readTopics);
     var c = document.querySelector('.icard[data-tid="' + id + '"]');
@@ -4833,8 +4877,7 @@
       var t = c.querySelector('.ititle');
       if (t && !t.querySelector('.itick')) t.appendChild(el('span', 'itick', '✓ قريت'));
     }
-    var cnt = document.getElementById('readcount');
-    if (cnt) cnt.textContent = readLine();
+    updateAchieve();
   }
 
   function readLine() {
@@ -4856,15 +4899,18 @@
     return d;
   }
 
+  /* (٣١/١٢) «أضيف حديثًا» بيتحسب من generated_at الحقيقي وعدد recent — مش أرقام مكتوبة بالإيد */
   function batchLine() {
-    if (!infoDoc || !infoDoc.batch) return '';
-    var bd = new Date(infoDoc.batch.date + 'T00:00:00');
-    var age = (Date.now() - bd.getTime()) / 86400000;
-    if (age <= 7 && infoDoc.batch.size > 0) return infoDoc.batch.size + ' موضوع جديد';
-    var f = nextFriday();
-    var days = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+    if (!infoDoc) return '';
+    var g = infoDoc.generated_at || (infoDoc.batch && infoDoc.batch.date);
+    var bd = g ? new Date(g) : null;
+    if (!bd || isNaN(bd.getTime())) return '';
     var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-    return 'الدفعة الجديدة ' + days[f.getDay()] + ' ' + f.getDate() + ' ' + months[f.getMonth()];
+    var stamp = bd.getDate() + ' ' + months[bd.getMonth()];
+    var age = (Date.now() - bd.getTime()) / 86400000;
+    var n = (infoDoc.recent || []).length;
+    if (age <= 7 && n > 0) return n + ' موضوع · آخر إضافة ' + stamp;
+    return 'آخر إضافة ' + stamp;
   }
 
   function renderDaily() {
