@@ -31,17 +31,6 @@ def remote_json(name):
     except Exception:
         return None
 
-def restore_from_remote(name='news.json'):
-    """(٣١/١٢) لو البوابة منعت النشر، منسيبش نسخة محلية أضعف من اللايف — بنرجّع نسخة الريموت."""
-    rj = remote_json(name)
-    if isinstance(rj, dict) and (rj.get('items') or rj.get('breaking')):
-        p = os.path.join(HERE, name)
-        json.dump(rj, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print('publish_all: رجّعت %s من الريموت بعد منع النشر (%d بند)' % (name, len(rj.get('items') or [])), flush=True)
-        return True
-    return False
-
-
 def _stamp(d):
     if not isinstance(d, dict):
         return None
@@ -332,21 +321,6 @@ def main():
         _d = json.load(open(_p, encoding='utf-8'))
         _br = _d.get('breaking') or []
         _keep = [b for b in _br if not _up.is_newsletter(b.get('title') or '')]
-        # (٣١/١٢) تاب العاجل يتجدد من تاب البند نفسه — كان بيفضل على تاب قديم بعد إعادة التصنيف
-        _byu = {}
-        for _it in (_d.get('items') or []):
-            _u = (_it.get('url') or '').split('#')[0]
-            if _u:
-                _byu[_u] = _it.get('tab')
-        _fixed = 0
-        for _b in _keep:
-            _bu = (_b.get('url') or '').split('#')[0]
-            _t = _byu.get(_bu)
-            if _t and (_b.get('tabs') or []) != [_t]:
-                _b['tabs'] = [_t]
-                _fixed += 1
-        if _fixed:
-            print('publish_all: صحّحت تاب %d بند عاجل' % _fixed, flush=True)
         if len(_keep) != len(_br):
             _d['breaking'] = _keep
             json.dump(_d, open(_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -367,7 +341,6 @@ def main():
             print('  BLOCKED-TEXT %s | %s' % (_t, _w), flush=True)
         if _bad:
             print('publish_all: مفيش نشر — بوابة تكرار النص منعت (%d)' % len(_bad), flush=True)
-            restore_from_remote()
             return 5
     except Exception as _e:
         print('publish_all: text_clean skip %s' % str(_e)[:70], flush=True)
@@ -389,17 +362,14 @@ def main():
               % (_r['within_tab'], _r['week'], _r['yesterday'], _r['left']), flush=True)
         if _r['left']:
             print('publish_all: مفيش نشر — بوابة التكرار بين الصفحات منعت (%d)' % _r['left'], flush=True)
-            restore_from_remote()
             return 4
     except Exception as _e:
         print('publish_all: cross_dedupe skip %s' % str(_e)[:70], flush=True)
     if not tri_gate_block():
         print('publish_all: مفيش نشر — بوابة التكرار منعت (بند جديد فيه تكرار)', flush=True)
-        restore_from_remote()
         return 3
     if not content_gate():
         print('publish_all: مفيش نشر — البوابة منعت (الرقم أقل من المعروف)', flush=True)
-        restore_from_remote()
         return 2
     changed = []
     for name in FILES:

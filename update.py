@@ -51,12 +51,6 @@ DIRECT = [
     ("https://www.vetogate.com/rss", "فيتو", "egypt", -2),
     ("https://madamasr.com/ar/feed/", "مدى مصر", "egypt", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=1", "اليوم السابع — حوادث", "egypt", 0),
-    # (٣١/١٢ — طلب إيهاب) فيدات حوادث مصرية إضافية: العاجل المصري لازم يتغذى من أكتر من مصدر
-    ("https://www.elbalad.news/rss.aspx?cat=1", "صدى البلد — كل الأخبار", "egypt", 0),
-    ("https://www.youm7.com/rss/SectionRss?SectionID=6", "اليوم السابع — مصر", "egypt", 0),
-    ("https://www.youm7.com/rss/SectionRss?SectionID=8", "اليوم السابع — حوادث ومحافظات", "egypt", 0),
-    ("https://www.almasryalyoum.com/rss/accidents", "المصري اليوم — حوادث", "egypt", 0),
-    ("https://www.vetogate.com/rss", "فيتو — حوادث", "egypt", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=298", "اليوم السابع رياضة", "sport", 0),
     ("https://arabic.rt.com/rss/sport/", "RT عربية رياضة", "sport", 0),
     ("https://www.france24.com/ar/sport/rss", "فرانس 24 رياضة", "sport", 0),
@@ -1600,91 +1594,6 @@ def apply_explain_gate(items):
     return keep, deferred[:60], stats, log[-40:]
 
 
-
-def final_gates():
-    """بوابات النشر كلها قبل أي push. يرجّع سبب المنع أو '' لو كله تمام."""
-    try:
-        import json as _j
-        import text_clean as _tc
-        import junk_gate as _jg
-        import tri_gate as _tg
-        import tri_repair as _trp
-        import cross_dedupe as _cd
-        import classify as _cl
-    except Exception as e:
-        print("GATES import fail %s" % str(e)[:80], file=sys.stderr)
-        return ''
-    path = os.path.join(HERE, "news.json")
-    d = _j.load(open(path, encoding="utf-8"))
-    items = d.get("items") or []
-    if not items:
-        return "مفيش بنود"
-
-    # ١) تنضيف النص
-    n_clean, bad_text = _tc.apply(items)
-    # ٢) تفاصيل مكسورة/زحمة
-    for it in items:
-        it["_repaired"] = True
-    dropped, cleared = _jg.apply(items)
-    for it in items:
-        it.pop("_repaired", None)
-    # ٣) تكرار التفاصيل/الشرح
-    n_tri = _trp.apply(items)
-    viol = [x for x in (_tg.check_item(it) for it in items) if x]
-    # ٤) التصنيف بالمحتوى
-    for it in items:
-        it["tab"] = _cl.classify(it)
-    # ٥) العاجل: ٦ ساعات + مفيش نشرة + تاب من البند
-    now = datetime.datetime.now(CAIRO)
-    byu = {}
-    for it in items:
-        u = (it.get("url") or "").split("#")[0]
-        if u:
-            byu[u] = it.get("tab")
-    brk = []
-    for b in (d.get("breaking") or []):
-        if is_newsletter(b.get("title") or ""):
-            continue
-        try:
-            dt = datetime.datetime.fromisoformat(b.get("published"))
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=CAIRO)
-            if (now - dt.astimezone(CAIRO)).total_seconds() > 6 * 3600:
-                continue
-        except Exception:
-            continue
-        t = byu.get((b.get("url") or "").split("#")[0])
-        if t:
-            b["tabs"] = [t]
-        brk.append(b)
-    d["breaking"] = brk
-    d["items"] = items
-    _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-    # ٦) التكرار بين النهاردة/الأسبوع/أمس
-    try:
-        r = _cd.run()
-        left = r.get("left", 0)
-    except Exception as e:
-        left = 0
-        print("GATES cross_dedupe skip %s" % str(e)[:60], file=sys.stderr)
-
-    det = sum(1 for i in items if i.get("details"))
-    none = sum(1 for i in items if not i.get("details") and not i.get("background")
-               and not (i.get("khulasa") or "").strip())
-    print("GATES: نص %d · متكرر-شرح %d · مخالف-شرح %d · تكرار-صفحات %d · تفاصيل %d/%d · بدون محتوى %d · عاجل %d"
-          % (n_clean, n_tri, len(viol), left, det, len(items), none, len(brk)), file=sys.stderr)
-    if viol:
-        return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
-    if left:
-        return "تكرار بين الصفحات %d" % left
-    if det < 62:
-        return "التفاصيل %d أقل من ٦٢" % det
-    if none:
-        return "%d بند بدون محتوى" % none
-    return ""
-
-
 def main():
     curated = {}
     cp = os.path.join(HERE, "curated.json")
@@ -1960,14 +1869,7 @@ def main():
     _fx = ensure_explains(payload)
     if _fx:
         print("explain fixed (frag/empty)", _fx, file=sys.stderr)
-    _np = os.path.join(HERE, "news.json")
-    try:
-        if os.path.exists(_np):
-            import shutil as _sh
-            _sh.copyfile(_np, os.path.join(HERE, ".news_prev.json"))
-    except Exception:
-        pass
-    json.dump(payload, open(_np, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(payload, open(os.path.join(HERE, "news.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # (٣١/١٢) التفاصيل لازم تتولد هنا كمان: الوركفلوه بيدفع news.json من غير ما يشغّل publish_all،
     # فكان كل run بيرجّع التفاصيل لصفر ويمسح شغلنا.
     try:
@@ -1980,20 +1882,6 @@ def main():
         print("details in update: %d/%d" % (sum(1 for i in items if i.get("details")), len(items)), file=sys.stderr)
     except Exception as e:
         print("details in update skip", e, file=sys.stderr)
-    # (٣١/١٢ — طلب الأب) كل بوابات النشر بتشتغل هنا جوه update.py، قبل أي push:
-    # تنضيف النص → تكرار التفاصيل/الشرح → التكرار بين الصفحات → التصنيف → العاجل ٦ ساعات → الحد الأدنى.
-    _gate_block = final_gates()
-    if _gate_block:
-        print("GATES BLOCKED — مش بننشر النسخة دي: %s" % _gate_block, file=sys.stderr)
-        try:
-            import shutil as _sh2
-            _prev = os.path.join(HERE, ".news_prev.json")
-            if os.path.exists(_prev):
-                _sh2.copyfile(_prev, _np)
-                print("GATES: رجّعت النسخة السابقة من news.json", file=sys.stderr)
-        except Exception as _e:
-            print("GATES restore fail", _e, file=sys.stderr)
-        sys.exit(0)
     try:
         import subprocess
         subprocess.run([sys.executable, os.path.join(HERE, "img_fill.py")], timeout=90,
