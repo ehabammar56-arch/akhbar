@@ -2068,6 +2068,10 @@ def main():
         order = sorted(by_src, key=lambda k: (0 if any(c.get("eg_src") for c in by_src[k])
                                               else (1 if any(not c.get("google") for c in by_src[k]) else 2),
                                               -score_of(by_src[k][0])))
+        if tab == "egypt":
+            print("EGYPT sources before: %d · candidates %d · %s" % (
+                len(order), sum(len(v) for v in by_src.values()),
+                " · ".join("%s %d" % (k, len(by_src[k])) for k in order[:12])), file=sys.stderr)
         taken = {k: 0 for k in order}
         got = 0
         while got < quota:
@@ -2079,7 +2083,12 @@ def main():
                 item = build_item(by_src[k].pop(0), curated)
                 if not item: continue
                 items.append(item); taken[k] += 1; got += 1; progressed = True
-            if not progressed: break
+            if not progressed:
+                if tab == "egypt":
+                    print("EGYPT stopped: got %d/%d · مصادر مستهلكة %d" % (
+                        got, quota, sum(1 for k in order if taken[k] >= MAX_PER_SOURCE or not by_src[k])),
+                        file=sys.stderr)
+                break
 
     # (٣١/١٢ — طلب الأب) لو الدورة طلعت أقل من ٦٠ بند والفيدات عندها كفاية، بنكمّل من الباقي
     # بدل ما الـTHROTTLED يجمّد النشرة.
