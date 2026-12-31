@@ -936,9 +936,7 @@ def main():
             for _r in load(PUSHLOG, []):
                 if _r.get('skipped') or _r.get('deduped'):
                     continue
-                # (٣١/١٢) كل سطور pushlog النهاردة = إرسالات من دورة العاجل (المواعيد المجدولة
-                # بتسجل في .daily_log مش هنا)، فالسقف بيتحسب على الكل — مش على العنوان بس.
-                if (_r.get('ts') or '').startswith(_today):
+                if (_r.get('ts') or '').startswith(_today) and (_r.get('title') or '').startswith('عاجل'):
                     _brk_today += 1
         except Exception:
             _brk_today = 0
@@ -1160,7 +1158,7 @@ def main():
                          skipped_reason='مؤجل — سقف اليوم')
                 continue
             # (٣١/١٢ — طلب الأب) سقف العاجل ١٠/يوم: فوق كده مبيتبعتش — بيروح أهم الأخبار والمواعيد المجدولة
-            if (_brk_today + sent_now) >= BRK_DAILY_CAP:
+            if head.startswith('عاجل') and (_brk_today + sent_now) >= BRK_DAILY_CAP:
                 _blocked_cap += 1
                 log_push('(محجوب) ' + title[:80],
                          'محجوب: سقف العاجل %d/يوم — بيروح أهم الأخبار والمواعيد المجدولة' % BRK_DAILY_CAP,
