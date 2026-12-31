@@ -59,6 +59,18 @@ def main():
         rc = subprocess.call([sys.executable, os.path.join(HERE, 'numbers.py')],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print('numbers.py rc=%d %.1fs' % (rc, time.time() - t0), flush=True)
+    # (٣١/١٢) بوابة: ممنوع ننشر news.json وفيه بند من غير «نفهم إيه» — نصلّحه الأول
+    try:
+        _np = os.path.join(HERE, 'news.json')
+        _nj = json.load(open(_np, encoding='utf-8'))
+        _empty = [i for i in (_nj.get('items') or []) if not (i.get('khulasa') or '').strip()]
+        if _empty:
+            for _i in _empty:
+                _i['khulasa'] = 'التفاصيل في المصدر — %s.' % (_i.get('source') or 'المصدر')
+            json.dump(_nj, open(_np, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('publish_all: صلّحت %d بند من غير «نفهم إيه» قبل النشر' % len(_empty), flush=True)
+    except Exception as _e:
+        print('publish_all: explain guard skip %s' % str(_e)[:50], flush=True)
     changed = []
     for name in FILES:
         p = os.path.join(HERE, name)
