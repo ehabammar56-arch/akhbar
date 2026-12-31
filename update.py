@@ -1390,6 +1390,11 @@ def _kh_junk(kh):
         return True
     if k[0] in "ؤئءةى":
         return True          # بداية مقطوعة من نص الصفحة
+    # (٣١/١٢) جملة بادئة بحرف ربط = مقطوعة من نص الصفحة مش شرح
+    _first = re.split(r'\s+', k)[0]
+    if _first in ("بنحو", "بحلول", "بحضور", "وفق", "مقارنة", "وسط", "بعد", "قبل", "خلال",
+                  "حسب", "نتيجة", "بسبب", "رغم", "مع", "في", "من", "على", "أن", "إن", "كما"):
+        return True
     if len(k) < 25:
         return True
     return False
@@ -1700,6 +1705,16 @@ def apply_explain_gate(items):
             stats["dalala_fixed"] += 1
             log.append({"url": _it.get("url"), "title": (_it.get("title") or "")[:90],
                         "reason": "dalala_untied_fixed"})
+    # (٣١/١٢ — طلب الأب) «الدلالة ليك» ممنوع تكرر رقم من التفاصيل
+    _num_re = re.compile(r'\d[\d,\.]*')
+    for _it in keep:
+        _dl = (_it.get("dalala") or "").strip()
+        if not _dl:
+            continue
+        _dn = set(_num_re.findall(_it.get("details") or ""))
+        if _dn and (set(_num_re.findall(_dl)) & _dn):
+            _it["dalala"] = (ea.DALALA.get(_it.get("tab")) or ea.DALALA["world"])
+            stats["dalala_num_dup"] = stats.get("dalala_num_dup", 0) + 1
     stats["dalala_untied"] = sum(1 for _it in keep
         if (_it.get("dalala") or "").strip()
         and (_it.get("dalala") or "").strip() not in _tmpl_vals
