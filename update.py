@@ -1684,6 +1684,16 @@ def final_gates():
         left = 0
         print("GATES cross_dedupe skip %s" % str(e)[:60], file=sys.stderr)
 
+    # (٣١/١٢) محاولة تفاصيل تانية قبل البوابة — بتنجح في بنود كتير وبتفرق في نسبة الـ٧٥٪
+    try:
+        import subprocess as _spd
+        _spd.run([sys.executable, os.path.join(HERE, "details.py")], timeout=70,
+                 env=dict(os.environ, DETAILS_BUDGET="40", DETAILS_MAX="120"),
+                 stdout=_spd.DEVNULL, stderr=_spd.DEVNULL)
+        _d2 = _j.load(open(path, encoding="utf-8"))
+        items = _d2.get("items") or items
+    except Exception as _e:
+        print("GATES details retry skip %s" % str(_e)[:60], file=sys.stderr)
     # (٣١/١٢ — قرار الأب) أي بند من غير تفاصيل لازم ياخد «خلفية» قبل البوابة
     try:
         import subprocess as _spb
