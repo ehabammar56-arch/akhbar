@@ -1173,45 +1173,6 @@ def tab_ok(c, tab):
     return True
 
 
-# (٣١/١٢ — طلب الأب) مصادر ملهاش RSS شغال: بنقرا صفحة القائمة نفسها ونستخرج العنوان والرابط.
-HTML_FEEDS = [
-    ("https://www.shorouknews.com/", "الشروق", "egypt",
-     r'<a[^>]+href="(/news/view\.aspx\?[^"]+)"[^>]*>(.{25,160}?)</a>'),
-]
-
-
-def scrape_list(url, src, tab, pat):
-    out = []
-    try:
-        h = get(url, timeout=12)
-    except Exception as e:
-        print("scrape fail", src, str(e)[:40], file=sys.stderr)
-        return out
-    seen = set()
-    for m in re.finditer(pat, h, re.S):
-        u = m.group(1)
-        t = clean(re.sub(r"<[^>]+>", " ", m.group(2)))
-        if not u or not t or len(t) < 25 or u in seen:
-            continue
-        if not re.search(r"[\u0600-\u06FF]{10}", t):
-            continue
-        seen.add(u)
-        # (٣١/١٢) التاريخ من اللينك نفسه (cdate=DDMMYYYY) — ممنوع خبر قديم يظهر كأنه جديد
-        _pub = NOW
-        _dm = re.search(r"cdate=(\d{2})(\d{2})(\d{4})", u)
-        if _dm:
-            try:
-                _pub = datetime.datetime(int(_dm.group(3)), int(_dm.group(2)), int(_dm.group(1)),
-                                         12, 0, tzinfo=CAIRO)
-            except Exception:
-                _pub = NOW
-        if (NOW - _pub).total_seconds() / 3600.0 > MAX_AGE_HOURS:
-            continue
-        out.append({"title": t, "url": urllib.parse.urljoin(url, u), "pub": _pub, "desc": "",
-                    "src": src, "tab": tab, "off": 0, "google": False})
-    return out[:12]
-
-
 EN_FEEDS = [
     ("https://feeds.bbci.co.uk/news/world/rss.xml", "BBC News"),
     ("https://feeds.bbci.co.uk/news/business/rss.xml", "BBC News"),
@@ -1846,13 +1807,6 @@ def main():
                 cands.append(it)
                 _direct_n += 1
                 _feed_counts[src] = _feed_counts.get(src, 0) + 1
-    for _hu, _hs, _ht, _hp in HTML_FEEDS:
-        _hits = scrape_list(_hu, _hs, _ht, _hp)
-        for _it in _hits:
-            cands.append(_it)
-        _direct_n += len(_hits)
-        _feed_counts[_hs] = _feed_counts.get(_hs, 0) + len(_hits)
-        print("SCRAPE %s: %d بند" % (_hs, len(_hits)), file=sys.stderr)
     print("FEEDS direct: %d بند من %d فيد (شغال %d)"
           % (_direct_n, len(DIRECT), len(_feed_counts)), file=sys.stderr)
     if _feed_counts:
@@ -2008,7 +1962,7 @@ def main():
             progressed = False
             for k in order:
                 if got >= quota: break
-                _mps = MAX_PER_SOURCE          # (٣١/١٢ — طلب الأب) تنوع: ٤ لكل مصدر حتى في مصر
+                _mps = 6 if tab == "egypt" else MAX_PER_SOURCE
                 if taken[k] >= _mps or not by_src[k]: continue
                 item = build_item(by_src[k].pop(0), curated)
                 if not item: continue
