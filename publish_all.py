@@ -130,8 +130,7 @@ def _content_counts():
                 sum(1 for i in items if i.get('background')),
                 # (٣١/١٢) «بدون محتوى» = مفيش تفاصيل ولا خلفية ولا شرح. البند اللي فيه «نفهم إيه»
                 # بيبان في الكارت بمحتوى حقيقي، فمش بنعدّه فاضي.
-                sum(1 for i in items if not i.get('details') and not i.get('background')
-                    and not (i.get('khulasa') or '').strip()),
+                sum(1 for i in items if not i.get('details') and not i.get('background')),
                 len(items))
     except Exception as e:
         print('publish_all: GATE cannot read news.json %s' % str(e)[:60], flush=True)
@@ -150,7 +149,8 @@ def content_gate():
     except Exception:
         pass
     # (٣١/١٢) الأساس المُلزم هو رقم الأب: ٦٢ تفاصيل. الأساس المحفوظ بيسجّل الأعلى بس مش بيقفل النشر.
-    need = 62
+    # (٣١/١٢ — قرار الأب) نسبة ≥٧٥٪ وحد أدنى ٥٥ بدل الرقم الثابت ٦٢
+    need = max(55, int(round(total * 0.75)))
     if det < need or none > 0:
         print('publish_all: PUBLISH GATE BLOCKED — details=%d (الأساس %d) · بدون محتوى=%d من %d' % (det, need, none, total), flush=True)
         return False
