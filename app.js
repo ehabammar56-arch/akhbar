@@ -5933,6 +5933,36 @@
     document.body.appendChild(d);
   }
   try { paintInstallBanner(); } catch (e) {}
+  /* (٣١/١٢) سطر حالة صريح في الإعدادات: إذن الإشعارات · هل مفتوح من الأيقونة · هل فيه اشتراك */
+  function paintPushStatus() {
+    var box = document.getElementById('push-status');
+    if (!box) return;
+    var ctx = notifyCtx();
+    var perm = (typeof window.Notification === 'undefined') ? 'unsupported' : window.Notification.permission;
+    var permAr = perm === 'granted' ? 'مسموح ✓' : (perm === 'denied' ? 'مرفوض ✗' : (perm === 'unsupported' ? 'المتصفح مش بيدعم' : 'لسه ما اتسألش'));
+    var reg = null;
+    try { reg = JSON.parse(localStorage.getItem('nabd.push.registered') || 'null'); } catch (e) {}
+    var subTxt = reg ? ('مسجّل ✓ (' + (reg.at || '').slice(0, 10) + ')') : 'مش مسجّل';
+    box.innerHTML = '';
+    var lines = [
+      'الإشعارات على الجهاز: ' + permAr,
+      'مفتوح من الأيقونة (standalone): ' + (ctx.standalone ? 'أيوه ✓' : 'لأ — مفتوح في متصفح'),
+      'الاشتراك: ' + subTxt
+    ];
+    lines.forEach(function (t) { var d = document.createElement('div'); d.textContent = t; box.appendChild(d); });
+  }
+  try { paintPushStatus(); } catch (e) {}
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { paintPushStatus(); } catch (e) {} } });
+  /* (٣١/١٢) إعادة اشتراك تلقائي: لو مفتوح standalone والإذن ممنوح ومفيش اشتراك مسجّل على الجهاز */
+  (function autoResub() {
+    var ctx = notifyCtx();
+    if (!ctx.standalone) return;
+    if (typeof window.Notification === 'undefined' || window.Notification.permission !== 'granted') return;
+    var reg = null;
+    try { reg = JSON.parse(localStorage.getItem('nabd.push.registered') || 'null'); } catch (e) {}
+    if (reg && reg.dm === 'standalone') return;
+    doSubscribe().then(function (sub) { showSubSheet(sub); }).catch(function () {});
+  })();
   ['btn-notify', 'btn-notify-2'].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', askNotify);

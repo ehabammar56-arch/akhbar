@@ -54,17 +54,6 @@
   },
   {
    "cat": "Investing",
-   "title": "The Little Book of Common Sense Investing",
-   "author": "John C. Bogle",
-   "year": 2007,
-   "why": "The case for low-cost index funds, made by the person who built the first one.",
-   "level": "Beginner",
-   "start": true,
-   "slug": "the-little-book-of-common-sense-investing",
-   "url": "https://www.goodreads.com/book/show/171127.The_Little_Book_of_Common_Sense_Investing"
-  },
-  {
-   "cat": "Investing",
    "title": "A Random Walk Down Wall Street",
    "author": "Burton G. Malkiel",
    "year": 1973,
@@ -73,28 +62,6 @@
    "start": false,
    "slug": "a-random-walk-down-wall-street",
    "url": "https://www.goodreads.com/book/show/40242274-a-random-walk-down-wall-street"
-  },
-  {
-   "cat": "Investing",
-   "title": "Common Stocks and Uncommon Profits",
-   "author": "Philip A. Fisher",
-   "year": 1958,
-   "why": "How to research a business properly before owning it, including the 'scuttlebutt' method.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "common-stocks-and-uncommon-profits",
-   "url": "https://www.goodreads.com/book/show/6479784"
-  },
-  {
-   "cat": "Investing",
-   "title": "One Up on Wall Street",
-   "author": "Peter Lynch",
-   "year": 1989,
-   "why": "A fund manager's argument that ordinary observation of products and shops is real research.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "one-up-on-wall-street",
-   "url": "https://www.goodreads.com/book/show/762462.One_Up_On_Wall_Street"
   },
   {
    "cat": "Investing",
@@ -161,17 +128,6 @@
    "url": "https://www.goodreads.com/search?q=Freakonomics%20Steven%20Levitt%20and%20Stephen%20Dubner",
    "order": 8,
    "year": 2005
-  },
-  {
-   "cat": "Money and economics",
-   "title": "The Psychology of Money",
-   "author": "Morgan Housel",
-   "year": 2020,
-   "why": "Short chapters on why smart people still make bad money decisions, and what behaviour matters more than math.",
-   "level": "Beginner",
-   "start": true,
-   "slug": "the-psychology-of-money",
-   "url": "https://www.goodreads.com/book/show/41881472-the-psychology-of-money"
   },
   {
    "cat": "Money and economics",
@@ -285,39 +241,6 @@
   },
   {
    "cat": "History",
-   "title": "Sapiens",
-   "author": "Yuval Noah Harari",
-   "year": 2011,
-   "why": "A fast, opinionated sweep of human history; good for orientation, then check the claims elsewhere.",
-   "level": "Beginner",
-   "start": true,
-   "slug": "sapiens",
-   "url": "https://www.goodreads.com/book/show/23692271-sapien"
-  },
-  {
-   "cat": "History",
-   "title": "Guns, Germs, and Steel",
-   "author": "Jared Diamond",
-   "year": 1997,
-   "why": "A big argument about why some societies expanded faster than others, and where that argument strains.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "guns-germs-and-steel",
-   "url": "https://www.goodreads.com/book/show/1842.Guns_Germs_and_Steel"
-  },
-  {
-   "cat": "History",
-   "title": "The Silk Roads",
-   "author": "Peter Frankopan",
-   "year": 2015,
-   "why": "A world history told from the middle, which rebalances the usual Europe-first framing.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "the-silk-roads",
-   "url": "https://www.goodreads.com/book/show/25812847-the-silk-roads"
-  },
-  {
-   "cat": "History",
    "title": "1491",
    "author": "Charles C. Mann",
    "year": 2005,
@@ -362,17 +285,6 @@
   },
   {
    "cat": "Science",
-   "title": "Cosmos",
-   "author": "Carl Sagan",
-   "year": 1980,
-   "why": "Science writing that treats curiosity as the point; the best entry into astronomy and the scientific habit.",
-   "level": "Beginner",
-   "start": true,
-   "slug": "cosmos",
-   "url": "https://www.goodreads.com/book/show/55030.Cosmos"
-  },
-  {
-   "cat": "Science",
    "title": "A Brief History of Time",
    "author": "Stephen Hawking",
    "year": 1988,
@@ -381,17 +293,6 @@
    "start": false,
    "slug": "a-brief-history-of-time",
    "url": "https://www.goodreads.com/book/show/3869.A_Brief_History_of_Time"
-  },
-  {
-   "cat": "Science",
-   "title": "The Selfish Gene",
-   "author": "Richard Dawkins",
-   "year": 1976,
-   "why": "The gene-centred view of evolution that reshaped how biology is taught.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "the-selfish-gene",
-   "url": "https://www.goodreads.com/book/show/242444488"
   },
   {
    "cat": "Science",
@@ -469,28 +370,6 @@
    "start": false,
    "slug": "the-7-habits-of-highly-effective-people",
    "url": "https://www.goodreads.com/book/show/2249"
-  },
-  {
-   "cat": "Self-development",
-   "title": "Mindset",
-   "author": "Carol S. Dweck",
-   "year": 2006,
-   "why": "Explains why some people improve after failure and others stop, and how to shift toward the first group.",
-   "level": "Beginner",
-   "start": false,
-   "slug": "mindset",
-   "url": "https://www.goodreads.com/book/show/40745.Mindset"
-  },
-  {
-   "cat": "Self-development",
-   "title": "Deep Work",
-   "author": "Cal Newport",
-   "year": 2016,
-   "why": "A case and a method for protecting focused hours in a day built around interruptions.",
-   "level": "Intermediate",
-   "start": false,
-   "slug": "deep-work",
-   "url": "https://www.goodreads.com/book/show/25744928-deep-work"
   },
   {
    "cat": "Philosophy",
