@@ -164,11 +164,6 @@ def main():
         import notify_policy as NP
     except Exception:
         NP = None
-    if NP and NP.quiet_hours():
-        for j in jobs:
-            rows.append(log_line(j[0], j[2], 'held', 'ساعات هدوء (٢٣:٠٠–٠٧:٠٠) — هيتجمع لأول موعد بعد ٧ص', j[4]))
-        print('notify_hub: hold — ساعات هدوء ٢٣:٠٠–٠٧:٠٠')
-        jobs = []
     if NP:
         _kept = []
         for j in jobs:
