@@ -80,7 +80,7 @@ SPORT_KW = re.compile(r"رياضة|رياضي|الأهلي|الزمالك|بير
 SPORT_STRONG = re.compile(r"مباراة|مباريات|الدوري|كأس|منتخب|هداف|هدافين|ملعب|الحكم|دوري أبطال|كرة القدم|كرة السلة|كرة اليد|تنس|سباحة|ملاكمة|فيفا|كاف|يويفا|تشيلسي|ريال مدريد|برشلونة|ليفربول|مانشستر|يوفنتوس|ميلان|بايرن|باريس سان جيرمان|بيراميدز|الزمالك|الأهلي لكرة|لاعب كرة|لاعبين|انتقالات|إصابة|بطولة|أولمبياد|الأولمبية|الهلال السوداني|الترجي|الوداد|الرجاء")
 NOT_SPORT = re.compile(r"تموين|بنزين|سولار|أسطوانات|محطة وقود|وقود|ضبط|وزارة|مباحث|رقابة|أسعار|سعر|الدولار|العملات|الذهب|عيار|الصاغة|بورصة|الأسهم|المؤشر|التضخم|الفائدة|المركزي|قرض|تمويل|إيرادات|مليار|مليون دولار")
 MONEY_KW = re.compile(r"سعر الدولار|الدولار|العملات|العملة|الجنيه|البنوك|بنوك|بورصة|الذهب|عيار|الصاغة|الأسهم|المؤشر|التضخم|الفائدة|المركزي|قرض|تمويل|إيرادات|مليار|مليون دولار")
-MAX_PER_SOURCE = 3          # أقصى عدد أخبار من نفس المصدر في التاب الواحد
+MAX_PER_SOURCE = 4          # أقصى عدد أخبار من نفس المصدر في التاب الواحد (كان 3 — الفيدات بقت أغزر)
 MAJOR = {"اليوم السابع": 3, "الشروق": 3, "الأهرام": 3, "المصري اليوم": 3, "سكاي نيوز عربية": 3,
          "BBC عربي": 3, "الجزيرة نت": 3, "فرانس 24": 3, "جريدة البورصة": 3, "جريدة المال": 3,
          "العربية": 2, "الشرق الأوسط": 2, "الوطن": 2, "مدى مصر": 2}
@@ -1913,6 +1913,12 @@ def main():
         pool.append(c)
 
     # اختيار متوازن: دورة بين المصادر، الأهم أولًا، وبحد أقصى لكل مصدر
+    _pool_tabs = {}
+    for _c in pool:
+        _pool_tabs[_c["tab"]] = _pool_tabs.get(_c["tab"], 0) + 1
+    print("POOL: %d بند بعد الفلترة · %s" % (len(pool), " · ".join(
+        "%s %d" % (k, v) for k, v in sorted(_pool_tabs.items(), key=lambda x: -x[1]))),
+        file=sys.stderr)
     items = []
     for tab, quota in (("egypt", 20), ("world", 14), ("sport", 12), ("markets", 14), ("stocks", 12),
                        ("weather", 8), ("global", 10)):
@@ -1936,6 +1942,32 @@ def main():
                 if not item: continue
                 items.append(item); taken[k] += 1; got += 1; progressed = True
             if not progressed: break
+
+    # (٣١/١٢ — طلب الأب) لو الدورة طلعت أقل من ٦٠ بند والفيدات عندها كفاية، بنكمّل من الباقي
+    # بدل ما الـTHROTTLED يجمّد النشرة.
+    if len(items) < 60:
+        _have = {(i.get("url") or "").split("#")[0] for i in items}
+        _srcc = {}
+        for _i in items:
+            _srcc[_i.get("source")] = _srcc.get(_i.get("source"), 0) + 1
+        _left = [c for c in pool if (c.get("url") or "").split("#")[0] not in _have]
+        _left.sort(key=lambda c: (1 if c.get("google") else 0, -score_of(c)))
+        _added = 0
+        for c in _left:
+            if len(items) >= 70:
+                break
+            if not tab_ok(c, c["tab"]):
+                continue
+            _sk = norm_src(c.get("src")) or "مصادر أخرى"
+            if _srcc.get(_sk, 0) >= MAX_PER_SOURCE + 2:
+                continue
+            _it = build_item(c, curated)
+            if not _it:
+                continue
+            items.append(_it)
+            _srcc[_sk] = _srcc.get(_sk, 0) + 1
+            _added += 1
+        print("TOPUP: زوّدنا %d بند — الإجمالي %d" % (_added, len(items)), file=sys.stderr)
 
     try:
         bt = source_breaking_titles()
