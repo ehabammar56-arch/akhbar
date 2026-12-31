@@ -330,7 +330,7 @@ def metals_world():
 # ------------------------------------------------------------------ markets
 INDEX_NAMES = {"EGX30": "EGX30", "EGX70EWI": "EGX70", "EGX100EWI": "EGX100",
                "EGX30CAPPED": "EGX30 محدد"}
-INDEX_SYMBOLS = ["EGX:EGX30", "EGX:EGX70EWI", "EGX:EGX100EWI", "EGX:EGX30CAPPED"]
+INDEX_SYMBOLS = ["EGX:EGX30", "EGX:EGX70EWI", "EGX:EGX100EWI"]  # (٣١/١٢) الرابع بقى EGX33 الشريعة — إيهاب طلبه
 TV_SHORT = "TradingView متأخر 15 د"
 
 
@@ -354,6 +354,14 @@ def egx():
                         fact=FACTS.get(nm)))
     if not out:
         raise ValueError("no index rows")
+    # (٣١/١٢) إيهاب طلب الرابع = EGX33 الشريعة. المصدر (foudalens) بيرجّع 403،
+    # فبنعرضه بـ«—» مع سبب واضح بدل رقم مخترع أو مؤشر تاني مكانه.
+    try:
+        out.extend(egx33())
+    except Exception as e:
+        out.append(item("EGX33 الشريعة", "—", "مصدر مقفول", hhmm(),
+                        "foudalens.com/ar/indices/EGX_SHARIAH — رجّع 403 (%s)" % str(e)[:40],
+                        "بورصة ونفط", fact=FACTS["EGX33 الشريعة"]))
     return out
 
 
