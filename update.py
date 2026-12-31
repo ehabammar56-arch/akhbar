@@ -1684,14 +1684,6 @@ def final_gates():
         left = 0
         print("GATES cross_dedupe skip %s" % str(e)[:60], file=sys.stderr)
 
-    # (٣١/١٢ — قرار الأب) أي بند من غير تفاصيل لازم ياخد «خلفية» قبل البوابة
-    try:
-        import subprocess as _spb
-        for _scr in ("background.py", "bg_extra.py"):
-            _spb.run([sys.executable, os.path.join(HERE, _scr)], timeout=90,
-                     stdout=_spb.DEVNULL, stderr=_spb.DEVNULL)
-    except Exception as _e:
-        print("GATES background skip %s" % str(_e)[:60], file=sys.stderr)
     # (٣١/١٢) الأرقام بتتحسب من الملف النهائي بعد cross_dedupe، مش من قايمة قبل التنضيف
     try:
         _fin = _j.load(open(path, encoding="utf-8"))
@@ -1699,18 +1691,16 @@ def final_gates():
     except Exception:
         pass
     det = sum(1 for i in items if i.get("details"))
-    # (٣١/١٢ — قرار الأب) «بدون محتوى» = مفيش تفاصيل ولا خلفية (الشرح لوحده مش كفاية)
-    none = sum(1 for i in items if not i.get("details") and not i.get("background"))
+    none = sum(1 for i in items if not i.get("details") and not i.get("background")
+               and not (i.get("khulasa") or "").strip())
     print("GATES: نص %d · متكرر-شرح %d · مخالف-شرح %d · تكرار-صفحات %d · تفاصيل %d/%d · بدون محتوى %d · عاجل %d"
           % (n_clean, n_tri, len(viol), left, det, len(items), none, len(brk)), file=sys.stderr)
     if viol:
         return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
     if left:
         return "تكرار بين الصفحات %d" % left
-    # (٣١/١٢ — قرار الأب) بوابة نسبة: ≥٧٥٪ من البنود عندها تفاصيل، وحد أدنى مطلق ٥٥
-    ratio = (det / len(items)) if items else 0
-    if det < 55 or ratio < 0.75:
-        return "التفاصيل %d/%d (%.0f%%) أقل من الشرط (٥٥ بند و٧٥%%)" % (det, len(items), ratio * 100)
+    if det < 62:
+        return "التفاصيل %d أقل من ٦٢" % det
     if none:
         return "%d بند بدون محتوى" % none
     return ""

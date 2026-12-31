@@ -1,5 +1,5 @@
 import json, os
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = '/downloads/egynews'
 p = os.path.join(HERE, 'news.json')
 d = json.load(open(p, encoding='utf-8'))
 
