@@ -1367,14 +1367,33 @@ def ensure_explains(payload):
             re.match(r'^\d+(?:[.,]\d+)?\s*(?:في|من|على|درجات|كم|كيلو|متر|%|شخص|قتيل|مصاب|عام|سنة|جنيه|دولار)', kh))
         if kh and not frag:
             continue
-        alt = (it.get("summary") or "").strip()
-        first = re.split(r'(?<=[.!؟])\s+', re.sub(r"\s+", " ", alt))[0] if alt else ""
-        if len(first) >= 25 and not re.match(r'^[\)\]\»"\.,،؛]', first):
-            it["khulasa"] = first
-        else:
-            it["khulasa"] = explain_fallback(it.get("source"))
+        # (٣١/١٢ — طلب الأب) ممنوع نكرر ملخص الخبر: لو مفيش مصطلح يستحق شرح، الطبقة تتشال
+        try:
+            import terms as _tm
+            it["khulasa"] = _tm.explain(it.get("title"), it.get("summary"), it.get("details")) or ""
+        except Exception:
+            it["khulasa"] = ""
         fixed += 1
     return fixed
+
+_KH_JUNK = ("بقلم", "وقت القراءة", "شارِكْ", "اقرأ آخر مقالات", "حفظ ", "طباعة", "نسخ الرابط")
+
+
+def _kh_junk(kh):
+    """(٣١/١٢ — طلب الأب) شرح مش حقيقي: جملة مقطوعة من نص صفحة، سطر كاتب، أو رابط."""
+    k = (kh or "").strip()
+    if not k:
+        return True
+    if k.startswith(FALLBACK_PREFIX):
+        return True
+    if any(j in k for j in _KH_JUNK):
+        return True
+    if k[0] in "ؤئءةى":
+        return True          # بداية مقطوعة من نص الصفحة
+    if len(k) < 25:
+        return True
+    return False
+
 
 def explain_fallback(src):
     return "%s — %s." % (FALLBACK_PREFIX, src or "المصدر")
@@ -1687,15 +1706,16 @@ def apply_explain_gate(items):
         and not (_it.get("dalala") or "").endswith("تاب أرقام.")
         and not _dalala_tied(_it.get("dalala") or "", _it, _df))
     # بوابة الشرح: ممنوع بلربويت أو عنوان مكرر في بند منشور
+    # (٣١/١٢ — طلب الأب) وكمان ممنوع جملة مقطوعة من نص صفحة أو سطر «بقلم» أو «التفاصيل في المصدر»
     for _it in keep:
         _kh = (_it.get("khulasa") or "").strip()
         if not _kh or _kh.startswith(FALLBACK_PREFIX):
             continue
-        if _is_boilerplate(_kh, _it):
-            _it["khulasa"] = explain_fallback(_it.get("source"))
+        if _is_boilerplate(_kh, _it) or _kh_junk(_kh):
+            _it["khulasa"] = ""
             stats["kh_boilerplate"] += 1
             log.append({"url": _it.get("url"), "title": (_it.get("title") or "")[:90],
-                        "reason": "kh_boilerplate_fixed"})
+                        "reason": "kh_junk_cleared"})
     stats["dalala_rejected"] = len(stats_pre_reject)
     log = stats_pre_reject[-20:] + log
     return keep, deferred[:60], stats, log[-40:]
