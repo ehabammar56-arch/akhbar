@@ -354,14 +354,6 @@ def egx():
                         fact=FACTS.get(nm)))
     if not out:
         raise ValueError("no index rows")
-    # (٣١/١٢) إيهاب طلب الرابع = EGX33 الشريعة. المصدر (foudalens) بيرجّع 403،
-    # فبنعرضه بـ«—» مع سبب واضح بدل رقم مخترع أو مؤشر تاني مكانه.
-    try:
-        out.extend(egx33())
-    except Exception as e:
-        out.append(item("EGX33 الشريعة", "—", "مصدر مقفول", hhmm(),
-                        "foudalens.com/ar/indices/EGX_SHARIAH — رجّع 403 (%s)" % str(e)[:40],
-                        "بورصة ونفط", fact=FACTS["EGX33 الشريعة"]))
     return out
 
 
@@ -800,8 +792,27 @@ def main():
     if idx:
         items.extend(idx)
     sh = first_ok([("foudalens", egx33)], "egx33")
-    if sh:
-        items.extend(sh)
+    if not sh:
+        # (٣١/١٢) الرابع = الشريعة. لو المصدر مقفول: آخر قراءة منشورة بنفس وقتها
+        # (زي الطقس) بدل ما الرقم يختفي، ولو مفيش قراءة قديمة نعرض «—» بالسبب.
+        prev = None
+        try:
+            old_doc = json.load(open(os.path.join(HERE, "numbers.json"), encoding="utf-8"))
+            for it0 in (old_doc.get("items") or []):
+                if (it0.get("label") or "").startswith("EGX33") and (it0.get("value") or "") not in ("", "—"):
+                    prev = it0
+                    break
+        except Exception:
+            prev = None
+        if prev:
+            keep = dict(prev)
+            keep["note"] = "آخر قراءة منشورة — المصدر مش متاح دلوقتي"
+            sh = [keep]
+        else:
+            sh = [item("EGX33 الشريعة", "—", "مصدر مقفول", hhmm(),
+                       "foudalens.com/ar/indices/EGX_SHARIAH — مش متاح دلوقتي",
+                       "بورصة ونفط", fact=FACTS["EGX33 الشريعة"])]
+    items.extend(sh)
     oil = first_ok([("tradingview", brent)], "brent")
     if oil:
         items.extend(oil)
@@ -848,6 +859,17 @@ def main():
         print("world.json " + " ".join("%s=%d" % (r["name"], len(r["items"])) for r in wm["regions"]),
               file=sys.stderr)
 
+    # (٣١/١٢) ممنوع سطر يتكرر: مفتاح (المجموعة + الاسم + المصدر) — EGX33 كان بيطلع مرتين
+    _seen, _uniq = set(), []
+    for _it in items:
+        _k = (_it.get("group"), _it.get("label"), _it.get("source"))
+        if _k in _seen:
+            continue
+        _seen.add(_k)
+        _uniq.append(_it)
+    if len(_uniq) != len(items):
+        print("dedupe numbers: %d → %d" % (len(items), len(_uniq)), file=sys.stderr)
+    items = _uniq
     counts = {}
     for it in items:
         counts[it["group"]] = counts.get(it["group"], 0) + 1
