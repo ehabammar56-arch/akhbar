@@ -4902,8 +4902,12 @@
     btn.type = 'button';
     btn.appendChild(el('span', 'daily-k', didToday() ? 'خلصت النهارده ✓' : 'دقيقة واحدة'));
     var dailyBody = el('div', 'daily-body');
-    dailyBody.appendChild(el('span', 'daily-v', dailyPick.tp.fact));
-    dailyBody.appendChild(el('span', 'daily-src', 'المصدر: ' + (dailyPick.tp.fact_source || dailyPick.tp.source_name || 'نبض')));
+    /* (٣١/١٢) إيهاب: النص الطويل ظاهر أوي في تاب المعلومات — سطرين بس، والتفصيل ورا أيقونة الكتاب */
+    var _dv = el('span', 'daily-v', dailyPick.tp.fact);
+    _dv.style.cssText = 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis';
+    dailyBody.appendChild(_dv);
+    dailyBody.appendChild(el('span', 'daily-src', 'المصدر: ' + (dailyPick.tp.fact_source || dailyPick.tp.source_name || 'نبض') + ' · التفصيل من أيقونة الكتاب'));
+    dailyBody.appendChild(el('span', 'daily-more', 'اقرأ التفصيل ›'));
     btn.appendChild(dailyBody);
     btn.addEventListener('click', function () { markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
     row.appendChild(btn);
