@@ -1786,10 +1786,17 @@ def final_gates():
 
     # ٥.٥) احتياطي: ملخص المصدر الطويل يملى مكان التفاصيل الناقصة (محتوى حقيقي مش مخترع)
     _fill = 0
+    try:
+        import tri_gate as _tgf
+    except Exception:
+        _tgf = None
     for it in items:
         if (it.get("details") or "").strip():
             continue
         sm = (it.get("summary") or "").strip()
+        # (٣١/١٢ — طلب الأب) ممنوع نملأ التفاصيل بملخص هو نفسه «نفهم إيه»
+        if _tgf is not None and sm and (_tgf.pair_score(sm, it.get("khulasa") or "")[0] >= 0.35):
+            continue
         if len(sm) >= 80:
             it["details"] = sm
             it["details_source"] = it.get("source") or ""
@@ -1831,6 +1838,20 @@ def final_gates():
         items = _fin.get("items") or items
     except Exception:
         pass
+    # (٣١/١٢ — طلب الأب) باس تاني للبوابة بعد التعبئة والخلفية: التكرار ممكن يرجع من الخطوات اللي بعدها
+    try:
+        import tri_repair as _trp2
+        import tri_gate as _tg2
+        _n2 = _trp2.apply(items)
+        print('طبقات مكررة مرفوضة %d' % getattr(_trp2, 'LAST_REMOVED', 0), file=sys.stderr)
+        _viol2 = [x for x in (_tg2.check_item(it) for it in items) if x]
+        if _viol2:
+            print('WARN تكرار طبقات باقي %d' % len(_viol2), file=sys.stderr)
+        if _n2:
+            d["items"] = items
+            _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as _e:
+        print('tri pass2 skip %s' % str(_e)[:60], file=sys.stderr)
     # (٣١/١٢ — طلب الأب) أي بند «التفاصيل» بتاعته أقل من ٤٠ حرف أو فاضية → يتشال من النشر
     _nodet = [i for i in items if len((i.get("details") or "").strip()) < 40]
     if _nodet:
