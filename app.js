@@ -590,7 +590,7 @@
       var extra = 0; L.forEach(function (w) { if (!T[w]) extra++; });
       return extra >= 2;
     }
-    var _sum = (item.summary || '').trim();
+    var _sum = (item.details || item.summary || '').trim();
     var _line = '';
     if (_sum && _sum !== (item.title || '').trim() && _addsInfo(_sum, item.title)) _line = _sum;
     else if (item.khulasa && _addsInfo(item.khulasa, item.title)) _line = item.khulasa;
@@ -2387,6 +2387,13 @@
     card.appendChild(h);
     var meta = el('div', 'ss-meta', srcTimeRel(it.source, it.published));
     card.appendChild(meta);
+    if (it.details) {
+      var bd = el('div', 'block details');
+      bd.appendChild(el('span', 'lbl', 'التفاصيل'));
+      var dp = el('p', null, it.details);
+      bd.appendChild(dp);
+      card.appendChild(bd);
+    }
     if (it.khulasa) {
       var b1 = el('div', 'block explain');
       b1.appendChild(el('span', 'lbl', 'نفهم إيه'));
