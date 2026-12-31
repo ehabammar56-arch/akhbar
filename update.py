@@ -13,7 +13,11 @@ MAX_AGE_HOURS = 168   # سقف عمر الخبر في الفيد: أسبوع —
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 QUERIES = [
-    ("مصر", "egypt"), ("اقتصاد مصر", "markets"), ("الذهب", "markets"), ("سعر الدولار", "markets"),
+    ("مصر", "egypt"), ("أخبار مصر اليوم", "egypt"), ("الحكومة المصرية", "egypt"),
+    ("وزارة الداخلية المصرية", "egypt"), ("محافظات مصر", "egypt"), ("السيسي", "egypt"),
+    ("مجلس النواب المصري", "egypt"), ("وزارة الصحة المصرية", "egypt"), ("التعليم في مصر", "egypt"),
+    ("القاهرة اليوم", "egypt"), ("الإسكندرية اليوم", "egypt"), ("أسعار السلع في مصر", "egypt"),
+    ("اقتصاد مصر", "markets"), ("الذهب", "markets"), ("سعر الدولار", "markets"),
     ("البورصة المصرية", "stocks"), ("EGX30", "stocks"), ("نتائج أعمال الشركات المقيدة", "stocks"),
     ("توزيعات الأرباح الشركات المصرية", "stocks"), ("البورصة المصرية اليوم", "stocks"),
     ("النفط", "markets"), ("الشرق الأوسط", "world"), ("عالم", "world"),
@@ -46,6 +50,7 @@ DIRECT = [
     ("https://www.masrawy.com/rss", "مصراوي", "egypt", 0),
     ("https://www.vetogate.com/rss", "فيتو", "egypt", -2),
     ("https://madamasr.com/ar/feed/", "مدى مصر", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=1", "اليوم السابع — حوادث", "egypt", 0),
     ("https://www.youm7.com/rss/SectionRss?SectionID=298", "اليوم السابع رياضة", "sport", 0),
     ("https://arabic.rt.com/rss/sport/", "RT عربية رياضة", "sport", 0),
     ("https://www.france24.com/ar/sport/rss", "فرانس 24 رياضة", "sport", 0),
@@ -96,6 +101,10 @@ DISASTER_HINT = ("قتلى", "قتيل", "مصاب", "وفيات", "ضحايا",
 # كلمات العجلة الخاصة بكل تاب — بنفس درجة الجدية بتاعة كلمات مصر، مش أوسع منها.
 # الكلمة لوحدها مش كفاية: لازم معاها دليل جدية (رقم/جهة رسمية/كارثة) زي القاعدة الأصلية.
 TAB_BREAK_WORDS = {
+    # (٣١/١٢ — طلب إيهاب) شريط عاجل لتاب مصر: أحداث داخلية حقيقية مش أخبار بروتوكول
+    "egypt": ("قرار", "قرار جمهوري", "قرار وزاري", "حكم", "حبس", "القبض", "ضبط", "إصابة", "وفيات",
+              "ارتفاع", "زيادة", "انخفاض", "غلق", "إغلاق", "إقالة", "تعيين", "تحذير", "إخلاء",
+              "توقف", "تعطيل", "أزمة", "شكوى", "تحقيق", "مذكرة", "إحالة", "تجديد حبس"),
     "markets": ("تعليق التداول", "وقف التداول", "انهيار", "هبوط حاد", "قفزة", "قياسي",
                 "أعلى مستوى", "أدنى مستوى", "تعويم", "رفع الفائدة", "خفض الفائدة", "إفلاس",
                 "تخلف عن السداد", "وقف الضخ", "توقف الإنتاج", "استهداف", "حظر", "رسوم جمركية"),
@@ -108,13 +117,43 @@ TAB_BREAK_WORDS = {
 }
 
 
+
+# (٣١/١٢ — طلب إيهاب) النشرة/التحليل مش عاجل أبدًا، و«عاجل» = واقعة صلبة في آخر ٦ ساعات
+NEWSLETTER_N = ('نشرة', 'تحليل', 'توقعات', 'حصاد', 'ملخص الأسبوع', 'أبرز ما حدث', 'قراءة في',
+                'ماذا ينتظر', 'عام سعيد', 'استعدادات العام الجديد', 'مؤشرات العام', 'تقرير أسبوعي',
+                'الأسواق الأسبوعية', 'افتتاحية', 'المشهد الاقتصادي', 'في سطور', 'بالأرقام')
+HARD_EVENT_N = ('انفجار', 'حريق', 'وفاة', 'توفي', 'مصرع', 'حادث', 'القبض', 'ضبط', 'حكم', 'حبس',
+                'قرار جمهوري', 'قرار وزاري', 'إيقاف', 'تعويم', 'تعطل', 'انقطاع', 'إغلاق', 'غلق',
+                'إخلاء', 'إصابة', 'مصابين', 'قتلى', 'مقتل', 'استقالة', 'إقالة', 'توقف', 'سيول',
+                'زلزال', 'غرق', 'اشتعال', 'تصادم', 'انهيار')
+# (٣١/١٢) «خفض/رفع/زيادة/انخفاض» مش واقعة صلبة — دي كلمات تحليل وبتظهر في النشرات، فمش بتكسر قاعدة النشرة
+
+
+def _kw_rx(words):
+    import re as _re
+    return _re.compile('|'.join(r'(?<!\w)%s(?!\w)' % _re.escape(w) for w in words))
+
+
+# (٣١/١٢) مطابقة بحدود كلمة: «لتوفيق» مش «توفي»، و«الخفض» مش «خفض» جوه كلمة تانية
+HARD_RX = _kw_rx(HARD_EVENT_N)
+NEWS_RX = _kw_rx(NEWSLETTER_N)
+
+
+def is_newsletter(title):
+    t = (title or '')
+    if HARD_RX.search(t):
+        return False
+    return bool(NEWS_RX.search(t))
+
 def is_breaking(title, summary, hours, tab=""):
     """عاجل بشرطين: كلمة عاجلة (عامة أو خاصة بالتاب) + دليل جدية (رقم كبير أو جهة رسمية أو كارثة)."""
     hay = (title or "") + " " + (summary or "")
-    words = BREAK_WORDS + TAB_BREAK_WORDS.get(tab or "", ())
+    if is_newsletter(title):
+        return False
+    words = BREAK_WORDS + TAB_BREAK_WORDS.get(tab or "", ()) + HARD_EVENT_N
     if not any(w in (title or "") for w in words):
         return False
-    if hours >= 24:
+    if hours >= 6:          # (٣١/١٢) «عاجل» آخر ٦ ساعات بس
         return False
     serious = bool(re.search(r"\d{2,}", hay)) or any(k in hay for k in OFFICIAL_HINT) or any(k in hay for k in DISASTER_HINT)
     return serious
@@ -941,7 +980,8 @@ def update_highlights():
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=CAIRO)
         dt = dt.astimezone(CAIRO)
-        if dt.date() < cutoff or dt.date() > NOW.date():
+        # (٣١/١٢ — طلب إيهاب) أهم الأسبوع مبيشملش النهاردة: النهاردة مكانه «أهم الأخبار» بس
+        if dt.date() < cutoff or dt.date() >= NOW.date():
             continue
         by_tab_day.setdefault((_tab_of(it), dt.date()), []).append((_score_of(it, dt, 7), dt, it))
 
@@ -1286,9 +1326,13 @@ def _numbers_dalala(it):
         return None
     hay = (it.get("title") or "") + " " + (it.get("summary") or "")
     best = None
+    FIN_OK = ("دولار", "ذهب", "يورو", "جنيه", "إسترليني", "ريال", "درهم", "دينار",
+              "مؤشر", "EGX", "برميل", "أونصة", "سعر", "فايدة", "تضخم")
     for c in cand:
         lab = (c.get("label") or "").strip()
         if not lab or lab not in hay:
+            continue
+        if not any(k in lab for k in FIN_OK):
             continue
         if best is None or len(lab) > len(best.get("label") or ""):
             best = c
@@ -1660,7 +1704,7 @@ def main():
 
     # اختيار متوازن: دورة بين المصادر، الأهم أولًا، وبحد أقصى لكل مصدر
     items = []
-    for tab, quota in (("egypt", 14), ("world", 14), ("sport", 12), ("markets", 14), ("stocks", 12),
+    for tab, quota in (("egypt", 20), ("world", 14), ("sport", 12), ("markets", 14), ("stocks", 12),
                        ("weather", 8), ("global", 10)):
         by_src = {}
         for c in pool:
