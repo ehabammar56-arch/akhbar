@@ -11,39 +11,59 @@ def _sent_list(t):
     return [p.strip() for p in parts if p.strip()]
 
 
-def repair_item(it):
-    det = it.get('details') or ''
-    if not det:
-        return []
+LIMIT = 0.35
+PAIRS = (('details', 'khulasa'), ('details', 'dalala'), ('khulasa', 'dalala'))
+
+
+def repair_item(it, limit=LIMIT):
+    """(٣١/١٢ — طلب الأب) أي طبقتين فيهم تكرار: بنشيل الجمل المكررة من الحقل الأطول،
+    ولو الحقل كله مكرر بيتمسح — طبقتين نضيفين أحسن من تلاتة فيهم تكرار."""
     fixed = []
-    for field in ('khulasa', 'dalala'):
-        val = it.get(field) or ''
-        if not val:
+    for A, B in PAIRS:
+        a = (it.get(A) or '').strip()
+        b = (it.get(B) or '').strip()
+        if not a or not b:
             continue
+        sc, _why = tg.pair_score(a, b)
+        if sc < limit:
+            continue
+        long_f, short_f = (A, B) if len(a) >= len(b) else (B, A)
+        lv = it.get(long_f) or ''
+        sv = it.get(short_f) or ''
         keep = []
-        for s in _sent_list(val):
-            if len(s) < 13:
-                keep.append(s)
+        for sent in _sent_list(lv):
+            if len(sent) < 13:
+                keep.append(sent)
                 continue
-            sc, why = tg.pair_score(det, s)
-            if sc >= 0.7:
-                fixed.append((field, s[:50], round(sc, 2)))
+            ssc, _ = tg.pair_score(sent, sv)
+            if ssc >= limit:
+                fixed.append((long_f, sent[:50], round(ssc, 2)))
             else:
-                keep.append(s)
+                keep.append(sent)
         new = ' '.join(keep).strip()
-        # لو الحقل بقى قصير أو لسه فيه تشابه عام، يفضل فاضي بدل ما يتكرر
-        if new and tg.pair_score(det, new)[0] < 0.7:
-            it[field] = new
+        if new and tg.pair_score(new, sv)[0] < limit:
+            it[long_f] = new
         else:
-            it[field] = ''
+            # مفيش حاجة تتبقى من الأطول — بنمسح الأقصر بدل ما نضيّع المحتوى
+            it[short_f] = ''
+            fixed.append((short_f, '(اتمسح — كله مكرر)', 1.0))
     return fixed
 
 
+LAST_REMOVED = 0
+
+
 def apply(items):
+    """يرجّع عدد البنود اللي اتصلحت، وبيحفظ في LAST_REMOVED عدد الطبقات المكررة المرفوضة."""
+    global LAST_REMOVED
     n = 0
+    removed = 0
     for it in items:
-        if repair_item(it):
+        f = repair_item(it)
+        if f:
             n += 1
+            removed += sum(1 for x in f if 'اتمسح' in x[1])
+    LAST_REMOVED = removed
     return n
 
 
