@@ -2427,7 +2427,7 @@
       card.appendChild(miss);
     }
     if (it.url) {
-      var open = el('a', 'ss-open', 'اقرأ الخبر كامل');
+      var open = el('a', 'ss-open', 'فتح الخبر عند المصدر ↗');
       open.href = it.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
       card.appendChild(open);
     }
