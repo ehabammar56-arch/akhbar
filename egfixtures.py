@@ -250,6 +250,22 @@ def main():
                           file=sys.stderr)
             except Exception:
                 pass
+        # (٣١/١٢) كاش أوقات: المصدر بيخفي وقت الماتش وهو جاري — بنحفظه أول ما يظهر
+        _tp = os.path.join(HERE, '.eg_times.json')
+        try:
+            _times = json.load(open(_tp, encoding='utf-8'))
+        except Exception:
+            _times = {}
+        for _m in allm:
+            _k = norm_team(_m.get('home')) + '|' + norm_team(_m.get('away'))
+            if (_m.get('time') or '').strip():
+                _times[_k] = _m['time']
+            elif _times.get(_k):
+                _m['time'] = _times[_k]
+        try:
+            json.dump(_times, open(_tp, 'w', encoding='utf-8'), ensure_ascii=False)
+        except Exception:
+            pass
         doc['all'] = allm
         doc['today'] = enrich([dict(m) for m in allm if m.get('eg')])
         doc['date'] = today.isoformat()
