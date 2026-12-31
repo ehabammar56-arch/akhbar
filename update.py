@@ -1216,8 +1216,7 @@ def scrape_jsonld(url, src, tab):
             continue
         seen.add(u)
         out.append({"title": t, "url": u if u.startswith("http") else urllib.parse.urljoin(url, u),
-                    "pub": _pub, "desc": "", "src": src, "tab": tab, "off": 0, "google": False,
-                    "eg_src": True})
+                    "pub": _pub, "desc": "", "src": src, "tab": tab, "off": 0, "google": False})
         if len(out) >= 20:
             break
     return out
@@ -1251,7 +1250,7 @@ def scrape_list(url, src, tab, pat):
         if (NOW - _pub).total_seconds() / 3600.0 > MAX_AGE_HOURS:
             continue
         out.append({"title": t, "url": urllib.parse.urljoin(url, u), "pub": _pub, "desc": "",
-                    "src": src, "tab": tab, "off": 0, "google": False, "eg_src": True})
+                    "src": src, "tab": tab, "off": 0, "google": False})
     return out[:12]
 
 
@@ -2036,9 +2035,7 @@ def main():
         by_src = {}
         for c in pool:
             if c["tab"] != tab: continue
-            # (٣١/١٢) بنود صفحات الأقسام المصرية ملهاش ملخص وقت الترشيح، ففلتر الكلمات
-            # المصري كان بيرميها كلها. مصدرها قسم مصري = تبقى مصر.
-            if not (c.get("eg_src") and tab == "egypt") and not tab_ok(c, tab): continue
+            if not tab_ok(c, tab): continue
             by_src.setdefault(norm_src(c["src"]) or "مصادر أخرى", []).append(c)
         for k in by_src:
             # (٣١/١٢) الفيدات المباشرة الأول — جوجل نيوز مكمّل بس
