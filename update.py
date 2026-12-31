@@ -2031,10 +2031,6 @@ def main():
     _n_g = sum(1 for i in items if i.get("google"))
     _n_d = len(items) - _n_g
     _g_raw = sum(1 for c in cands if c.get("google"))
-    print("HEALTH tabs (مباشر/إجمالي): " + " · ".join(
-        "%s %d/%d" % (t, sum(1 for i in items if i.get("tab") == t and not i.get("google")),
-                       sum(1 for i in items if i.get("tab") == t))
-        for t in ("egypt", "world", "sport", "markets", "stocks", "weather", "global")), file=sys.stderr)
     print("HEALTH: مباشر %d (%.0f%%) · جوجل %d · إجمالي %d · مصادر %d · فيدات شغالة %d/%d · جوجل خام %d بند من %d استعلام"
           % (_n_d, (100.0 * _n_d / len(items)) if items else 0.0, _n_g, len(items), _pre_gate_srcs,
              len(_feed_counts), len(DIRECT), _g_raw, len(QUERIES)), file=sys.stderr)
