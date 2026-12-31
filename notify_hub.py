@@ -157,6 +157,26 @@ def main():
     for kind, key, title, it, age in important_news(now):
         body = (it.get('khulasa') or it.get('summary') or '')[:180]
         jobs.append((kind, key, title, body, it.get('url') or ''))
+    # (٣١/١٢ — قرار إيهاب) استثناءات + فاصل ٣٠ دقيقة + سقف ٦/يوم للإشعارات العادية
+    try:
+        import notify_policy as NP
+    except Exception:
+        NP = None
+    if NP:
+        _kept = []
+        for j in jobs:
+            why = NP.blocked_reason(j[2])
+            if why:
+                rows.append(log_line(j[0], j[2], 'skipped', why, j[4]))
+                continue
+            _kept.append(j)
+        jobs = _kept
+        _ok, _why = NP.normal_send_allowed()
+        if not _ok and jobs:
+            for j in jobs:
+                rows.append(log_line(j[0], j[2], 'held', _why, j[4]))
+            jobs = []
+            print('notify_hub: hold — %s' % _why)
     for kind, key, title, body, url in jobs:
         if _key_ok(store, key):
             rows.append(log_line(kind, title, 'skipped', 'اتبعت قبل كده', url))
@@ -190,3 +210,20 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# (٣١/١٢) تعويض مواعيد الإشعارات المجدولة: بيتنفذ مع كل دورة (كل ١٥ دقيقة)
+def _daily_catchup():
+    import subprocess, sys as _s, os as _o
+    try:
+        subprocess.call([_s.executable, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'daily_catchup.py')],
+                        timeout=120)
+    except Exception as e:
+        print('daily_catchup skip', str(e)[:60])
+
+
+if __name__ == '__main__':
+    try:
+        _daily_catchup()
+    except Exception:
+        pass
