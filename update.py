@@ -639,10 +639,18 @@ def dejunk_summary(s, title):
     t = strip_widgets(t)
     return t.strip()
 
+DROP_REASONS = {}
+
+
+def _drop(why):
+    DROP_REASONS[why] = DROP_REASONS.get(why, 0) + 1
+    return None
+
+
 def build_item(c, curated):
     url = fix_url(c["url"])
     if not url:
-        return None
+        return _drop("nourl")
     if c.get("google"):
         d = decode(url)
         if d:
@@ -651,7 +659,7 @@ def build_item(c, curated):
         # وهو بيفتح على الخبر في المتصفح. قبل كده كان بيرجع None فالدورة تطلع رقيقة في صمت.
 
     if bad_url(url):
-        return None
+        return _drop("badurl")
     title = c["title"].split(" - ")[0].strip()
     if len(title) > 135:
         title = title[:135]
@@ -679,12 +687,12 @@ def build_item(c, curated):
     # سقف عمر الأخبار: أي خبر أقدم من 72 ساعة مينشرش — عشان خبر قديم ما يظهرش كأنه جديد.
     # المواعيد والنتايج والأرقام مش بتتحسب هنا (ليها مصادرها ومواعيدها الخاصة).
     if fresh_hours > MAX_AGE_HOURS:
-        return None
+        return _drop("old")
     breaking = is_breaking(c["title"], summ or c.get("desc") or "", fresh_hours, c["tab"])
     title = clean(title)
     summ = clean(dejunk_summary(summ, title))
     if is_dirty(title) or is_dirty(summ) or not title:
-        return None          # نص مكسور ما ينشرش
+        return _drop("dirty")          # نص مكسور ما ينشرش
     kh = clean(cur.get("khulasa") or "")
     dl = clean(cur.get("dalala") or "")
     if (kh or dl) and not explain_matches(title, kh, dl, summ):
@@ -2147,6 +2155,8 @@ def main():
               file=sys.stderr)
     except Exception as _e:
         print("SCRAPED count skip", _e, file=sys.stderr)
+    print("DROPS: " + (" · ".join("%s %d" % (k, v) for k, v in sorted(DROP_REASONS.items(), key=lambda x: -x[1])) or "لا شيء"),
+          file=sys.stderr)
     print("HEALTH tabs (مباشر/إجمالي): " + " · ".join(
         "%s %d/%d" % (t, sum(1 for i in items if i.get("tab") == t and not i.get("google")),
                        sum(1 for i in items if i.get("tab") == t))
