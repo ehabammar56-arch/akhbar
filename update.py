@@ -2014,6 +2014,13 @@ def main():
                               -(x["pub"].timestamp() if x["pub"] else 0)))
     for c in cands:
         if not c["pub"]: continue
+        # (٣١/١٢) فلتر العمر بدري: كان بيتفلتر جوه build_item، فالدور في الترشيح
+        # كان بيضيع على بنود قديمة والتاب يطلع فاضي/نحيف.
+        try:
+            if (NOW - c["pub"].astimezone(CAIRO)).total_seconds() / 3600.0 > MAX_AGE_HOURS:
+                continue
+        except Exception:
+            pass
         if SKIP.search(c["title"]):
             _txt = c["title"] + " " + (c.get("summary") or "")
             if c.get("tab") != "sport" and SPORT_STRONG.search(c["title"]) and not NOT_SPORT.search(_txt):
