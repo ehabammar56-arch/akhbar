@@ -1177,7 +1177,49 @@ def tab_ok(c, tab):
 HTML_FEEDS = [
     ("https://www.shorouknews.com/", "الشروق", "egypt",
      r'<a[^>]+href="(/news/view\.aspx\?[^"]+)"[^>]*>(.{25,160}?)</a>'),
+    ("https://www.youm7.com/Section/2/1/", "اليوم السابع", "egypt", "jsonld"),
+    ("https://www.aljazeera.net/egypt/", "الجزيرة مصر", "egypt", "jsonld"),
+    ("https://www.cairo24.com/", "القاهرة 24", "egypt", "jsonld"),
 ]
+
+
+def scrape_jsonld(url, src, tab):
+    """(٣١/١٢) صفحات القوائم بتحط JSON-LD فيه itemListElement بـ url و name — أنضف من HTML.
+    بنستخرج العنوان والرابط والتاريخ (من اللينك نفسه) ونرمي أي خبر أقدم من السقف."""
+    out = []
+    try:
+        h = get(url, timeout=14)
+    except Exception as e:
+        print("jsonld fail", src, str(e)[:40], file=sys.stderr)
+        return out
+    seen = set()
+    for m in re.finditer(r'"url"\s*:\s*"([^"]+)"\s*,\s*"name"\s*:\s*"((?:[^"\\]|\\.)*)"', h):
+        u, raw = m.group(1), m.group(2)
+        try:
+            t = json.loads('"' + raw + '"')
+        except Exception:
+            t = raw
+        t = clean(t)
+        if not u or len(t) < 25 or u in seen:
+            continue
+        if len(re.findall(r"[\u0600-\u06FF]", t)) < 12:
+            continue
+        _pub = NOW
+        _dm = re.search(r"/(20\d{2})/(\d{1,2})/(\d{1,2})/", u)
+        if _dm:
+            try:
+                _pub = datetime.datetime(int(_dm.group(1)), int(_dm.group(2)), int(_dm.group(3)),
+                                         12, 0, tzinfo=CAIRO)
+            except Exception:
+                _pub = NOW
+        if (NOW - _pub).total_seconds() / 3600.0 > MAX_AGE_HOURS:
+            continue
+        seen.add(u)
+        out.append({"title": t, "url": u if u.startswith("http") else urllib.parse.urljoin(url, u),
+                    "pub": _pub, "desc": "", "src": src, "tab": tab, "off": 0, "google": False})
+        if len(out) >= 20:
+            break
+    return out
 
 
 def scrape_list(url, src, tab, pat):
@@ -1193,7 +1235,7 @@ def scrape_list(url, src, tab, pat):
         t = clean(re.sub(r"<[^>]+>", " ", m.group(2)))
         if not u or not t or len(t) < 25 or u in seen:
             continue
-        if not re.search(r"[\u0600-\u06FF]{10}", t):
+        if len(re.findall(r"[\u0600-\u06FF]", t)) < 10:
             continue
         seen.add(u)
         # (٣١/١٢) التاريخ من اللينك نفسه (cdate=DDMMYYYY) — ممنوع خبر قديم يظهر كأنه جديد
@@ -1847,7 +1889,7 @@ def main():
                 _direct_n += 1
                 _feed_counts[src] = _feed_counts.get(src, 0) + 1
     for _hu, _hs, _ht, _hp in HTML_FEEDS:
-        _hits = scrape_list(_hu, _hs, _ht, _hp)
+        _hits = scrape_jsonld(_hu, _hs, _ht) if _hp == "jsonld" else scrape_list(_hu, _hs, _ht, _hp)
         for _it in _hits:
             cands.append(_it)
         _direct_n += len(_hits)
