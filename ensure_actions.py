@@ -17,7 +17,7 @@ SESSION_NUM_MIN = 8.0
 # عشان الـrun (٤–٥ دقايق) يخلص قبل السقف. برّه الجلسة ١٤ دقيقة.
 SESSION_NEWS_MIN = 11.0
 OFF_NUM_MIN = 38.0
-OFF_NEWS_MIN = 14.0
+OFF_NEWS_MIN = 11.0   # (٣١/١٢) نفس السقف برّه الجلسة — الـ١٥ دقيقة حد نهائي مش جلسة
 
 
 def _get(url, tok=None, timeout=20):
