@@ -931,20 +931,12 @@ def main():
         # (٣١/١٢ — طلب الأب) كام «عاجل» اتبعت النهاردة؟ السقف ١٠.
         _brk_today = 0
         _blocked_cap = 0
-        # (٣١/١٢ — طلب الأب) ساعات هدوء: ممنوع push من ٢٣:٠٠ لـ٠٧:٠٠
-        try:
-            import notify_policy as _NP
-            _quiet = _NP.quiet_hours()
-        except Exception:
-            _quiet = False
         try:
             _today = datetime.datetime.now().astimezone().date().isoformat()
             for _r in load(PUSHLOG, []):
                 if _r.get('skipped') or _r.get('deduped'):
                     continue
-                # (٣١/١٢) كل سطور pushlog النهاردة = إرسالات من دورة العاجل (المواعيد المجدولة
-                # بتسجل في .daily_log مش هنا)، فالسقف بيتحسب على الكل — مش على العنوان بس.
-                if (_r.get('ts') or '').startswith(_today):
+                if (_r.get('ts') or '').startswith(_today) and (_r.get('title') or '').startswith('عاجل'):
                     _brk_today += 1
         except Exception:
             _brk_today = 0
@@ -1165,13 +1157,8 @@ def main():
                 log_push('(مؤجل) ' + title[:80], 'اتأجل: سقف اليوم (%d إشعار في ٢٤ ساعة)' % DAILY_CAP, url,
                          skipped_reason='مؤجل — سقف اليوم')
                 continue
-            if _quiet:
-                log_push('(مؤجل) ' + title[:80],
-                         'ساعات هدوء ٢٣:٠٠–٠٧:٠٠ — هيتجمع لأول موعد بعد ٧ص', url,
-                         skipped_reason='ساعات هدوء')
-                continue
             # (٣١/١٢ — طلب الأب) سقف العاجل ١٠/يوم: فوق كده مبيتبعتش — بيروح أهم الأخبار والمواعيد المجدولة
-            if (_brk_today + sent_now) >= BRK_DAILY_CAP:
+            if head.startswith('عاجل') and (_brk_today + sent_now) >= BRK_DAILY_CAP:
                 _blocked_cap += 1
                 log_push('(محجوب) ' + title[:80],
                          'محجوب: سقف العاجل %d/يوم — بيروح أهم الأخبار والمواعيد المجدولة' % BRK_DAILY_CAP,

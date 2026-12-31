@@ -88,10 +88,6 @@ def urgency(title, body=''):
 
 def blocked_reason(title):
     t = _t(title)
-    if is_price_item(t):
-        return 'سعر/تداول — بيتجمع في موجز ٨ص و٩م'
-    if quiet_hours():
-        return 'ساعات هدوء (٢٣:٠٠–٠٧:٠٠) — هيتجمع لأول موعد بعد ٧ص'
     if HOLIDAY.search(t):
         return 'عام سعيد/توقعات'
     if POLICY.search(t) and not DECISION.search(t):
@@ -163,22 +159,3 @@ def batch_title(items, limit=3):
     words = ['خبرين', '٣ أخبار', '٤ أخبار', '٥ أخبار']
     label = words[min(n, 5) - 2] if n >= 2 else 'خبر'
     return '%s عاجلة: %s' % (label, ' · '.join(heads))
-
-# (٣١/١٢ — طلب الأب) ساعات هدوء: ممنوع أي push من ٢٣:٠٠ لـ٠٧:٠٠ (القاهرة).
-QUIET_START, QUIET_END = 23, 7
-
-
-def quiet_hours(now=None):
-    now = now or datetime.datetime.now().astimezone()
-    return now.hour >= QUIET_START or now.hour < QUIET_END
-
-
-PRICE_ANY = re.compile(r'(الذهب|الدولار|الفضة|اليورو|النحاس|الجنيه|العملات|البورصة|الأسهم|المؤشر)'
-                       r'.*(اليوم|الآن|الخميس|الجمعة|السبت|الأحد|الإثنين|الثلاثاء|الأربعاء|سعر|أسعار|يرتفع|ينخفض|يقفز|انخفاض|ارتفاع|مستهل|تعاملات)'
-                       r'|(سعر|أسعار)\s*ل{0,2}\s*[^\s]{0,2}(ذهب|دولار|فضة|يورو|نحاس|جنيه|عملات|لحوم|خضار|فاكهة|سلع|دقيق|سكر|زيت|أرز)')
-
-
-def is_price_item(title):
-    """خبر سعر/تداول يومي — بيتجمع في موجز ٨ص و٩م، مش push منفصل."""
-    return bool(PRICE_ANY.search(_t(title)))
-
