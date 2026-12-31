@@ -333,18 +333,22 @@ def main():
         if _rec.get('state') != _s:
             _rec = {'state': _s, 'at': _nowiso}
             _st[_k] = _rec
-        if (norm_team(_m.get('home')), norm_team(_m.get('away'))) in _live_keys:
-            continue                       # المصدر لسه بيقول حالته — منغيّرهاش
         if _s == 'انتهت':
             continue
-        _stuck = False
+        _live = (norm_team(_m.get('home')), norm_team(_m.get('away'))) in _live_keys
+        _mins = None
         try:
             _t = datetime.datetime.strptime((_m.get('time') or ''), '%H:%M').replace(
                 year=_now2.year, month=_now2.month, day=_now2.day)
-            _stuck = (_now2 - _t).total_seconds() > 150 * 60
+            _mins = (_now2 - _t).total_seconds() / 60.0
         except Exception:
-            _stuck = False
-        if not _stuck and _s == 'جارية':
+            _mins = None
+        # (٣١/١٢ — طلب الأب) أي ماتش عدّى انطلاقه ١٣٠ دقيقة ولسه «جارية» = انتهى،
+        # حتى لو المصدر لسه بيقول Playing (المصدر بيسيب الكارت جاري بالغلط).
+        _stuck = (_s == 'جارية' and _mins is not None and _mins > 130)
+        if not _stuck and not _live:
+            _stuck = (_mins is not None and _mins > 150)
+        if not _stuck and not _live and _s == 'جارية':
             try:
                 _stuck = (_now2 - datetime.datetime.fromisoformat(_rec['at'])).total_seconds() > 150 * 60
             except Exception:
