@@ -5867,7 +5867,7 @@
       encrypted = 'NABD1:' + c;
       code.value = encrypted;
       btn.disabled = false;
-      try { code.focus(); code.setSelectionRange(0, encrypted.length); } catch (e) {}
+      /* (٣١/١٢) مفيش فوكس تلقائي: الكيبورد كان بيغطي زرار الإغلاق */
     }).catch(function () {
       code.value = 'مش قادرين نجهّز الكود دلوقتي. اقفل التطبيق وافتحه تاني وجرّب.';
     });
@@ -5885,6 +5885,11 @@
     done2.type = 'button';
     done2.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     card.appendChild(done2);
+    var xb = el('button', 'ss-close', '×');
+    xb.type = 'button'; xb.setAttribute('aria-label', 'إغلاق');
+    xb.addEventListener('click', function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+    card.appendChild(xb);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     wrap.appendChild(card);
     document.body.appendChild(wrap);
   }
