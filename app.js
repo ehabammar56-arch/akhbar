@@ -4691,6 +4691,11 @@
             top.appendChild(el('span', 'bk-step', String(i + 1)));
             top.appendChild(el('h5', 'bk-title', b.title || ''));
             if (i === 0) top.appendChild(el('span', 'bk-start', en ? 'Start here' : 'ابدأ من هنا'));
+            if (b.top) {
+              var tb = el('span', 'bk-top', en ? 'Top pick' : 'من أقوى الكتب');
+              tb.style.cssText = 'display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;font-size:.64rem;font-weight:800;background:#7c2d12;color:#fff';
+              top.appendChild(tb);
+            }
             card.appendChild(top);
             var meta = (b.author || '') + (b.year ? ' · ' + b.year : '');
             if (meta) card.appendChild(el('p', 'bk-meta', meta));

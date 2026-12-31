@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T07:36:35.185461+02:00",
+ "generated_at": "2026-12-31T07:59:35.614258+02:00",
  "lang": "en",
  "categories": [
   "Investing",
@@ -51,6 +51,18 @@
    "url": "https://www.goodreads.com/search?q=The%20Little%20Book%20of%20Common%20Sense%20Investing%20John%20C.%20Bogle",
    "order": 3,
    "year": 2007
+  },
+  {
+   "cat": "Investing",
+   "title": "Security Analysis",
+   "author": "Benjamin Graham and David Dodd",
+   "year": 1934,
+   "why": "The book that invented security analysis: intrinsic value, margin of safety, and how to judge a business from its statements.",
+   "level": "Advanced",
+   "slug": "security-analysis",
+   "url": "https://www.goodreads.com/search?q=Security%20Analysis%20Benjamin%20Graham%20and%20David%20Dodd",
+   "order": 4,
+   "top": true
   },
   {
    "cat": "Investing",
@@ -119,6 +131,18 @@
    "year": 2003
   },
   {
+   "cat": "Personal finance and saving",
+   "title": "The Simple Path to Wealth",
+   "author": "J. L. Collins",
+   "year": 2016,
+   "why": "The clearest case ever made for boring investing: spend less, buy the whole market cheaply, ignore the noise.",
+   "level": "Beginner",
+   "slug": "the-simple-path-to-wealth",
+   "url": "https://www.goodreads.com/search?q=The%20Simple%20Path%20to%20Wealth%20J.%20L.%20Collins",
+   "order": 52,
+   "top": true
+  },
+  {
    "cat": "Money and economics",
    "title": "Economics in One Lesson",
    "author": "Henry Hazlitt",
@@ -161,6 +185,18 @@
    "url": "https://www.goodreads.com/search?q=The%20Innovator%27s%20Dilemma%20Clayton%20M.%20Christensen",
    "order": 80,
    "year": 1997
+  },
+  {
+   "cat": "Money and economics",
+   "title": "The General Theory of Employment, Interest and Money",
+   "author": "John Maynard Keynes",
+   "year": 1936,
+   "why": "The book that taught governments how to fight depressions: demand, the multiplier, and why markets can stay stuck.",
+   "level": "Advanced",
+   "slug": "general-theory-keynes",
+   "url": "https://www.goodreads.com/search?q=The%20General%20Theory%20of%20Employment%2C%20Interest%20and%20Money%20John%20Maynard%20Keynes",
+   "order": 81,
+   "top": true
   },
   {
    "cat": "Money and economics",
@@ -251,6 +287,18 @@
    "year": 2004
   },
   {
+   "cat": "Egypt history",
+   "title": "The Struggle for Egypt",
+   "author": "Steven A. Cook",
+   "year": 2011,
+   "why": "From 1952 to Tahrir: how the army, rent and a favoured business class kept Egypt circling the same problem.",
+   "level": "Intermediate",
+   "slug": "the-struggle-for-egypt",
+   "url": "https://www.goodreads.com/search?q=The%20Struggle%20for%20Egypt%20Steven%20A.%20Cook",
+   "order": 54,
+   "top": true
+  },
+  {
    "cat": "History",
    "title": "Sapiens",
    "author": "Yuval Noah Harari",
@@ -293,6 +341,18 @@
    "url": "https://www.goodreads.com/search?q=The%20Lessons%20of%20History%20Will%20and%20Ariel%20Durant",
    "order": 54,
    "year": 1968
+  },
+  {
+   "cat": "History",
+   "title": "SPQR: A History of Ancient Rome",
+   "author": "Mary Beard",
+   "year": 2015,
+   "why": "A thousand years of Rome told through one question: who counts as a citizen, and who decides.",
+   "level": "Intermediate",
+   "slug": "spqr",
+   "url": "https://www.goodreads.com/search?q=SPQR%3A%20A%20History%20of%20Ancient%20Rome%20Mary%20Beard",
+   "order": 55,
+   "top": true
   },
   {
    "cat": "History",
@@ -373,6 +433,30 @@
   },
   {
    "cat": "Science",
+   "title": "On the Origin of Species",
+   "author": "Charles Darwin",
+   "year": 1859,
+   "why": "The origin of the idea itself: variation, selection and deep time, argued from the ground up.",
+   "level": "Advanced",
+   "slug": "origin-of-species",
+   "url": "https://www.goodreads.com/search?q=On%20the%20Origin%20of%20Species%20Charles%20Darwin",
+   "order": 82,
+   "top": true
+  },
+  {
+   "cat": "Science",
+   "title": "The Structure of Scientific Revolutions",
+   "author": "Thomas S. Kuhn",
+   "year": 1962,
+   "why": "Where the word paradigm came from: science advances by breaking its own frameworks, not by piling up facts.",
+   "level": "Intermediate",
+   "slug": "structure-of-scientific-revolutions",
+   "url": "https://www.goodreads.com/search?q=The%20Structure%20of%20Scientific%20Revolutions%20Thomas%20S.%20Kuhn",
+   "order": 83,
+   "top": true
+  },
+  {
+   "cat": "Science",
    "title": "A Brief History of Time",
    "author": "Stephen Hawking",
    "year": 1988,
@@ -428,6 +512,18 @@
   },
   {
    "cat": "Self-development",
+   "title": "Peak: Secrets from the New Science of Expertise",
+   "author": "Anders Ericsson and Robert Pool",
+   "year": 2016,
+   "why": "The science behind deliberate practice, and the correction to the 10,000-hour rule everyone misquotes.",
+   "level": "Intermediate",
+   "slug": "peak",
+   "url": "https://www.goodreads.com/search?q=Peak%3A%20Secrets%20from%20the%20New%20Science%20of%20Expertise%20Anders%20Ericsson%20and%20Robert%20Pool",
+   "order": 19,
+   "top": true
+  },
+  {
+   "cat": "Self-development",
    "title": "Atomic Habits",
    "author": "James Clear",
    "year": 2018,
@@ -458,6 +554,18 @@
    "start": false,
    "slug": "the-7-habits-of-highly-effective-people",
    "url": "https://www.goodreads.com/book/show/2249"
+  },
+  {
+   "cat": "Philosophy",
+   "title": "Beyond Good and Evil",
+   "author": "Friedrich Nietzsche",
+   "year": 1886,
+   "why": "Nietzsche's sharpest attack on the values we take for granted, and the question of where morality comes from.",
+   "level": "Advanced",
+   "slug": "beyond-good-and-evil",
+   "url": "https://www.goodreads.com/search?q=Beyond%20Good%20and%20Evil%20Friedrich%20Nietzsche",
+   "order": 1,
+   "top": true
   },
   {
    "cat": "Philosophy",
@@ -514,6 +622,18 @@
    "start": false,
    "slug": "the-myth-of-sisyphus",
    "url": "https://www.goodreads.com/book/show/91950.The_Myth_of_Sisyphus"
+  },
+  {
+   "cat": "Psychology",
+   "title": "Behave",
+   "author": "Robert M. Sapolsky",
+   "year": 2017,
+   "why": "Every behaviour explained in layers, from the second before it to the evolution behind it. The deepest book on why we act.",
+   "level": "Advanced",
+   "slug": "behave",
+   "url": "https://www.goodreads.com/search?q=Behave%20Robert%20M.%20Sapolsky",
+   "order": 1,
+   "top": true
   },
   {
    "cat": "Psychology",
@@ -583,6 +703,18 @@
   },
   {
    "cat": "Thinking and decisions",
+   "title": "Superforecasting",
+   "author": "Philip E. Tetlock and Dan Gardner",
+   "year": 2015,
+   "why": "Proof that forecasting is a trainable skill: probabilities, base rates, and constant updating beat expert confidence.",
+   "level": "Intermediate",
+   "slug": "superforecasting",
+   "url": "https://www.goodreads.com/search?q=Superforecasting%20Philip%20E.%20Tetlock%20and%20Dan%20Gardner",
+   "order": 83,
+   "top": true
+  },
+  {
+   "cat": "Thinking and decisions",
    "title": "Think Again",
    "author": "Adam Grant",
    "year": 2021,
@@ -627,6 +759,18 @@
   },
   {
    "cat": "Health and sleep",
+   "title": "How Not to Die",
+   "author": "Michael Greger",
+   "year": 2015,
+   "why": "The 15 leading causes of death reviewed against the nutrition evidence, with a practical daily checklist.",
+   "level": "Intermediate",
+   "slug": "how-not-to-die",
+   "url": "https://www.goodreads.com/search?q=How%20Not%20to%20Die%20Michael%20Greger",
+   "order": 1,
+   "top": true
+  },
+  {
+   "cat": "Health and sleep",
    "title": "Why We Sleep",
    "author": "Matthew Walker",
    "year": 2017,
@@ -668,6 +812,18 @@
    "start": false,
    "slug": "outlive",
    "url": "https://www.goodreads.com/book/show/61153739-outlive"
+  },
+  {
+   "cat": "Technology",
+   "title": "The Pragmatic Programmer",
+   "author": "David Thomas and Andrew Hunt",
+   "year": 1999,
+   "why": "The craft book of software: broken windows, DRY, tracer bullets and personal responsibility for your own skill.",
+   "level": "Intermediate",
+   "slug": "the-pragmatic-programmer",
+   "url": "https://www.goodreads.com/search?q=The%20Pragmatic%20Programmer%20David%20Thomas%20and%20Andrew%20Hunt",
+   "order": 1,
+   "top": true
   },
   {
    "cat": "Technology",
@@ -726,6 +882,18 @@
   },
   {
    "cat": "Literature",
+   "title": "Animal Farm",
+   "author": "George Orwell",
+   "year": 1945,
+   "why": "The shortest complete lesson on power: revolution, propaganda, and how equality quietly disappears from the rulebook.",
+   "level": "Beginner",
+   "slug": "animal-farm",
+   "url": "https://www.goodreads.com/search?q=Animal%20Farm%20George%20Orwell",
+   "order": 1,
+   "top": true
+  },
+  {
+   "cat": "Literature",
    "title": "1984",
    "author": "George Orwell",
    "year": 1949,
@@ -778,6 +946,18 @@
    "start": false,
    "slug": "beloved",
    "url": "https://www.goodreads.com/book/show/6149.Beloved"
+  },
+  {
+   "cat": "Practical skills",
+   "title": "Never Split the Difference",
+   "author": "Chris Voss and Tahl Raz",
+   "year": 2016,
+   "why": "Negotiation from an FBI hostage negotiator: tactical empathy, labelling, mirrors and calibrated questions.",
+   "level": "Intermediate",
+   "slug": "never-split-the-difference",
+   "url": "https://www.goodreads.com/search?q=Never%20Split%20the%20Difference%20Chris%20Voss%20and%20Tahl%20Raz",
+   "order": 1,
+   "top": true
   },
   {
    "cat": "Practical skills",
