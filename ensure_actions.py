@@ -109,7 +109,19 @@ def _eg_guard():
     except Exception as e:
         print("eg guard fail", str(e)[:60])
         return
-    if a is None or a <= EG_MAX_MIN:
+    # (١/١) كمان: لو تاريخ الملف مش النهاردة (توقيت القاهرة) → إعادة بناء فورًا
+    _stale_day = False
+    try:
+        import datetime as _d
+        from zoneinfo import ZoneInfo as _ZI
+        _today = _d.datetime.now(_ZI("Africa/Cairo")).date().isoformat()
+        _doc = json.load(open(os.path.join(HERE, "egfixtures.json"), encoding="utf-8"))
+        if (_doc.get("date") or "") != _today:
+            _stale_day = True
+            print("WARN egfixtures تاريخه %s مش النهاردة (%s)" % (_doc.get("date"), _today), flush=True)
+    except Exception:
+        pass
+    if not _stale_day and (a is None or a <= EG_MAX_MIN):
         return
     print("WARN egfixtures عمره %.0f دقيقة (>%.0f) — إعادة بناء ونشر" % (a, EG_MAX_MIN), flush=True)
     _log("WARN EG_STALE %.0f min — rebuild" % a)
