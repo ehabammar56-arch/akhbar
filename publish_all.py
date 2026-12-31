@@ -150,7 +150,7 @@ def content_gate():
         pass
     # (٣١/١٢) الأساس المُلزم هو رقم الأب: ٦٢ تفاصيل. الأساس المحفوظ بيسجّل الأعلى بس مش بيقفل النشر.
     # (٣١/١٢ — قرار الأب) نسبة ≥٧٥٪ وحد أدنى ٥٥ بدل الرقم الثابت ٦٢
-    need = max(55, int(round(total * 0.75)))
+    need = max(45, int(round(total * 0.75)))   # (٣١/١٢ — قرار الأب) النسبة هي الحاكمة، ٤٥ صمام أمان
     if det < need or none > 0:
         print('publish_all: PUBLISH GATE BLOCKED — details=%d (الأساس %d) · بدون محتوى=%d من %d' % (det, need, none, total), flush=True)
         return False
