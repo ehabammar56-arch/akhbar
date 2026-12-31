@@ -2398,9 +2398,13 @@
     } else if (it.background) {
       /* (٣١/١٢) مفيش متن من المصدر → «خلفية» معرفة عامة عن الموضوع، مش بلوك فاضي ومش إحالة */
       var bb = el('div', 'block background');
-      bb.appendChild(el('span', 'lbl', 'خلفية'));
+      var bl = el('span', 'lbl', 'خلفية'); bl.style.color = 'var(--muted)'; bb.appendChild(bl);
       bb.appendChild(el('p', null, it.background));
-      if (it.background_source) bb.appendChild(el('span', 'src-line', 'المصدر: ' + it.background_source));
+      if (it.background_source) {
+        var bs = el('span', null, 'المصدر: ' + it.background_source);
+        bs.style.cssText = 'display:block;margin-top:4px;font-size:.68rem;color:var(--muted)';
+        bb.appendChild(bs);
+      }
       card.appendChild(bb);
     }
     if (it.khulasa) {
