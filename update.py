@@ -2008,10 +2008,7 @@ def main():
 
     # فلترة وتوحيد العناوين
     seen = set(); pool = []
-    # (٣١/١٢ — طلب الأب) شغل الـscrapers ما يضيعش: عند تكرار نفس الخبر، الفيد/الصفحة
-    # المباشرة بتكسب على نسخة جوجل (كانت جوجل بتكسب لأن وقتها أدق فبتاخد الـdedupe).
-    cands.sort(key=lambda x: (1 if x.get("google") else 0,
-                              -(x["pub"].timestamp() if x["pub"] else 0)))
+    cands.sort(key=lambda x: x["pub"].timestamp() if x["pub"] else 0, reverse=True)
     for c in cands:
         if not c["pub"]: continue
         if SKIP.search(c["title"]):
