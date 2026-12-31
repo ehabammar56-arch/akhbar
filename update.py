@@ -2074,6 +2074,27 @@ def main():
                 " · ".join("%s %d" % (k, len(by_src[k])) for k in order[:12])), file=sys.stderr)
         taken = {k: 0 for k in order}
         got = 0
+        # (٣١/١٢ — طلب الأب) تاب مصر: بنحجز أول ٦ أماكن لبنود صفحات الأقسام (scrapers)
+        # قبل التوزيع العام، عشان شغلهم ما يضيعش وسط ١٦ مصدر.
+        if tab == "egypt":
+            _sc_srcs = [k for k in order if any(c.get("eg_src") for c in by_src[k])]
+            _pre = 0
+            while _pre < 6 and got < quota:
+                _moved = False
+                for k in _sc_srcs:
+                    if _pre >= 6 or got >= quota or not by_src[k]:
+                        continue
+                    _item = build_item(by_src[k].pop(0), curated)
+                    if not _item:
+                        continue
+                    items.append(_item)
+                    taken[k] += 1
+                    got += 1
+                    _pre += 1
+                    _moved = True
+                if not _moved:
+                    break
+            print("EGYPT scraped reserved: %d بند" % _pre, file=sys.stderr)
         while got < quota:
             progressed = False
             for k in order:
