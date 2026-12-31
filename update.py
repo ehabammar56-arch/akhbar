@@ -1831,6 +1831,13 @@ def final_gates():
         items = _fin.get("items") or items
     except Exception:
         pass
+    # (٣١/١٢ — طلب الأب) أي بند «التفاصيل» بتاعته أقل من ٤٠ حرف أو فاضية → يتشال من النشر
+    _nodet = [i for i in items if len((i.get("details") or "").strip()) < 40]
+    if _nodet:
+        items = [i for i in items if len((i.get("details") or "").strip()) >= 40]
+        d["items"] = items
+        _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print('بنود بلا تفاصيل اتشالت %d' % len(_nodet), file=sys.stderr)
     # (٣١/١٢ — قرار الأب) البند اللي لسه مفيش له تفاصيل ولا خلفية ميتنشرش أصلاً
     _empty = [i for i in items if not i.get("details") and not i.get("background")]
     if _empty:
