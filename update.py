@@ -1953,7 +1953,10 @@ def main():
         for k in by_src:
             # (٣١/١٢) الفيدات المباشرة الأول — جوجل نيوز مكمّل بس
             by_src[k].sort(key=lambda c: (1 if c.get("google") else 0, -score_of(c)))
-        order = sorted(by_src, key=lambda k: score_of(by_src[k][0]), reverse=True)
+        # (٣١/١٢ — طلب الأب) المصادر اللي فيها بنود مباشرة بتاخد الدور الأول،
+        # فجوجل يبقى مكمّل فعلاً (كان بياخد نص البنود لأن أسماء ناشريه كتير).
+        order = sorted(by_src, key=lambda k: (0 if any(not c.get("google") for c in by_src[k]) else 1,
+                                              -score_of(by_src[k][0])))
         taken = {k: 0 for k in order}
         got = 0
         while got < quota:
