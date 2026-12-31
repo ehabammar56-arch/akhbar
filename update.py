@@ -35,40 +35,43 @@ QUERY_ROTATION = 4
 _ALL_QUERIES = list(QUERIES)
 
 DIRECT = [
-    ('https://www.alborsaanews.com/feed', 'جريدة البورصة', 'markets', 0),
-    ('https://www.amwalalghad.com/feed/', 'أموال الغد', 'markets', 0),
-    ('https://sa.investing.com/rss/news_14.rss', 'إنفستنج عربي — اقتصاد', 'markets', 0),
-    ('https://www.skynewsarabia.com/rss', 'سكاي نيوز عربية', 'world', 0),
-    ('https://feeds.bbci.co.uk/arabic/rss.xml', 'BBC عربي', 'world', 0),
-    ('https://www.aljazeera.net/rss', 'الجزيرة نت', 'world', 0),
-    ('https://www.france24.com/ar/rss', 'فرانس 24', 'world', 0),
-    ('https://arabi21.com/feed', 'عربي 21', 'world', 0),
-    ('https://arabic.cnn.com/api/v1/rss/rss.xml', 'CNN عربية', 'world', 0),
-    ('https://rss.dw.com/rdf/rss-ar-all', 'DW عربية', 'world', 0),
-    ('https://arabic.rt.com/rss/', 'RT عربية', 'world', 0),
-    ('https://aawsat.com/feed', 'الشرق الأوسط', 'world', 0),
-    ('https://www.shorouknews.com/upload/rss/', 'الشروق', 'egypt', 0),
-    ('https://www.almasryalyoum.com/rss/', 'المصري اليوم', 'egypt', 0),
-    ('https://www.elbalad.news/rss.aspx', 'صدى البلد', 'egypt', 0),
-    ('https://www.masrawy.com/rss', 'مصراوي', 'egypt', 0),
-    ('https://www.vetogate.com/rss', 'فيتو', 'egypt', -2),
-    ('https://madamasr.com/ar/feed/', 'مدى مصر', 'egypt', 0),
-    ('https://www.elbalad.news/rss.aspx?cat=1', 'صدى البلد — كل الأخبار', 'egypt', 0),
-    ('https://www.almasryalyoum.com/rss/accidents', 'المصري اليوم — حوادث', 'egypt', 0),
-    ('https://arabic.rt.com/rss/sport/', 'RT عربية رياضة', 'sport', 0),
-    ('https://www.france24.com/ar/sport/rss', 'فرانس 24 رياضة', 'sport', 0),
-    ('https://aawsat.com/feed/sport', 'الشرق الأوسط رياضة', 'sport', 0),
-    ('https://www.alhurra.com/rss', 'الحرة', 'world', 0),
-    ('https://news.un.org/feed/subscribe/ar/news/all/rss.xml', 'أخبار الأمم المتحدة', 'world', 0),
-    ('https://sa.investing.com/rss/news_25.rss', 'إنفستنج عربي — أسواق', 'markets', 0),
-    ('https://feeds.bbci.co.uk/arabic/business/rss.xml', 'BBC عربي — اقتصاد', 'markets', 0),
-    ('https://aawsat.com/feed/economy', 'الشرق الأوسط — اقتصاد', 'markets', 0),
-    ('https://rss.dw.com/rdf/rss-ar-bus', 'DW عربية — اقتصاد', 'markets', 0),
-    ('https://www.elbalad.news/rss.aspx?cat=2', 'صدى البلد — قسم 2', 'egypt', 0),
-    ('https://www.elbalad.news/rss.aspx?cat=3', 'صدى البلد — قسم 3', 'egypt', 0),
-    ('https://www.elbalad.news/rss.aspx?cat=4', 'صدى البلد — قسم 4', 'egypt', 0),
-    ('https://www.elbalad.news/rss.aspx?cat=5', 'صدى البلد — قسم 5', 'egypt', 0),
-    ('https://www.elbalad.news/rss.aspx?cat=6', 'صدى البلد — قسم 6', 'egypt', 0),
+    ("https://www.alborsaanews.com/feed", "جريدة البورصة", "markets", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=297", "اليوم السابع — اقتصاد وبورصة", "markets", 0),
+    ("https://www.amwalalghad.com/feed/", "أموال الغد", "markets", 0),
+    ("https://sa.investing.com/rss/news_14.rss", "إنفستنج عربي — اقتصاد", "markets", 0),
+    ("https://www.skynewsarabia.com/rss", "سكاي نيوز عربية", "world", 0),
+    ("https://feeds.bbci.co.uk/arabic/rss.xml", "BBC عربي", "world", 0),
+    ("https://www.aljazeera.net/rss", "الجزيرة نت", "world", 0),
+    ("https://www.france24.com/ar/rss", "فرانس 24", "world", 0),
+    ("https://arabi21.com/feed", "عربي 21", "world", 0),
+    ("https://arabic.cnn.com/api/v1/rss/rss.xml", "CNN عربية", "world", 0),
+    ("https://rss.dw.com/rdf/rss-ar-all", "DW عربية", "world", 0),
+    ("https://arabic.rt.com/rss/", "RT عربية", "world", 0),
+    ("https://aawsat.com/feed", "الشرق الأوسط", "world", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=0", "اليوم السابع", "egypt", 0),
+    ("https://www.shorouknews.com/upload/rss/", "الشروق", "egypt", 0),
+    ("https://www.almasryalyoum.com/rss/", "المصري اليوم", "egypt", 0),
+    ("https://www.elbalad.news/rss.aspx", "صدى البلد", "egypt", 0),
+    ("https://www.masrawy.com/rss", "مصراوي", "egypt", 0),
+    ("https://www.vetogate.com/rss", "فيتو", "egypt", -2),
+    ("https://madamasr.com/ar/feed/", "مدى مصر", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=1", "اليوم السابع — حوادث", "egypt", 0),
+    # (٣١/١٢ — طلب إيهاب) فيدات حوادث مصرية إضافية: العاجل المصري لازم يتغذى من أكتر من مصدر
+    ("https://www.elbalad.news/rss.aspx?cat=1", "صدى البلد — كل الأخبار", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=6", "اليوم السابع — مصر", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=8", "اليوم السابع — حوادث ومحافظات", "egypt", 0),
+    ("https://www.almasryalyoum.com/rss/accidents", "المصري اليوم — حوادث", "egypt", 0),
+    ("https://www.vetogate.com/rss", "فيتو — حوادث", "egypt", 0),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=298", "اليوم السابع رياضة", "sport", 0),
+    ("https://arabic.rt.com/rss/sport/", "RT عربية رياضة", "sport", 0),
+    ("https://www.france24.com/ar/sport/rss", "فرانس 24 رياضة", "sport", 0),
+    ("https://aawsat.com/feed/sport", "الشرق الأوسط رياضة", "sport", 0),
+    ("https://www.alhurra.com/rss", "الحرة", "world", 0),
+    ("https://news.un.org/feed/subscribe/ar/news/all/rss.xml", "أخبار الأمم المتحدة", "world", 0),
+    ("https://sa.investing.com/rss/news_25.rss", "إنفستنج عربي — أسواق", "markets", 0),
+    ("https://feeds.bbci.co.uk/arabic/business/rss.xml", "BBC عربي — اقتصاد", "markets", 0),
+    ("https://aawsat.com/feed/economy", "الشرق الأوسط — اقتصاد", "markets", 0),
+    ("https://rss.dw.com/rdf/rss-ar-bus", "DW عربية — اقتصاد", "markets", 0),
 ]
 SKIP = re.compile(r"رياضة|الأهلي|الزمالك|مباراة|الدوري|لاعب|مصارعة|فيلم|مسلسل|مهرجان|مطرب|أغنية|تلاوة|مشاهير|خطوبة|أولمبية|منتخب|كأس|بيراميدز|الأبطال|الهلال السوداني|لاتسيو|روما|الدوري الإيطالي|جاسبريني|سباق|ماراثون|الأولمبياد|ميدالية|أولمبياد|رونالدو|ميسي")
 
@@ -862,9 +865,7 @@ def pick_top3(items, curated):
 
 
 
-# (٣١/١٢) RSS اليوم السابع بقى صفحة HTML (مفيش <item>)، فالعاجل المصري بقى من صدى البلد وفيتو
-BREAKING_FEEDS = [("https://www.elbalad.news/rss.aspx?cat=1", "صدى البلد"),
-                  ("https://www.vetogate.com/rss", "فيتو")]
+BREAKING_FEEDS = [("https://www.youm7.com/rss/SectionRss?SectionID=65", "اليوم السابع")]
 
 
 def source_breaking_titles():
@@ -1962,8 +1963,7 @@ def main():
             progressed = False
             for k in order:
                 if got >= quota: break
-                _mps = 6 if tab == "egypt" else MAX_PER_SOURCE
-                if taken[k] >= _mps or not by_src[k]: continue
+                if taken[k] >= MAX_PER_SOURCE or not by_src[k]: continue
                 item = build_item(by_src[k].pop(0), curated)
                 if not item: continue
                 items.append(item); taken[k] += 1; got += 1; progressed = True
