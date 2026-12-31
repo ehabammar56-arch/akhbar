@@ -1731,6 +1731,8 @@ def final_gates():
         it.pop("_repaired", None)
     # ٣) تكرار التفاصيل/الشرح
     n_tri = _trp.apply(items)
+    # (٣١/١٢ — طلب الأب) سطر اللوج المطلوب: عدد الطبقات المكررة اللي اترفضت
+    print('طبقات مكررة مرفوضة %d' % getattr(_trp, 'LAST_REMOVED', 0), file=sys.stderr)
     viol = [x for x in (_tg.check_item(it) for it in items) if x]
     # ٤) التصنيف بالمحتوى
     for it in items:
