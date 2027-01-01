@@ -35,7 +35,7 @@ self.addEventListener('notificationclick', function (event) {
     if (clients.openWindow) return clients.openWindow(url);
   })());
 });
-var SHELL = 'nabd-shell-4f34fe1a';
+var SHELL = 'nabd-shell-4f34fe1a-v1039';
 var DATA = 'nabd-data-4f34fe1a';
 /* (٢/١) مخزن أوفلاين التطبيق (معلومات عامة + كتب) — ممنوع يتمسح مع تحديث الـSW */
 var OFF = 'nabd-offline';
