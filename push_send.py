@@ -808,6 +808,18 @@ def main():
                     cands.append(it)
 
         sent = load(SENT, [])
+        # (١/١ — طلب الأب) قايمة sent كانت بتتحسب «اتبعت» لأي بند اتلمس (تأجيل/تكرار)،
+        # فالبند العاجل بيتقفل للأبد. بنفصل: اللي اتبعت فعلاً بس.
+        _REAL_SENT = set()
+        try:
+            for _r in load(PUSHLOG, []):
+                if _r.get('skipped') or _r.get('deduped'):
+                    continue
+                _u = (_r.get('url') or '').split('#')[0]
+                if _u:
+                    _REAL_SENT.add(_u)
+        except Exception:
+            pass
 
         # (٢٩/١٢ م٢ — طلب الأب) البنود اللي اتأجلت (سقف اليوم / سقف الدورة) بترجع للمرشحين
         # طول ما عمرها ≤ ٦٠ دقيقة. قبل كده كانت بتخرج من الإصدار فتضيع خالص.
@@ -1045,7 +1057,7 @@ def main():
                     log_push('(مؤجل) ' + head[:80], 'اتأجل: فوق سقف الخبر العادي في الدورة (%d)' % NORMAL_CAP, url,
                              skipped_reason='مؤجل — سقف الخبر العادي')
                 continue
-            if url in sent:
+            if url in sent and (url.split('#')[0] in _REAL_SENT):
                 skipped += 1
                 if DRY:
                     print('  HANDLED |', it.get('source'), '|', head[:60], '| سبق التعامل مع البند')
@@ -1162,7 +1174,14 @@ def main():
                     continue
             chosen.append((rank, title, body, url, it))
 
-        chosen.sort(key=lambda x: x[0])
+        # (١/١ — طلب الأب) الترتيب: التصنيف الأول — الحدث الكبير قبل أي حاجة، وبعده ترتيب المصدر
+        def _urg_first(x):
+            try:
+                import notify_policy as _NPu
+                return 0 if _NPu.urgency(x[1] or '') == 'urgent' else 1
+            except Exception:
+                return 1
+        chosen.sort(key=lambda x: (_urg_first(x), x[0]))
         if DRY:
             print('DRY RUN — هيتبعت %d من %d مرشح (اتمنع %d)' % (len(chosen[:CYCLE_CAP]), len(cands), deduped))
             for rank, title, body, url, it in chosen[:CYCLE_CAP]:
