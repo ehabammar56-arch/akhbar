@@ -4617,8 +4617,11 @@
         if (sm.whoFor) body.appendChild(el('p', 'bks-who', sm.whoFor));
         (sm.sections || []).forEach(function (sec) {
           if (!sec) return;
+          var _pts = (sec.points || []).filter(function (x) { return String(x || '').trim(); });
+          var _txt = String(sec.text || sec.body || '').trim();
+          if (!_txt && !_pts.length) return; // قسم فاضي: مايتعرضش
           if (sec.heading) body.appendChild(el('h4', 'bks-h', sec.heading));
-          if (sec.body) body.appendChild(el('p', 'bks-para', sec.body));
+          if (_txt) body.appendChild(el('p', 'bks-para', _txt));
         });
         (sm.paras || []).forEach(function (t) { body.appendChild(el('p', 'bks-para', t)); });
         var ideas = sm.keyIdeas || [];
