@@ -826,7 +826,7 @@
       dt.setAttribute('aria-label', 'خبر ' + (i + 1));
       dt.onclick = function () {
         var ch = rail.children[i];
-        if (ch) ch.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (ch) ch.scrollIntoView({ block: 'nearest', inline: 'center' });
       };
       dots.appendChild(dt);
     });
@@ -1022,7 +1022,7 @@
       if (d < bestD) { bestD = d; best = cards[i]; }
     }
     if (!best || bestD < 8) return;
-    try { best.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); } catch (e) {}
+    try { best.scrollIntoView({ inline: 'start', block: 'nearest' }); } catch (e) {}
   }
   document.addEventListener('touchend', function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest('.top3-rail,.drail') : null;
@@ -4901,7 +4901,7 @@
             // مفيش هيدر مثبّت خلاص، فالمحتوى بيتظبط على حرف الشاشة
             var off = 8;
             var y = card.getBoundingClientRect().top + window.pageYOffset - off;
-            try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+            try { window.scrollTo({ top: Math.max(0, y) }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
           }
         }
       });
@@ -4927,7 +4927,7 @@
             if (nc) {
               var off = 74;
               var y = nc.getBoundingClientRect().top + window.pageYOffset - off;
-              try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+              try { window.scrollTo({ top: Math.max(0, y) }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
             }
           });
           var bw = el('div', 'isec-card bsec-card' + (bOpen ? ' on' : ''));
