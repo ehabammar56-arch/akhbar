@@ -4621,7 +4621,7 @@
         }
         if (en) chips.querySelectorAll('span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
         var _w = summaryWords(sm);
-        if (_w > 0) chips.appendChild(el('span', 'bks-chip', (_w >= 700 ? 'ملخص كامل ✓ · ' : 'ملخص مختصر · ') + _w + ' كلمة'));
+        if (_w > 0) chips.appendChild(el('span', 'bks-chip', (_w >= 900 ? 'ملخص كامل ✓ · ' : 'ملخص مختصر · ') + _w + ' كلمة'));
         if (chips.childNodes.length) body.appendChild(chips);
         if (sm.whoFor) body.appendChild(el('p', 'bks-who', sm.whoFor));
         (sm.sections || []).forEach(function (sec) {
@@ -4695,7 +4695,7 @@
         var doc = booksDocs[l]; if (!doc) return;
         tot += doc.books.length;
         var sums = bookSums[l] || {};
-        doc.books.forEach(function (b) { var s2 = sums[b.slug || b.title]; if (s2 && summaryWords(s2) >= 700) n++; });
+        doc.books.forEach(function (b) { var s2 = sums[b.slug || b.title]; if (s2 && summaryWords(s2) >= 900) n++; });
       });
       return { n: n, tot: tot };
     }
@@ -4799,7 +4799,7 @@
             var _sm = (bookSums[lang] || {})[b.slug || b.title];
             if (_sm && summaryWords(_sm) > 0) {
               var _sw = summaryWords(_sm);
-              var fb = el('span', 'bk-full', (_sw >= 700 ? 'ملخص كامل ✓ · ' : 'ملخص مختصر · ') + _sw + ' كلمة');
+              var fb = el('span', 'bk-full', (_sw >= 900 ? 'ملخص كامل ✓ · ' : 'ملخص مختصر · ') + _sw + ' كلمة');
               fb.style.cssText = 'display:inline-block;margin:2px 0 4px;font-size:.68rem;font-weight:800;color:#0f766e';
               card.appendChild(fb);
             }
