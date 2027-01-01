@@ -1170,7 +1170,8 @@ def main():
                 _src_live = _live_urls.get(url)
                 _src_local = _local_urls.get(url)
                 if _live_urls or _local_urls:
-                    if _src_live is None and _src_local is None:
+                    # (١/١ — طلب الأب) اللايف هو الحقيقة: بند موجود في اللايف بس ميتشالش
+                    if _src_live is None and _src_local is None and not _live_urls:
                         _bad = 'مش في إصدار اللايف ولا المحلي'
                     elif not ((_src_live or '').strip() or (_src_local or '').strip()):
                         _bad = 'من غير مصدر'
