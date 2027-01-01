@@ -611,24 +611,13 @@
     if (!_line) _line = (item.khulasa || item.summary || '').trim();
     if (_line) {
       var sp = el('p', 'summary', _line); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
-      if (_line.length > 150) {
-        sp.classList.add('is-clamped');
-        var mb = el('button', 'more-btn', 'المزيد');
-        mb.type = 'button';
-        mb.addEventListener('click', function (ev) {
-          ev.preventDefault(); ev.stopPropagation();
-          var open = sp.classList.toggle('more-open');
-          mb.textContent = open ? 'أقل' : 'المزيد';
-        });
-        cbody.appendChild(mb);
-      }
+      /* (١/١ — طلب إيهاب) «المزيد» اتشال من الكارت: الكتاب هو المدخل الوحيد */
+      if (_line.length > 150) { sp.classList.add('is-clamped'); }
     }
 
     var foot = el('div', 'card-foot');
 
-    var open = el('a', 'open'); open.href = item.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
-    open.innerHTML = 'اقرأ من المصدر <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    foot.appendChild(open);
+    /* (١/١ — طلب إيهاب) «اقرأ من المصدر» اتشال من الكارت — مكانه جوه الشيت، والكتاب هو المدخل */
     foot.appendChild(el('span', 'foot-time', clock(item.published)));
     cbody.appendChild(foot);
 
@@ -3380,12 +3369,16 @@
   function enableMore(root) {
     var scope = root || document.body;
     if (!scope || !scope.querySelectorAll) return;
+    /* (١/١ — طلب إيهاب) ممنوع «المزيد» جوه أي كارت خبر أو معلومة: الكتاب هو المدخل الوحيد */
+    if (scope.closest && scope.closest('.card,article,.icard,.t3card,.daily,.dcard,.hcard')) return;
     var leaves = scope.querySelectorAll('h1,h2,h3,h4,p,span,strong,em,div,li');
     for (var i = 0; i < leaves.length; i++) {
       var e = leaves[i];
       if (e.children.length && !/^(A|B|EM|STRONG|SPAN|SMALL|I)$/.test(e.firstElementChild.tagName)) continue;
       if (e.getAttribute('data-more-ready')) continue;
       if (e.closest('.more-btn')) continue;
+      /* (١/١ — طلب إيهاب) ممنوع «المزيد» جوه أي كارت خبر/معلومة: الكتاب هو المدخل الوحيد */
+      if (e.closest('.card,article,.icard,.t3card,.daily,.dcard,.hcard,.daily-body,.daily-more')) { e.setAttribute('data-more-ready', '1'); continue; }
       if (e.classList.contains('is-clamped')) { e.setAttribute('data-more-ready', '1'); continue; }
       var host0 = e.parentNode;
       if (host0 && host0.querySelector && host0.querySelector(':scope > .more-btn')) { e.setAttribute('data-more-ready', '1'); continue; }
@@ -4876,7 +4869,13 @@
       h.type = 'button';
       h.setAttribute('data-sec', s.id);
       h.appendChild(el('span', 'wsec-dot'));
-      h.appendChild(el('strong', null, s.name));
+      var _nm = el('span', 'wsec-name');
+      _nm.appendChild(el('strong', null, s.name));
+      /* (١/١ — طلب إيهاب) الأقسام كانت كلها بنفس الشكل «٣٢ ▼»: سطر تحت الاسم يوضح القسم بيغطي إيه */
+      var _first = (s.topics && s.topics[0] && s.topics[0].title) ||
+                   ((s.branches && s.branches[0] && s.branches[0].topics && s.branches[0].topics[0] && s.branches[0].topics[0].title) || '');
+      if (_first) _nm.appendChild(el('span', 'wsec-sub', 'زي: ' + _first));
+      h.appendChild(_nm);
       h.appendChild(el('span', 'wsec-n', String(secCount)));
       h.appendChild(el('span', 'wsec-chev', open ? '▲' : '▼'));
       h.addEventListener('click', function () {
@@ -5004,7 +5003,7 @@
     top.appendChild(el('span', 'achv-hint', didToday() ? 'شوفك بكرة' : 'اقرا معلومة اليوم'));
     c.appendChild(top);
     var row = el('div', 'achv-row');
-    [['النهارده', todayReadCount() + ' من ' + infoTotal()],
+    [['النهارده', todayReadCount() + ' موضوع'],
      ['الأسبوع ده', weekReadCount() + ' موضوع'],
      ['السلسلة', dayWord(readStreak())]].forEach(function (p) {
       var b = el('div', 'achv-cell');
@@ -5056,7 +5055,8 @@
         (b.topics || []).forEach(function (x) { total++; if (isRead(x.id)) got++; });
       });
     });
-    return 'قريت ' + got + ' من ' + total;
+    /* (١/١ — طلب إيهاب) الرقم الكلي يبان مرة واحدة في التاب — السطر هنا يقول اللي قريته بس */
+    return 'قريت ' + got + ' موضوع';
   }
 
   function nextFriday() {
