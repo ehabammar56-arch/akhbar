@@ -1092,7 +1092,7 @@ def main():
                 if not DRY:
                     log_push('(متخطى) ' + head[:80], 'متخطى: صفحة جداول/مواعيد مش خبر عاجل', url,
                              skipped_reason='صفحة جداول مش خبر')
-                sent.append(url)
+                pass  # (١/١) مش إرسال حقيقي — مبيتسجلش في sent
                 continue
             sreason = soft_reason(head, it.get('summary') or it.get('khulasa') or '')
             if sreason:
@@ -1101,7 +1101,7 @@ def main():
                     print('  SKIP |', it.get('source'), '|', head[:60], '|', sreason)
                 else:
                     log_push('(متخطى) ' + head[:80], 'متخطى: ' + sreason, url, skipped_reason=sreason)
-                sent.append(url)
+                pass  # (١/١) مش إرسال حقيقي — مبيتسجلش في sent
                 continue
             title, body = build_notice(head, it, url=url, urgent=_urgent)
             if not body:
@@ -1129,7 +1129,7 @@ def main():
                     log_push('(مكرر) ' + head[:80], 'اتمنع: ' + why, url, deduped='نفس الواقعة — ' + why)
                 if DRY:
                     print('  DEDUP |', it.get('source'), '|', head[:60], '|', why)
-                sent.append(url)
+                pass  # (١/١) مش إرسال حقيقي — مبيتسجلش في sent
                 continue
             if action == 'update':
                 _w = why[8:] if why.startswith('تحديث ') else why
@@ -1160,7 +1160,7 @@ def main():
                 deduped += 1
                 if rank < twin[0]:
                     chosen.remove(twin)
-                    sent.append(twin[3])
+                    pass  # (١/١) مش إرسال حقيقي — مبيتسجلش في sent
                     if DRY: print('  TWIN |', twin[4].get('source'), '|', twin[1][:60], '|', _tw, '— الأعلى ترتيب اتبعت')
                     else: log_push('(توأم) ' + (twin[1] or '')[:80],
                                    'توأم في نفس الدورة — %s؛ اتساب الأعلى ترتيب: «%s»' % (_tw, (title or '')[:50]),
@@ -1170,7 +1170,6 @@ def main():
                     else: log_push('(توأم) ' + head[:80],
                                    'توأم في نفس الدورة — %s (المرجع: «%s»)' % (_tw, (twin[1] or '')[:50]),
                                    url, deduped='توأم في نفس الدورة')
-                    sent.append(url)
                     continue
             chosen.append((rank, title, body, url, it))
 
@@ -1207,7 +1206,7 @@ def main():
         for rank, title, body, url, it in chosen[CYCLE_CAP:]:
             _deferred += 1
             log_push('(مؤجل) ' + title[:80], 'اتأجل للدورة الجاية: ترتيب المصدر %d خارج أول %d' % (rank, CYCLE_CAP), url,
-                     skipped_reason='مؤجل — خارج أول %d' % CYCLE_CAP)
+                     skipped_reason='مؤجل — خارج أول ٣ (ترتيب المصدر %d)' % CYCLE_CAP)
         for rank, title, body, url, it in chosen[:CYCLE_CAP]:
             # ممنوع إرسال بند مش في إصدار اللايف، أو من غير مصدر حقيقي، أو بلينك وهمي
             _bad = ''
@@ -1263,6 +1262,10 @@ def main():
             tag = 'nabd-' + hashlib.sha1((url + '|' + str(_t.time())).encode('utf-8')).hexdigest()[:12]
             link = APP + '?a=' + urllib.parse.quote(url, safe='')
             _ok = broadcast({'title': title[:120], 'body': body[:220], 'url': link, 'tag': tag})
+            # (١/١ — طلب الأب) دليل الإرسال: رد آبل لكل بند
+            print('APPLE: %s | subs_accepted=%d | %s | %s' % (
+                'accepted' if _ok else 'rejected', _ok,
+                datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(), title[:70]), flush=True)
             if _ok:
                 log_push(title, body, url)
                 sent_now += 1
