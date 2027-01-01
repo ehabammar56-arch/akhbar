@@ -662,7 +662,17 @@
       }
     });
 
+    var tps = topicsFor(item);
+    var bStory = null;
+    if (tps.length) {
+      bStory = el('button', 'tool story-tool', '');
+      bStory.type = 'button';
+      bStory.setAttribute('aria-label', 'القصة من الأول');
+      bStory.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h9a3 3 0 0 1 3 3v11H8a3 3 0 0 1-3-3V5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h6M8 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>القصة من الأول</span>';
+      bStory.addEventListener('click', function () { openStory(tps[0].id); });
+    }
     tools.appendChild(bSave); tools.appendChild(bListen); tools.appendChild(bShare);
+    if (bStory) tools.appendChild(bStory);
     cbody.appendChild(tools);
     c.appendChild(cbody);
     c.appendChild(explainPill(item));
