@@ -338,7 +338,7 @@ def context_explain(it, avoid=()):
 
 # ---------- البوابة ----------
 MIN_CHARS = 350
-MIN_KEEP = int(os.environ.get('LAYERS_MIN_KEEP', '45'))
+MIN_KEEP = int(os.environ.get('LAYERS_MIN_KEEP', '0'))
 MIN_SENTS = 4
 MAX_KH = 3
 MAX_DL = 3
