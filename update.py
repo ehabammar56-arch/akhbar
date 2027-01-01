@@ -64,12 +64,7 @@ DIRECT = [
     ('https://feeds.bbci.co.uk/arabic/business/rss.xml', 'BBC عربي — اقتصاد', 'markets', 0),
     ('https://aawsat.com/feed/economy', 'الشرق الأوسط — اقتصاد', 'markets', 0),
     ('https://rss.dw.com/rdf/rss-ar-bus', 'DW عربية — اقتصاد', 'markets', 0),
-    # (١/١ — طلب الأب) مصادر بتدي متن كامل — وزن أعلى من المواقع اللي بتدي عنوان وسطرين
-    ('https://www.youm7.com/rss/SectionRss?SectionID=65', 'اليوم السابع', 'egypt', 3),
-    ('https://www.youm7.com/rss/SectionRss?SectionID=297', 'اليوم السابع — حوادث', 'egypt', 2),
-    ('https://www.alarabiya.net/.mrss/ar.xml', 'العربية', 'world', 2),
-    ('https://www.youm7.com/rss/SectionRss?SectionID=294', 'اليوم السابع — رياضة', 'sport', 3),
-    ('https://www.filgoal.com/rss', 'في الجول', 'sport', 2),
+    # (١/١) اليوم السابع والعربية وفي الجول اترفضوا: 503/403 من شبكتنا — مش بنضيف فيد ميت
     ('https://www.elbalad.news/rss.aspx?cat=2', 'صدى البلد — قسم 2', 'egypt', -2),
     ('https://www.elbalad.news/rss.aspx?cat=3', 'صدى البلد — قسم 3', 'egypt', -2),
     ('https://www.elbalad.news/rss.aspx?cat=4', 'صدى البلد — قسم 4', 'egypt', -2),
