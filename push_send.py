@@ -1180,7 +1180,35 @@ def main():
                 return 0 if _NPu.urgency(x[1] or '') == 'urgent' else 1
             except Exception:
                 return 1
-        chosen.sort(key=lambda x: (_urg_first(x), x[0]))
+        def _sev(x):
+            try:
+                import notify_policy as _NPu2
+                return _NPu2.severity(x[1] or '')
+            except Exception:
+                return 4
+        # (١/١ — طلب الأب) الترتيب: التصنيف، وبعده الخطورة (منشآت نفطية > ضربات بسقوط ضحايا >
+        # زلزال > قرار مركزي > الباقي)، وبعده ترتيب المصدر
+        chosen.sort(key=lambda x: (_urg_first(x), _sev(x), x[0]))
+        # (١/١ — طلب الأب) البند اللي عدّى ٦ ساعات في الطابور يسقط من الإرسال ويكمّل في التطبيق
+        _dropped_old = 0
+        try:
+            _cut6 = datetime.datetime.now().astimezone() - datetime.timedelta(hours=6)
+            _keepc = []
+            for _c in chosen:
+                try:
+                    _pp = datetime.datetime.fromisoformat(((_c[4] or {}).get('published') or '').replace('Z', '+00:00'))
+                except Exception:
+                    _pp = None
+                if _pp and _pp.astimezone() < _cut6:
+                    _dropped_old += 1
+                    if not DRY:
+                        log_push('(سقط) ' + (_c[1] or '')[:80], 'سقط — تعدى 6 ساعات في الطابور',
+                                 _c[3] or '', skipped_reason='سقط — تعدى 6 ساعات')
+                    continue
+                _keepc.append(_c)
+            chosen = _keepc
+        except Exception as _e:
+            print('drop-old skip', str(_e)[:50], flush=True)
         if DRY:
             print('DRY RUN — هيتبعت %d من %d مرشح (اتمنع %d)' % (len(chosen[:CYCLE_CAP]), len(cands), deduped))
             for rank, title, body, url, it in chosen[:CYCLE_CAP]:
@@ -1466,8 +1494,16 @@ def main():
                 _unlogged += 1
             _cap_blocked = sum(v for k, v in _REASON_COUNTS.items() if k.startswith('محجوب — سقف'))
             _rejected = sum(v for k, v in _REASON_COUNTS.items() if k.startswith('مرفوض'))
-            print('عاجل: شاف %d · بعت %d · محجوب بالسقف %d · مرفوض %d' %
-                  (len(cands), sent_now, _cap_blocked, _rejected), flush=True)
+            # (١/١ — طلب الأب) سطر واحد بالعربي: شاف/مرشح/بعت/معلق/سقط
+            _urgent_cands = 0
+            try:
+                import notify_policy as _NPs
+                _urgent_cands = sum(1 for _c in cands if _NPs.urgency(_c.get('title') or '') == 'urgent')
+            except Exception:
+                _urgent_cands = len(cands)
+            _pending = max(0, _urgent_cands - sent_now)
+            print('عاجل: شاف %d · مرشح %d · بعت %d · معلق %d · سقط %d' %
+                  (len(cands), _urgent_cands, sent_now, _pending, _dropped_old), flush=True)
             print('AUDIT breaking=%d urgent=%d news=%d deferred=%d logged=%d missing=%d urgent_late=%d urgent_unlogged=%d' %
                   (len(cands), _urgent_sent, _normal_sent, _deferred, len(cands) - len(_miss), len(_miss),
                    _urgent_late, _unlogged))
