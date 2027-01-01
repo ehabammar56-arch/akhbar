@@ -52,6 +52,19 @@ def build_details(body, title):
     return out
 
 
+def build_bg(body, details):
+    """خلفية من آخر فقرات المقال (مش المقدمة) لطبقة «نفهم إيه» — جملة أو جملتين."""
+    ss = sentences(body)
+    if len(ss) < 4:
+        return ''
+    det = re.sub(r'\s+', ' ', details or '')
+    tail = [x for x in ss[-4:] if re.sub(r'\s+', ' ', x) not in det]
+    if not tail:
+        return ''
+    out = ' '.join(tail[:2]).strip()
+    return out if len(out) >= 80 else ''
+
+
 def main():
     d = json.load(open(NEWS, encoding='utf-8'))
     items = d.get('items') or []
@@ -75,6 +88,8 @@ def main():
         if state.get(key, {}).get('ok'):
             it['details'] = state[key]['details']
             it['details_source'] = state[key].get('src', it.get('source'))
+            if state[key].get('bg'):
+                it['bg'] = state[key]['bg']
             ok += 1
             skipped += 1
             continue
@@ -88,7 +103,10 @@ def main():
             it['details'] = det
             it['details_source'] = it.get('source')
             it.pop('details_failed', None)
-            state[key] = {'ok': 1, 'details': det, 'src': it.get('source')}
+            bg = build_bg(body, det)
+            if bg:
+                it['bg'] = bg
+            state[key] = {'ok': 1, 'details': det, 'src': it.get('source'), 'bg': bg}
             ok += 1
         else:
             it['details_failed'] = 1
