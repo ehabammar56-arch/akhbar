@@ -3813,6 +3813,11 @@
       var mk = document.getElementById('markets');
       if (mk) { mk.hidden = true; mk.innerHTML = ''; }
     }
+    /* (١/١ — قرار الأب) تاب البورصة المصرية للمؤشرات والإفصاحات والأسهم — مفيش عملات فيه */
+    if (activeTab === 'stocks') {
+      var nb = document.getElementById('nums');
+      if (nb) nb.hidden = true;
+    }
     if (activeTab === 'books') { renderInfoBlocksOff(); renderBooks(); return; }
     if (activeTab === 'info') { renderInfoBlocksOff(); renderInfo(); return; }
     renderBreaking();
