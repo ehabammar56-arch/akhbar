@@ -611,24 +611,13 @@
     if (!_line) _line = (item.khulasa || item.summary || '').trim();
     if (_line) {
       var sp = el('p', 'summary', _line); sp.setAttribute('dir', 'auto'); cbody.appendChild(sp);
-      if (_line.length > 150) {
-        sp.classList.add('is-clamped');
-        var mb = el('button', 'more-btn', 'المزيد');
-        mb.type = 'button';
-        mb.addEventListener('click', function (ev) {
-          ev.preventDefault(); ev.stopPropagation();
-          var open = sp.classList.toggle('more-open');
-          mb.textContent = open ? 'أقل' : 'المزيد';
-        });
-        cbody.appendChild(mb);
-      }
+      /* (١/١ — طلب إيهاب) «المزيد» اتشال من الكارت: الكتاب هو المدخل الوحيد */
+      if (_line.length > 150) { sp.classList.add('is-clamped'); }
     }
 
     var foot = el('div', 'card-foot');
 
-    var open = el('a', 'open'); open.href = item.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
-    open.innerHTML = 'اقرأ من المصدر <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    foot.appendChild(open);
+    /* (١/١ — طلب إيهاب) «اقرأ من المصدر» اتشال من الكارت — مكانه جوه الشيت، والكتاب هو المدخل */
     foot.appendChild(el('span', 'foot-time', clock(item.published)));
     cbody.appendChild(foot);
 
@@ -3380,6 +3369,8 @@
   function enableMore(root) {
     var scope = root || document.body;
     if (!scope || !scope.querySelectorAll) return;
+    /* (١/١ — طلب إيهاب) ممنوع «المزيد» جوه أي كارت خبر أو معلومة: الكتاب هو المدخل الوحيد */
+    if (scope.closest && scope.closest('.card,article,.icard,.t3card,.daily,.dcard,.hcard')) return;
     var leaves = scope.querySelectorAll('h1,h2,h3,h4,p,span,strong,em,div,li');
     for (var i = 0; i < leaves.length; i++) {
       var e = leaves[i];
@@ -5004,7 +4995,7 @@
     top.appendChild(el('span', 'achv-hint', didToday() ? 'شوفك بكرة' : 'اقرا معلومة اليوم'));
     c.appendChild(top);
     var row = el('div', 'achv-row');
-    [['النهارده', todayReadCount() + ' من ' + infoTotal()],
+    [['النهارده', todayReadCount() + ' موضوع'],
      ['الأسبوع ده', weekReadCount() + ' موضوع'],
      ['السلسلة', dayWord(readStreak())]].forEach(function (p) {
       var b = el('div', 'achv-cell');
@@ -5056,7 +5047,8 @@
         (b.topics || []).forEach(function (x) { total++; if (isRead(x.id)) got++; });
       });
     });
-    return 'قريت ' + got + ' من ' + total;
+    /* (١/١ — طلب إيهاب) الرقم الكلي يبان مرة واحدة في التاب — السطر هنا يقول اللي قريته بس */
+    return 'قريت ' + got + ' موضوع';
   }
 
   function nextFriday() {
