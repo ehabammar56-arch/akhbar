@@ -874,6 +874,23 @@
     return u ? ('u:' + u) : ('t:' + nrmKey(it.title));
   }
   var _STOP = { 'في':1,'من':1,'على':1,'عن':1,'الى':1,'إلى':1,'مع':1,'بعد':1,'قبل':1,'بين':1,'أن':1,'ان':1,'إن':1,'هذا':1,'هذه':1,'التي':1,'الذي':1,'كما':1,'قد':1,'لا':1,'ما':1,'و':1,'او':1,'أو':1,'the':1,'of':1,'in':1,'to':1,'and':1,'a':1,'an':1,'for':1,'on':1,'at':1,'is':1,'as':1,'by':1,'with':1 };
+  /* (١/١ — طلب الأب) عدد كلمات الملخص بيتحسب من نصه نفسه، مش من حقل متسجل يدوي */
+  function summaryWords(sm) {
+    if (!sm) return 0;
+    var parts = [];
+    function push(x) { if (typeof x === 'string') parts.push(x); }
+    push(sm.oneLine); push(sm.intro); push(sm.why);
+    (sm.sections || []).forEach(function (sec) {
+      if (!sec) return;
+      push(sec.heading); push(sec.text); push(sec.body);
+      (sec.points || []).forEach(push);
+    });
+    (sm.keyIdeas || []).forEach(function (k) { push(k && (k.text || k.idea || k) || ''); });
+    (sm.quotes || []).forEach(function (q) { push(q && (q.text || q) || ''); });
+    var txt = parts.join(' ').replace(/\s+/g, ' ').trim();
+    if (!txt) return sm.words || 0;
+    return txt.split(' ').filter(function (w) { return w.length > 0; }).length;
+  }
   function _words(t) {
     return nrmKey(t).split(' ').filter(function (x) { return x.length > 1 && !_STOP[x]; });
   }
@@ -4603,7 +4620,8 @@
           chips.appendChild(el('span', 'bks-chip', _ar ? _rt : ('حوالي ' + _rt)));
         }
         if (en) chips.querySelectorAll('span').forEach(function (e) { e.setAttribute('dir', 'auto'); });
-        if ((sm.words || 0) >= 700) chips.appendChild(el('span', 'bks-chip', 'ملخص كامل ✓ · ' + sm.words + ' كلمة'));
+        var _w = summaryWords(sm);
+        if (_w > 0) chips.appendChild(el('span', 'bks-chip', (_w >= 700 ? 'ملخص كامل ✓ · ' : 'ملخص مختصر · ') + _w + ' كلمة'));
         if (chips.childNodes.length) body.appendChild(chips);
         if (sm.whoFor) body.appendChild(el('p', 'bks-who', sm.whoFor));
         (sm.sections || []).forEach(function (sec) {
@@ -4677,7 +4695,7 @@
         var doc = booksDocs[l]; if (!doc) return;
         tot += doc.books.length;
         var sums = bookSums[l] || {};
-        doc.books.forEach(function (b) { var s2 = sums[b.slug || b.title]; if (s2 && (s2.words || 0) >= 700) n++; });
+        doc.books.forEach(function (b) { var s2 = sums[b.slug || b.title]; if (s2 && summaryWords(s2) >= 700) n++; });
       });
       return { n: n, tot: tot };
     }
@@ -4779,8 +4797,9 @@
             if (meta) card.appendChild(el('p', 'bk-meta', meta));
             if (b.why) card.appendChild(el('p', 'bk-why', b.why));
             var _sm = (bookSums[lang] || {})[b.slug || b.title];
-            if (_sm && (_sm.words || 0) >= 700) {
-              var fb = el('span', 'bk-full', 'ملخص كامل ✓ · ' + _sm.words + ' كلمة');
+            if (_sm && summaryWords(_sm) > 0) {
+              var _sw = summaryWords(_sm);
+              var fb = el('span', 'bk-full', (_sw >= 700 ? 'ملخص كامل ✓ · ' : 'ملخص مختصر · ') + _sw + ' كلمة');
               fb.style.cssText = 'display:inline-block;margin:2px 0 4px;font-size:.68rem;font-weight:800;color:#0f766e';
               card.appendChild(fb);
             }
@@ -6384,4 +6403,47 @@
   window.__nabdDeep = { open: openDeep, find: findItemByUrl, q: function(){ return location.search; }, sample: function(){ try { return (data && data.items || []).slice(0,3).map(function(i){ return i.url; }); } catch(e){ return []; } } };
   window.addEventListener('nabd:unlocked', deepFromQuery);
   deepFromQuery();
+
+  /* ===== فحص النسخة (١/١ — طلب الأب): سطر «فيه تحديث» بدل reload فجائي ===== */
+  (function versionWatch() {
+    var meta = document.querySelector('meta[name=site-version]');
+    var mine = meta ? String(meta.content || '').replace(/^v/, '') : '';
+    if (!mine) return;
+    var shown = false, barEl = null, shownAt = 0;
+    function sheetOpen() {
+      return !!(document.querySelector('.ss-backdrop') || document.getElementById('stocksheet2') ||
+                document.getElementById('numgroupsheet') || document.querySelector('.ss-card'));
+    }
+    function showBar() {
+      if (shown || barEl) return;
+      shown = true; shownAt = Date.now();
+      barEl = el('div', 'upd-bar');
+      barEl.id = 'upd-bar';
+      var b = el('button', 'upd-btn', 'فيه تحديث — دوس للتحديث');
+      b.type = 'button';
+      b.addEventListener('click', function () { location.reload(); });
+      barEl.appendChild(b);
+      document.body.appendChild(barEl);
+    }
+    function check() {
+      if (document.hidden) return;
+      fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          t = String(t || '').trim();
+          if (t && t !== mine) showBar();
+        })
+        .catch(function () {});
+    }
+    setInterval(check, 60 * 1000);
+    setTimeout(check, 20 * 1000);
+    /* reload تلقائي بس لو على أول الصفحة ومفيش شيت مفتوح، وبعد ٣٠ ثانية من ظهور السطر */
+    setInterval(function () {
+      if (!shown || !barEl) return;
+      if (Date.now() - shownAt < 30 * 1000) return;
+      if (sheetOpen()) return;
+      if ((window.pageYOffset || 0) > 40) return;
+      location.reload();
+    }, 10 * 1000);
+  })();
 })();
