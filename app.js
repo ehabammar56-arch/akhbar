@@ -6023,9 +6023,8 @@
     var a = document.createElement('a');
     a.id = 'sub-code-link'; a.href = '#'; a.textContent = 'كود التفعيل (للمراجعة)';
     a.style.cssText = 'display:inline-block;margin-top:4px;font-size:.7rem;opacity:.55;color:inherit;text-decoration:underline';
-    a.addEventListener('click', function (ev) { ev.preventDefault(); });
-    /* (٣١/١٢) الكود مش بيتعرض للمستخدم خالص */
-    return;
+    /* (١/١ — طلب الأب) الكود بقى متاح من الإعدادات: من غيره مفيش طريقة نسجّل اشتراك جديد */
+    a.addEventListener('click', function (ev) { ev.preventDefault(); try { showSubCodeFromSettings(); } catch (e) {} });
   })();
   ['btn-notify-test', 'btn-notify-test-2'].forEach(function (id) {
     var b = document.getElementById(id);
