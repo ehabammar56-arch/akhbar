@@ -3808,6 +3808,11 @@
       var stp = document.getElementById('stocks-top');
       if (stp) { stp.hidden = true; stp.innerHTML = ''; }
     }
+    /* (١/١ — قرار الأب) العملات في تاب «أسواق» بس: أي تاب تاني مايشوفش بلوك العملات */
+    if (activeTab !== 'markets') {
+      var mk = document.getElementById('markets');
+      if (mk) { mk.hidden = true; mk.innerHTML = ''; }
+    }
     if (activeTab === 'books') { renderInfoBlocksOff(); renderBooks(); return; }
     if (activeTab === 'info') { renderInfoBlocksOff(); renderInfo(); return; }
     renderBreaking();
