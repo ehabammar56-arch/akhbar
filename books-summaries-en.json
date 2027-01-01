@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T07:59:35.620874+02:00",
+ "generated_at": "2027-01-01T16:43:48.138214+02:00",
  "lang": "en",
  "note": "ملخصات كتب قسم English بالعربي. المفتاح هو slug الكتاب في books-en.json.",
  "summaries": {
@@ -2649,22 +2649,53 @@
   },
   "the-innovator-s-dilemma-r1": {
    "title": "The Innovator's Dilemma",
-   "author": "Clayton M. Christensen",
-   "oneLine": "الشركات الكبيرة بتفشل مش لأنها غبية، لأنها بتسمع عملاها الحاليين.",
+   "author": "Clayton Christensen",
+   "oneLine": "Good companies fail not because they are lazy but because they listen too well to their best customers and protect the most profitable business.",
    "sections": [
     {
-     "heading": "ليه الكتاب مهم",
-     "body": "كريستنسن أستاذ في هارفارد، والكتاب ده أسّس فكرة «الابتكار المخرّب» اللي بتتستخدم في كل نقاش عن الشركات الناشئة."
+     "heading": "The puzzle the book solves",
+     "body": "Christensen studied industries where strong, well-managed, customer-focused firms lost leadership to entrants with worse products. The standard explanations — arrogance, bad planning, bureaucracy — did not fit. The failing firms were listening to customers, investing in R&D, and delivering what the market asked for.\nHis answer is the dilemma in the title: the very practices that make a company successful at serving its current customers make it rational to ignore disruptive innovations, because those innovations look small, low-margin, and technically inferior at the start."
     },
     {
-     "heading": "أهم فكرة",
-     "body": "التقنية الجديدة بتبدأ أرخص وأضعف، فبتتجاهلها الشركة الكبيرة لأن عملاءها مش طالبينها. لما تتحسن بتبقى هي السوق، وساعتها يكون الوقت فات."
+     "heading": "Sustaining versus disruptive innovation",
+     "body": "Sustaining innovations improve products along the dimensions existing customers already value: faster, cheaper, better quality. Incumbents usually win here, because they have the customers, the data, and the distribution.\nDisruptive innovations start worse on those same dimensions but are cheaper, simpler, smaller, or more accessible. They serve customers the incumbents do not care about, or new customers entirely. Then they improve fast, and by the time they are good enough for the mainstream, the incumbent has no cost structure or organisation able to respond.\nThe distinction is not about technology being advanced. It is about the trajectory of improvement versus the trajectory of what customers can absorb."
     },
     {
-     "heading": "لمين ينفع",
-     "body": "لمين بيتابع شركات وتقنية، أو بيدرس قرارات الاستثمار طويلة المدى."
+     "heading": "Why listening to customers fails",
+     "body": "A company that asks its best customers what they want will hear about sustaining improvements. Those customers do not ask for a cheaper, simpler product, because their needs are already met at the high end. So the signals a well-run firm receives point away from the disruptive path.\nChristensen shows the pattern in disk drives: firms moved upmarket to higher-capacity drives because that is where the margins were, and left the smaller, cheaper segments to entrants. Each move was rational. Collectively it was a death sentence.\nThe same logic appears in excavators, steel minimills, and retail. The incumbent is not blind; it is measuring the right things for the wrong game."
+    },
+    {
+     "heading": "The cost structure trap",
+     "body": "A disruptive product often has lower margins and smaller markets at first. For a large company, a small market cannot move the revenue needle, and a low margin drags down the overall numbers that investors and managers watch.\nSo the rational response is to wait until the market is big enough. By then the entrants have the scale, the learning curve, and the customer relationships. The incumbent enters late, with a higher cost structure, and loses.\nChristensen argues this is a structural problem, not a motivational one. You cannot fix it by trying harder inside the same organisation."
+    },
+    {
+     "heading": "What to do about it",
+     "body": "His prescription is organisational, not strategic slogans. Give disruptive projects their own unit, with its own cost structure, its own metrics, and permission to serve small markets with low margins. Do not force them to compete for resources against the core business.\nSet up a process to spot disruptions early: look at what customers do rather than only what they say, and watch the low end and non-consumers. Accept that the first versions will look bad by the standards of the main business.\nHe also warns against the temptation to wait for certainty. Disruptive markets are unpredictable by nature, so the strategy is to make small, cheap bets and learn, rather than to plan a perfect entry."
+    },
+    {
+     "heading": "Limits and later revisions",
+     "body": "The theory has been criticised for being hard to apply in advance: many cheap, inferior products never become disruptive, so identifying the winner is difficult. Christensen later refined the idea with the jobs-to-be-done lens, arguing that disruption happens when a product lets non-consumers do a job that was previously too expensive or complicated.\nStill, the core observation holds: incumbents lose to changes that look unimportant at the moment they appear, and the loss is usually a consequence of disciplined execution of the wrong priorities."
+    },
+    {
+     "heading": "Why it matters beyond business",
+     "body": "The pattern shows up outside companies. Institutions protect their core work and treat small experiments as distractions. Careers follow the same logic: the skills that get you promoted are not always the ones that matter in the next phase.\nThe book's practical value is the question it plants: what is growing at the low end of my market that I am rationally ignoring? And if the answer is uncomfortable, the dilemma is already working on you."
+    },
+    {
+     "heading": "A short checklist for spotting the next one",
+     "body": "Ask three questions. Is there a group of people who cannot afford or cannot use the current product? Is there a technology or business model that serves them worse but cheaper today? And does the improvement rate of that approach outpace what mainstream customers can absorb?\nIf the answers are yes, the threat is real even if the product looks like a toy. The mistake is to judge it by today's performance instead of the slope of its improvement."
     }
-   ]
+   ],
+   "keyIdeas": [
+    "Incumbents fail by doing the right thing for their current customers.",
+    "Disruptive products start worse and cheaper, then improve fast.",
+    "Low margins and small markets are rational reasons to ignore a threat that kills you.",
+    "Give disruptive bets a separate unit with separate metrics.",
+    "Watch non-consumers and the low end, not only your best customers."
+   ],
+   "quotes": [
+    "The logic that makes you successful is the logic that makes you vulnerable."
+   ],
+   "words": 888
   },
   "a-short-history-of-nearly-everything-r1": {
    "title": "A Short History of Nearly Everything",
@@ -2687,22 +2718,53 @@
   },
   "thinking-in-systems-r1": {
    "title": "Thinking in Systems",
-   "author": "Donella H. Meadows",
-   "oneLine": "حلقات التغذية الراجعة بتفسّر ليه نفس الحل بيكبّر المشكلة.",
+   "author": "Donella Meadows",
+   "oneLine": "Most problems that keep coming back are not caused by bad people; they are produced by the structure of the system around them.",
    "sections": [
     {
-     "heading": "ليه الكتاب مهم",
-     "body": "ميدوز من أهم مفكري النظم، والكتاب ده مقدمة قصيرة وعملية. بيستخدم أمثلة من المخزون والموارد والتنظيم."
+     "heading": "What the book is about",
+     "body": "Donella Meadows was one of the authors of the Limits to Growth study and spent decades modelling systems: populations, economies, ecosystems, organisations. This book is her attempt to teach the mental habit behind that work rather than the mathematics.\nA system, in her definition, is a set of things connected in a way that produces a pattern over time. Three parts matter: the elements, the interconnections, and the purpose. The elements are the most visible and the least important. The purpose is the hardest to see and the most powerful.\nThe core claim is uncomfortable: if you fix the people inside a system and keep the structure, the behaviour comes back. Structure generates behaviour."
     },
     {
-     "heading": "أهم فكرة",
-     "body": "النظام سلوكه بيطلع من بنيته مش من نية أفراده. تغيير البنية (المعلومات والحوافز والتأخير الزمني) بيغيّر النتيجة أكتر من تغيير الأشخاص."
+     "heading": "Stocks, flows, and why behaviour lags",
+     "body": "A stock is anything that accumulates: water in a bathtub, money in an account, trust in a team, carbon in the atmosphere. A flow is the rate that fills or drains it. Every stock changes only through flows, and flows are usually controlled by rules that respond to the stock itself.\nThis sounds trivial until you apply it. A company that hires faster than it trains builds a stock of underqualified staff. A city that builds roads to reduce congestion increases the stock of cars, and congestion returns. The stock was the thing that mattered; the flow was the lever.\nMeadows stresses that stocks act as buffers and delays. That is why interventions seem to do nothing for a long time and then suddenly everything changes. The delay is not a failure of the policy; it is the physics of the stock."
     },
     {
-     "heading": "لمين ينفع",
-     "body": "لمين بيحل مشاكل متكررة في شغله أو في مجتمعه."
+     "heading": "Feedback loops: the engine of the system",
+     "body": "A balancing loop pulls a stock toward a goal: a thermostat, a budget, a queue that shortens when more staff arrive. A reinforcing loop amplifies: compound interest, word of mouth, panic selling, erosion.\nAlmost every interesting behaviour comes from loops interacting. Population grows reinforcing until resources create balancing pressure. A rumour spreads reinforcing until enough people have heard it and the loop runs out of new listeners.\nThe practical lesson: when you see exponential growth or sudden collapse, stop looking for a villain and find the loop. Ask what is feeding it, and where the balancing loop is delayed or missing."
+    },
+    {
+     "heading": "Why systems surprise us",
+     "body": "Meadows lists the reasons systems produce unexpected results. Delays make us overshoot. Bounded rationality means each actor makes a sensible local decision that is bad globally. Drift to low performance means standards slip gradually and nobody notices the slope.\nShe gives the example of managers who reward measurable output and then wonder why quality drops: the system optimised what was measured. She calls this policy resistance — the system pushes back because the intervention fought the goals of the people inside it.\nThe conclusion is not that intervention is hopeless. It is that intervention must be designed with the system's own goals and information flows in mind."
+    },
+    {
+     "heading": "Leverage points: where to push",
+     "body": "The most quoted part of the book is her list of places to intervene, ordered from weak to strong. At the weak end: changing parameters, numbers, subsidies. In the middle: changing the rules, the information flows, the incentives. At the strong end: changing the goal of the system, the mindset it comes from, and the ability to transcend paradigms.\nThe ordering matters because most political and managerial effort goes into parameters, which is where systems resist most. Changing a tax rate rarely changes behaviour if the rules and goals stay the same.\nShe warns that leverage points are counterintuitive: the place with the most resistance is often the place where change is most needed."
+    },
+    {
+     "heading": "Dancing with systems",
+     "body": "The final chapters move from analysis to practice. Meadows argues for humility: systems are too complex to control, so the goal is to watch, learn, and adjust. She recommends staying aware of what is working, exposing your mental models to criticism, and keeping the system's information flows honest.\nShe also insists on the value of goodness: a system with accurate information and shared goals behaves better than one with clever controllers and hidden information. Trust, she says, is a stock too — it accumulates slowly and drains fast."
+    },
+    {
+     "heading": "What to take away",
+     "body": "Three habits are worth keeping. First, when something repeats, draw the loop instead of blaming the person. Second, when a policy fails, ask whether the delay hid the effect or the goal was misread. Third, when you want change, look for rules and information flows before you touch numbers.\nThe book is not a toolkit for predicting the future. It is a discipline for asking better questions, and for noticing the difference between a problem that needs effort and a structure that needs redesign."
+    },
+    {
+     "heading": "A worked example: the fishery",
+     "body": "Meadows uses renewable resources to show the whole machinery at once. A fishery grows reinforcing while fish are abundant, then hits a limit. Harvesting is a flow driven by profit, and profit rises when fish get scarce because prices climb. So the signal that should slow the harvest instead accelerates it.\nThe fix is never one number. It is a combination: a limit on the flow, information about the stock, and a rule that responds before the delay makes the collapse irreversible. Systems fail at the edges where information arrives late."
     }
-   ]
+   ],
+   "keyIdeas": [
+    "Structure produces behaviour; replacing people rarely changes the pattern.",
+    "Stocks change only through flows, and delays make interventions look like failures.",
+    "Reinforcing and balancing loops explain growth, collapse, and stability.",
+    "The strongest leverage is in goals and information flows, not in parameters.",
+    "Trust and information quality are part of the system, not soft extras."
+   ],
+   "quotes": [
+    "If you fix the people and keep the structure, the behaviour comes back."
+   ],
+   "words": 970
   },
   "security-analysis": {
    "title": "Security Analysis",
@@ -3483,6 +3545,412 @@
    ],
    "full": true,
    "words": 910
+  },
+  "common-stocks-and-uncommon-profits": {
+   "title": "Common Stocks and Uncommon Profits",
+   "author": "Philip A. Fisher",
+   "oneLine": "فيشر بيدوّر على شركات استثنائية بيديرها ناس شغالة، ويشتريها ويسيبها سنين، ومش بيهمه سعرها الشهر ده.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "بافيت قال إنه مستثمر «٨٥٪ جراهام و١٥٪ فيشر»، والكتاب ده هو الـ١٥٪. جراهام بيدور على الرخيص، فيشر بيدور على الممتاز. الاتنين شغالين، بس اللي بيبني ثروة طويلة الأمد غالبًا بيفهم المدرسة التانية كمان، لأن شركة كويسة بسعر معقول أحسن من شركة عادية بسعر رخيص."
+    },
+    {
+     "heading": "نمو المبيعات والأرباح",
+     "body": "فيشر بيبدأ من السؤال: الشركة دي هتنمو؟ مش النمو اللي في التقرير السنوي، النمو اللي هيحصل في السنين الجاية. بيدوّر على منتجات وخدمات ليها سوق متوسع، وإدارة عندها خطة نمو حقيقية مش كلام. النمو هو اللي بيدي مساحة للهامش إنه يفضل، والأرباح إنها تزيد."
+    },
+    {
+     "heading": "الإدارة عاملة إيه مش بتقول إيه",
+     "body": "من أهم أفكاره إنك تبحث عن الشركة من برّه: تسأل عملاء، موردين، منافسين، موظفين سابقين. ده اللي سماه طريقة «الشائعات» في التحقق. الهدف تعرف هل الإدارة عندها نزاهة وطموح، وهل بتتعامل مع الموظفين كويس، ولا كلام التقارير بس."
+    },
+    {
+     "heading": "متى تبيع",
+     "body": "فيشر مش بيبيع لمجرد إن السعر طلع. بيبيع لو التقدير الأصلي اتغير: الشركة مش زي ما كانت، أو الإدارة بقت ضعيفة، أو فيه بديل أفضل بكتير. القاعدة العملية: بيع نادرًا. الانتقال الكتير بين شركات كويسة بيكسر ميزة التراكم، وده اللي بيخسر المستثمرين أغلب مكسبهم."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "شركة أرباحها ٥ جنيه للسهم وبتنمو ٢٠٪ في السنة. بعد ٥ سنين الأرباح تبقى حوالي ١٢.٤ جنيه، ولو السعر فضل على مضاعف ٢٠، السهم من ١٠٠ لـ٢٤٨. ده اللي فيشر بيدوّر عليه: سعر معقول النهاردة لشركة هتكبر. لكن لو النمو وقف عند ٥٪، الحساب كله بيتلخبط، عشان كده البحث عن النمو الحقيقي هو الشغل كله."
+    }
+   ],
+   "keyIdeas": [
+    "الشركة الممتازة بسعر معقول أحسن من شركة عادية برخيصة.",
+    "ابحث من برّه: عملاء ومنافسين وموظفين، مش تقارير الشركة بس.",
+    "البيع نادر: بيع لما الفكرة تتغير، مش لما السعر يتحرك."
+   ],
+   "whoFor": "للمستثمر اللي قرا أساسيات التقييم وعايز ينتقل لتحليل الشركات النامية. متقدم، ومحتاج مجهود بحث فعلي.",
+   "readingTime": "٦ دقايق"
+  },
+  "the-selfish-gene": {
+   "title": "The Selfish Gene",
+   "author": "Richard Dawkins",
+   "oneLine": "وحدة الاختيار في التطور مش الفرد ولا النوع، دي الجين، وسلوكنا الظاهري كله تفسيره في مصلحة انتشار الجينات.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "الكتاب غيّر طريقة الكلام عن التطور. قبل كده كان الناس بيتكلموا كأن الحيوانات بتتصرف «لمصلحة النوع»، ودوكينز قال إن ده تفسير مقلوب: الجينات هي اللي بتفضل في الجيل الجاي، والأجسام وسيلة. الفكرة أثارت جدل كبير، لكنها بقت أساس في علم الأحياء السلوكي."
+    },
+    {
+     "heading": "الجين وحدة البقاء",
+     "body": "الجين بيعيش أجيال، والجسم بيعيش عشرات السنين. لو حصلت طفرة بتخلي الجسم يساعد أقاربهم على البقاء، الطفرة دي بتفضل في الجينات حتى لو الجسم تعب. يعني التطور مش بيسأل «هل ده كويس للفرد؟»، بيسأل «هل ده بيزود فرصة الجينات دي إنها تنتقل؟»."
+    },
+    {
+     "heading": "الإيثار بالأرقام",
+     "body": "لو قرر فرد يضحي بنفسه عشان قرابة، الفعل ده بيفضل في الجينات لو الفايدة للقرابة أكبر من التكلفة بمعامل معين. القرابة ليها نسبة: الأخ ٥٠٪، ابن العم ١٢.٥٪. عشان كده التعاون بيزيد مع قرب القرابة، وده مفسّر بأرقام مش بكلام عن الطيبة. ده اللي دوكينز سماه حساب القرابة."
+    },
+    {
+     "heading": "الأجسام آلات",
+     "body": "التشبيه الشهير: الجسم «آلة بقاء» بيبنيها الجين. الأسنان والمخ والأيدي كلها أدوات لبقاء الجين وانتقاله. التعبير ده اتاخد غلط كأنه بيقول إن الإنسان أناني، ودوكينز رد بعدها ووضح إنه بيتكلم عن الجين مش عن الشخص، وإن البشر عندهم ثقافة بتغيّر السلوك."
+    },
+    {
+     "heading": "الميم",
+     "body": "في آخر الكتاب، دوكينز اقترح فكرة جديدة: زي ما الجينات بتنقل معلومات بيولوجية، فيه وحدات ثقافية بتتنقل وتتطور: الأغاني، الأفكار، العادات، وسمّاها الميم. الفكرة اتطورت بعد كده لعلم كامل، وده اللي بيخلي الكتاب مؤثر خارج علم الأحياء كمان."
+    }
+   ],
+   "keyIdeas": [
+    "وحدة الاختيار في التطور هي الجين، والأجسام وسيلة لانتقاله.",
+    "الإيثار بين الأقارب ليه حساب واضح بنسب القرابة.",
+    "الأفكار والثقافة بتتنقل وتتطور بمنطق شبيه بمنطق الجينات."
+   ],
+   "whoFor": "لأي حد مهتم بعلم الأحياء أو التطور أو عايز يفهم سلوك الإنسان من زاوية علمية. متقدم، وأسلوبه فيه تفاصيل كتير.",
+   "readingTime": "٦ دقايق"
+  },
+  "cosmos": {
+   "title": "Cosmos",
+   "author": "Carl Sagan",
+   "oneLine": "الكون حكاية من ١٣ مليار سنة، والعلم هو الطريقة الوحيدة اللي بتخليك تحكيها من غير ما تخترع.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "ساجان عالم فلك وكاتب، والكتاب ده من أحسن ما اتكتب في تبسيط العلم. مش بيعرض معلومات بس، بيعرض طريقة تفكير: إزاي بنعرف، وإزاي بنتحقق، وليه العلم أهم من التصديق. بيخلي القارئ يحس إنه جزء من حكاية كبيرة، مش متفرج."
+    },
+    {
+     "heading": "الكون والزمن العميق",
+     "body": "الكتاب بيرتّب الزمن: الكون بدأ من حوالي ١٣.٨ مليار سنة، الشمس اتولدت قبل ٤.٦ مليار، الأرض بعدها، والحياة ظهرت قبل ٣.٥ مليار سنة تقريبًا. الإنسان ظهر في آخر لحظة من اللحظات دي. الترتيب ده بيديك مقياس جديد: انت عمرك نقطة في الخط، واللي عملته البشرية كلها آخر ثانية فيه."
+    },
+    {
+     "heading": "احنا من النجوم",
+     "body": "الكربون والحديد والكالسيوم اللي في جسمك اتكوّنوا في قلوب النجوم وانفجروا في الفضاء. يعني الذرات اللي بتشكلك اتصنعت قبل ما الأرض توجد. الفكرة دي مش شعر، هي كيمياء فلكية. وبتغيّر سؤال الهوية: انت مش زائر للكون، انت جزء منه اتصنع منه."
+    },
+    {
+     "heading": "العلم كشمعة",
+     "body": "ساجان بيحذّر من التفكير اللي بيدّعي إنه عنده الحقيقة من غير فحص. بيدعو للشك المنظم: اطلب دليل، واختبر الفكرة، واستقبل إنك غلط. ده اللي بيسميه «شمعة في الظلام»، وهو أهم من أي معلومة في الكتاب، لأن المعلومات بتتغير والطريقة بتفضل."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "سرعة الضوء ٣٠٠ ألف كيلومتر في الثانية. لما تبص للنجم اللي على بعد ٤ سنوات ضوئية، انت بتشوفه زي ما كان قبل ٤ سنين، مش دلوقتي. وكل ما تبص أعمق، بتشوف ماضي أقدم. يعني التلسكوب مش بيوسّع المسافة بس، هو آلة زمن بترجعك لورا. ده اللي بيخلي علم الفلك مختلف عن أي علم تاني."
+    }
+   ],
+   "keyIdeas": [
+    "العلم طريقة للتفكير قبل ما يكون مجموعة معلومات.",
+    "الزمن العميق بيغيّر إحساسك بمكانك في الكون.",
+    "ذرات جسمك اتصنعت في النجوم، انت جزء من الكون مش ضيف عليه."
+   ],
+   "whoFor": "لأي حد بيحب العلم أو عايز يبدأ فيه. مبتدئ وممتع، ولغته جميلة.",
+   "readingTime": "٦ دقايق"
+  },
+  "sapiens": {
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "oneLine": "الإنسان سيطر على العالم لأنه قدر يقنع ملايين الناس بحاجات مش موجودة فعلًا: فلوس، دول، أديان، شركات.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "الكتاب بيحكي ٧٠ ألف سنة من تاريخ الإنسان في ٤٠٠ صفحة، وبيجاوب على سؤال واحد: إزاي كائن ضعيف جسديًا بقى مسيطر على الكوكب؟ الإجابة مش الذكاء، ولا الأدوات، لأن الحيوانات بتعمل أدوات. الإجابة إننا بنتعاون بأعداد كبيرة جدًا، وبنعمل ده من خلال حاجات مشتركة بنصدقها."
+    },
+    {
+     "heading": "الثورات التلاتة",
+     "body": "تاريخنا كله بيتقسم لثلاث لحظات. الثورة المعرفية من ٧٠ ألف سنة لما ظهرت اللغة اللي بتوصف حاجات مش موجودة. الثورة الزراعية من ١٢ ألف سنة لما استقرينا وزرعنا. الثورة العلمية من ٥٠٠ سنة لما بدأنا نعترف بجهلنا ونختبر. كل واحدة منهم غيّرت شكل الحياة أكتر من اللي قبلها."
+    },
+    {
+     "heading": "الخيال المشترك",
+     "body": "أي شيمبانزي بيعرف ٥٠ شمبانزي. الإنسان بيعرف ١٥٠ شخص كحد أقصى بشكل حقيقي. لكن الإنسان بيقدر يعمل جيش فيه ١٠٠ ألف، وده مش لأنه شاطر، لأنه بيؤمن بقصة مشتركة: العلم المصري، أو الشركة، أو الفلوس. الفلوس مش ورق، الفلوس اتفاق إن الورق ده يساوي حاجة. الاتفاق ده حقيقي لأنه ٧ مليار شخص بيمشوا عليه."
+    },
+    {
+     "heading": "الثورة الزراعية أضعف من اللي فاكرينه",
+     "body": "الناس فاكرة إن الزراعة رفعت مستوى الحياة. هراري بيقول العكس: في أول الزراعة، الإنسان اشتغل ساعات أطول، وأكله بقى أقل تنوعًا وأسوأ، وأمراضه زادت لأنه عاش جنب الحيوانات، وكان معرض للجوع لو المحصول فشل. الزراعة نجحت لإنها خلت الأرض تشيل ناس أكتر، مش لأن الناس عاشوا أحسن."
+    },
+    {
+     "heading": "السعادة مش تقدّم",
+     "body": "كل حاجة حوالينا بقت أسرع وأوفر، ومتوسط السعادة مش بيزيد. الناس بتقارن نفسها بغيرها مش بأجدادها. وده يفسّر حاجة مهمة: التقدم التكنولوجي مش وعد بالسعادة، هو وعد بالقدرة. السؤال اللي كل واحد لازم يجاوبه لوحده: انت عايز قدرة أكتر ولا حياة أحسن؟"
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "جيش فيه ١٠٠ ألف جندي مستحيل يتجمع على أساس معرفة شخصية: كل واحد لازم يعرف ٩٩,٩٩٩ غير. الجيش بيعمل كده بورقة اسمها «قَسَم» ورمز اسمه «علم» ومجموعة قصص. نفس الحكاية في شركة بيساوي رأسمالها مليارات: مفيش حاجة ملموسة اسمها شركة، فيه بس ناس متفقين إنها موجودة، ولو الاتفاق ده اتكسر، الشركة تختفي في يوم."
+    }
+   ],
+   "keyIdeas": [
+    "قوة الإنسان مش في فرده، في قدرته على تعاون أعداد كبيرة حول قصة مشتركة.",
+    "الفلوس والدول والشركات مش أشياء، دي اتفاقات جماعية بتشتغل لأن الكل بيؤمن بيها.",
+    "التقدم التكنولوجي مش معناه حياة أسعد، وده مش تفصيلة صغيرة."
+   ],
+   "whoFor": "لأي حد عايز يفهم البشر والتاريخ من زاوية مختلفة. مبتدئ، سهل القراية، وممتع حتى لو مش قارئ تاريخ.",
+   "readingTime": "٨ دقايق"
+  },
+  "the-psychology-of-money": {
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "oneLine": "الفلوس مش رياضة، الفلوس سلوك: الناجح مش الأذكى، الناجح هو اللي بيعمل حاجات بسيطة ويستمر عليها وقت طويل.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "هوسل مش خبير استثمار بيديك طريقة، هو كاتب بيحكي قصص عن ناس عاديين عملوا حاجات غريبة بفلوسهم. الفكرة اللي بيدور عليها الكتاب إن القرار المالي مش معادلة، هو سلوك تحت ضغط خوف وطمع وتجربة شخصية. عشان كده واحد شغال في بنك ممكن يفلس، وواحد سواق ممكن يبقى مليونير، والفرق مش الذكاء."
+    },
+    {
+     "heading": "كل واحد شايف حاجة مختلفة",
+     "body": "اللي اتولد في السبعينات شاف تضخم ومعدلات فايدة عالية، واللي اتولد في التسعينات شاف أسهم بتطلع. الاتنين بيعملوا قرارات مختلفة وكل واحد فيهم بيحس إنه عقلاني. التجربة الشخصية بتتحول لقناعة، والقناعة بتتحول لقرار، وده اللي يفسر ليه ناس كتير مش بتتفق على أبسط حاجة في الفلوس."
+    },
+    {
+     "heading": "التراكم هو السر مش العائد",
+     "body": "أعظم نتايج الاستثمار مش بتيجي من سنة عظيمة، بتيجي من سنين كتير معقولة متسيبة تشتغل. بافيت أغلب ثروته جت بعد سن الستين، مش لأنه بقى أذكى، لأن مركّب الزمن بقى كبير. الكتاب بيقول إن عامل الوقت أهم من اختيار أفضل سهم، وإن الناس بتستعجل لأنها بتقارن نفسها بحد تاني."
+    },
+    {
+     "heading": "كفاية",
+     "body": "أخطر جملة عند هوسل: مفيش رقم بيقولك كفاية، وانت لازم تحددها بنفسك. ناس كتير خسرت كل حاجة لأنها كانت محتاجة زيادة رقم صغير على اللي عندها. تحديد «كفاية» مش طموح ضعيف، ده اللي بيحمي اللي جمعته من المخاطرة اللي مش مستعد تخسرها."
+    },
+    {
+     "heading": "الفلوس بتشتري وقت",
+     "body": "أعلى عائد للفلوس عند هوسل مش شراء حاجة، هو إنك تبقى قادر تقول لأ، وتصحى من غير ما حد يحدد لك يومك. الحرية دي بتتبني بالادخار مش بالاستهلاك. عشان كده اللي بيزود دخله ويزود مصروفاته بنفس النسبة عمره ما حس بالفرق، حتى لو أرقامه بقت أكبر."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "واحد بيحوش ٣٠٠٠ جنيه شهرياً بعائد ١٠٪ سنوياً. بعد ١٠ سنين معاه حوالي ٦١٥ ألف، بعد ٢٠ سنة حوالي ٢.٢ مليون، بعد ٣٠ سنة حوالي ٦.٨ مليون. نفس المبلغ كل شهر، والفرق كله جاي من الزمن. لو بدأ متأخر ١٠ سنين، هيوصل لنفس الرقم بعد ٢٠ سنة زيادة، وده الفرق اللي مفيش فلوس بتعوضه."
+    }
+   ],
+   "keyIdeas": [
+    "الفلوس سلوك مش رياضة، والاستمرار على خطة بسيطة بيكسب أكتر من الذكاء.",
+    "التراكم والوقت أهم من العائد العالي، والاستعجال هو اللي بيكسر النتيجة.",
+    "حدد «كفاية» بنفسك، والحرية والوقت أهم من أي حاجة هتشتريها."
+   ],
+   "whoFor": "لأي حد بياخد قرارات مالية وبيحس إن الحسابات مش كفاية. مبتدئ، وقصصه سهلة وقريبة من الحياة.",
+   "readingTime": "٦ دقايق"
+  },
+  "the-little-book-of-common-sense-investing": {
+   "title": "The Little Book of Common Sense Investing",
+   "author": "John C. Bogle",
+   "oneLine": "بوجل بيقول إن أحسن استثمار للغالبية صندوق منخفض التكلفة بيشتري السوق كله، لأن اللي بتدفعه في المصاريف مضمون واللي بتكسبه من اختيار الأسهم مش مضمون.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "بوجل هو اللي عمل أول صندوق مؤشر للأفراد، والكتاب ده خلاصة عمر في الصناعة. حجته مش رأي، حجته حساب: مجموع كل المستثمرين بيكسب متوسط السوق قبل المصاريف، وبعد المصاريف بيخسر جزء. يعني كل ما المصاريف تقل، حصتك من النتيجة تكبر. الكتاب صغير ومباشر، وممكن يخلص في جلسة."
+    },
+    {
+     "heading": "حساب بسيط بيحسم الموضوع",
+     "body": "لو كل المستثمرين هم السوق، يبقى متوسطهم هو السوق بالظبط. اللي بيكسب أكتر من المتوسط لازم حد تاني يكسب أقل. وبعد ما نشيل المصاريف والعمولات والضرايب، متوسط الجميع بيبقى أقل من السوق. النتيجة إن محاولة التغلب على السوق مش صعبة بس، هي عملية مجموعها صفر قبل التكلفة وسالب بعدها."
+    },
+    {
+     "heading": "التكلفة هي العدو",
+     "body": "كل ١٪ مصاريف سنوية بتتخصم من مكسبك، مش مرة واحدة، كل سنة، وبتتراكم. بوجل بيقول إن الفرق بين صندوق بـ١.٥٪ وصندوق بـ٠.١٪ ممكن يبقى أكتر من ربع النتيجة النهائية بعد ٣٠ سنة. وده المتغير الوحيد اللي انت متأكد منه مقدماً."
+    },
+    {
+     "heading": "متجيبش الإبرة، اشتري الكومة",
+     "body": "بدل ما تحاول تلاقي الشركة اللي هتكسب، اشتري السوق كله. الكومة فيها الإبرة، واللي بيشتري الكومة بيضمن إنه مش هيخسر الفرصة. الفكرة دي بتلغي قرار كبير من حياتك، وهو إنك تختار مين هيكسب، وده اللي بيفضى طاقة للشغل الحقيقي."
+    },
+    {
+     "heading": "الانفعال أغلى من الرسوم",
+     "body": "البورصة بتنزل ٢٠٪ كل شوية، وده طبيعي مش كارثة. اللي بيبيع في النزول بيثبت الخسارة، واللي بيشتري وقت الحماس بيدفع زيادة. بوجل بيقول إن أفضل حاجة تعملها إنك تحدد خطة وتنفذها بانتظام من غير ما تقرا الأخبار كل يوم، لأن أفعالك وقت الخوف بتكلفك أكتر من أي مصاريف."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "١٠٠ ألف على ٣٠ سنة بعائد سوقي ٧٪. صندوق بـ٠.١٪ بيوصل حوالي ٧٥٠ ألف، وصندوق بـ١.٥٪ بيوصل حوالي ٥٦٠ ألف. فرق ١٩٠ ألف، والفرق ده مش جاي من اختيار ذكي، جاي من حاجة انت عارفها من الأول. لو ضفت عليها بيع وشراء في أوقات الغلط، الفرق بيكبر أكتر."
+    }
+   ],
+   "keyIdeas": [
+    "متوسط المستثمرين بيكسب السوق قبل التكلفة، وبعدها بيخسر، فالتكلفة هي الخصم المضمون.",
+    "شراء السوق كله بيلغي قرار اختيار الأسهم اللي بياخد وقت وبيغلط كتير.",
+    "الانفعال وقت النزول بيكلف أكتر من الرسوم، والانتظام أهم من التوقيت."
+   ],
+   "whoFor": "لأي حد بيبدأ يستثمر أو عنده محفظة ومش عارف يختار. مبتدئ، ومحتاجه لو انت لسه بتدفع عمولات عالية.",
+   "readingTime": "٥ دقايق"
+  },
+  "mindset": {
+   "title": "Mindset",
+   "author": "Carol S. Dweck",
+   "oneLine": "دويك بتقول إن الفرق بين اللي بيتطور واللي بيقف مش القدرة، هو إيمانك إن القدرة بتتطور ولا ثابتة.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "دويك عالمة نفس وبحثها على عقود في موضوع واحد: إزاي الاعتقاد عن القدرة بيغير النتيجة. الكتاب مبني على تجارب على طلبة ورياضيين ومدراء. الفكرة بسيطة لدرجة إنها بتبان ساذجة، لكن نتايجها في السلوك اليومي كبيرة، وخصوصاً في التعامل مع الفشل."
+    },
+    {
+     "heading": "العقلية الثابتة والمتطورة",
+     "body": "الثابتة بتقول: الذكاء حاجة عندك بكمية معينة، وكل موقف بيقيسها. المتطورة بتقول: الذكاء بيزيد بالشغل. الفرق مش في الكلام، في التصرف: صاحب العقلية الثابتة بيتجنب التحدي عشان ميتفضحش، وصاحب المتطورة بيدور على التحدي لأنه بيتعلم منه."
+    },
+    {
+     "heading": "الفشل مش هوية",
+     "body": "لما حد عنده عقلية ثابتة بيفشل، بيفسر الفشل كحكم على شخصه: أنا مش شاطر. صاحب المتطورة بيفسره كخبر: الطريقة دي مش شغالة. الفرق ده بيحدد إذا كان هيحاول تاني ولا هيبطّل. المهم إنك تفرق بين «فشلت» و«أنا فاشل»، وده مش تفاؤل، ده دقة في الكلام."
+    },
+    {
+     "heading": "المديح الخطر",
+     "body": "من أخطر نتايج بحثها إن مدح الذكاء بيضعف الأداء: الطفل اللي بتقوله انت ذكي بيمتنع عن التحدي عشان يحافظ على اللقب. اللي بتقوله انت اشتغلت كويس بيتقبل التحدي. القاعدة: امدح العملية مش الصفة. وده بيتطبق على نفسك كمان، مش على الأطفال بس."
+    },
+    {
+     "heading": "التطبيق في الشغل",
+     "body": "الشركات اللي بتعاقب الخطأ بتحصل على عقلية ثابتة: الناس مش هتجرب حاجة جديدة ومش هتقول إنها مش عارفة. الشركات اللي بتتعامل مع الخطأ كبيانات بتحصل على تعلم. الكتاب بيقول إن ثقافة الشركة مش كلام في القيم، هي اللي بيحصل فعلاً لمن بيفشل."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "اتنين بيتعلموا مهارة جديدة. الأول بيعتبر أول ١٠ محاولات فاشلة دليل إنه مش موهوب، فبيقف عند المحاولة ١٢. التاني بيعتبر الـ١٠ محاولات بيانات، فبيكمل لـ٥٠ محاولة. لو معدل التحسن ١٪ للمحاولة، الأول بيقف عند صفر، والتاني بيبقى أحسن بـ٦٤٪ بعد ٥٠ محاولة. نفس القدرة، والفرق في تفسير المحاولة الفاشلة."
+    }
+   ],
+   "keyIdeas": [
+    "الإيمان إن القدرة بتتطور بيغيّر السلوك، مش بس المزاج.",
+    "الفشل بيانات مش حكم على شخصك، والفرق ده بيحدد المحاولة التانية.",
+    "امدح العملية مش الصفة، مع نفسك ومع ولادك ومع فريقك."
+   ],
+   "whoFor": "لأي حد بيخاف من التحدي أو بيفسر الفشل كحكم على نفسه، ولأي أب أو مدير. مبتدئ، والكتاب مليان أمثلة.",
+   "readingTime": "٦ دقايق"
+  },
+  "deep-work": {
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "oneLine": "نيوبورت بيقول إن الشغل اللي بيفرق هو الشغل العميق من غير مقاطعات، وإنه بقى نادر، وندارته بقت ميزة تنافسية.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "الكتاب بيحط حجة اقتصادية مش نصيحة: الشغل العميق، يعني تركيز كامل على مهمة صعبة، هو اللي بينتج حاجات مالهاش بديل، وده اللي بيبقى غالي في السوق. في نفس الوقت، البيئة الحديثة بتدربك على العكس: إشعارات، اجتماعات، رسايل. النتيجة إن اللي يقدر يركز بقى قليل، والقليل ده بياخد المكسب."
+    },
+    {
+     "heading": "التكلفة الحقيقية للمقاطعة",
+     "body": "لما تسيب شغل صعب وترد على رسالة، المخ مش بيرجع لنفس النقطة فوراً. لازم يعيد بناء السياق، وده بياخد وقت. النتيجة إن يوم مليان مقاطعات ممكن يبقى فيه ٨ ساعات شغل و٢ ساعة تركيز فعلي. المشكلة مش الوقت الضايع، المشكلة إن الجودة نفسها بتقل، لأن الأفكار الصعبة محتاجة سياق مستمر."
+    },
+    {
+     "heading": "أربع طرق للتنظيم",
+     "body": "نيوبورت بيقترح أنماط: نمط الراهب (تعزل تماماً)، نمط الثنائي (أيام معزولة وأيام مفتوحة)، نمط الإيقاع (ساعة ثابتة كل يوم)، ونمط الصحوي (تدخل في أي فرصة). الأفضل لأغلب الناس هو الإيقاع، لأنه مش محتاج إرادة يومية، بيبقى موعد زي أي موعد."
+    },
+    {
+     "heading": "الملل مش عدو",
+     "body": "المخ اللي متعوّد على تنبيه كل دقيقة بيفقد قدرة التحمل على التركيز. نيوبورت بيقول إنك محتاج تدرب الملل: متفتحش الموبايل في الطابور، وامشي من غير صوت. التمرين ده مش زهد، ده تدريب عضلة، لأن القدرة على تحمل الملل هي نفس القدرة على التركيز الطويل."
+    },
+    {
+     "heading": "الشغل الضحل مش كله وحش",
+     "body": "الكتاب مش بيقول ابطل اجتماعات وإيميلات. بيقول افصل: حدد وقت للضحل، ووقت للعميق، ومتخلطهمش. كمان اقترح حاجات عملية زي تحديد ساعة إغلاق اليوم، ورسالة تلقائية بتقول إنك مش متاح، ومراجعة أسبوعية بتحسب فيها ساعات التركيز الحقيقية."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "في يوم شغل ٨ ساعات: السيناريو الأول ٦ ساعات ضحل + ٢ عميق، والثاني ٤ ضحل + ٤ عميق. في السنة (٢٥٠ يوم) الفرق ٥٠٠ ساعة تركيز زيادة، يعني ٦٢ يوم شغل كامل. لو الشغل العميق هو اللي بيطلع الشغل اللي بيفرق، يبقى الفرق ده هو الفرق بين سنة عادية وسنة اتعمل فيها حاجة تستاهل."
+    }
+   ],
+   "keyIdeas": [
+    "الشغل العميق بقى نادر، وندارته ميزة تنافسية مش رفاهية.",
+    "المقاطعة بتكلف سياق مش وقت بس، والجودة هي اللي بتقل.",
+    "التركيز عضلة بتتدرب، والملل تمرين مش مشكلة."
+   ],
+   "whoFor": "لأي حد شغله بيعتمد على التفكير: مبرمج، كاتب، محلل، طالب. متوسط، ومحتاج تطبيق مش قراية بس.",
+   "readingTime": "٦ دقايق"
+  },
+  "one-up-on-wall-street": {
+   "title": "One Up on Wall Street",
+   "author": "Peter Lynch",
+   "oneLine": "لينش بيقول إن المستثمر الفرد عنده ميزة على المؤسسات: بيقدر يلاحظ حاجة في حياته اليومية قبل ما المحللين يشوفوها، ويقدر يستنى من غير تقرير أداء كل شهر.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "لينش أدار صندوق ماجلان بمعدل عالي لسنين، والكتاب ده مش نظريات، ده طريقته. الفكرة المركزية إن الميزة مش في المعلومة السرية، في الملاحظة والاستمرار. المستثمر الفرد مش مضغوط إنه يطلع نتيجة كل ربع سنة، وده بيخليه يقدر يحتفظ بشركة سنين، وده الفرق الحقيقي."
+    },
+    {
+     "heading": "اشتري اللي بتفهمه",
+     "body": "لو انت شغال في مجال، انت بتعرف عنه أكتر من أغلب المحللين. لينش بيقول ابدأ من اللي بتشوفه: محل بيزحم، منتج بيخلص من الرف، خدمة الناس بتتكلم عنها. بس الملاحظة مش كفاية، لازم تسأل بعدها أسئلة مالية: بتكسب؟ بتكبر؟ عليها ديون؟"
+    },
+    {
+     "heading": "ست فئات للشركات",
+     "body": "لينش بيقسم الشركات: بطيئة، سريعة النمو، مستقرة، دورية، أصول، وشركات بتستفيد من تعافي. كل فئة ليها مقياس مختلف، ومقارنة شركة نمو سريع بشركة مستقرة غلط. الفكرة دي عملية جداً لأنها بتمنعك من تطبيق نفس الرقم على كل حاجة."
+    },
+    {
+     "heading": "الحكاية مش التقرير",
+     "body": "لينش بيحب يسمع «الحكاية»: ليه الشركة هتكبر في السنين الجاية، وإيه اللي ممكن يوقفها. لو مش قادر تحكي الحكاية في دقيقة، يبقى مش فاهم الاستثمار. الحكاية دي بتحميك من الأسهم اللي شكلها حلو في الأرقام ومفيش وراها سبب للنمو."
+    },
+    {
+     "heading": "امتى تبيع",
+     "body": "لينش بيقول بيع لما الحكاية تتغير، مش لما السعر يتحرك. لو السبب اللي اشتريت عشانه بقى مش موجود، اطلع. غير كده، النزول في سهم كويس فرصة مش سبب للبيع. وهو ضد محاولة توقع السوق، لأن أغلب اللي بيحاولوا بيخسروا أكتر من اللي بيسيبوا."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "شركة سعرها ٢٠ جنيه وربح السهم ٢ جنيه، يعني مكرر ربح ١٠. لو أرباحها بتزيد ٢٠٪ سنوياً، السعر لو مشي مع الأرباح يبقى ٢٤ بعد سنة، و٢٩ بعد سنتين، و٣٥ بعد تلاتة. لو السعر نزل ٢٠٪ في شهر وأرباحها ماشية زي ما هي، المكرر بقى ٨ وده أرخص. نفس الشركة، والفرق في إيه اللي بتحسبه."
+    }
+   ],
+   "keyIdeas": [
+    "المستثمر الفرد عنده ميزة الوقت والملاحظة، والمؤسسة عندها ضغط تقرير شهري.",
+    "كل فئة شركات ليها مقياسها، ومقارنة فئات مختلفة غلط.",
+    "البيع لما الحكاية تتغير، مش لما السعر يتحرك."
+   ],
+   "whoFor": "لمستثمر بيشتري أسهم بنفسه وعايز طريقة تفكير عملية. متوسط، والكتاب طويل ومليان أمثلة من التسعينات.",
+   "readingTime": "٦ دقايق"
+  },
+  "guns-germs-and-steel": {
+   "title": "Guns, Germs, and Steel",
+   "author": "Jared Diamond",
+   "oneLine": "دايموند بيرد على سؤال: ليه أوروبا استعمرت العالم مش العكس؟ وإجابته مش في العرق، في الجغرافيا والزراعة والحيوانات.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "الكتاب بياخد سؤال حساس جداً ويرد عليه بعوامل مادية: أنهي قارات فيها نباتات وحيوانات قابلة للاستئناس، وأنهي شكل جغرافيا بيسمح بانتشار سريع. الرد ده مهم لأنه بيفكك التفسير العرقي اللي كان سايد، وبيحط الفرق بين المجتمعات في سبب قابل للفحص مش في طبيعة البشر."
+    },
+    {
+     "heading": "الزراعة بداية الفرق",
+     "body": "المجتمعات اللي عندها حبوب كبيرة وحيوانات قابلة للترويض قدرت تنتج فائض طعام، والفائض ده سمح بوجود ناس متخصصين: حدادين، جنود، كتبة. من غير فائض، كل الناس لازم تشتغل في الأكل. الفرق الأول بين المجتمعات مش في الذكاء، في إن الأرض اللي انت فيها بتدي إيه."
+    },
+    {
+     "heading": "محور القارة",
+     "body": "قارات بتتمدد شرق-غرب زي أوراسيا بتسمح بانتقال المحاصيل والحيوانات بين مناطق ليها نفس خط العرض والمناخ. قارات بتتمدد شمال-جنوب زي الأمريكتين وأفريقيا بتصطدم بمناخات مختلفة، فالنقل بيصعب. الفرق الجغرافي ده بيفسر سرعة انتشار الزراعة والتقنية."
+    },
+    {
+     "heading": "الجراثيم أقوى من السلاح",
+     "body": "دايموند بيقول إن أغلب سكان الأمريكتين ماتوا بأمراض أوروبية مش بالسيوف. الأمراض دي ظهرت من الحيوانات المستأنسة والكثافة السكانية، واللي اتربى معاها كوّن مناعة، واللي ما اترباش معاها لأ. الحقيقة دي بتوضح إن الغزو مش كان انتصار شجاعة، كان كارثة وبائية."
+    },
+    {
+     "heading": "النقد",
+     "body": "الكتاب اتنتقد لأنه بيبسّط وبيقلل من دور المؤسسات والثقافة والقرارات الفردية. الحقيقة إن الجغرافيا بتحدد الاحتمالات، مش النتايج. دايموند نفسه بيقول إنه مش حتمي. أقراه كإطار لفهم الفروق الكبيرة، مش كتفسير لكل حدث تاريخي."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "أوراسيا فيها حوالي ٧٢٪ من أنواع الحبوب الكبيرة في العالم، والأمريكتين مفيهمش تقريباً غير حبوب قليلة، وأستراليا مفيهاش ولا نوع. لو الزراعة محتاجة حبوب كبيرة، فالحسبة دي لوحدها بتفسر ليه الفرق بدأ من الأرض. الرقم مش عادل ولا ظالم، هو جغرافيا."
+    }
+   ],
+   "keyIdeas": [
+    "الفرق بين المجتمعات بدأ من النباتات والحيوانات المتاحة، مش من قدرة البشر.",
+    "شكل القارة بيحدد سرعة انتشار المحاصيل والتقنية.",
+    "الأمراض كانت أقوى عامل في الغزو، والجغرافيا بتحدد الاحتمال مش النتيجة."
+   ],
+   "whoFor": "لأي حد مهتم بالتاريخ الكبير وأسباب الفروق بين الأمم. متوسط، والكتاب طويل ومليان تفاصيل.",
+   "readingTime": "٧ دقايق"
+  },
+  "the-silk-roads": {
+   "title": "The Silk Roads",
+   "author": "Peter Frankopan",
+   "oneLine": "فرانكوبان بيعيد ترتيب تاريخ العالم من آسيا الوسطى: مش أوروبا اللي كانت المركز، ده طريق الحرير وشبكة التجارة اللي ربطت كل حاجة.",
+   "sections": [
+    {
+     "heading": "ليه الكتاب مهم",
+     "body": "أغلب كتب التاريخ بتحكي من أوروبا للعالم. فرانكوبان بيعمل العكس: بيبدأ من بلاد بين النهرين وفارس وآسيا الوسطى، ويوضح إن مراكز الثروة والعلم كانت هناك لقرون. إعادة الترتيب دي مش تصحيح شكلي، هي بتفسر حاجات كتير في السياسة والدين والتجارة."
+    },
+    {
+     "heading": "الشبكة مش الطريق",
+     "body": "طريق الحرير مش طريق واحد، ده شبكة مدن وممرات. الحرير كان جزء صغير، وكان فيه توابل وخيول وورق وفضة وأفكار وأديان. الفكرة المهمة إن التجارة بتحمل معاها ثقافة، فالمدن اللي على الشبكة بقت متعددة اللغات والأديان قبل ما يبقى ده كلام عادي."
+    },
+    {
+     "heading": "الثروة بتتحرك",
+     "body": "الكتاب بيوريك إن مراكز القوة بتتحرك مع طرق التجارة: لما طريق بيتقفل أو بيتغير، مدينة بتفلس ومدينة تانية بتقوم. البندقية وغيرها اتنقلوا لمركز بعد ما الشبكة اتغيرت. الدرس الاقتصادي واضح: الموقع والاتصال أهم من الموارد."
+    },
+    {
+     "heading": "القرن العشرين على الشبكة",
+     "body": "فرانكوبان بيربط التاريخ القديم بالنفط في الخليج والصراع على أفغانستان وإيران. الفكرة إن نفس المنطقة اللي كانت مركز طريق الحرير بقت مركز الطاقة، وده بيفسر ليه القوى الكبرى بتتصارع عليها. الكتاب بيخلي الأخبار الحالية مفهومة كامتداد مش كحدث مفاجئ."
+    },
+    {
+     "heading": "النقد",
+     "body": "الكتاب اتنتقد إنه بيقلل من أهمية أوروبا في فترات معينة، وإنه بيختار أحداث تخدم السرد. ده نقد عادل جزئياً، بس قيمة الكتاب في زاوية النظر، مش في إنه يستبدل مركز بمركز. أقراه مع كتاب تاريخ أوروبي عادي عشان تحصل على الصورة كاملة."
+    },
+    {
+     "heading": "مثال بالأرقام",
+     "body": "مدينة على الشبكة كانت بتستقبل قوافل كل أسبوع، كل قافلة بتحمل بضاعة بقيمة ألف دينار، وبتدفع رسوم ١٠٪. يعني ١٠٠ دينار × ٥٢ قافلة = ٥٢٠٠ دينار في السنة، من غير تجارتها. لو الطريق اتحول، الرقم ده بيبقى صفر، والمدينة بتفقد أكتر من الرسوم، بتفقد كل الخدمات اللي كانت قايمة عليها."
+    }
+   ],
+   "keyIdeas": [
+    "تاريخ العالم أسهل في الفهم لو بدأته من شبكة التجارة في آسيا الوسطى.",
+    "الموقع والاتصال أهم من الموارد، وطرق التجارة بتحدد مصير المدن.",
+    "الخليج والنفط امتداد لنفس المنطقة اللي كانت مركز طريق الحرير."
+   ],
+   "whoFor": "لأي حد بيحب التاريخ بعين مختلفة أو بيتابع الجيوسياسة. متوسط، والكتاب طويل بس سرده مشّوق.",
+   "readingTime": "٧ دقايق"
   }
  }
 }
