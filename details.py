@@ -45,9 +45,11 @@ def build_details(body, title):
         total += len(s)
         if len(picked) >= 8:
             break
-    if len(picked) < 3:
+    # (طلب الأب ١/١) المعيار: ٤–٨ جمل كاملة و≥٣٥٠ حرف — أقل من كده مرفوض
+    out = ' '.join(picked)
+    if len(picked) < 4 or len(out) < 350:
         return ''
-    return ' '.join(picked)
+    return out
 
 
 def main():
