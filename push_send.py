@@ -1174,16 +1174,23 @@ def main():
             chosen.append((rank, title, body, url, it))
 
         # (١/١ — طلب الأب) الترتيب: التصنيف الأول — الحدث الكبير قبل أي حاجة، وبعده ترتيب المصدر
+        def _head_of(x):
+            # عنوان البند الأصلي (مش نص الإشعار) — التصنيف والخطورة بيتحسبوا عليه
+            try:
+                _t0 = ((x[4] or {}).get('title') or '').strip()
+            except Exception:
+                _t0 = ''
+            return _t0 or (x[1] or '')
         def _urg_first(x):
             try:
                 import notify_policy as _NPu
-                return 0 if _NPu.urgency(x[1] or '') == 'urgent' else 1
+                return 0 if _NPu.urgency(_head_of(x)) == 'urgent' else 1
             except Exception:
                 return 1
         def _sev(x):
             try:
                 import notify_policy as _NPu2
-                return _NPu2.severity(x[1] or '')
+                return _NPu2.severity(_head_of(x))
             except Exception:
                 return 4
         # (١/١ — طلب الأب) الترتيب: التصنيف، وبعده الخطورة (منشآت نفطية > ضربات بسقوط ضحايا >
@@ -1235,7 +1242,14 @@ def main():
             _deferred += 1
             log_push('(مؤجل) ' + title[:80], 'اتأجل للدورة الجاية: ترتيب المصدر %d خارج أول %d' % (rank, CYCLE_CAP), url,
                      skipped_reason='مؤجل — خارج أول ٣ (ترتيب المصدر %d)' % CYCLE_CAP)
+        try:
+            print('TOP3: ' + ' · '.join('%s[sev%d]' % (((_c[4] or {}).get('title') or '')[:34], _sev(_c)) for _c in chosen[:CYCLE_CAP]), flush=True)
+        except Exception:
+            pass
         for rank, title, body, url, it in chosen[:CYCLE_CAP]:
+            # (١/١ — عيب حقيقي) head كان بيفضل بقيمة آخر مرشح من الحلقة السابقة،
+            # فالتصنيف كان بيتحسب على عنوان تاني خالص — عشان كده كل حاجة كانت بتترفض.
+            head = ((it or {}).get('title') or title or '').strip()
             # ممنوع إرسال بند مش في إصدار اللايف، أو من غير مصدر حقيقي، أو بلينك وهمي
             _bad = ''
             _src_live = _live_urls.get(url)
