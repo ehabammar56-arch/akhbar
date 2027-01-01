@@ -5927,6 +5927,19 @@
     var wrap = el('div', 'stats-overlay'); wrap.id = 'subsheet';
     var card = el('div', 'stats-card');
     card.appendChild(el('h3', null, 'الإشعارات اتفعّلت'));
+    /* (١/١ — طلب الأب) الـendpoint كامل + تاريخ الإنشاء + الـscope ظاهرين دايماً */
+    try {
+      var _ep = el('div', 'stats-note');
+      _ep.style.cssText = 'direction:ltr;text-align:left;word-break:break-all;font-size:.62rem;opacity:.75';
+      _ep.textContent = 'endpoint: ' + (sub.endpoint || '');
+      card.appendChild(_ep);
+      var _meta = el('div', 'stats-note');
+      _meta.textContent = 'اتعمل: ' + new Date().toISOString().slice(0, 19).replace('T', ' ');
+      card.appendChild(_meta);
+      swReady().then(function (r) {
+        try { _meta.textContent += ' · scope: ' + (r.scope || ''); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
     card.appendChild(el('p', 'stats-note', 'آخر خطوة: انسخ الكود ده والصقه في مستند «نبض — مفتاح الإشعارات» على جوجل درايف. الكود مشفّر، ومحدش يقدر يستخدمه غير التطبيق.'));
     var code = el('textarea', 'sub-code');
     code.readOnly = true;
@@ -6084,6 +6097,31 @@
     try { reg = JSON.parse(localStorage.getItem('nabd.push.registered') || 'null'); } catch (e) {}
     if (reg && reg.dm === 'standalone') return;
     doSubscribe().then(function (sub) { showSubSheet(sub); }).catch(function () {});
+  })();
+  /* (١/١ — طلب الأب) إعادة تسجيل: unsubscribe ثم subscribe جديد، وبعدها الشيت بيوري الـendpoint الجديد */
+  function resetSubscription() {
+    notifyBtnLabel('بنعيد التسجيل…');
+    notifyHint('بنشيل الاشتراك القديم ونسجّل واحد جديد…');
+    swReady().then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        return (sub ? sub.unsubscribe() : Promise.resolve(true)).then(function () {
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+        });
+      }).then(function (sub) {
+        try { localStorage.setItem('nabd.push.registered', JSON.stringify({ at: new Date().toISOString(), dm: 'standalone', ua: navigator.userAgent })); } catch (e) {}
+        notifyBtnLabel('الإشعارات مفعّلة ✓');
+        notifyHint('اتسجل من جديد ✓ — انسخ الكود من الشيت وابعته.');
+        showSubCode(sub);
+        setTimeout(paintNotify, 2000);
+      });
+    }).catch(function () {
+      notifyBtnLabel('إعادة التسجيل فشلت');
+      notifyHint('مش قادرين نعيد التسجيل — اقفل التطبيق وافتحه من الأيقونة وجرّب تاني.');
+    });
+  }
+  (function () {
+    var b = document.getElementById('btn-notify-reset');
+    if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); resetSubscription(); });
   })();
   ['btn-notify', 'btn-notify-2'].forEach(function (id) {
     var b = document.getElementById(id);
