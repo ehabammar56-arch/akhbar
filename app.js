@@ -4867,7 +4867,13 @@
       h.type = 'button';
       h.setAttribute('data-sec', s.id);
       h.appendChild(el('span', 'wsec-dot'));
-      h.appendChild(el('strong', null, s.name));
+      var _nm = el('span', 'wsec-name');
+      _nm.appendChild(el('strong', null, s.name));
+      /* (١/١ — طلب إيهاب) الأقسام كانت كلها بنفس الشكل «٣٢ ▼»: سطر تحت الاسم يوضح القسم بيغطي إيه */
+      var _first = (s.topics && s.topics[0] && s.topics[0].title) ||
+                   ((s.branches && s.branches[0] && s.branches[0].topics && s.branches[0].topics[0] && s.branches[0].topics[0].title) || '');
+      if (_first) _nm.appendChild(el('span', 'wsec-sub', 'زي: ' + _first));
+      h.appendChild(_nm);
       h.appendChild(el('span', 'wsec-n', String(secCount)));
       h.appendChild(el('span', 'wsec-chev', open ? '▲' : '▼'));
       h.addEventListener('click', function () {
