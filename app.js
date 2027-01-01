@@ -5267,14 +5267,8 @@
       if (!tp) return;
       var chip = el('button', 'inew-chip');
       chip.type = 'button';
-      /* (٢/١) القسم كان بيتكتب مرتين لو العنوان نفسه بيبدأ باسم القسم */
-      var _secName = String(r.section || '');
-      var _ttl = String(r.title || '');
-      if (_secName && _ttl.indexOf(_secName) === 0) {
-        _ttl = _ttl.slice(_secName.length).replace(/^[\s:：\-–—]+/, '');
-      }
-      if (_secName) chip.appendChild(el('span', 'inew-sec', _secName));
-      chip.appendChild(el('span', 'inew-name', _ttl));
+      /* (٢/١ — طلب إيهاب) الشريحة عنوان بس: مفيش ليبل قسم فوقه */
+      chip.appendChild(el('span', 'inew-name', String(r.title || '')));
       chip.addEventListener('click', function () { openTopic(sec.name, tp); });
       list.appendChild(chip);
     });
