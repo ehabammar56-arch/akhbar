@@ -6098,25 +6098,56 @@
     if (reg && reg.dm === 'standalone') return;
     doSubscribe().then(function (sub) { showSubSheet(sub); }).catch(function () {});
   })();
+  /* (١/١ — طلب الأب) تفاصيل الاشتراك نص ظاهر في الواجهة: endpoint + تاريخ + scope + النسخة */
+  function paintPushDetails() {
+    var host = document.getElementById('push-details');
+    if (!host) return;
+    var ver = (document.querySelector('meta[name=site-version]') || {}).content || '?';
+    var ep = '', at = '', sc = '';
+    swReady().then(function (reg) {
+      sc = reg.scope || '';
+      return reg.pushManager.getSubscription();
+    }).then(function (sub) {
+      if (!sub) { host.textContent = 'النسخة ' + ver + ' · مفيش اشتراك على الجهاز'; return; }
+      ep = String(sub.endpoint || '');
+      var short = ep.length > 70 ? (ep.slice(0, 40) + '…' + ep.slice(-20)) : ep;
+      var regd = '';
+      try { regd = (JSON.parse(localStorage.getItem('nabd.push.registered') || '{}').at || ''); } catch (e) {}
+      host.textContent = 'النسخة ' + ver + ' · endpoint: ' + short +
+        (regd ? ' · اتسجل: ' + String(regd).slice(0, 19).replace('T', ' ') : '') +
+        (sc ? ' · scope: ' + sc : '');
+    }).catch(function () {
+      host.textContent = 'النسخة ' + ver + ' · مش قادرين نقرا الاشتراك';
+    });
+  }
+  try { setTimeout(paintPushDetails, 1200); } catch (e) {}
   /* (١/١ — طلب الأب) إعادة تسجيل: unsubscribe ثم subscribe جديد، وبعدها الشيت بيوري الـendpoint الجديد */
+  function _rs(txt) {
+    try { var d = document.getElementById('push-reset-status'); if (d) d.textContent = txt; } catch (e) {}
+  }
   function resetSubscription() {
     notifyBtnLabel('بنعيد التسجيل…');
     notifyHint('بنشيل الاشتراك القديم ونسجّل واحد جديد…');
+    _rs('بنعيد التسجيل…');
     swReady().then(function (reg) {
       return reg.pushManager.getSubscription().then(function (sub) {
-        return (sub ? sub.unsubscribe() : Promise.resolve(true)).then(function () {
+        return (sub ? sub.unsubscribe() : Promise.resolve(true)).then(function (ok) {
+          _rs('unsubscribed ' + (ok ? 'ok' : 'failed'));
           return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
         });
       }).then(function (sub) {
+        _rs('subscribe ok · endpoint: …' + String(sub.endpoint || '').slice(-20));
+        try { paintPushDetails(); } catch (e) {}
         try { localStorage.setItem('nabd.push.registered', JSON.stringify({ at: new Date().toISOString(), dm: 'standalone', ua: navigator.userAgent })); } catch (e) {}
         notifyBtnLabel('الإشعارات مفعّلة ✓');
         notifyHint('اتسجل من جديد ✓ — انسخ الكود من الشيت وابعته.');
         showSubCode(sub);
         setTimeout(paintNotify, 2000);
       });
-    }).catch(function () {
+    }).catch(function (err) {
       notifyBtnLabel('إعادة التسجيل فشلت');
       notifyHint('مش قادرين نعيد التسجيل — اقفل التطبيق وافتحه من الأيقونة وجرّب تاني.');
+      _rs('error: ' + ((err && (err.message || err.name)) || 'unknown'));
     });
   }
   (function () {
