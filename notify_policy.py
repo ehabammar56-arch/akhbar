@@ -179,6 +179,30 @@ def is_big_event(t):
     return False
 
 
+# (١/١ — طلب الأب) ترتيب الخطورة: مين يتقدّم في الطابور لما السقف يفتح
+SEV_INFRA = (r'(ناقلة|ناقلات|مصفاة|مصافي|منشأة\s*نفط|منشآت\s*نفط|حقل\s*نفط|حقل\s*غاز|أنابيب|خط\s*أنابيب|'
+             r'ميناء|مواني|مضيق|هرمز|باب\s*المندب|قناة\s*السويس|منصة\s*نفط|خزان\s*وقود|محطة\s*كهرباء|مطار)')
+SEV_STRIKE = r'(ضربة|ضربات|غارة|غارات|قصف|اجتياح|هجمات|اشتباكات|معارك)'
+SEV_DEAD = r'(شهيد|شهداء|قتيل|قتلى|مقتل|مصاب|مصابين|جرحى|استشهاد)'
+SEV_QUAKE = r'زلزال'
+SEV_CENTRAL = (r'(البنك\s*المركزي|تعويم|إيقاف\s*التداول|تعليق\s*التداول|قرار\s*جمهوري|'
+               r'وقف\s*إطلاق\s*النار|حالة\s*طوارئ)')
+
+
+def severity(title):
+    """٠ أعلى خطورة: منشآت نفطية/ملاحية · ١ ضربات بسقوط ضحايا · ٢ زلزال · ٣ قرار مركزي · ٤ الباقي."""
+    t = _n(_t(title))
+    if re.search(SEV_INFRA, t):
+        return 0
+    if re.search(SEV_STRIKE, t) and re.search(SEV_DEAD, t):
+        return 1
+    if re.search(SEV_QUAKE, t):
+        return 2
+    if re.search(SEV_CENTRAL, t):
+        return 3
+    return 4
+
+
 def is_big(t):
     return any(re.search(p, t) for p in BIG)
 
