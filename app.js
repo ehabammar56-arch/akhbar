@@ -1918,6 +1918,10 @@
       list.innerHTML = ''; moreBox.innerHTML = '';
       if (!stocksList) { list.appendChild(el('p', 'tabnote', 'بنجيب قايمة الأسهم…')); return; }
       var q = coQuery.trim().toLowerCase();
+      if (!q) {   /* (طلب إيهاب ١/١) مفيش قايمة أسهم ظاهرة غير لما هو يطلبها */
+        list.appendChild(el('p', 'tabnote', 'اكتب اسم السهم أو رمزه، وهيظهر لك هو بس ببياناته.'));
+        return;
+      }
       var rows = stocksList.filter(function (x) {
         if (!q) return true;
         return (x.name_ar || '').toLowerCase().indexOf(q) !== -1 ||
@@ -1993,6 +1997,10 @@
       listBox.innerHTML = '';
       if (!stocksList) { listBox.appendChild(el('p', 'sp-hint', 'بنجيب قايمة الأسهم…')); return; }
       var q = inp.value.trim().toLowerCase();
+      if (!q) {   /* مفيش قايمة قبل البحث */
+        listBox.appendChild(el('p', 'sp-hint', 'دوّر على السهم اللي عايزه بالاسم أو الرمز.'));
+        return;
+      }
       var rows = stocksList.filter(function (s) {
         if (!q) return true;
         return (s.name_ar || '').toLowerCase().indexOf(q) !== -1 ||
