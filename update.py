@@ -398,7 +398,11 @@ def summary_of(desc, title):
     parts = re.split(r"(?<=[.!؟])\s+", d)
     s = " ".join(parts[:2])
     if len(s) > 700:
-        s = s[:700]; s = s[:s.rfind(" ")] + "…"
+        try:
+            import layer_gate as _lg
+            s = _lg.whole(s, 700, 2) or s
+        except Exception:
+            s = s[:700]; s = s[:s.rfind(" ")]
     return s
 
 
@@ -456,7 +460,11 @@ def from_article(txt, title):
     if len(s) < 60:
         return None
     if len(s) > 700:
-        s = s[:700]; s = s[:s.rfind(" ")] + "…"
+        try:
+            import layer_gate as _lg
+            s = _lg.whole(s, 700, 2) or s
+        except Exception:
+            s = s[:700]; s = s[:s.rfind(" ")]
     return s
 
 
@@ -1768,6 +1776,13 @@ def final_gates():
     n_tri = _trp.apply(items)
     # (٣١/١٢ — طلب الأب) سطر اللوج المطلوب: عدد الطبقات المكررة اللي اترفضت
     print('طبقات مكررة مرفوضة %d' % getattr(_trp, 'LAST_REMOVED', 0), file=sys.stderr)
+    # ٣.٥) بوابة الطبقات (طلب الأب ١/١): ممنوع نص مقطوع، التلاتة لازم موجودين، وممنوع دلالة مكررة
+    try:
+        import layer_gate as _lg2
+        items, _lg_stats = _lg2.apply(items)
+        print('LAYERS_JSON ' + _j.dumps(_lg_stats, ensure_ascii=False), file=sys.stderr)
+    except Exception as _e:
+        print('LAYERS gate fail %s' % str(_e)[:90], file=sys.stderr)
     viol = [x for x in (_tg.check_item(it) for it in items) if x]
     # ٤) التصنيف بالمحتوى
     for it in items:
@@ -2534,7 +2549,7 @@ def main():
     try:
         import subprocess as _sp
         _sp.run([sys.executable, os.path.join(HERE, 'details.py')], timeout=240,
-                env=dict(os.environ, DETAILS_BUDGET='90', DETAILS_MAX='95'),
+                env=dict(os.environ, DETAILS_BUDGET='200', DETAILS_MAX='120'),
                 stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
         payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
         items = payload.get("items", items)
