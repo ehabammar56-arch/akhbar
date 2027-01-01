@@ -631,18 +631,20 @@ def main():
             raw = _rsa_decrypt(payload)
         sub = json.loads(raw.decode('utf-8'))
         items = subs()
+        _old_eps = [x.get('endpoint') for x in items]
+        if _old_eps:
+            print('SUB: endpoint اتغيّر — القديم %s → الجديد %s' % (_old_eps[0][-24:], (sub.get('endpoint') or '')[-24:]))
+        else:
+            print('SUB: أول endpoint مسجّل %s' % (sub.get('endpoint') or '')[-24:])
         if any(x.get('endpoint') == sub.get('endpoint') for x in items):
             print('already saved')
             return
         # (٣١/١٢) لو الاشتراك الجديد من PWA مثبّت: اشتراكات المتصفح القديمة بتتشال
-        if (sub.get('dm') or '') == 'standalone':
-            keep = [sub] + [x for x in items if (x.get('dm') or '') == 'standalone']
-            dropped = len(items) + 1 - len(keep)
-            items = keep
-            if dropped > 0:
-                print('dropped %d old browser subscription(s)' % dropped)
-        else:
-            items.append(sub)
+        # (١/١ — طلب الأب) اشتراك واحد بس: الجديد بيحل محل أي قديم
+        _dropped = len(items)
+        items = [sub]
+        if _dropped:
+            print('SUB: شلت %d اشتراك قديم — سايب واحد بس' % _dropped)
         save(SUBS, items)
         print('decrypted + saved, total', len(items), '| dm=%s | at=%s' % (sub.get('dm'), sub.get('at')))
         return
@@ -1310,6 +1312,14 @@ def main():
                 datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(), title[:70]), flush=True)
             if _ok:
                 log_push(title, body, url)
+                # (١/١) تسجيل فوري: كان الحفظ في آخر الفرع، ولو الدورة اتقطعت البند يتبعت تاني
+                try:
+                    if url not in sent:
+                        sent.append(url)
+                    save(SENT, sent[-800:])
+                    _REAL_SENT.add(url.split('#')[0])
+                except Exception as _es:
+                    print('sent save skip', str(_es)[:40], flush=True)
                 sent_now += 1
                 try:
                     _n0 = _brk_today + sent_now
