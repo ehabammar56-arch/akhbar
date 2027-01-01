@@ -221,6 +221,18 @@ def currencies():
         for r in ex.map(one, MASRAWY_FX + ERAPI_FX):
             if r:
                 out.append(r)
+    # (١/١ — قرار الأب) رقم واحد لكل عملة: سعر البنك هو الظاهر، والمرجعي يتشال
+    # لو الاتنين موجودين. المرجعي بيفضل بس لو مفيش سعر بنك.
+    _by = {}
+    for _it in out:
+        _lab = _it.get('label')
+        _ref = 'مرجعي' in (_it.get('note') or '')
+        _prev = _by.get(_lab)
+        if _prev is None:
+            _by[_lab] = _it
+        elif 'مرجعي' in (_prev.get('note') or '') and not _ref:
+            _by[_lab] = _it
+    out = list(_by.values())
     for e in errors:
         print("fail currency %s" % e, file=sys.stderr)
     if not out:
