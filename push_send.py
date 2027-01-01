@@ -711,11 +711,11 @@ def main():
             import notify_policy as _NPF
             _kept = []
             for _i in cands:
-                _t = (_i.get('title') or '').strip()
-                if _NPF.urgency(_t) == 'urgent':
+                _ti = (_i.get('title') or '').strip()
+                if _NPF.urgency(_ti) == 'urgent':
                     _kept.append(_i)
                 else:
-                    log_push('(مرفوض) ' + _t[:80],
+                    log_push('(مرفوض) ' + _ti[:80],
                              'مش حدث عاجل — رايح أهم الأخبار والموجز الثابت', _i.get('url') or '',
                              skipped_reason='مرفوض — مش حدث عاجل')
             if len(_kept) != len(cands):
