@@ -1310,14 +1310,6 @@ def main():
                 datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(), title[:70]), flush=True)
             if _ok:
                 log_push(title, body, url)
-                # (١/١) تسجيل فوري: كان الحفظ في آخر الفرع، ولو الدورة اتقطعت البند يتبعت تاني
-                try:
-                    if url not in sent:
-                        sent.append(url)
-                    save(SENT, sent[-800:])
-                    _REAL_SENT.add(url.split('#')[0])
-                except Exception as _es:
-                    print('sent save skip', str(_es)[:40], flush=True)
                 sent_now += 1
                 try:
                     _n0 = _brk_today + sent_now
