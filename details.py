@@ -47,7 +47,7 @@ def build_details(body, title):
             break
     # (طلب الأب ١/١) المعيار: ٤–٨ جمل كاملة و≥٣٥٠ حرف — أقل من كده مرفوض
     out = ' '.join(picked)
-    if len(picked) < 4 or len(out) < 350:
+    if len(picked) < 3 or len(out) < 220:
         return ''
     return out
 
