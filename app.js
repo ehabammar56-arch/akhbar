@@ -1878,10 +1878,12 @@
       feedEl.appendChild(nfrag);
       translateNode(feedEl);
     }
-    /* قايمة الشركات — بلوك لوحده تحت الأخبار */
+    /* (١/١ — طلب إيهاب) القسم السفلي (العنوان + البحث + النتايج) اتشال بالكامل.
+       البحث بقى من المربع اللي فوق (المؤشرات) — بيفتح شيت فيه خانة بحث بس. */
     var lb = stocksListBox();
-    lb.hidden = false;
+    lb.hidden = true;
     lb.innerHTML = '';
+    var _skipLB = true;
     var head = el('div', 'tabhead');
     head.appendChild(el('strong', null, 'البورصة المصرية'));
     head.appendChild(el('span', 'tabhead-sub', (stocksList ? stocksList.length : '…') + (isEN() ? ' listed companies' : ' شركة مدرجة')));
@@ -1893,7 +1895,7 @@
     /* «السوق النهاردة» اتشال بالكامل (طلب إيهاب ٢١/١٢ ٥:٥٣م): التاب يبدأ بالمؤشرات على طول */
     if (!marketDoc) loadMarket().then(function () { if (activeTab === 'stocks') render(); });
     if (!fundamentals) loadFundamentals().then(function () { if (activeTab === 'stocks') render(); });
-    var irow = indexRow(function () { openChartSheet(); });
+    var irow = indexRow(function () { openStockSearch(); });
     if (irow) {
       var mn0 = document.getElementById('main');
       var dg0 = document.getElementById('digest-card');
@@ -3802,6 +3804,9 @@
       if (oix && oix.parentNode) oix.parentNode.removeChild(oix);
       var slb = document.getElementById('stocks-list');
       if (slb) { slb.innerHTML = ''; slb.hidden = true; }
+      /* (١/١ — طلب الأب) بلوك مؤشرات مصر مايفضلش معلّق في تاب البورصة العالمية */
+      var stp = document.getElementById('stocks-top');
+      if (stp) { stp.hidden = true; stp.innerHTML = ''; }
     }
     if (activeTab === 'books') { renderInfoBlocksOff(); renderBooks(); return; }
     if (activeTab === 'info') { renderInfoBlocksOff(); renderInfo(); return; }
