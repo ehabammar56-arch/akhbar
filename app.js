@@ -2,7 +2,8 @@
   'use strict';
   var FIX_URL = 'fixtures.json', fixtures = null, numDoc = null, egFix = null;
   /* (٣١/١٢) الداتا تتقرا من raw مش من Pages: Pages بيكاش ١٠ دقايق وخلّى إيهاب يشوف نسخة قديمة */
-  var DATA_BASE = 'https://raw.githubusercontent.com/ehabammar56-arch/akhbar/main/';
+  /* (١/١ — طلب الأب) الداتا من نفس أصل التطبيق: Pages، والـ?t= بيتخطى الكاش (اتأكد بالتجربة) */
+  var DATA_BASE = 'https://ehabammar56-arch.github.io/akhbar/';
   var DATA_URL = 'news.json', HIGHLIGHTS_URL = 'highlights.json', STOCKS_URL = 'stocks_list.json', DIGEST_URL = 'digest.json', FUND_URL = 'fundamentals.json',
       WEATHER_URL = 'weather.json', WORLD_URL = 'world.json', INFO_URL = 'info.json';
   var RAIL_MAX = 12;
