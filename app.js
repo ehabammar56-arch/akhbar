@@ -17,13 +17,17 @@
   var supportsDoc = null, indexPerf = null, econCal = null, egyCal = null, dayEvents = null, corpActions = null, extrasDoc = null;
   /* تحميل بتراجع متزايد: ٣ محاولات (٥ث · ١٥ث · ٦٠ث) وبعدها «مش متاح» — مفيش ضرب مستمر للمصدر */
   var _bo = {};
+  function bustUrl(u) {
+    if (!/\.json(\?|$)/.test(u)) return u;
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000);
+  }
   function loadWithBackoff(key, url, setter) {
     var st = _bo[key] || (_bo[key] = { tries: 0, nextAt: 0, failed: false });
     if (st.failed) return Promise.resolve(null);
     var now = Date.now();
     if (now < st.nextAt) return Promise.resolve(null);
     st.tries++;
-    return fetch(url, { cache: 'no-store' })
+    return fetch(bustUrl(url), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { setter(d); st.failed = false; st.tries = 0; return d; })
       .catch(function () {
