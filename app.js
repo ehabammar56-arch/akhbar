@@ -38,6 +38,64 @@
       });
   }
   function boState(key) { return _bo[key] || { tries: 0, nextAt: 0, failed: false }; }
+
+  /* ===== (٢/١ — طلب إيهاب) تاب «معلومات عامة» و«كتب» يشتغلوا أوفلاين =====
+     الملفات بتتخزن على الجهاز (Cache Storage) بعد أول فتح بالنت بمفتاح ثابت
+     من غير ?t=، والقراءة بعد كده من المخزن لو الشبكة وقعت. */
+  var OFF_CACHE = 'nabd-offline';
+  var K_OFF = 'akhbar.offline.v1';
+  /* المفتاح دايمًا من نفس أصل الصفحة — Cache Storage بيرفض مفتاح من أصل تاني */
+  function offKey(name) { try { return new URL(name, location.href).href; } catch (e) { return DATA_BASE + name; } }
+  function offMeta() { return readJSON(K_OFF, {}); }
+  function offMark(name) {
+    var m = offMeta(); var now = Date.now();
+    m[name] = now; m.at = now;
+    try { localStorage.setItem(K_OFF, JSON.stringify(m)); } catch (e) {}
+  }
+  function offPut(name, data) {
+    try {
+      if (!(window.caches && caches.open)) return;
+      caches.open(OFF_CACHE).then(function (c) {
+        return c.put(offKey(name), new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json' } }));
+      }).then(function () { offMark(name); }).catch(function () {});
+    } catch (e) {}
+  }
+  function offGet(name) {
+    try {
+      if (!(window.caches && caches.open)) return Promise.resolve(null);
+      return caches.open(OFF_CACHE).then(function (c) { return c.match(offKey(name)); })
+        .then(function (r) { return r ? r.json() : null; }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  /* بيرجع { d: البيانات, off: هل اتقرأت من المخزن } — لو المخزن ناقص يكمّل من الشبكة ويكمّل التخزين */
+  function loadOffline(name) {
+    return fetch(offKey(name) + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { offPut(name, d); return { d: d, off: false }; })
+      .catch(function () {
+        return offGet(name).then(function (d) {
+          if (!d) throw new Error('offline-miss');
+          return { d: d, off: true };
+        });
+      });
+  }
+  function offNow() { try { return navigator.onLine === false; } catch (e) { return false; } }
+  function offStamp() {
+    var m = offMeta(), at = 0, k;
+    for (k in m) { if (k !== 'at' && m[k] > at) at = m[k]; }
+    if (!at) return '';
+    var d = new Date(at), hh = d.getHours(), mm = d.getMinutes();
+    var p = hh < 12 ? 'ص' : 'م', h12 = hh % 12; if (!h12) h12 = 12;
+    return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' · ' + h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + p;
+  }
+  function offBadge() {
+    var b = el('div', 'offbadge');
+    b.id = 'offbadge';
+    b.appendChild(el('span', 'offdot'));
+    var st = offStamp();
+    b.appendChild(el('span', null, 'أوفلاين — آخر تحديث ' + (st || 'مش معروف')));
+    return b;
+  }
   var follow = readJSON(K_FOLLOW, []);
   var alerts = readJSON(K_ALERTS, []);
   var readTopics = readJSON(K_READ, []);
@@ -4541,9 +4599,8 @@
   var BK_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function loadBooks(lang) {
     if (booksDocs[lang]) return Promise.resolve(booksDocs[lang]);
-    return fetch(DATA_BASE + 'books-' + lang + '.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.books && d.books.length) booksDocs[lang] = d; return booksDocs[lang]; })
+    return loadOffline('books-' + lang + '.json')
+      .then(function (res) { var d = res.d; if (d && d.books && d.books.length) booksDocs[lang] = d; return booksDocs[lang]; })
       .catch(function () { return null; });
   }
   var bookSums = {}, bookSumsLoad = {};
@@ -4551,9 +4608,8 @@
     var L = lang === 'en' ? 'en' : 'ar';
     if (bookSums[L]) return Promise.resolve(bookSums[L]);
     if (bookSumsLoad[L]) return bookSumsLoad[L];
-    bookSumsLoad[L] = fetch(DATA_BASE + 'books-summaries-' + L + '.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { bookSums[L] = (d && d.summaries) || {}; return bookSums[L]; })
+    bookSumsLoad[L] = loadOffline('books-summaries-' + L + '.json')
+      .then(function (res) { var d = res.d; bookSums[L] = (d && d.summaries) || {}; return bookSums[L]; })
       .catch(function () { bookSums[L] = {}; return bookSums[L]; });
     return bookSumsLoad[L];
   }
@@ -4701,6 +4757,7 @@
       totalEl.textContent = (a + e) + ' كتاب · ' + a + ' عربي · ' + e + ' إنجليزي' +
         (f.tot ? ' · ملخصات كاملة: ' + f.n + ' من ' + f.tot : '');
     }
+    if (offNow()) page.appendChild(offBadge());
     page.appendChild(head);
     feedEl.appendChild(page);
 
@@ -4867,6 +4924,7 @@
     }
     head.appendChild(ihMeta);
     feedEl.appendChild(head);
+    if (offNow()) feedEl.appendChild(offBadge());
     feedEl.appendChild(el('div', 'tabnote', 'كل موضوع مكتوب من المصدر المكتوب جنبه، ومترتّب من الأساسي للأعمق.'));
     feedEl.appendChild(achieveCard());
     var rl = el('div', 'readline');
@@ -5598,9 +5656,8 @@
   }
 
   function loadInfo() {
-    return fetch(INFO_URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { infoDoc = d; renderDaily(); renderTabBadge(); if (activeTab === 'info') render(); })
+    return loadOffline('info.json')
+      .then(function (res) { infoDoc = res.d; renderDaily(); renderTabBadge(); if (activeTab === 'info') render(); })
       .catch(function () {
         if (activeTab === 'info' && !infoDoc) {
           feedEl.innerHTML = ''; hideNewsBlocks();
@@ -6330,6 +6387,13 @@
     if (mq.addEventListener) mq.addEventListener('change', function () { if (readJSON(K_THEME, 'light') === 'auto') applyTheme('auto'); });
   }
   setToday(); applyTabs(); setTab(activeTab); load(false);
+  /* (٢/١) حالة الشبكة: المؤشر يظهر/يختفي فورًا من غير ما إيهاب يعمل reload */
+  window.addEventListener('online', function () { if (activeTab === 'info' || activeTab === 'books') render(); });
+  window.addEventListener('offline', function () { if (activeTab === 'info' || activeTab === 'books') render(); });
+  window.__nabdOff = {
+    load: loadOffline, get: offGet, meta: offMeta, now: offNow,
+    reset: function () { infoDoc = null; booksDocs = {}; bookSums = {}; bookSumsLoad = {}; return 'ok'; }
+  };
 
   // ---- فتح خبر من إشعار: deep link ----
   function normUrl(u) { return String(u || '').split('#')[0].replace(/\?.*$/, '').replace(/\/+$/, ''); }
