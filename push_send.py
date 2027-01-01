@@ -494,54 +494,6 @@ def _is_dup(title, body, refs, url=None):
     return '', ''
 
 
-SENT_TITLES = os.path.join(HERE, '.sent_titles.json')
-
-
-def _tkey(t):
-    t = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', (t or ''))
-    t = re.sub(r'^\s*(عاجل|عااااجل|breaking)\s*[:|\-–—]+\s*', '', t, flags=re.I)
-    t = re.sub(r'[^\u0600-\u06FFA-Za-z0-9 ]', ' ', t)
-    return re.sub(r'\s+', ' ', t).strip()[:70]
-
-
-def _titles_seen():
-    try:
-        return load(SENT_TITLES, {})
-    except Exception:
-        return {}
-
-
-def title_already_sent(title, hours=12):
-    """(١/١ — طلب الأب) منع تكرار نفس العنوان حتى لو الرابط اتغير"""
-    k = _tkey(title)
-    if not k:
-        return False
-    d = _titles_seen()
-    ts = d.get(k)
-    if not ts:
-        return False
-    try:
-        when = datetime.datetime.fromisoformat(ts)
-        return (datetime.datetime.now().astimezone() - when).total_seconds() < hours * 3600
-    except Exception:
-        return False
-
-
-def mark_title_sent(title):
-    k = _tkey(title)
-    if not k:
-        return
-    d = _titles_seen()
-    d[k] = datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
-    try:
-        if len(d) > 800:
-            _items = sorted(d.items(), key=lambda x: x[1])[-800:]
-            d = dict(_items)
-        save(SENT_TITLES, d)
-    except Exception:
-        pass
-
-
 def _recent_notices(hours=6):
     out = []
     now = datetime.datetime.now().astimezone()
@@ -1173,13 +1125,6 @@ def main():
                     _ts = None
                 _refs.append((rec.get('title', ''), rec.get('body', ''), _ts, rec.get('url', '')))
             action, why = _is_dup(title, body, _refs, url=url)
-            if title_already_sent(title):
-                deduped += 1
-                if not DRY:
-                    log_push('(مكرر) ' + head[:80], 'اتمنع: نفس العنوان اتبعت قبل كده (آخر ١٢ ساعة)',
-                             url, deduped='نفس العنوان — مبعوت قبل كده')
-                sent.append(url)
-                continue
             if action == 'dup':
                 deduped += 1
                 if not DRY:
@@ -1367,10 +1312,6 @@ def main():
                 datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(), title[:70]), flush=True)
             if _ok:
                 log_push(title, body, url)
-                try:
-                    mark_title_sent(title)
-                except Exception:
-                    pass
                 # (١/١) تسجيل فوري: كان الحفظ في آخر الفرع، ولو الدورة اتقطعت البند يتبعت تاني
                 try:
                     if url not in sent:
