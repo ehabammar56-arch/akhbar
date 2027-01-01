@@ -35,11 +35,9 @@ self.addEventListener('notificationclick', function (event) {
     if (clients.openWindow) return clients.openWindow(url);
   })());
 });
-var SHELL = 'nabd-shell-4f34fe1a';
-var DATA = 'nabd-data-4f34fe1a';
-/* (٢/١) مخزن أوفلاين التطبيق (معلومات عامة + كتب) — ممنوع يتمسح مع تحديث الـSW */
-var OFF = 'nabd-offline';
-var ASSETS = ['./', './index.html', './styles.1d196c79.css', './app.4f34fe1a.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-04b5240d';
+var DATA = 'nabd-data-04b5240d';
+var ASSETS = ['./', './index.html', './styles.1a96037c.css', './app.04b5240d.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -54,7 +52,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== DATA && k !== OFF; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== DATA; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); }).then(function () {
       return self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     }).then(function (cs) {
@@ -94,12 +92,6 @@ self.addEventListener('fetch', function (e) {
   var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (isDoc) {
     e.respondWith(netFirst(req, SHELL, 3000));
-    return;
-  }
-  /* (٢/١) ملفات الأوفلاين (معلومات عامة + كتب) ملك التطبيق: هو اللي بيخزنها بمفتاح
-     ثابت من غير ?t=، فالـSW مايكاشش نسخة تانية هنا عشان مايتضاعفش الحجم على الجهاز. */
-  if (/(info\.json|books-(ar|en)\.json|books-summaries-(ar|en)\.json)$/.test(url.pathname)) {
-    e.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
   var isJson = /\.json$/.test(url.pathname);
