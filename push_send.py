@@ -1355,7 +1355,16 @@ def main():
                 elif _brk_hour >= BRK_HOURLY_CAP:
                     _why1 = 'محجوب — سقف الساعة (%d)' % BRK_HOURLY_CAP
                 else:
-                    _why1 = 'مرفوض — مش حدث عاجل'
+                    # (١/١ — طلب الأب) السطر ده لازم يقول الحقيقة: التصنيف بيتشغّل على العنوان
+                    # بدل ما نكتب «مرفوض» على أي بند مالوش سطر.
+                    try:
+                        import notify_policy as _NPc
+                        if _NPc.urgency(_x.get('title') or '') == 'urgent':
+                            _why1 = 'عاجل — محدش وصله في الدورة (اتأجل)'
+                        else:
+                            _why1 = 'مرفوض — مش حدث عاجل'
+                    except Exception:
+                        _why1 = 'مرفوض — مش حدث عاجل'
                 _new.append({'ts': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
                              'ed': EDITION_TS,
                              'title': (_x.get('title') or '')[:80],
