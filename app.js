@@ -1511,6 +1511,8 @@
     if (!box) return;
     var items = (n && n.items) || [];
     if (!items.length) { box.hidden = true; return; }
+    /* (١/١ — قرار الأب) العملات في «أسواق» بس: تاب البورصة المصرية مافيهوش بلوك عملات */
+    if (activeTab === 'stocks') { box.hidden = true; return; }
     var order = [], byTitle = {};
     items.forEach(function (it) {
       var t = it.group || '';
