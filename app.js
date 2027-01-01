@@ -1155,7 +1155,10 @@
     var w = el('span', 'num-item');
     w.setAttribute('data-gi', gi);
     w.setAttribute('data-ii', ii);
-    w.appendChild(el('span', 'num-label', it.label));
+    /* (١/١ — طلب الأب) الدولار رقم واحد: سعر البنك، ومكتوب جنبه «بنك» */
+    var _lbl = it.label;
+    if (/الدولار/.test(_lbl || '') && it.buy != null && it.sell != null) _lbl = 'الدولار — بنك';
+    w.appendChild(el('span', 'num-label', _lbl));
     if (it.buy != null && it.sell != null) {
       [['شراء', it.buy], ['بيع', it.sell]].forEach(function (pr) {
         var box = el('span', 'num-pair');
@@ -2129,7 +2132,9 @@
       found++;
       var it = hit.it;
       var t = el('div', 'tile');
-      t.appendChild(el('span', 'lbl', p.name));
+      var _nm = p.name;
+      if (p.label === 'الدولار' && it.buy != null && it.sell != null) _nm = 'الدولار — بنك';
+      t.appendChild(el('span', 'lbl', _nm));
       if (it.buy != null && it.sell != null) {
         var v1 = el('span', 'val', it.buy + ' ج'); v1.appendChild(priceDot(NUMS_AT)); t.appendChild(v1);
         t.appendChild(el('span', 'sub', 'شراء ' + it.buy + ' · بيع ' + it.sell));
