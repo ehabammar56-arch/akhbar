@@ -406,6 +406,20 @@ def main():
         print('publish_all: مفيش نشر — بوابة التكرار منعت (بند جديد فيه تكرار)', flush=True)
         restore_from_remote()
         return 3
+    # (١/١) قرار الأب: البند اللي مفيش له تفاصيل ولا خلفية ميتنشرش أصلاً.
+    # قبل كده كان بيوقف النشر كله؛ بقى بيتشال والباقي بينشر.
+    try:
+        _pe = os.path.join(HERE, 'news.json')
+        _de = json.load(open(_pe, encoding='utf-8'))
+        _ie = _de.get('items') or []
+        _keep = [i for i in _ie
+                 if (i.get('details') or '').strip() or (i.get('background') or '').strip()]
+        if len(_keep) != len(_ie):
+            _de['items'] = _keep
+            json.dump(_de, open(_pe, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('publish_all: شلت %d بند بدون أي محتوى (مش بيوقف النشر)' % (len(_ie) - len(_keep)), flush=True)
+    except Exception as _e:
+        print('publish_all: drop_empty skip %s' % str(_e)[:60], flush=True)
     if not content_gate():
         print('publish_all: مفيش نشر — البوابة منعت (الرقم أقل من المعروف)', flush=True)
         restore_from_remote()
