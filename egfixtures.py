@@ -73,17 +73,9 @@ def norm_team(n):
     return n
 
 
-FOREIGN_Q = ('السعودي', 'الإماراتي', 'القطري', 'الكويتي', 'البحريني', 'العماني', 'الأردني',
-             'العراقي', 'المغربي', 'التونسي', 'الجزائري', 'الليبي', 'السوري', 'اللبناني', 'السوداني')
-
-
 def eg_club(name):
-    # (١/١ — طلب إيهاب) «الأهلي السعودي» مش الأهلي المصري: أي فريق عليه صفة بلد تاني ميتحسبش مصري
-    n = name or ''
-    if any(q in n for q in FOREIGN_Q):
-        return ''
     for c in EG_CLUBS:
-        if c in n:
+        if c in (name or ''):
             return c
     return ''
 
@@ -315,9 +307,6 @@ def main():
             merged = list(doc.get(key) or [])
             _byk = {(norm_team(x.get('home')), norm_team(x.get('away'))): x for x in merged}
             for m in (prev.get(key) or []):
-                # (١/١ — طلب إيهاب) ماتش مش مصري ميتنقلش من النسخة القديمة لـ«today»
-                if key == 'today' and not (eg_club(m.get('home')) or eg_club(m.get('away'))):
-                    continue
                 k = (norm_team(m.get('home')), norm_team(m.get('away')))
                 if k not in seen:
                     seen.add(k)
