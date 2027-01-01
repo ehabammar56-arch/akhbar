@@ -3742,7 +3742,8 @@
   function renderWeatherGrid() {
     var old = document.getElementById('wxgrid');
     if (old && old.parentNode) old.parentNode.removeChild(old);
-    if (activeTab !== 'weather' || !weatherDoc || !weatherDoc.places) return;
+    /* (١/١ — طلب إيهاب) شبكة «الطقس في ٢٧ محافظة» كانت مكررة مع مربعات السكرول تحت — اتشالت */
+    return;
     var box = document.createElement('section');
     box.id = 'wxgrid';
     box.style.cssText = 'margin:10px 0 14px;padding:12px;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.06)';
@@ -5091,7 +5092,7 @@
     _dv.style.cssText = 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis';
     dailyBody.appendChild(_dv);
     dailyBody.appendChild(el('span', 'daily-src', 'المصدر: ' + (dailyPick.tp.fact_source || dailyPick.tp.source_name || 'نبض') + ' · التفصيل من أيقونة الكتاب'));
-    dailyBody.appendChild(el('span', 'daily-more', 'اقرأ التفصيل ›'));
+    /* (١/١ — طلب إيهاب) اتشال لينك «اقرأ التفصيل ›»: الكتاب هو المدخل الوحيد للتفاصيل */
     btn.appendChild(dailyBody);
     btn.addEventListener('click', function () { markDailyDone(); openTopic(dailyPick.sec, dailyPick.tp); });
     row.appendChild(btn);
