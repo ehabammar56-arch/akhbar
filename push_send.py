@@ -705,6 +705,24 @@ def main():
         print('news.json edition %s | age %s min | items %d' %
               (_gen, ('%.1f' % _age) if _age is not None else '?', len(news.get('items') or [])), flush=True)
         cands = [i for i in (news.get('items') or []) if i.get('breaking') and i.get('url')]
+        # (١/١ — طلب الأب) فلتر «حدث كبير» بيطبّق على قايمة العاجل نفسها قبل الإرسال.
+        # كان بيبعت «دون تغيير.. سعر الدولار» و«مواعيد مباريات اليوم» كعاجل لأن المصدر علّمها breaking.
+        try:
+            import notify_policy as _NPF
+            _kept = []
+            for _i in cands:
+                _t = (_i.get('title') or '').strip()
+                if _NPF.urgency(_t) == 'urgent':
+                    _kept.append(_i)
+                else:
+                    log_push('(مرفوض) ' + _t[:80],
+                             'مش حدث عاجل — رايح أهم الأخبار والموجز الثابت', _i.get('url') or '',
+                             skipped_reason='مرفوض — مش حدث عاجل')
+            if len(_kept) != len(cands):
+                print('فلتر الحدث الكبير: شال %d من %d بند معلّم breaking' % (len(cands) - len(_kept), len(cands)), flush=True)
+            cands = _kept
+        except Exception as _e:
+            print('breaking filter skip:', str(_e)[:60], flush=True)
         # لو فيه بند عاجل من غير خلاصة، شغّل explain_auto مرة واحدة قبل الإرسال
         # (البند اللي مفيش له خلاصة مش بيتبعت، فبدون كده يتأجل للأبد).
         if any(not _one_sentence(i) for i in cands):
