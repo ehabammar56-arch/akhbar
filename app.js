@@ -6384,47 +6384,4 @@
   window.__nabdDeep = { open: openDeep, find: findItemByUrl, q: function(){ return location.search; }, sample: function(){ try { return (data && data.items || []).slice(0,3).map(function(i){ return i.url; }); } catch(e){ return []; } } };
   window.addEventListener('nabd:unlocked', deepFromQuery);
   deepFromQuery();
-
-  /* ===== فحص النسخة (١/١ — طلب الأب): سطر «فيه تحديث» بدل reload فجائي ===== */
-  (function versionWatch() {
-    var meta = document.querySelector('meta[name=site-version]');
-    var mine = meta ? String(meta.content || '').replace(/^v/, '') : '';
-    if (!mine) return;
-    var shown = false, barEl = null, shownAt = 0;
-    function sheetOpen() {
-      return !!(document.querySelector('.ss-backdrop') || document.getElementById('stocksheet2') ||
-                document.getElementById('numgroupsheet') || document.querySelector('.ss-card'));
-    }
-    function showBar() {
-      if (shown || barEl) return;
-      shown = true; shownAt = Date.now();
-      barEl = el('div', 'upd-bar');
-      barEl.id = 'upd-bar';
-      var b = el('button', 'upd-btn', 'فيه تحديث — دوس للتحديث');
-      b.type = 'button';
-      b.addEventListener('click', function () { location.reload(); });
-      barEl.appendChild(b);
-      document.body.appendChild(barEl);
-    }
-    function check() {
-      if (document.hidden) return;
-      fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.text() : ''; })
-        .then(function (t) {
-          t = String(t || '').trim();
-          if (t && t !== mine) showBar();
-        })
-        .catch(function () {});
-    }
-    setInterval(check, 60 * 1000);
-    setTimeout(check, 20 * 1000);
-    /* reload تلقائي بس لو على أول الصفحة ومفيش شيت مفتوح، وبعد ٣٠ ثانية من ظهور السطر */
-    setInterval(function () {
-      if (!shown || !barEl) return;
-      if (Date.now() - shownAt < 30 * 1000) return;
-      if (sheetOpen()) return;
-      if ((window.pageYOffset || 0) > 40) return;
-      location.reload();
-    }, 10 * 1000);
-  })();
 })();

@@ -64,11 +64,10 @@ DIRECT = [
     ('https://feeds.bbci.co.uk/arabic/business/rss.xml', 'BBC عربي — اقتصاد', 'markets', 0),
     ('https://aawsat.com/feed/economy', 'الشرق الأوسط — اقتصاد', 'markets', 0),
     ('https://rss.dw.com/rdf/rss-ar-bus', 'DW عربية — اقتصاد', 'markets', 0),
-    # (١/١) اليوم السابع والعربية وفي الجول اترفضوا: 503/403 من شبكتنا — مش بنضيف فيد ميت
-    ('https://www.elbalad.news/rss.aspx?cat=2', 'صدى البلد — قسم 2', 'egypt', -2),
-    ('https://www.elbalad.news/rss.aspx?cat=3', 'صدى البلد — قسم 3', 'egypt', -2),
-    ('https://www.elbalad.news/rss.aspx?cat=4', 'صدى البلد — قسم 4', 'egypt', -2),
-    ('https://www.elbalad.news/rss.aspx?cat=5', 'صدى البلد — قسم 5', 'egypt', -2),
+    ('https://www.elbalad.news/rss.aspx?cat=2', 'صدى البلد — قسم 2', 'egypt', 0),
+    ('https://www.elbalad.news/rss.aspx?cat=3', 'صدى البلد — قسم 3', 'egypt', 0),
+    ('https://www.elbalad.news/rss.aspx?cat=4', 'صدى البلد — قسم 4', 'egypt', 0),
+    ('https://www.elbalad.news/rss.aspx?cat=5', 'صدى البلد — قسم 5', 'egypt', 0),
     ('https://www.elbalad.news/rss.aspx?cat=6', 'صدى البلد — قسم 6', 'egypt', 0),
 ]
 SKIP = re.compile(r"رياضة|الأهلي|الزمالك|مباراة|الدوري|لاعب|مصارعة|فيلم|مسلسل|مهرجان|مطرب|أغنية|تلاوة|مشاهير|خطوبة|أولمبية|منتخب|كأس|بيراميدز|الأبطال|الهلال السوداني|لاتسيو|روما|الدوري الإيطالي|جاسبريني|سباق|ماراثون|الأولمبياد|ميدالية|أولمبياد|رونالدو|ميسي")
@@ -2460,9 +2459,8 @@ def main():
         _keep = []
         for _it in items:
             _t = (_it.get('title') or '')
-            # (١/١ — طلب الأب) القاعدة على العنوان بس: الحدث الأساسي هو اللي في العنوان.
-            # قبل كده كنا بنفحص التفاصيل كمان، فأي خبر عالمي بيذكر «مصر» في متنه كان بيعدّي.
-            _txt = _t
+            _txt = _t + ' ' + (_it.get('details') or '')
+            # (مفيش قاعدة «بند مركب» آلية: الأخبار اللي بتذكر دولتين بتكون واقعة واحدة)
             if _it.get('tab') == 'egypt' and not _EG.search(_txt):
                 _it['tab'] = 'world'
                 _moved += 1

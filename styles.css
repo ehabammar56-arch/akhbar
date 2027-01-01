@@ -2065,9 +2065,3 @@ html.lang-en .lb-mrow .lb-val { display: inline-flex; align-items: center; gap: 
 /* مؤشر التأخر: النص كله يبقى بلون تحذيري لو البيانات أقدم من الحد */
 #updated.stale { color: #b3261e; }
 #updated.stale .ver { opacity: .7; }
-
-/* سطر «فيه تحديث» (١/١) — ثابت تحت، مش بيغطي المحتوى */
-.upd-bar { position: fixed; inset-inline: 0; bottom: 12px; z-index: 210; display: flex; justify-content: center; pointer-events: none; }
-.upd-btn { pointer-events: auto; border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700;
-  color: #fff; background: #0f766e; box-shadow: 0 6px 18px rgba(0,0,0,.18); cursor: pointer; }
-.upd-btn:active { transform: scale(.98); }
