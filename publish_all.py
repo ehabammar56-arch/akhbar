@@ -122,6 +122,42 @@ def explain_gate():
 BASELINE = os.path.join(HERE, '.publish_baseline.json')
 
 
+def _info_count(d):
+    """عدد المواضيع الفريد بالـid (سكاشن + فروع)."""
+    try:
+        ids = set()
+        for x in (d.get('sections') or []):
+            for t in (x.get('topics') or []):
+                if t.get('id'):
+                    ids.add(t.get('id'))
+            for b in (x.get('branches') or []):
+                for t in (b.get('topics') or []):
+                    if t.get('id'):
+                        ids.add(t.get('id'))
+        return len(ids)
+    except Exception:
+        return 0
+
+
+def info_guard():
+    """(١/١ — طلب الأب) أي دورة تلاقي مواضيع info.json أقل من المنشور: ترفض وترجع النسخة القديمة."""
+    p = os.path.join(HERE, 'info.json')
+    try:
+        loc = json.load(open(p, encoding='utf-8'))
+    except Exception:
+        return
+    rem = remote_json('info.json')
+    if not rem:
+        return
+    n_loc, n_rem = _info_count(loc), _info_count(rem)
+    if n_loc < n_rem:
+        print('WARN info.json ناقص: %d → %d — بنرجع النسخة المنشورة' % (n_rem, n_loc), flush=True)
+        try:
+            json.dump(rem, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        except Exception as _e:
+            print('info guard restore failed', str(_e)[:60], flush=True)
+
+
 def _content_counts():
     try:
         d = json.load(open(os.path.join(HERE, 'news.json'), encoding='utf-8'))
@@ -242,6 +278,7 @@ def auto_repair_content():
 
 
 def main():
+    info_guard()
     force_numbers = '--no-numbers' not in sys.argv
     if force_numbers:
         t0 = time.time()
