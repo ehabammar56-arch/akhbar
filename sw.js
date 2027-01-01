@@ -35,9 +35,9 @@ self.addEventListener('notificationclick', function (event) {
     if (clients.openWindow) return clients.openWindow(url);
   })());
 });
-var SHELL = 'nabd-shell-4910fa83';
-var DATA = 'nabd-data-4910fa83';
-var ASSETS = ['./', './index.html', './styles.b135a7a2.css', './app.4910fa83.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var SHELL = 'nabd-shell-c2d0e41c';
+var DATA = 'nabd-data-c2d0e41c';
+var ASSETS = ['./', './index.html', './styles.b135a7a2.css', './app.c2d0e41c.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
