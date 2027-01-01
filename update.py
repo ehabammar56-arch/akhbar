@@ -2132,7 +2132,15 @@ def main():
             by_src.setdefault(norm_src(c["src"]) or "مصادر أخرى", []).append(c)
         for k in by_src:
             # (٣١/١٢) الفيدات المباشرة الأول — جوجل نيوز مكمّل بس
-            by_src[k].sort(key=lambda c: (1 if c.get("google") else 0, -score_of(c)))
+            # (١/١ — طلب الأب) الحدث الكبير ميتزحزش بالحصص: بنود «عاجل» بالتصنيف
+            # بتاخد الدور الأول جوه مصدرها، فمش بيطلع من التطبيق بعد ساعات.
+            def _big_boost(c):
+                try:
+                    import notify_policy as _NPb
+                    return 0 if _NPb.urgency(c.get("title") or "") == "urgent" else 1
+                except Exception:
+                    return 1
+            by_src[k].sort(key=lambda c: (_big_boost(c), 1 if c.get("google") else 0, -score_of(c)))
         # (٣١/١٢ — طلب الأب) المصادر اللي فيها بنود مباشرة بتاخد الدور الأول،
         # فجوجل يبقى مكمّل فعلاً (كان بياخد نص البنود لأن أسماء ناشريه كتير).
         # (٣١/١٢) بنود صفحات الأقسام (scrapers) بتاخد أول الأدوار — كانت بتتزحم بره
@@ -2411,6 +2419,36 @@ def main():
             print("THROTTLED items %d sources %d — مش بنكتب news.json والنسخة السليمة القديمة بتفضل على اللايف (عمرها %.0f دقيقة)"
                   % (_pre_gate_n, _srcs, _live_age), file=sys.stderr)
             sys.exit(2)
+    # (١/١ — طلب الأب) الحدث الكبير ميتزحزش بالحصص: أي بند تصنيفه «عاجل» في آخر ٢٤ ساعة
+    # وطلع من التطبيق لأن الفيدات دارت — بيرجع أول تابـه من الأرشيف.
+    try:
+        import notify_policy as _NPp
+        _arch = (json.load(open(os.path.join(HERE, "archive.json"), encoding="utf-8")) or {}).get("items") or []
+        _have_u = {(i.get("url") or "").split("#")[0] for i in items}
+        _pin = []
+        for _a in _arch:
+            _u = (_a.get("url") or "").split("#")[0]
+            if not _u or _u in _have_u:
+                continue
+            try:
+                _p = datetime.datetime.fromisoformat(_a.get("published") or "")
+                if _p.tzinfo is None:
+                    _p = _p.replace(tzinfo=CAIRO)
+            except Exception:
+                continue
+            if (NOW - _p).total_seconds() / 3600.0 > 24:
+                continue
+            if _NPp.urgency(_a.get("title") or "") != "urgent":
+                continue
+            _pin.append(_a)
+        if _pin:
+            _pin.sort(key=lambda x: (x.get("published") or ""), reverse=True)
+            _pin = _pin[:10]
+            items = _pin + items
+            print("PIN: رجّعت %d بند حدث كبير من الأرشيف (%s)" % (
+                len(_pin), " · ".join((x.get("title") or "")[:28] for x in _pin)), file=sys.stderr)
+    except Exception as _ep:
+        print("pin skip %s" % str(_ep)[:60], file=sys.stderr)
     print("explain: real %d | filled %d | fallback numbers %d · timeout3h %d · floor %d · reinject %d | deferred %d | published %d" % (
         _explain_stats["real"], _explain_stats["filled"], _explain_stats["numbers"], _explain_stats["timeout"],
         _explain_stats["floor"], _explain_stats["reinject"], _explain_stats["deferred"], len(items)), file=sys.stderr)
