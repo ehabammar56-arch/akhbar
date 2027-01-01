@@ -5069,8 +5069,10 @@
         (b.topics || []).forEach(function (x) { total++; if (isRead(x.id)) got++; });
       });
     });
-    /* (١/١ — طلب إيهاب) الرقم الكلي يبان مرة واحدة في التاب — السطر هنا يقول اللي قريته بس */
-    return 'قريت ' + got + ' موضوع';
+    /* (٢/١ — طلب إيهاب) السطر ده عدّاد قراية، مش «أقرب إضافة»: لازم يقول كده بوضوح،
+       ولو صفر مايقولش «قريت 0» — يقول جملة عادية. */
+    if (!got) return 'لسه ماقريتش حاجة — افتح أي موضوع وهو بيتحسب لك';
+    return 'قريت ' + got + ' من ' + total + ' موضوع';
   }
 
   function nextFriday() {
@@ -5091,7 +5093,7 @@
     var stamp = bd.getDate() + ' ' + months[bd.getMonth()];
     var age = (Date.now() - bd.getTime()) / 86400000;
     var n = (infoDoc.recent || []).length;
-    if (age <= 7 && n > 0) return n + ' موضوع · آخر إضافة ' + stamp;
+    if (age <= 7 && n > 0) return n + ' أضيف حديثًا · آخر إضافة ' + stamp;
     return 'آخر إضافة ' + stamp;
   }
 
