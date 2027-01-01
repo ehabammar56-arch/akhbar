@@ -1197,8 +1197,10 @@ def main():
                 continue
             # (٣١/١٢ — قرار الأب) العاجل = حدث كبير بس. أي بند مش «حدث» بيروح أهم الأخبار
             # والموجز الثابت، مش push.
-            if _NP is not None and _NP.urgency(head) != 'urgent':
-                log_push('(مؤجل) ' + title[:80],
+            # (١/١ — طلب الأب) القاعدة بقت على الحدث نفسه: العنوان + الملخص
+            _body = (it.get('summary') or it.get('details') or '')
+            if _NP is not None and _NP.urgency(head, _body) != 'urgent':
+                log_push('(مرفوض) ' + title[:80],
                          'مش حدث عاجل — رايح أهم الأخبار والموجز الثابت', url,
                          skipped_reason='مرفوض — مش حدث عاجل')
                 continue
@@ -1661,7 +1663,7 @@ def main():
             if not head:
                 continue
             why = NP.blocked_reason(head)
-            lvl = NP.urgency(head)
+            lvl = NP.urgency(head, (it.get('summary') or it.get('details') or ''))
             if lvl is None:
                 blocked.append((head, why or 'مش عاجل'))
                 sent.append(url)          # يتعلم إنه اتشاف ومش هيتكرر
