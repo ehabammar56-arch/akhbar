@@ -2652,6 +2652,33 @@ def main():
     except Exception as _e:
         print("tab fix skip %s" % str(_e)[:60], file=sys.stderr)
 
+    # (٢/١ — عيب ظاهر في اللايف) شريط «عاجل» كان بيكتب «تاب مصر» على خبر إيراني، لأن تاب البند
+    # بيتغير من مصر لعالم بعد ما الشريط اتحسب. هنا بنعيد حساب تاب الشريط من البنود النهائية.
+    try:
+        _brk = payload.get("breaking") or []
+        for _b in _brk:
+            _u = (_b.get("url") or "").split("#")[0]
+            _tabs = []
+            for _i in items:
+                if ((_i.get("url") or "").split("#")[0] == _u) or _brk_same(_b.get("title") or "", _i.get("title") or ""):
+                    _t = _i.get("tab")
+                    if _t and _t not in _tabs:
+                        _tabs.append(_t)
+            if not _tabs:
+                try:
+                    _t = _cl.classify({"title": _b.get("title") or "", "summary": _b.get("summary") or "",
+                                       "details": "", "source": _b.get("source") or ""})
+                    if _t:
+                        _tabs = [_t]
+                except Exception:
+                    pass
+            if _tabs:
+                _b["tabs"] = _tabs
+                _b["tab"] = _tabs[0]
+        print("BRK TABS: اتظبط تاب %d بند عاجل" % len(_brk), file=sys.stderr)
+    except Exception as _e:
+        print("BRK TABS fail %s" % str(_e)[:60], file=sys.stderr)
+
     # (١/١ — طلب الأب) الحدث الكبير ميتزحزش بالحصص: أي بند تصنيفه «عاجل» في آخر ٢٤ ساعة
     # وطلع من التطبيق لأن الفيدات دارت — بيرجع أول تابـه من الأرشيف.
     try:
