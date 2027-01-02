@@ -110,10 +110,10 @@ def build_weather_item():
     }
 
 
-def build_markets_item():
+def build_markets_item(group=("بورصة ونفط", "عملات")):
     n = load("numbers.json") or {}
     items = n.get("items") or []
-    want = [i for i in items if i.get("group") in ("بورصة ونفط", "عملات") and i.get("value")]
+    want = [i for i in items if i.get("group") in group and i.get("value")]
     if not want:
         return None
     pick = want[:6]
@@ -237,7 +237,7 @@ def fix(items, prev):
         added[t] = n
     # ٦ب) البورصة: لو لسه أقل من ٥ بعد التعبئة، بنضيف «آخر إغلاق» من numbers.json
     if sum(1 for i in items if i.get("tab") == "stocks") < MIN_PER_TAB:
-        m = build_markets_item()
+        m = build_markets_item(("بورصة ونفط",))
         if m:
             m["tab"] = "stocks"
             m["title"] = "آخر إغلاق للبورصة — " + (m.get("title") or "").replace("آخر إغلاق — ", "")
