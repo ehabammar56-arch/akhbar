@@ -65,7 +65,9 @@ except Exception as _e:
 # الساندبوكس بيدفع اللي بيملكه بس.
 ACTIONS_OWNED = {'data.enc.json', 'data2.enc.json', 'data3.enc.json', 'news.json', 'numbers.json',
                  'fundamentals.json', 'archive.json', 'highlights.json', 'digest.json'}
-DATA = ['egfixtures.json', 'curated.json',
+# (٢/١ — طلب الأب) egfixtures.json كاتبه الوحيد الوركفلو (خطوة «ماتشات الأندية المصرية»).
+# كان الساندبوكس بيدفعه كمان، فنسخة أقدم كانت بتغطي على أحدث نسخة من الوركفلو.
+DATA = ['curated.json',
         'weather.json', 'world.json', 'info.json', 'horoscope.json',
         'company.json', 'breaking.json', 'ir.json', 'market.json', 'alerts.json', 'supports.json', 'index_perf.json', 'econ_calendar.json', 'egy_calendar.json', 'day_events.json', 'corporate_actions.json', 'extras.json', 'books-ar.json', 'books-en.json', 'books-summaries-ar.json', 'books-summaries-en.json']
 # حماية النشر: ممنوع ننشر company.json بعدد قوائم مالية أقل من اللي منشور على اللايف.
