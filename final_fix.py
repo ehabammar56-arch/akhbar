@@ -192,6 +192,19 @@ def fix(items, prev):
             if it.get("tab") != "egypt" and EGY_HINT.search(it.get("title") or ""):
                 it["tab"] = "egypt"
                 moved += 1
+    # ٥ب) بوابة نهائية: بند في مصر عنوانه لبلد أجنبي ومفيهوش أي زاوية مصرية → عالم
+    FOREIGN = re.compile(r"(إيران|الإيرانية|إيراني|الإيراني|طهران|هرمز|فارس|إسرائيل|الإسرائيلي|غزة|"
+                         r"لبنان|سوريا|العراق|العراقي|الكويت|الكويتي|الأردن|الأردني|الإمارات|قطر|"
+                         r"السعودية|السعودي|البحرين|عُمان|اليمن|الحوثي|تركيا|التركي|أمريكا|الأمريكي|"
+                         r"ترامب|روسيا|أوكرانيا|الصين|تايوان|ليبيا|تونس|الجزائر|المغرب|السودان|"
+                         r"الخرطوم|إثيوبيا|الصومال|باكستان|أفغانستان|نيجيريا|مالي|تشاد)")
+    _moved_foreign = 0
+    for it in items:
+        if it.get("tab") == "egypt":
+            _t = it.get("title") or ""
+            if FOREIGN.search(_t) and not EGY_HINT.search(_t):
+                it["tab"] = "world"
+                _moved_foreign += 1
     # ٢) سقف القصة
     before = len(items)
     items = cap_stories(items)
@@ -246,7 +259,8 @@ def fix(items, prev):
     items, pulled = pull_egypt_back(items)
     # ترتيب: الأحدث الأول
     items.sort(key=lambda x: x.get("published") or "", reverse=True)
-    return items, {"moved_egypt": moved, "story_capped": capped, "filled": added, "egypt_pulled": pulled}
+    return items, {"moved_egypt": moved, "story_capped": capped, "filled": added,
+                   "egypt_pulled": pulled, "foreign_out": _moved_foreign}
 
 
 def run():
