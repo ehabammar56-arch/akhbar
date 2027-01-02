@@ -35,6 +35,22 @@ def push(name, data):
     return requests.put(url, headers=H, json=body, timeout=60)
 
 files = CRIT + [f for f in os.listdir(SRC) if f.startswith(('app.', 'styles.')) and f.endswith(('.js', '.css'))]
+
+# (٢/١ — قرار الأب) fixtures.json: لازم يكون بتاريخ النهاردة. لو الريبو رجّع نسخة أمس
+# والمحلي لليوم، بنرفعه — ده اللي كان بيخلي الصندوق يوري ماتشات امبارح.
+try:
+    import json as _j, datetime as _dt
+    _today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).strftime('%Y-%m-%d')
+    _loc = _j.loads(local('fixtures.json').decode('utf-8'))
+    if _loc.get('date') == _today:
+        _rem_raw = remote('fixtures.json')
+        _rem = _j.loads(_rem_raw.decode('utf-8')) if _rem_raw else {}
+        if _rem.get('date') != _today:
+            res = push('fixtures.json', local('fixtures.json'))
+            print('verify_remote: fixtures.json على الريبو بتاريخ %s — رفعته بتاريخ %s (%d ماتش)' % (
+                _rem.get('date'), _today, len(_loc.get('matches') or [])), flush=True)
+except Exception as _e:
+    print('verify_remote: fixtures check skip %s' % str(_e)[:60], flush=True)
 bad = []
 for name in files:
     l = local(name)
