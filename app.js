@@ -88,6 +88,21 @@
     var p = hh < 12 ? 'ص' : 'م', h12 = hh % 12; if (!h12) h12 = 12;
     return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' · ' + h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + p;
   }
+  /* (٢/١ — طلب إيهاب) «آخر تحديث» جوه كل تاب تحت عنوانه — عشان يبان إن التطبيق شغال
+     حتى لو التاب مفيهوش جديد. الوقت من generated_at بتاع نفس الملف اللي التاب بيقراه. */
+  function updTime(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) return '';
+    var h = d.getHours(), m = d.getMinutes(), p = h < 12 ? 'ص' : 'م', h12 = h % 12;
+    if (!h12) h12 = 12;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + p;
+  }
+  function updLine(iso, cls) {
+    var t = updTime(iso);
+    var e = el('div', cls || 'updline', 'آخر تحديث ' + (t || '—'));
+    e.setAttribute('data-upd', '1');
+    return e;
+  }
   function offBadge() {
     var b = el('div', 'offbadge');
     b.id = 'offbadge';
@@ -3966,6 +3981,7 @@
     }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
+    if (view === 'feed') feedEl.appendChild(updLine(data && data.generated_at));
     if (view === 'feed') frag.appendChild(feedSub('باقي الأخبار'));
     if (activeTab === 'sport' && view === 'feed') {
       var egS = items.filter(isEgSport), wS = items.filter(function (i) { return !isEgSport(i); });
@@ -4736,6 +4752,8 @@
     var head = el('div', 'bk-head');
     head.appendChild(el('h2', 'bk-h', 'كتب'));
     head.appendChild(el('p', 'bk-sub', 'دليل قراءة: افتح القسم اللي تحبه، وكل قسم متقسم بتخصصاته بترتيب القراءة.'));
+    var _bu = updTime((booksDocs.ar && booksDocs.ar.generated_at) || (booksDocs.en && booksDocs.en.generated_at));
+    if (_bu) head.appendChild(updLine((booksDocs.ar && booksDocs.ar.generated_at) || (booksDocs.en && booksDocs.en.generated_at), 'updline bk-upd'));
     var totalEl = el('p', 'bk-total', '');
     totalEl.style.cssText = 'margin:2px 0 10px;font-size:.78rem;color:var(--muted)';
     head.appendChild(totalEl);
@@ -4901,6 +4919,10 @@
         var cx = countEls[l];
         if (cx && booksDocs[l]) cx.textContent = booksDocs[l].books.length + (l === 'en' ? ' books' : ' كتاب');
         paintTotal();
+        /* (٢/١) البيانات بتوصل بعد أول رسم — سطر «آخر تحديث» يتزود لما تيجي */
+        if (booksDocs[l] && booksDocs[l].generated_at && !head.querySelector('.bk-upd')) {
+          head.appendChild(updLine(booksDocs[l].generated_at, 'updline bk-upd'));
+        }
       });
     });
   }
@@ -4921,6 +4943,11 @@
     if (bl) {
       ihMeta.appendChild(el('span', 'ih-dot', '·'));
       ihMeta.appendChild(el('span', 'info-batch', bl));
+    }
+    var _ut = updTime(infoDoc.generated_at);
+    if (_ut) {
+      ihMeta.appendChild(el('span', 'ih-dot', '·'));
+      ihMeta.appendChild(el('span', 'upd-inline', 'آخر تحديث ' + _ut));
     }
     head.appendChild(ihMeta);
     feedEl.appendChild(head);
