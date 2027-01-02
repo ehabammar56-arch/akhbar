@@ -408,19 +408,79 @@ def article_page(u, title=""):
         # من قارئ عام (r.jina.ai) — المواقع المصرية بترفض طلباتنا المباشرة كتير.
         if len(txt) < 220 and _JINA_BUDGET[0] > 0:
             _JINA_BUDGET[0] -= 1
-            try:
-                j = get("https://r.jina.ai/" + u)
-                j = j.split("Markdown Content:", 1)[-1]
-                paras = [clean(x) for x in re.split(r"\n{2,}", j)]
-                paras = [x for x in paras if len(x) > 60 and not _looks_nav(x)]
-                jt = "\n".join(paras[:12])
-                if len(jt) > len(txt):
-                    txt = jt
-            except Exception:
-                pass
+            jt = _jina_page(u, title)
+            if len(jt) > len(txt):
+                txt = jt
         return (txt or mdesc), img
     except Exception:
         return "", ""
+
+
+def _jina_page(u, title=""):
+    """نص الصفحة من قارئ عام (r.jina.ai) — للمواقع اللي بترفض طلباتنا المباشرة (403/503).
+    بيرجع "" لو الصفحة طلعت قايمة أخبار مش خبر واحد."""
+    j = ""
+    for _a in (0, 1):
+        try:
+            j = get("https://r.jina.ai/" + u, timeout=15)
+        except Exception:
+            j = ""
+        if len(j) > 400:
+            break
+        if _a == 0 and ("429" in j or "Too Many" in j or "rate" in j.lower()):
+            time.sleep(3)      # 429 من القارئ المجاني بس — مش على أي فشل، عشان الدورة متبطأش
+            continue
+        break
+    if not j:
+        return ""
+    j = j.split("Markdown Content:", 1)[-1]
+    paras = [clean(x) for x in re.split(r"\n{2,}", j)]
+    paras = [x for x in paras if len(x) > 60 and not _looks_nav(x)]
+    tw = _words(title) if title else set()
+    if tw:
+        # ٤ سطور أو أكتر من غير أي كلمة من عنوان الخبر = صفحة قوايم، مش الخبر
+        heads = [x for x in paras[:14] if len(x) < 140 and not (_words(x) & tw)]
+        if len(heads) >= 4:
+            return ""
+    return "\n".join(paras[:12])
+
+
+_DEEP_BUDGET = [18]
+
+
+def deep_egypt(items):
+    """(٢/١ — طلب الأب: ٥–١٠ بنود مصرية كل ساعة) البوابة بتشيل بنود مصر لأن نصها قصير،
+    مش لأنها وحشة. قبل البوابة بنجيب نص الصفحة للبنود القصيرة بس (الأقصر الأول، ميزانية ١٨ طلب)
+    بدل ما التاب ينزل لـ٥ بنود."""
+    try:
+        import layer_gate as _lg
+    except Exception:
+        return 0
+    need = []
+    for it in items:
+        if it.get("tab") != "egypt":
+            continue
+        det = (it.get("details") or "").strip()
+        if len(det) >= _lg.MIN_CHARS and len(_lg.sents(det)) >= _lg.MIN_SENTS:
+            continue
+        u = it.get("url") or ""
+        if not u or "news.google.com" in u:
+            continue
+        need.append(it)
+    need.sort(key=lambda x: len(x.get("details") or ""))
+    fixed = 0
+    for it in need:
+        if _DEEP_BUDGET[0] <= 0:
+            break
+        _DEEP_BUDGET[0] -= 1
+        t = clean(_jina_page(it.get("url") or "", it.get("title") or ""))
+        if len(t) > len(it.get("details") or "") + 80:
+            it["details"] = t[:1400]
+            fixed += 1
+    if need:
+        print("DEEP EGYPT: %d بند قصير · كمّلت %d · ميزانية فاضلة %d" % (
+            len(need), fixed, _DEEP_BUDGET[0]), file=sys.stderr)
+    return fixed
 
 
 def article_text(u):
@@ -1813,6 +1873,11 @@ def final_gates():
     n_tri = _trp.apply(items)
     # (٣١/١٢ — طلب الأب) سطر اللوج المطلوب: عدد الطبقات المكررة اللي اترفضت
     print('طبقات مكررة مرفوضة %d' % getattr(_trp, 'LAST_REMOVED', 0), file=sys.stderr)
+    # ٣.٤) (٢/١) بنود مصر اللي نصها قصير: بنجيب نص الصفحة قبل البوابة بدل ما تتشال
+    try:
+        deep_egypt(items)
+    except Exception as _e:
+        print('DEEP EGYPT fail %s' % str(_e)[:90], file=sys.stderr)
     # ٣.٥) بوابة الطبقات (طلب الأب ١/١): ممنوع نص مقطوع، التلاتة لازم موجودين، وممنوع دلالة مكررة
     try:
         import layer_gate as _lg2
