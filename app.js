@@ -1941,6 +1941,8 @@
     top3El.hidden = false;
     renderTop3();
     feedEl.innerHTML = '';
+    /* (٢/١ — طلب إيهاب) سطر «آخر تحديث» في تاب البورصة كمان */
+    if (view === 'feed') feedEl.appendChild(updLine(data && data.generated_at));
     /* كروت أخبار البورصة — زي باقي التابات */
     var newsItems = currentItems();
     if (view === 'feed') {
