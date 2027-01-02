@@ -1920,6 +1920,20 @@ def final_gates():
     except Exception as _e:
         print('tri pass2 skip %s' % str(_e)[:60], file=sys.stderr)
     # (٣١/١٢ — طلب الأب) أي بند «التفاصيل» بتاعته أقل من ٤٠ حرف أو فاضية → يتشال من النشر
+    # (٢/١ — قرار الأب: تغطية مصرية أوسع) البند المصري اللي استخراج تفاصيله طلع قصير
+    # لكن ملخصه من المصدر طويل، بنستخدم الملخص كتفاصيل بدل ما البند يتشال.
+    _rescued = 0
+    for _i in items:
+        if _i.get("tab") == "egypt" and len((_i.get("details") or "").strip()) < 40:
+            _s2 = (_i.get("summary") or "").strip()
+            if len(_s2) >= 100:
+                _i["details"] = _s2
+                _i["details_source"] = _i.get("source") or ""
+                _rescued += 1
+    if _rescued:
+        print("GATES: أنقذت %d بند مصري بملخص المصدر كتفاصيل" % _rescued, file=sys.stderr)
+        d["items"] = items
+        _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     _nodet = [i for i in items if len((i.get("details") or "").strip()) < 40]
     if _nodet:
         items = [i for i in items if len((i.get("details") or "").strip()) >= 40]
