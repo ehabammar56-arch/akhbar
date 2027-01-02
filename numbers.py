@@ -221,6 +221,18 @@ def currencies():
         for r in ex.map(one, MASRAWY_FX + ERAPI_FX):
             if r:
                 out.append(r)
+    # (١/١ — قرار الأب) رقم واحد لكل عملة: سعر البنك هو الظاهر، والمرجعي يتشال
+    # لو الاتنين موجودين. المرجعي بيفضل بس لو مفيش سعر بنك.
+    _by = {}
+    for _it in out:
+        _lab = _it.get('label')
+        _ref = 'مرجعي' in (_it.get('note') or '')
+        _prev = _by.get(_lab)
+        if _prev is None:
+            _by[_lab] = _it
+        elif 'مرجعي' in (_prev.get('note') or '') and not _ref:
+            _by[_lab] = _it
+    out = list(_by.values())
     for e in errors:
         print("fail currency %s" % e, file=sys.stderr)
     if not out:
@@ -883,10 +895,12 @@ def main():
 
     try:
         import subprocess as _sp
-        _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'egfixtures.py')], timeout=60,
-                stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+        # (٢/١) بنطبع نتيجة البناء بدل ما تفضل صامتة — كان بيقفل الملف ساعات من غير أي أثر في اللوج.
+        _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'egfixtures.py')],
+                     timeout=60, stdout=_sp.DEVNULL, stderr=_sp.PIPE)
+        print('egfixtures rc=%d%s' % (_r.returncode, (' | ' + _r.stderr.decode('utf-8', 'ignore')[-160:]) if _r.returncode else ''), file=sys.stderr)
     except Exception as _e:
-        print('egfixtures skip', _e, file=sys.stderr)
+        print('egfixtures skip %s' % str(_e)[:80], file=sys.stderr)
 
 if __name__ == "__main__":
     main()
