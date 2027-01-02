@@ -3696,7 +3696,9 @@
         c.appendChild(list);
         return c;
       }
-      var egToday = (egFix && egFix.today) ? egFix.today.slice() : [];
+      // (٢/١ — قرار إيهاب ٢١/١٢) today = كل ماتشات النهاردة، وtoday_eg = الأندية المصرية بس
+      // فالخانة الذهبية بتاخد today_eg، والباقي بيتوزع على البطولات بترتيب الوقت.
+      var egToday = (egFix && (egFix.today_eg || egFix.today)) ? (egFix.today_eg || egFix.today).slice() : [];
       var egNext = (egFix && egFix.matches) ? egFix.matches.slice() : [];
       var allToday = (egFix && egFix.all && egFix.all.length) ? egFix.all.slice() : ((fixtures && fixtures.matches) || []).slice();
       var groups = [], gmap = {};
@@ -3711,7 +3713,8 @@
         if (!gmap[lg]) { gmap[lg] = { league: lg, items: [] }; groups.push(gmap[lg]); }
         gmap[lg].items.push(m);
       });
-      groups.forEach(function (g) { g.items.sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); }); });
+      function _finLast(m) { return matchState(m) === 'finished' ? 1 : 0; }
+      groups.forEach(function (g) { g.items.sort(function (a, b) { return (_finLast(a) - _finLast(b)) || String(a.time || '').localeCompare(String(b.time || '')); }); });
       groups.sort(function (a, b) { return String(a.items[0].time || '').localeCompare(String(b.items[0].time || '')); });
       if (!egToday.length && !egNext.length && !groups.length) return null;
       var head0 = el('div', 'lstrip-head');
