@@ -2583,6 +2583,15 @@ def main():
         except Exception as _e:
             print("GATES restore fail", _e, file=sys.stderr)
         sys.exit(0)
+    # (٢/١ — قرارات الأب) ضبط الفيد النهائي: حد أدنى ٥ لكل تاب · سقف ٥ لكل قصة ·
+    # الأسواق آخر إغلاق · طقس يومي · تصنيف مصر — قبل أي push أو تشفير.
+    try:
+        import final_fix as _ff
+        _ff.run()
+        payload = json.load(open(os.path.join(HERE, "news.json"), encoding="utf-8"))
+        items = payload.get("items", items)
+    except Exception as _e:
+        print("final_fix skip %s" % str(_e)[:80], file=sys.stderr)
     try:
         import subprocess
         subprocess.run([sys.executable, os.path.join(HERE, "img_fill.py")], timeout=90,
