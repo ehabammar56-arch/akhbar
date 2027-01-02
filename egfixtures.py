@@ -344,8 +344,16 @@ def main():
         if key in doc:
             doc[key] = _out
     # (٢/١ — طلب الأب) «today» ما يتكتبش بإيد ولا يورث من النسخة القديمة: بيتحسب من «all»
-    # في كل دورة. أي ماتش مش مصري بيتشال، وأي ماتش مصري موجود في all بيظهر.
-    doc['today'] = enrich([dict(m) for m in (doc.get('all') or []) if m.get('eg')])
+    # في كل دورة. وقرار إيهاب (٢١/١٢): الكارت يعرض ماتشات النهاردة كلها — كل بطولة —
+    # والأندية المصرية الأول، فبنحط today = كل ماتشات النهاردة و today_eg = المصري بس.
+    _today_all = [dict(m) for m in (doc.get('all') or [])]
+    _today_eg = enrich([dict(m) for m in _today_all if m.get('eg')])
+    _rank = {'لم تبدأ': 0, 'جارية': 1, 'انتهت': 2}
+    _today_all.sort(key=lambda m: (0 if m.get('eg') else 1,
+                                   1 if (m.get('state') or '') == 'انتهت' else 0,
+                                   m.get('time') or ''))
+    doc['today'] = _today_all
+    doc['today_eg'] = _today_eg
     # (٣١/١٢ — طلب الأب) المصدر بيمسح الماتش لما يخلص: اللي عندنا في الكاش بيتقفل «انتهت»
     # بالنتيجة اللي اتسجلت، ومبينزلش لـ«لم تبدأ» أبدًا. اللي المصدر لسه بيبعته — كلامه هو الحاكم.
     _now2 = datetime.datetime.now()
@@ -404,7 +412,7 @@ def main():
     doc['matches'] = [m for m in (doc.get('matches') or []) if (m.get('date') or '') >= _d0]
     json.dump(doc, open(prev_path, 'w', encoding='utf-8'), ensure_ascii=False)
     t = doc['today']
-    print('egfixtures all', len(doc.get('all') or []), 'leagues', len({m['league'] for m in (doc.get('all') or [])}), '| eg today', len(t), '|', ' · '.join('%s %s × %s (%s)' % (m['time'], m['home'], m['away'], m.get('stadium') or m['league']) for m in t[:4]),
+    print('egfixtures all', len(doc.get('all') or []), 'leagues', len({m['league'] for m in (doc.get('all') or [])}), '| today', len(t), '(eg', len(doc.get('today_eg') or []), ') |', ' · '.join('%s %s × %s (%s)' % (m['time'], m['home'], m['away'], m.get('stadium') or m['league']) for m in t[:4]),
           '|| next', len(doc['matches']), 'round', doc['matches'][0]['round'] if doc['matches'] else '-')
     return 0
 
