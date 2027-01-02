@@ -186,6 +186,14 @@ def pull_egypt_back(items):
 
 FILLER = re.compile(r"أبراج|الأبراج|حظك|برج (?:الحمل|الثور|الجوزاء|السرطان|الأسد|العذراء|الميزان|العقرب|القوس|الجدي|الدلو|الحوت)|هل تعلم|منوعات|فنانات|فنانين|مشاهير|مسلسلات|أفلام|أغنية جديدة|مهرجان")
 
+# (٢/١) بند ميرجعش لتاب رياضة من غير كلمة رياضية في عنوانه — كان خبر إيراني اتشال من عالم
+# ورجع رياضة في التعبئة القديمة.
+SPORT_OK = re.compile(r"رياض|مباراة|مباريات|الدوري|لاعب|منتخب|كأس|هدف|أهداف|ملعب|الحكم|انتقال|صفقة|"
+                      r"أولمبي|دوري أبطال|ميسي|رونالدو|صلاح|كرة|تنس|سباحة|ملاكمة|فيفا|كاف|يويفا|"
+                      r"تشيلسي|ريال مدريد|برشلونة|ليفربول|مانشستر|يوفنتوس|إنتر|ميلان|بايرن|الهلال|"
+                      r"النصر|الترجي|الوداد|الرجاء|السوبر|هدافين|بطولة|فريق|الأهلي|الزمالك|بيراميدز|"
+                      r"المصري|إنبي|سموحة|الإسماعيلي|الجونة|بتروجت|الأولمبياد|ماراثون|سباق")
+
 
 def drop_filler(items):
     out = [i for i in items if not (FILLER.search(i.get("title") or "") and i.get("tab") != "weather")]
@@ -267,10 +275,47 @@ def fix(items, prev):
             items.append(m)
     # ٦) مصر: نرجّع أحدث بنود المصادر المصرية من «عالم» لو التاب أقدم من ٣ ساعات
     items, pulled = pull_egypt_back(items)
+    # (٢/١ — تقرير الأب ١٠:٤٣) تاب ما ينزلش عن حجمه القديم ولا يرجع لساعات قديمة بسبب بند
+    # واحد اتشال من بوابة جودة: بنكمّل كل تاب من النسخة المنشورة قبل كده (بنود حقيقية
+    # سبق نشرها، مش حشو) لحد عدد التاب القديم، وبنجيب أحدث بند لو الجديد بقى أقدم منه.
+    _restored = {}
+    _prevpub = (load(".news_prev.json") or {}).get("items") or []
+    for t in TABS:
+        cur = [i for i in items if i.get("tab") == t]
+        old = [p for p in _prevpub if p.get("tab") == t and not FILLER.search(p.get("title") or "")]
+        if t == "sport":
+            old = [p for p in old if SPORT_OK.search(p.get("title") or "")]
+        if not old:
+            continue
+        need = len(old) - len(cur)
+        _cnew = max([i.get("published") or "" for i in cur] or [""])
+        _onew = max([p.get("published") or "" for p in old] or [""])
+        if need <= 0 and _onew <= _cnew:
+            continue
+        need = max(1, min(need, 10))
+        old.sort(key=lambda x: x.get("published") or "", reverse=True)
+        n = 0
+        for p in old:
+            u = (p.get("url") or "").split("#")[0]
+            if u and u in urls:
+                continue
+            if (p.get("title") or "") in titles:
+                continue
+            items.append(p)
+            if u:
+                urls.add(u)
+            titles.append(p.get("title") or "")
+            n += 1
+            if n >= need:
+                break
+        if n:
+            _restored[t] = n
+    if _restored:
+        print("final_fix restore: %s" % _restored, file=sys.stderr)
     # ترتيب: الأحدث الأول
     items.sort(key=lambda x: x.get("published") or "", reverse=True)
     return items, {"filler": _filler, "moved_egypt": moved, "story_capped": capped, "filled": added,
-                   "egypt_pulled": pulled, "foreign_out": _moved_foreign}
+                   "egypt_pulled": pulled, "foreign_out": _moved_foreign, "restored": _restored}
 
 
 def run():
