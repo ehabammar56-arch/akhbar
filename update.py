@@ -746,10 +746,22 @@ def dejunk_summary(s, title):
 
 DROP_REASONS = {}
 
-
 def _drop(why):
     DROP_REASONS[why] = DROP_REASONS.get(why, 0) + 1
     return None
+
+
+def diff_drops(tag, before, after):
+    """(٢/١ — تقرير الأب ١٠:٤٣) لوج لكل بند بيتشال من الفيد: المرحلة + التاب + العنوان.
+    عشان نعرف مين شال إيه بدل التخمين."""
+    _a = {(x.get("url") or "").split("#")[0] for x in after}
+    for x in before:
+        u = (x.get("url") or "").split("#")[0]
+        if u and u in _a:
+            continue
+        print("DROP[%s] %s | %s | %s" % (tag, x.get("tab") or "-",
+                                         (x.get("title") or "")[:70], x.get("source") or ""),
+              file=sys.stderr)
 
 
 def build_item(c, curated):
@@ -1862,15 +1874,21 @@ def final_gates():
         return "مفيش بنود"
 
     # ١) تنضيف النص
+    _snap = list(items)
     n_clean, bad_text = _tc.apply(items)
+    diff_drops("text", _snap, items)
     # ٢) تفاصيل مكسورة/زحمة
     for it in items:
         it["_repaired"] = True
+    _snap = list(items)
     dropped, cleared = _jg.apply(items)
+    diff_drops("junk", _snap, items)
     for it in items:
         it.pop("_repaired", None)
     # ٣) تكرار التفاصيل/الشرح
+    _snap = list(items)
     n_tri = _trp.apply(items)
+    diff_drops("tri", _snap, items)
     # (٣١/١٢ — طلب الأب) سطر اللوج المطلوب: عدد الطبقات المكررة اللي اترفضت
     print('طبقات مكررة مرفوضة %d' % getattr(_trp, 'LAST_REMOVED', 0), file=sys.stderr)
     # ٣.٤) (٢/١) بنود مصر اللي نصها قصير: بنجيب نص الصفحة قبل البوابة بدل ما تتشال
@@ -1881,7 +1899,9 @@ def final_gates():
     # ٣.٥) بوابة الطبقات (طلب الأب ١/١): ممنوع نص مقطوع، التلاتة لازم موجودين، وممنوع دلالة مكررة
     try:
         import layer_gate as _lg2
+        _snap = list(items)
         items, _lg_stats = _lg2.apply(items)
+        diff_drops("layers", _snap, items)
         print('LAYERS_JSON ' + _j.dumps(_lg_stats, ensure_ascii=False), file=sys.stderr)
     except Exception as _e:
         print('LAYERS gate fail %s' % str(_e)[:90], file=sys.stderr)
@@ -1894,7 +1914,9 @@ def final_gates():
         pass
     # (٢/١ — قرار الأب: الفجوة أسوأ من بند ناقص) بنجمع البنود المخالفة نفسها عشان نشيلها
     # بدل ما نرمي النسخة كلها ونرجّع القديمة.
+    _snap = list(items)
     _viol_items = [it for it in items if _tg.check_item(it)]
+    diff_drops("quality", _snap, [it for it in items if it not in _viol_items])
     viol = _viol_items
     # ٤) التصنيف بالمحتوى
     for it in items:
