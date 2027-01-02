@@ -45,6 +45,17 @@ jobs:
             echo "::notice::secret NABD_CONFIG مش متعرّف — التحديث متوقف بهدوء"
           fi
 
+      - name: مزامنة مع أحدث main قبل الكتابة
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          git config user.name "akhbar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main
+          # (٢/١ — طلب الأب) الـcheckout لو قديم بنجيب أحدث main قبل أي كتابة،
+          # ولو مش ممكن fast-forward بنفشل بوضوح بدل ما نكتب فوق نسخة أحدث.
+          git merge --ff-only origin/main || { echo "::error::checkout قديم ومش ممكن fast-forward — مش بنكتب فوق نسخة أحدث"; exit 1; }
+          git log --oneline -1
+
       - name: الأرقام
         if: steps.cfg.outputs.ready == 'true'
         run: |
@@ -64,27 +75,30 @@ jobs:
         run: |
           git config user.name "akhbar-bot"
           git config user.email "actions@users.noreply.github.com"
-          # company.json وstocks_list.json ملك الساندبوكس (company.py) — ممنوع الجوب يكتبهم:
-          # تشغيل بدأ قبل دفع الساندبوكس كان بيكتب نسخته القديمة فوق الأحدث (٢٧/١٢ ٠٩:٤٤).
-          for f in data.enc.json data2.enc.json data3.enc.json news.json numbers.json archive.json highlights.json digest.json weather.json world.json egfixtures.json fixtures.json fundamentals.json; do
-            [ -f "$f" ] && git add "$f"
-          done
+          # (٢/١ — طلب الأب) الوركفلو بيدفع الملفات اللي هو بيولّدها بس: مفيش ملفات مصدر
+          # (.py/.js) ولا ملفات الكتب. أي ملف تاني ميتلمسش.
+          add_files() {
+            for f in data.enc.json data2.enc.json data3.enc.json news.json numbers.json archive.json highlights.json digest.json weather.json world.json egfixtures.json fixtures.json company.json stocks_list.json fundamentals.json breaking.json sources.json info.json horoscope.json; do
+              [ -f "$f" ] && git add "$f"
+            done
+          }
+          add_files
           if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
           git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"
           # الساندبوكس بيكتب برضه على نفس الريبو، فممكن يحصل رفض push لو حد سبقنا.
-          # بنعمل fetch + reset --soft على أحدث main (الملفات المتولدة بتفضل في الـindex) وبنجرب تاني.
-          # الساندبوكس بيكتب على نفس الريبو، فممكن يحصل رفض push لو سبقنا بثانية.
-          # ٥ محاولات بفاصل ١٠ ثواني — الفشل الحقيقي المسجَّل (٢٦/١٢ ٠٤:١٩) كان رفض ×٣ ورا بعض.
+          # (٢/١) السبب الجذري للرجوع: reset --soft كان بيخلي شجرة الـcheckout القديمة هي
+          # اللي بتتدفع فوق الأحدث، فبيرجّع ملفات المصدر والكتب لنسخة أقدم.
+          # --mixed بيحط الـindex على أحدث main، وبعدها بنضيف الملفات المتولدة بس،
+          # فالـcommit فيه تغييراتنا لوحدها.
           for i in 1 2 3 4 5; do
             if git push; then echo "push ok (attempt $i)"; exit 0; fi
             echo "push rejected — retry $i"
             sleep 10
             git fetch origin main
-            git reset --soft origin/main
-            # ملفات .github لازم تفضل زي ما هي على الريموت: التوكن ماعندوش صلاحية workflows،
-            # فأي محاولة لدفع تغيير فيها بترفض الـpush كله (حصل ٢٦/١٢ ١٠:٢٠).
-            git checkout origin/main -- .github 2>/dev/null || true
-            git commit -m "تحديث تلقائي $(date -u +%FT%TZ)" || true
+            git reset --mixed origin/main
+            add_files
+            if git diff --cached --quiet; then echo "مفيش تغيير بعد المزامنة"; exit 0; fi
+            git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"
           done
           echo "::error::push فشل بعد 5 محاولات"
           exit 1
