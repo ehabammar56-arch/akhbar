@@ -348,6 +348,9 @@ def decode(u):
         return None
 
 
+_JINA_BUDGET = [45]
+
+
 def article_page(u, title=""):
     """(نص الخبر, صورة og:image) من صفحة المصدر. بيرجع "" لو الصفحة فيها أكتر من خبر."""
     try:
@@ -393,7 +396,22 @@ def article_page(u, title=""):
                 continue          # تعليق صورة مكرر حرفيًا
             seen.add(k)
             out.append(t)
-        return ("\n".join(out) or mdesc), img
+        txt = "\n".join(out)
+        # (٢/١ — قرار الأب: تاب مصر ميوقفش) لو الاستخراج المباشر طلع فقير، بنجيب نص الصفحة
+        # من قارئ عام (r.jina.ai) — المواقع المصرية بترفض طلباتنا المباشرة كتير.
+        if len(txt) < 220 and _JINA_BUDGET[0] > 0:
+            _JINA_BUDGET[0] -= 1
+            try:
+                j = get("https://r.jina.ai/" + u)
+                j = j.split("Markdown Content:", 1)[-1]
+                paras = [clean(x) for x in re.split(r"\n{2,}", j)]
+                paras = [x for x in paras if len(x) > 60 and not _looks_nav(x)]
+                jt = "\n".join(paras[:12])
+                if len(jt) > len(txt):
+                    txt = jt
+            except Exception:
+                pass
+        return (txt or mdesc), img
     except Exception:
         return "", ""
 
@@ -1911,6 +1929,16 @@ def final_gates():
         d["items"] = items
         _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("GATES: شلت %d بند بدون أي محتوى" % len(_empty), file=sys.stderr)
+    # (٢/١) الضبط النهائي (حد أدنى ٥ لكل تاب · سقف القصة · طقس يومي · أسواق) بيتطبق
+    # قبل حساب البوابة، عشان الأرقام اللي البوابة بتحكم بيها هي أرقام اللي هينشر فعلاً.
+    try:
+        import final_fix as _ffp
+        _ffp.run()
+        _dp = _j.load(open(path, encoding="utf-8"))
+        items = _dp.get("items") or items
+        d["items"] = items
+    except Exception as _e:
+        print("final_fix(pre-gate) skip %s" % str(_e)[:60], file=sys.stderr)
     det = sum(1 for i in items if i.get("details"))
     # (٣١/١٢ — قرار الأب) «بدون محتوى» = مفيش تفاصيل ولا خلفية (الشرح لوحده مش كفاية)
     none = sum(1 for i in items if not i.get("details") and not i.get("background"))
@@ -2204,10 +2232,10 @@ def main():
         if tab == "egypt":
             _sc_srcs = [k for k in order if any(c.get("eg_src") for c in by_src[k])]
             _pre = 0
-            while _pre < 6 and got < quota:
+            while _pre < 12 and got < quota:
                 _moved = False
                 for k in _sc_srcs:
-                    if _pre >= 6 or got >= quota or not by_src[k]:
+                    if _pre >= 12 or got >= quota or not by_src[k]:
                         continue
                     _item = build_item(by_src[k].pop(0), curated)
                     if not _item:
