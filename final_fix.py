@@ -143,6 +143,46 @@ def age_h(it):
         return 999.0
 
 
+
+
+EGY_SOURCES = {"الشروق", "المصري اليوم", "صدى البلد", "فيتو", "مصراوي", "القاهرة 24", "مدى مصر",
+               "اليوم السابع", "الأهرام", "البوابة نيوز", "جريدة المال", "مباشر", "بنكي", "حابي",
+               "أموال الغد", "الوطن", "دار الهلال", "سي نيوز", "المال", "الأخبار المسائى",
+               "الوطنية للصحافة", "الشروق — حوادث", "مصر 24"}
+
+
+def pull_egypt_back(items):
+    """(٢/١ — قرار الأب) تاب مصر ما يبقاش أقدم من ٣ ساعات بالليل: بنرجّع أحدث بنود
+    المصادر المصرية اللي اتصنّفت «عالم» لتاب مصر (نقل، مش تكرار)."""
+    eg = [i for i in items if i.get("tab") == "egypt"]
+    newest = max([i.get("published") or "" for i in eg], default="")
+    if newest:
+        try:
+            d = datetime.datetime.fromisoformat(newest)
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=CAIRO)
+            if (datetime.datetime.now(CAIRO) - d.astimezone(CAIRO)).total_seconds() < 3 * 3600:
+                return items, 0
+        except Exception:
+            pass
+    cands = [i for i in items if i.get("tab") in ("world", "global")
+             and (i.get("source") or "").strip() in EGY_SOURCES]
+    cands.sort(key=lambda x: x.get("published") or "", reverse=True)
+    moved = 0
+    for c in cands:
+        c["tab"] = "egypt"
+        moved += 1
+        try:
+            d = datetime.datetime.fromisoformat(c.get("published") or "")
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=CAIRO)
+            if (datetime.datetime.now(CAIRO) - d.astimezone(CAIRO)).total_seconds() < 3 * 3600:
+                break
+        except Exception:
+            break
+    return items, moved
+
+
 def fix(items, prev):
     # ٥) تصنيف مصر
     moved = 0
@@ -194,9 +234,11 @@ def fix(items, prev):
             if n >= need:
                 break
         added[t] = n
+    # ٦) مصر: نرجّع أحدث بنود المصادر المصرية من «عالم» لو التاب أقدم من ٣ ساعات
+    items, pulled = pull_egypt_back(items)
     # ترتيب: الأحدث الأول
     items.sort(key=lambda x: x.get("published") or "", reverse=True)
-    return items, {"moved_egypt": moved, "story_capped": capped, "filled": added}
+    return items, {"moved_egypt": moved, "story_capped": capped, "filled": added, "egypt_pulled": pulled}
 
 
 def run():
