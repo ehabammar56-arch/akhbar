@@ -76,9 +76,6 @@ def main():
             state = {}
     t0 = time.time()
     done = ok = fail = skipped = 0
-    # (٢/١ — قرار الأب) بنود مصر الأول في ميزانية التفاصيل: تاب مصر كان بياخد آخر الدور
-    # فتفاصيله كانت بتخلص الميزانية قبله ويسقط.
-    items = sorted(items, key=lambda x: 0 if x.get("tab") == "egypt" else 1)
     for it in items:
         if done >= MAX_ITEMS or (time.time() - t0) > BUDGET_S:
             break
