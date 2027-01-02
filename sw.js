@@ -35,11 +35,11 @@ self.addEventListener('notificationclick', function (event) {
     if (clients.openWindow) return clients.openWindow(url);
   })());
 });
-var SHELL = 'nabd-shell-0acc6095-v1045';
-var DATA = 'nabd-data-0acc6095';
+var SHELL = 'nabd-shell-1eefac3b-v1046';
+var DATA = 'nabd-data-1eefac3b';
 /* (٢/١) مخزن أوفلاين التطبيق (معلومات عامة + كتب) — ممنوع يتمسح مع تحديث الـSW */
 var OFF = 'nabd-offline';
-var ASSETS = ['./', './index.html', './styles.b31691f8.css', './app.0acc6095.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
+var ASSETS = ['./', './index.html', './styles.b31691f8.css', './app.1eefac3b.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
