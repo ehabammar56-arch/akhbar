@@ -234,6 +234,13 @@ def fix(items, prev):
             if n >= need:
                 break
         added[t] = n
+    # ٦ب) البورصة: لو لسه أقل من ٥ بعد التعبئة، بنضيف «آخر إغلاق» من numbers.json
+    if sum(1 for i in items if i.get("tab") == "stocks") < MIN_PER_TAB:
+        m = build_markets_item()
+        if m:
+            m["tab"] = "stocks"
+            m["title"] = "آخر إغلاق للبورصة — " + (m.get("title") or "").replace("آخر إغلاق — ", "")
+            items.append(m)
     # ٦) مصر: نرجّع أحدث بنود المصادر المصرية من «عالم» لو التاب أقدم من ٣ ساعات
     items, pulled = pull_egypt_back(items)
     # ترتيب: الأحدث الأول
