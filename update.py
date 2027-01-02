@@ -2184,6 +2184,10 @@ def main():
             else:
                 continue
         if bad_url(c.get("url")): continue
+        # (٢/١ — ملاحظة المراجعة) فيد رياضي فيه بند عنوانه مش رياضي = خبر عالمي دخل التاب
+        # غلط (زي «إسرائيل تحذر مواطنيها» في تاب رياضة) → يتنقل لعالم بدل ما يتحسب رياضة.
+        if c.get("tab") == "sport" and not SPORT_KW.search(c["title"]):
+            c["tab"] = "world"
         key = re.sub(r"[^\u0600-\u06FFA-Za-z0-9]", "", c["title"])[:45]
         if key in seen: continue
         seen.add(key)
