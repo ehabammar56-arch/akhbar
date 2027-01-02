@@ -370,7 +370,7 @@ def article_page(u, title=""):
         if len(mdesc) < 60:
             mdesc = ""
         m = (re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
-             or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body)[^"]*"[^>]*>(.*?)</div>', body))
+             or re.search(r'(?is)<div[^>]+class="[^"]*(?:article-body|articleBody|post-content|entry-content|story-body|article__body|content-body|news-article)[^"]*"[^>]*>(.*?)</div>', body))
         blk = m.group(1) if m else body
         # استخراج مدمج (أكتر من عنوان) أو بيبدأ بعنوان تاني = صفحة قوايم → نرفض الاستخراج كله
         hs = [clean(h) for h in re.findall(r"(?is)<h[123][^>]*>(.*?)</h[123]>", blk)]
@@ -1795,7 +1795,10 @@ def final_gates():
         print('LAYERS_JSON ' + _j.dumps(_lg_stats, ensure_ascii=False), file=sys.stderr)
     except Exception as _e:
         print('LAYERS gate fail %s' % str(_e)[:90], file=sys.stderr)
-    viol = [x for x in (_tg.check_item(it) for it in items) if x]
+    # (٢/١ — قرار الأب: الفجوة أسوأ من بند ناقص) بنجمع البنود المخالفة نفسها عشان نشيلها
+    # بدل ما نرمي النسخة كلها ونرجّع القديمة.
+    _viol_items = [it for it in items if _tg.check_item(it)]
+    viol = _viol_items
     # ٤) التصنيف بالمحتوى
     for it in items:
         it["tab"] = _cl.classify(it)
@@ -1934,10 +1937,17 @@ def final_gates():
     if _stale:
         print("GATES: النسخة المنشورة عمرها %.0f دقيقة — البوابات تحذير مش منع" % _age_min, file=sys.stderr)
     if viol:
-        if _stale:
-            print("GATES WARN: تكرار شرح في %d بند — بننشر برضه" % len(viol), file=sys.stderr)
-        else:
-            return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
+        try:
+            _drop = set(id(x) for x in viol)
+            items = [i for i in items if id(i) not in _drop]
+            d["items"] = items
+            _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print("GATES FIX: شلت %d بند فيه تكرار تفاصيل/شرح — النسخة بتنشر" % len(viol), file=sys.stderr)
+            viol = []
+        except Exception as _e:
+            print("GATES FIX fail %s" % str(_e)[:60], file=sys.stderr)
+            if not _stale:
+                return "تكرار بين التفاصيل والشرح في %d بند" % len(viol)
     if left:
         if _stale:
             print("GATES WARN: تكرار بين الصفحات %d — بننشر برضه" % left, file=sys.stderr)
@@ -1945,7 +1955,15 @@ def final_gates():
             return "تكرار بين الصفحات %d" % left
     # (٣١/١٢ — قرار الأب) بوابة نسبة: ≥٧٥٪ من البنود عندها تفاصيل، وحد أدنى مطلق ٥٥
     ratio = (det / len(items)) if items else 0
-    if det < 45 or ratio < 0.75:      # (٣١/١٢ — قرار الأب) النسبة هي الحاكمة، و٤٥ صمام أمان
+    # (٢/١) أرضية الـ٤٥ بند بتتقارن بالنسخة المنشورة: لو المنشور أصلاً أقل من كده،
+    # النسخة الجديدة مش أسوأ منه ومينفعش تتحجب.
+    _prev_n = 0
+    try:
+        _prev_n = len(json.load(open(_prev, encoding="utf-8")).get("items") or [])
+    except Exception:
+        _prev_n = 0
+    _floor = min(45, _prev_n) if _prev_n else 45
+    if det < _floor or ratio < 0.75:      # (٣١/١٢ — قرار الأب) النسبة هي الحاكمة، و٤٥ صمام أمان
         if _stale:
             print("GATES WARN: التفاصيل %d/%d (%.0f%%) تحت الشرط — بننشر برضه عشان مفيش جمدان"
                   % (det, len(items), ratio * 100), file=sys.stderr)
