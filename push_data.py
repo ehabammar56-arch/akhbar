@@ -66,7 +66,7 @@ except Exception as _e:
 ACTIONS_OWNED = {'data.enc.json', 'data2.enc.json', 'data3.enc.json', 'news.json', 'numbers.json',
                  'fundamentals.json', 'archive.json', 'highlights.json', 'digest.json'}
 DATA = ['egfixtures.json', 'curated.json',
-        'weather.json', 'world.json', 'fixtures.json', 'info.json', 'horoscope.json',
+        'weather.json', 'world.json', 'info.json', 'horoscope.json',
         'company.json', 'breaking.json', 'ir.json', 'market.json', 'alerts.json', 'supports.json', 'index_perf.json', 'econ_calendar.json', 'egy_calendar.json', 'day_events.json', 'corporate_actions.json', 'extras.json', 'books-ar.json', 'books-en.json', 'books-summaries-ar.json', 'books-summaries-en.json']
 # حماية النشر: ممنوع ننشر company.json بعدد قوائم مالية أقل من اللي منشور على اللايف.
 # لو الدورة طلعت ناقصة، نسيب النسخة القديمة زي ما هي لحد ما تكتمل.
