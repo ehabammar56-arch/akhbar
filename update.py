@@ -60,6 +60,9 @@ DIRECT = [
     ('https://www.elbalad.news/rss.aspx', 'صدى البلد', 'egypt', 0),
     ('https://www.masrawy.com/rss', 'مصراوي', 'egypt', 0),
     ('https://www.vetogate.com/rss', 'فيتو', 'egypt', -2),
+    # (٢/١ — طلب الأب) تغطية مصرية بعد نص الليل: القاهرة 24 بيغطي حوادث ومحافظات طول الليل
+    # (٣٠ بند في الفيد، أحدث بند ٠١:٥٧ القاهرة بعد تصحيح +٢ ساعة اللي الفيد بيبعتها)
+    ('https://www.cairo24.com/rss.aspx', 'القاهرة 24', 'egypt', -2),
     ('https://madamasr.com/ar/feed/', 'مدى مصر', 'egypt', 0),
     ('https://www.elbalad.news/rss.aspx?cat=1', 'صدى البلد — كل الأخبار', 'egypt', 0),
     ('https://www.almasryalyoum.com/rss/accidents', 'المصري اليوم — حوادث', 'egypt', 0),
