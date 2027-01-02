@@ -165,12 +165,9 @@ def pull_egypt_back(items):
                 return items, 0
         except Exception:
             pass
+    # (٢/١) بنرجّع بس اللي عنوانه فيه زاوية مصرية — خبر الكويت من مصدر مصري مش خبر مصري
     cands = [i for i in items if i.get("tab") in ("world", "global")
-             and (i.get("source") or "").strip() in EGY_SOURCES]
-    # طبقة تانية: لو مفيش بنود من مصادر مصرية، أي بند في «عالم/العالم» عنوانه عن مصر
-    if not cands:
-        cands = [i for i in items if i.get("tab") in ("world", "global")
-                 and EGY_HINT.search(i.get("title") or "")]
+             and EGY_HINT.search(i.get("title") or "")]
     cands.sort(key=lambda x: x.get("published") or "", reverse=True)
     moved = 0
     for c in cands:
