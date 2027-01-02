@@ -109,7 +109,7 @@ jobs:
             if git diff --cached --quiet; then echo "مفيش تغيير بعد المزامنة"; exit 0; fi
             git commit -m "تحديث تلقائي $(date -u +%FT%TZ)"
           done
-          echo "::error::push فشل بعد 5 محاولات"
+          echo "::error::push فشل بعد 8 محاولات — السبب في اللوج فوق"
           exit 1
 
       - name: تنظيف المفتاح
