@@ -1226,7 +1226,9 @@
       var a = el('a', 'bi-main');
       a.href = b.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.appendChild(el('span', null, tidy(b.title)));
-      var tl = brkTabLabel(brkTabs(b).length ? b : (src || b));
+      // (٢/١) لو الخبر موجود في بنود النشرة، تاب البند هو الحكم — شريط عاجل كان بيقول
+      // «تاب مصر» على خبر إيراني لأن تاب البند اتنقل عالم بعد ما الشريط اتحسب.
+      var tl = brkTabLabel(src ? { tab: src.tab } : (brkTabs(b).length ? b : b));
       a.appendChild(el('small', null, (tl ? 'تاب ' + tl + ' · ' : '') + srcTimeRel(b.source, b.published)));
       card.appendChild(a);
       {
