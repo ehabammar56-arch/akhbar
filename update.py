@@ -2137,6 +2137,37 @@ def final_gates():
              if not _tc7.get(t)]
     print("GATES TABS: " + " · ".join("%s %d" % (t, _tc7.get(t, 0)) for t in
           ("egypt", "world", "sport", "markets", "stocks", "weather", "global")), file=sys.stderr)
+    # (٢/١ — تقرير الأب ١٠:٤٣) تاب فاضي مش سبب لرمي النسخة الجديدة كلها وارجاع نسخة أقدم بساعات:
+    # بنكمّل التاب الفاضي من النسخة المنشورة قبلها (بنود حقيقية سبق نشرها) وبنسيبه ينشر.
+    if _zero:
+        try:
+            _prevpub = (json.load(open(_prev, encoding="utf-8")) or {}).get("items") or []
+            _urls = {(i.get("url") or "").split("#")[0] for i in items}
+            _added = {}
+            for _t in _zero:
+                _pool = [p for p in _prevpub if p.get("tab") == _t]
+                _pool.sort(key=lambda x: x.get("published") or "", reverse=True)
+                _n = 0
+                for p in _pool[:8]:
+                    u = (p.get("url") or "").split("#")[0]
+                    if u and u in _urls:
+                        continue
+                    items.append(p)
+                    if u:
+                        _urls.add(u)
+                    _n += 1
+                if _n:
+                    _added[_t] = _n
+            if _added:
+                d["items"] = items
+                _j.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                print("GATES FILL: كمّلت تابات فاضية %s — النسخة بتنشر" % _added, file=sys.stderr)
+                _tc7 = {}
+                for _i in items:
+                    _tc7[_i.get("tab")] = _tc7.get(_i.get("tab"), 0) + 1
+                _zero = [t for t in _zero if not _tc7.get(t)]
+        except Exception as _e:
+            print("GATES FILL fail %s" % str(_e)[:60], file=sys.stderr)
     if _zero and not _stale:
         return "تاب فاضي: %s" % " · ".join(_zero)
     if _zero:
