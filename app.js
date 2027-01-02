@@ -91,18 +91,11 @@
   /* (٢/١ — طلب إيهاب) «آخر تحديث» جوه كل تاب تحت عنوانه — عشان يبان إن التطبيق شغال
      حتى لو التاب مفيهوش جديد. الوقت من generated_at بتاع نفس الملف اللي التاب بيقراه. */
   function updTime(iso) {
-    if (!iso) return '';
-    /* الوقت بيتاخد زي ما مكتوب في الملف (بتوقيت القاهرة) مش بتوقيت جهاز القارئ */
-    var mm = /T(\d{2}):(\d{2})/.exec(String(iso)), h, mi;
-    if (mm) { h = +mm[1]; mi = +mm[2]; }
-    else {
-      var d = new Date(iso);
-      if (isNaN(d.getTime())) return '';
-      h = d.getHours(); mi = d.getMinutes();
-    }
-    var p = h < 12 ? 'ص' : 'م', h12 = h % 12;
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) return '';
+    var h = d.getHours(), m = d.getMinutes(), p = h < 12 ? 'ص' : 'م', h12 = h % 12;
     if (!h12) h12 = 12;
-    return h12 + ':' + (mi < 10 ? '0' : '') + mi + ' ' + p;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + p;
   }
   function updLine(iso, cls) {
     var t = updTime(iso);
@@ -1941,8 +1934,6 @@
     top3El.hidden = false;
     renderTop3();
     feedEl.innerHTML = '';
-    /* (٢/١ — طلب إيهاب) سطر «آخر تحديث» في تاب البورصة كمان */
-    if (view === 'feed') feedEl.appendChild(updLine(data && data.generated_at));
     /* كروت أخبار البورصة — زي باقي التابات */
     var newsItems = currentItems();
     if (view === 'feed') {
@@ -3910,9 +3901,6 @@
       var nb = document.getElementById('nums');
       if (nb) nb.hidden = true;
     }
-    /* (٢/١ — طلب إيهاب) «آخر تحديث» فوق كل تاب من تابات الأخبار، قبل أي خروج مبكر */
-    var _updTabs = ['egypt', 'global', 'sport', 'markets', 'stocks', 'weather', 'world'];
-    if (view === 'feed' && _updTabs.indexOf(activeTab) >= 0) feedEl.appendChild(updLine(data && data.generated_at));
     if (activeTab === 'books') { renderInfoBlocksOff(); renderBooks(); return; }
     if (activeTab === 'info') { renderInfoBlocksOff(); renderInfo(); return; }
     renderBreaking();
@@ -3993,6 +3981,7 @@
     }
     if (!items.length) { showState('لا أخبار في القسم ده دلوقتي', 'جرّب تحديث بعد شوية.'); return; }
     var frag = document.createDocumentFragment();
+    if (view === 'feed') feedEl.appendChild(updLine(data && data.generated_at));
     if (view === 'feed') frag.appendChild(feedSub('باقي الأخبار'));
     if (activeTab === 'sport' && view === 'feed') {
       var egS = items.filter(isEgSport), wS = items.filter(function (i) { return !isEgSport(i); });
