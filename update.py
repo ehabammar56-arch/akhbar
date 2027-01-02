@@ -1885,6 +1885,13 @@ def final_gates():
         print('LAYERS_JSON ' + _j.dumps(_lg_stats, ensure_ascii=False), file=sys.stderr)
     except Exception as _e:
         print('LAYERS gate fail %s' % str(_e)[:90], file=sys.stderr)
+    try:
+        _c = {}
+        for it in items:
+            _c[it.get("tab")] = _c.get(it.get("tab"), 0) + 1
+        print("TABS after layers: " + " · ".join("%s %d" % (k, v) for k, v in sorted(_c.items())), file=sys.stderr)
+    except Exception:
+        pass
     # (٢/١ — قرار الأب: الفجوة أسوأ من بند ناقص) بنجمع البنود المخالفة نفسها عشان نشيلها
     # بدل ما نرمي النسخة كلها ونرجّع القديمة.
     _viol_items = [it for it in items if _tg.check_item(it)]
@@ -1892,6 +1899,13 @@ def final_gates():
     # ٤) التصنيف بالمحتوى
     for it in items:
         it["tab"] = _cl.classify(it)
+    try:
+        _c = {}
+        for it in items:
+            _c[it.get("tab")] = _c.get(it.get("tab"), 0) + 1
+        print("TABS after classify: " + " · ".join("%s %d" % (k, v) for k, v in sorted(_c.items())), file=sys.stderr)
+    except Exception:
+        pass
     # ٥) العاجل: ٦ ساعات + مفيش نشرة + تاب من البند
     now = datetime.datetime.now(CAIRO)
     byu = {}
@@ -1912,6 +1926,14 @@ def final_gates():
         except Exception:
             continue
         t = byu.get((b.get("url") or "").split("#")[0])
+        if not t:
+            # (٢/١) بند عاجل مش في البنود المنشورة: تاب البناء القديم بيبقى غلط
+            # (خبر إيراني مكتوب عليه «تاب مصر» في شريط عاجل) — بنصنفه بالمحتوى.
+            try:
+                t = _cl.classify({"title": b.get("title") or "", "summary": b.get("summary") or "",
+                                  "details": "", "source": b.get("source") or ""})
+            except Exception:
+                t = ""
         if t:
             b["tabs"] = [t]
         brk.append(b)
@@ -2286,7 +2308,7 @@ def main():
         "%s %d" % (k, v) for k, v in sorted(_pool_tabs.items(), key=lambda x: -x[1]))),
         file=sys.stderr)
     items = []
-    for tab, quota in (("egypt", 20), ("world", 14), ("sport", 12), ("markets", 14), ("stocks", 12),
+    for tab, quota in (("egypt", 32), ("world", 14), ("sport", 12), ("markets", 14), ("stocks", 12),
                        ("weather", 8), ("global", 10)):
         by_src = {}
         for c in pool:
