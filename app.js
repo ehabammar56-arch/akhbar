@@ -104,9 +104,23 @@
     if (!h12) h12 = 12;
     return h12 + ':' + (mi < 10 ? '0' : '') + mi + ' ' + p;
   }
-  function updLine(iso, cls) {
+  /* فرق أقل من ساعة بين آخر تحديث وأحدث خبر → نعرض الأول بس (طلب الأب) */
+  function updParts(iso) {
+    var m = /T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    if (!m) return null;
+    var d = /(\d{4}-\d{2}-\d{2})/.exec(String(iso));
+    return { day: d ? d[1] : '', min: (+m[1]) * 60 + (+m[2]) };
+  }
+  function updLine(iso, newestIso, cls) {
     var t = updTime(iso);
-    var e = el('div', cls || 'updline', 'آخر تحديث ' + (t || '—'));
+    var txt = 'آخر تحديث ' + (t || '—');
+    var a = updParts(iso), b = updParts(newestIso);
+    var n = updTime(newestIso);
+    if (a && b && n) {
+      var same = (a.day === b.day) && Math.abs(a.min - b.min) < 60;
+      if (!same) txt += ' · أحدث خبر ' + n;
+    }
+    var e = el('div', cls || 'updline', txt);
     e.setAttribute('data-upd', '1');
     return e;
   }
@@ -118,7 +132,13 @@
     if (view !== 'feed' || UPD_TABS.indexOf(activeTab) < 0) return;
     var mn = document.getElementById('main');
     if (!mn) return;
-    mn.insertBefore(updLine(data && data.generated_at), mn.firstChild);
+    var newest = '';
+    try {
+      (data.items || []).forEach(function (i) {
+        if (i.tab === activeTab && (i.published || '') > newest) newest = i.published || '';
+      });
+    } catch (e) {}
+    mn.insertBefore(updLine(data && data.generated_at, newest), mn.firstChild);
   }
   function offBadge() {
     var b = el('div', 'offbadge');
@@ -4770,7 +4790,7 @@
     head.appendChild(el('h2', 'bk-h', 'كتب'));
     head.appendChild(el('p', 'bk-sub', 'دليل قراءة: افتح القسم اللي تحبه، وكل قسم متقسم بتخصصاته بترتيب القراءة.'));
     var _bu = updTime((booksDocs.ar && booksDocs.ar.generated_at) || (booksDocs.en && booksDocs.en.generated_at));
-    if (_bu) head.appendChild(updLine((booksDocs.ar && booksDocs.ar.generated_at) || (booksDocs.en && booksDocs.en.generated_at), 'updline bk-upd'));
+    if (_bu) head.appendChild(updLine((booksDocs.ar && booksDocs.ar.generated_at) || (booksDocs.en && booksDocs.en.generated_at), '', 'updline bk-upd'));
     var totalEl = el('p', 'bk-total', '');
     totalEl.style.cssText = 'margin:2px 0 10px;font-size:.78rem;color:var(--muted)';
     head.appendChild(totalEl);
@@ -4938,7 +4958,7 @@
         paintTotal();
         /* (٢/١) البيانات بتوصل بعد أول رسم — سطر «آخر تحديث» يتزود لما تيجي */
         if (booksDocs[l] && booksDocs[l].generated_at && !head.querySelector('.bk-upd')) {
-          head.appendChild(updLine(booksDocs[l].generated_at, 'updline bk-upd'));
+          head.appendChild(updLine(booksDocs[l].generated_at, '', 'updline bk-upd'));
         }
       });
     });
