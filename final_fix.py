@@ -184,17 +184,7 @@ def pull_egypt_back(items):
     return items, moved
 
 
-FILLER = re.compile(r"أبراج|الأبراج|حظك|برج (?:الحمل|الثور|الجوزاء|السرطان|الأسد|العذراء|الميزان|العقرب|القوس|الجدي|الدلو|الحوت)|هل تعلم|منوعات|فنانات|فنانين|مشاهير|مسلسلات|أفلام|أغنية جديدة|مهرجان")
-
-
-def drop_filler(items):
-    out = [i for i in items if not (FILLER.search(i.get("title") or "") and i.get("tab") != "weather")]
-    return out, len(items) - len(out)
-
-
 def fix(items, prev):
-    # ٠) حشو ممنوع في أي تاب (أبراج/حظك/هل تعلم/منوعات)
-    items, _filler = drop_filler(items)
     # ٥) تصنيف مصر
     moved = 0
     for it in items:
@@ -269,7 +259,7 @@ def fix(items, prev):
     items, pulled = pull_egypt_back(items)
     # ترتيب: الأحدث الأول
     items.sort(key=lambda x: x.get("published") or "", reverse=True)
-    return items, {"filler": _filler, "moved_egypt": moved, "story_capped": capped, "filled": added,
+    return items, {"moved_egypt": moved, "story_capped": capped, "filled": added,
                    "egypt_pulled": pulled, "foreign_out": _moved_foreign}
 
 

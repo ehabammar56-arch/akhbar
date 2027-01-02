@@ -409,20 +409,7 @@ def apply(items, verbose=True, strict=None):
                     stats['trunc_fixed'] += 1
                 if len(sents(det)) >= MIN_SENTS and len(det) >= MIN_CHARS:
                     break
-        # (٢/١ — قرار الأب) تاب مصر: النص المستخرج قصير والملخص من المصدر كويس →
-        # بنكمّل التفاصيل بالملخص بدل ما البند يتشال. (٥ بنود حقيقية أحسن من تاب فاضي)
-        _short = (not ends_ok(det)) or (strict and (len(sents(det)) < MIN_SENTS or len(det) < MIN_CHARS))
-        if _short and it.get('tab') == 'egypt':
-            _sum = (it.get('summary') or '').strip()
-            if len(_sum) >= 120:
-                _cand = whole((det + ' ' + _sum).strip(), 1400, 2)
-                if len(_cand) > len(det):
-                    det = _cand
-                    stats['trunc_fixed'] += 1
-            if ends_ok(det) and len(det) >= 160 and len(sents(det)) >= 2:
-                _short = False
-                stats['details_short'] += 1   # اتعدّى بالملخص — متسجل
-        if _short:
+        if not ends_ok(det) or (strict and (len(sents(det)) < MIN_SENTS or len(det) < MIN_CHARS)):
             stats['details_short'] += 1
             stats['dropped'] += 1
             continue
