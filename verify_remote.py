@@ -12,7 +12,9 @@ H = {'Authorization': 'Bearer ' + TOK, 'Accept': 'application/vnd.github+json'}
 API = 'https://api.github.com'; O = 'ehabammar56-arch'; R = 'akhbar'; SRC = '/downloads/egynews'
 
 CRIT = ['index.html', 'app.js', 'sw.js', 'books-ar.json', 'books-en.json',
-        'books-summaries-ar.json', 'books-summaries-en.json', 'push_data.py', 'verify_remote.py']
+        'books-summaries-ar.json', 'books-summaries-en.json', 'push_data.py', 'verify_remote.py',
+        # (٢/١) ملفات البايبلاين: الوركفلو بيرجّعها لنسخته القديمة كتير، وكانت بتضيع
+        'update.py', 'final_fix.py', 'details.py']
 
 def local(name):
     p = os.path.join(SRC, name)
